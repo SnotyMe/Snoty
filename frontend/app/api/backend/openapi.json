@@ -68,6 +68,45 @@
                 }
             }
         },
+        "/auth/local/providers/{providerId}/callback": {
+            "post": {
+                "tags": [
+                    "auth"
+                ],
+                "summary": "",
+                "parameters": [
+                    {
+                        "name": "providerId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LocalAuthProviderCallbackRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LocalAuthLoginResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/auth/local/refresh": {
             "post": {
                 "tags": [
@@ -1797,9 +1836,19 @@
             "LocalAuthenticationMetadata": {
                 "type": "object",
                 "title": "LocalAuthenticationMetadata",
+                "required": [
+                    "basic",
+                    "providers"
+                ],
                 "properties": {
-                    "selfRegistration": {
-                        "$ref": "#/components/schemas/LocalSelfRegistrationMetadata"
+                    "basic": {
+                        "$ref": "#/components/schemas/LocalBasicMetadata"
+                    },
+                    "providers": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/LocalLoginProviderMetadata"
+                        }
                     },
                     "adapter": {
                         "type": "string"
@@ -1894,6 +1943,61 @@
                     }
                 }
             },
+            "BuildInfo": {
+                "type": "object",
+                "title": "BuildInfo",
+                "required": [
+                    "gitBranch",
+                    "gitCommit",
+                    "gitCommitDate",
+                    "buildDate",
+                    "version",
+                    "application"
+                ],
+                "properties": {
+                    "gitBranch": {
+                        "type": "string"
+                    },
+                    "gitCommit": {
+                        "type": "string"
+                    },
+                    "gitCommitDate": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "buildDate": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "version": {
+                        "type": "string"
+                    },
+                    "application": {
+                        "type": "string"
+                    }
+                }
+            },
+            "AboutResponse": {
+                "type": "object",
+                "title": "AboutResponse",
+                "required": [
+                    "serverTime",
+                    "hostname",
+                    "buildInfo"
+                ],
+                "properties": {
+                    "serverTime": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "hostname": {
+                        "type": "string"
+                    },
+                    "buildInfo": {
+                        "$ref": "#/components/schemas/BuildInfo"
+                    }
+                }
+            },
             "OAuth2TokenResponse": {
                 "type": "object",
                 "title": "OAuth2TokenResponse",
@@ -1942,22 +2046,6 @@
                         "type": "string"
                     },
                     "email": {
-                        "type": "string"
-                    }
-                }
-            },
-            "KeycloakRegisterRequest": {
-                "type": "object",
-                "title": "KeycloakRegisterRequest",
-                "required": [
-                    "email",
-                    "displayName"
-                ],
-                "properties": {
-                    "email": {
-                        "type": "string"
-                    },
-                    "displayName": {
                         "type": "string"
                     }
                 }
@@ -2026,6 +2114,38 @@
                     }
                 }
             },
+            "LocalAuthProviderCallbackRequest": {
+                "type": "object",
+                "title": "LocalAuthProviderCallbackRequest",
+                "required": [
+                    "code",
+                    "redirectUrl"
+                ],
+                "properties": {
+                    "code": {
+                        "type": "string"
+                    },
+                    "redirectUrl": {
+                        "type": "string"
+                    }
+                }
+            },
+            "KeycloakRegisterRequest": {
+                "type": "object",
+                "title": "KeycloakRegisterRequest",
+                "required": [
+                    "email",
+                    "displayName"
+                ],
+                "properties": {
+                    "email": {
+                        "type": "string"
+                    },
+                    "displayName": {
+                        "type": "string"
+                    }
+                }
+            },
             "KeycloakIdentityProvider": {
                 "type": "object",
                 "title": "KeycloakIdentityProvider",
@@ -2071,6 +2191,47 @@
                     }
                 }
             },
+            "LocalBasicMetadata": {
+                "type": "object",
+                "title": "LocalBasicMetadata",
+                "required": [
+                    "enabled"
+                ],
+                "properties": {
+                    "enabled": {
+                        "type": "boolean"
+                    },
+                    "selfRegistration": {
+                        "$ref": "#/components/schemas/LocalSelfRegistrationMetadata"
+                    }
+                }
+            },
+            "LocalLoginProviderMetadata": {
+                "type": "object",
+                "title": "LocalLoginProviderMetadata",
+                "required": [
+                    "id",
+                    "displayName",
+                    "authorizationUrl"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "displayName": {
+                        "type": "string"
+                    },
+                    "icon": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "authorizationUrl": {
+                        "type": "string"
+                    }
+                }
+            },
             "AuthenticationMetadata": {
                 "title": "AuthenticationMetadata",
                 "oneOf": [
@@ -2097,61 +2258,6 @@
                 "properties": {
                     "name": {
                         "type": "string"
-                    }
-                }
-            },
-            "BuildInfo": {
-                "type": "object",
-                "title": "BuildInfo",
-                "required": [
-                    "gitBranch",
-                    "gitCommit",
-                    "gitCommitDate",
-                    "buildDate",
-                    "version",
-                    "application"
-                ],
-                "properties": {
-                    "gitBranch": {
-                        "type": "string"
-                    },
-                    "gitCommit": {
-                        "type": "string"
-                    },
-                    "gitCommitDate": {
-                        "type": "string",
-                        "format": "date-time"
-                    },
-                    "buildDate": {
-                        "type": "string",
-                        "format": "date-time"
-                    },
-                    "version": {
-                        "type": "string"
-                    },
-                    "application": {
-                        "type": "string"
-                    }
-                }
-            },
-            "AboutResponse": {
-                "type": "object",
-                "title": "AboutResponse",
-                "required": [
-                    "serverTime",
-                    "hostname",
-                    "buildInfo"
-                ],
-                "properties": {
-                    "serverTime": {
-                        "type": "string",
-                        "format": "date-time"
-                    },
-                    "hostname": {
-                        "type": "string"
-                    },
-                    "buildInfo": {
-                        "$ref": "#/components/schemas/BuildInfo"
                     }
                 }
             },

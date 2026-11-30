@@ -4,7 +4,7 @@ import {
 	type OAuth2TokenResponse,
 	ResponseError,
 } from "~/api/backend/generated"
-import type { AuthenticationProvider, LoginRequest, RegisterRequest } from "~/utils/auth/auth.ts"
+import type { AuthenticationProvider, ExchangeCodeRequest, LoginRequest, RegisterRequest } from "~/utils/auth/auth.ts"
 import { useApi } from "~/api/backend/api-clients.ts"
 import type { KeycloakRegisterRequest } from "~/api/backend/generated/models/KeycloakRegisterRequest.ts"
 import { useAuth } from "#imports"
@@ -74,14 +74,18 @@ const loginBasic = async (metadata: KeycloakAuthenticationMetadata, request: Log
 	tokenResponseToCookies(json)
 }
 
+const exchangeCode = async (data: ExchangeCodeRequest) => {
+	const authApi = useApi(AuthApi)
+	const response = await authApi.authTokenPost(data)
+	tokenResponseToCookies(response)
+}
+
 const refresh = async () => {
 	const authStore = useAuth()
 	if (!authStore.refreshToken) return
 
 	const authApi = useApi(AuthApi)
-
 	const response = await authApi.authRefreshPost({ refreshToken: authStore.refreshToken })
-
 	tokenResponseToCookies(response)
 }
 
@@ -104,6 +108,7 @@ export const keycloakProvider = (metadata: KeycloakAuthenticationMetadata): Auth
 	getRedirectUrl,
 	register,
 	login: (request: LoginRequest) => loginBasic(metadata, request),
+	exchangeCode,
 	refresh,
 	logout,
 })

@@ -9,6 +9,7 @@ dependencies { with(libs) {
 	compileOnly(projects.adapter.adapterApi)
 
 	implementation(projects.adapter.localauth.localauthApi)
+	implementation(ktorLibs.client.core)
 
 	implementation(libraries.spring.security.crypto)
 	implementation(libraries.bouncycastle.bcprov)

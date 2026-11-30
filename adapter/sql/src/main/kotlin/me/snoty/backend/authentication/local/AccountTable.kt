@@ -14,7 +14,7 @@ class AccountTable : IdTable<UserId>("localauth_account") {
 	}.entityId()
 
 	val email = text("email").uniqueIndex()
-	val passwordHash = text("password_hash")
+	val passwordHash = text("password_hash").nullable()
 	val displayName = text("display_name")
 	val roles = array<String>("roles")
 }

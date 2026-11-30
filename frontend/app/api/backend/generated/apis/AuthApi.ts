@@ -19,6 +19,7 @@ import type {
   KeycloakRegisterRequest,
   LocalAuthLoginRequest,
   LocalAuthLoginResponse,
+  LocalAuthProviderCallbackRequest,
   LocalAuthRefreshRequest,
   LocalAuthRegisterRequest,
   OAuth2TokenResponse,
@@ -34,6 +35,8 @@ import {
     LocalAuthLoginRequestToJSON,
     LocalAuthLoginResponseFromJSON,
     LocalAuthLoginResponseToJSON,
+    LocalAuthProviderCallbackRequestFromJSON,
+    LocalAuthProviderCallbackRequestToJSON,
     LocalAuthRefreshRequestFromJSON,
     LocalAuthRefreshRequestToJSON,
     LocalAuthRegisterRequestFromJSON,
@@ -52,6 +55,11 @@ export interface AuthKeycloakRegisterPostRequest {
 
 export interface AuthLocalLoginPostRequest {
     localAuthLoginRequest?: LocalAuthLoginRequest;
+}
+
+export interface AuthLocalProvidersProviderIdCallbackPostRequest {
+    providerId: string;
+    localAuthProviderCallbackRequest?: LocalAuthProviderCallbackRequest;
 }
 
 export interface AuthLocalRefreshPostRequest {
@@ -161,6 +169,54 @@ export class AuthApi extends runtime.BaseAPI {
      */
     async authLocalLoginPost(requestParameters: AuthLocalLoginPostRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LocalAuthLoginResponse> {
         const response = await this.authLocalLoginPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for authLocalProvidersProviderIdCallbackPost without sending the request
+     */
+    async authLocalProvidersProviderIdCallbackPostRequestOpts(requestParameters: AuthLocalProvidersProviderIdCallbackPostRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['providerId'] == null) {
+            throw new runtime.RequiredError(
+                'providerId',
+                'Required parameter "providerId" was null or undefined when calling authLocalProvidersProviderIdCallbackPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/auth/local/providers/{providerId}/callback`;
+        urlPath = urlPath.replace(`{${"providerId"}}`, encodeURIComponent(String(requestParameters['providerId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: LocalAuthProviderCallbackRequestToJSON(requestParameters['localAuthProviderCallbackRequest']),
+        };
+    }
+
+    /**
+     * 
+     */
+    async authLocalProvidersProviderIdCallbackPostRaw(requestParameters: AuthLocalProvidersProviderIdCallbackPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LocalAuthLoginResponse>> {
+        const requestOptions = await this.authLocalProvidersProviderIdCallbackPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => LocalAuthLoginResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * 
+     */
+    async authLocalProvidersProviderIdCallbackPost(requestParameters: AuthLocalProvidersProviderIdCallbackPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LocalAuthLoginResponse> {
+        const response = await this.authLocalProvidersProviderIdCallbackPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

@@ -26,7 +26,8 @@ fun ApplicationCall.getUserOrNull(): User? {
 	val id = claims["sub"]?.asString() ?: return null
 	return User(
 		id = UserId(id),
-		name = claims["preferred_username"]?.asString() ?: "unknown",
+		// preferred_username for OIDC / Keycloak, displayName for local auth (see JwtService)
+		name = claims["preferred_username"]?.asString() ?: claims["displayName"]?.asString() ?: "unknown",
 		email = claims["email"]?.asString() ?: "unknown",
 	)
 }

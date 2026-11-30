@@ -48,9 +48,12 @@ models/KeycloakIdentityProvider.ts
 models/KeycloakRegisterRequest.ts
 models/LocalAuthLoginRequest.ts
 models/LocalAuthLoginResponse.ts
+models/LocalAuthProviderCallbackRequest.ts
 models/LocalAuthRefreshRequest.ts
 models/LocalAuthRegisterRequest.ts
 models/LocalAuthenticationMetadata.ts
+models/LocalBasicMetadata.ts
+models/LocalLoginProviderMetadata.ts
 models/LocalSelfRegistrationMetadata.ts
 models/NodeCreateRequest.ts
 models/NodeDescription.ts
