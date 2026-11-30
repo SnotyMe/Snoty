@@ -6,6 +6,7 @@ apis/NodeApi.ts
 apis/NodeDiffinjectorApi.ts
 apis/NodeIcalApi.ts
 apis/NodeMetadataApi.ts
+apis/NodeTodoistApi.ts
 apis/NodeUnchangedfilterApi.ts
 apis/NodeWebhookTriggerApi.ts
 apis/NotificationApi.ts
@@ -77,6 +78,7 @@ models/SchemaFieldDetailsPlaintextDetails.ts
 models/StandaloneNode.ts
 models/StandaloneWorkflow.ts
 models/Task.ts
+models/User.ts
 models/WorkflowSettings.ts
 models/WorkflowWithNodes.ts
 models/index.ts

@@ -4,6 +4,8 @@ import io.ktor.openapi.*
 import me.snoty.backend.authentication.AuthenticationAdapter
 import me.snoty.backend.config.ConfigLoader
 import me.snoty.backend.config.load
+import me.snoty.backend.server.routing.Resource
+import org.koin.core.Koin
 import org.koin.core.annotation.ComponentScan
 import org.koin.core.annotation.Module
 import org.koin.core.annotation.Single
@@ -37,6 +39,10 @@ class LocalAuthAdapter : AuthenticationAdapter {
 
 	override fun getMetadataJsonSchema(jsonSchemaInference: JsonSchemaInference): JsonSchema =
 		jsonSchemaInference.jsonSchema<LocalAuthenticationMetadata>()
+
+	override fun authenticationResources(koin: Koin): List<Resource> = listOf(
+		localAuthResource(koin)
+	)
 }
 
 data class LocalAuthConfig(

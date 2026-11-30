@@ -16,11 +16,15 @@ import me.snoty.backend.test.assertErrorResponse
 import me.snoty.backend.test.createAndLoginUser
 import me.snoty.backend.test.ktorApplicationTest
 import me.snoty.backend.utils.UnauthorizedException
+import me.snoty.backend.utils.http.INTERNAL_HTTP_CLIENT
 import org.json.JSONObject
 import org.junit.jupiter.api.Assertions.assertDoesNotThrow
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
+import org.koin.core.Koin
+import org.koin.core.qualifier.named
+import org.koin.dsl.module
 import org.testcontainers.junit.jupiter.Container
 import kotlin.uuid.Uuid
 
@@ -58,7 +62,13 @@ class AuthenticationTest {
 	private val configure: Application.() -> Unit = {
 		keycloakAuthenticationProvider.configureKtor(this)
 		routing {
-			keycloakOidcAuthenticationResource(oidcConfig, HttpClient {}, provideKeycloakServerSettings(oidcConfig))
+			val koin = Koin()
+				koin.loadModules(listOf(module {
+					single { oidcConfig }
+					single { provideKeycloakServerSettings(oidcConfig) }
+					single(named(INTERNAL_HTTP_CLIENT)) { HttpClient() }
+				}))
+			keycloakOidcAuthenticationResource(koin)
 				.register(this)
 		}
 	}

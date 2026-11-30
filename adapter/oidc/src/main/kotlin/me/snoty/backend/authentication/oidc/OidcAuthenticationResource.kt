@@ -15,12 +15,16 @@ import io.ktor.server.routing.*
 import io.ktor.server.routing.openapi.*
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import me.snoty.backend.authentication.Role
 import me.snoty.backend.server.routing.Resource
-import me.snoty.backend.utils.*
+import me.snoty.backend.utils.BadRequestException
+import me.snoty.backend.utils.UnauthorizedException
+import me.snoty.backend.utils.getUser
 import me.snoty.backend.utils.http.INTERNAL_HTTP_CLIENT
+import me.snoty.backend.utils.respondStatus
+import org.koin.core.Koin
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
+import org.koin.core.qualifier.named
 
 @Serializable
 data class OAuth2TokenResponse(
@@ -46,29 +50,17 @@ data class OAuth2TokenResponse(
 @Single
 @Named("oidcAuthentication")
 fun oidcAuthenticationResource(
-	authConfig: OidcConfig,
-	@Named(INTERNAL_HTTP_CLIENT) httpClient: HttpClient,
-	serverSettings: OAuthServerSettings.OAuth2ServerSettings,
+	koin: Koin,
+	forOpenApi: Boolean = false,
 ) = Resource {
 	val logger = KotlinLogging.logger {}
-	val httpClient = httpClient.config {
+	val authConfig: OidcConfig by koin.inject()
+	val serverSettings: OAuthServerSettings.OAuth2ServerSettings by koin.inject()
+
+	val httpClient = koin.get<HttpClient>(named(INTERNAL_HTTP_CLIENT)).config {
 		expectSuccess = false
 	}
 	route("auth") {
-		authenticate(OIDC) {
-			get("/login") {}
-			get("/callback") {
-				val principal = call.authentication.principal<OAuthAccessTokenResponse.OAuth2>()
-					?: return@get call.respondRedirect("/login")
-
-				call.response.cookies.append(
-					name = "access_token",
-					value = principal.accessToken,
-					path = "/",
-				)
-				call.respondText(principal.accessToken)
-			}
-		}
 		post("/token") {
 			val code = call.queryParameters["code"]
 				?: return@post call.respondStatus(BadRequestException("Code is missing"))
@@ -197,6 +189,24 @@ fun oidcAuthenticationResource(
 
 			get("/userInfo") {
 				call.respond(call.getUser())
+			}
+		}
+
+		// everything below this if will only run if the adapter is actually selected
+		if (forOpenApi) return@route
+
+		authenticate(OIDC) {
+			get("/login") {}
+			get("/callback") {
+				val principal = call.authentication.principal<OAuthAccessTokenResponse.OAuth2>()
+					?: return@get call.respondRedirect("/login")
+
+				call.response.cookies.append(
+					name = "access_token",
+					value = principal.accessToken,
+					path = "/",
+				)
+				call.respondText(principal.accessToken)
 			}
 		}
 	}.describe {

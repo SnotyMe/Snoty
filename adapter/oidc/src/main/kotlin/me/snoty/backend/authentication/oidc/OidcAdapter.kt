@@ -1,13 +1,15 @@
 package me.snoty.backend.authentication.oidc
 
-import io.ktor.http.HttpMethod
+import io.ktor.http.*
 import io.ktor.openapi.*
-import io.ktor.server.auth.OAuthServerSettings
+import io.ktor.server.auth.*
 import me.snoty.backend.authentication.AuthenticationAdapter
 import me.snoty.backend.authentication.Role
 import me.snoty.backend.config.ConfigLoader
 import me.snoty.backend.config.load
 import me.snoty.backend.injection.DiModule
+import me.snoty.backend.server.routing.Resource
+import org.koin.core.Koin
 import org.koin.core.annotation.ComponentScan
 import org.koin.core.annotation.Module
 import org.koin.core.annotation.Single
@@ -36,6 +38,10 @@ class OidcAdapter : AuthenticationAdapter {
 
 	override fun getMetadataJsonSchema(jsonSchemaInference: JsonSchemaInference): JsonSchema =
 		jsonSchemaInference.jsonSchema<OidcAuthenticationMetadata>()
+
+	override fun authenticationResources(koin: Koin): List<Resource> = listOf(
+		oidcAuthenticationResource(koin, forOpenApi = true),
+	)
 }
 
 data class OidcConfig(

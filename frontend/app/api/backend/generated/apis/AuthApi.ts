@@ -23,6 +23,7 @@ import type {
   LocalAuthRegisterRequest,
   OAuth2TokenResponse,
   Role,
+  User,
 } from '../models/index';
 import {
     AuthenticationMetadataFromJSON,
@@ -41,6 +42,8 @@ import {
     OAuth2TokenResponseToJSON,
     RoleFromJSON,
     RoleToJSON,
+    UserFromJSON,
+    UserToJSON,
 } from '../models/index';
 
 export interface AuthKeycloakRegisterPostRequest {
@@ -78,42 +81,6 @@ export interface AuthTokenPostRequest {
 export class AuthApi extends runtime.BaseAPI {
 
     /**
-     * Creates request options for authCallbackGet without sending the request
-     */
-    async authCallbackGetRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/auth/callback`;
-
-        return {
-            path: urlPath,
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        };
-    }
-
-    /**
-     * 
-     */
-    async authCallbackGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
-        const requestOptions = await this.authCallbackGetRequestOpts();
-        const response = await this.request(requestOptions, initOverrides);
-
-        return new runtime.VoidApiResponse(response);
-    }
-
-    /**
-     * 
-     */
-    async authCallbackGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
-        await this.authCallbackGetRaw(initOverrides);
-    }
-
-    /**
      * Creates request options for authKeycloakRegisterPost without sending the request
      */
     async authKeycloakRegisterPostRequestOpts(requestParameters: AuthKeycloakRegisterPostRequest): Promise<runtime.RequestOpts> {
@@ -138,18 +105,23 @@ export class AuthApi extends runtime.BaseAPI {
     /**
      * 
      */
-    async authKeycloakRegisterPostRaw(requestParameters: AuthKeycloakRegisterPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+    async authKeycloakRegisterPostRaw(requestParameters: AuthKeycloakRegisterPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<string>> {
         const requestOptions = await this.authKeycloakRegisterPostRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.VoidApiResponse(response);
+        if (this.isJsonMime(response.headers.get('content-type'))) {
+            return new runtime.JSONApiResponse<string>(response);
+        } else {
+            return new runtime.TextApiResponse(response) as any;
+        }
     }
 
     /**
      * 
      */
-    async authKeycloakRegisterPost(requestParameters: AuthKeycloakRegisterPostRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
-        await this.authKeycloakRegisterPostRaw(requestParameters, initOverrides);
+    async authKeycloakRegisterPost(requestParameters: AuthKeycloakRegisterPostRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<string> {
+        const response = await this.authKeycloakRegisterPostRaw(requestParameters, initOverrides);
+        return await response.value();
     }
 
     /**
@@ -270,42 +242,6 @@ export class AuthApi extends runtime.BaseAPI {
     async authLocalRegisterPost(requestParameters: AuthLocalRegisterPostRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LocalAuthLoginResponse> {
         const response = await this.authLocalRegisterPostRaw(requestParameters, initOverrides);
         return await response.value();
-    }
-
-    /**
-     * Creates request options for authLoginGet without sending the request
-     */
-    async authLoginGetRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/auth/login`;
-
-        return {
-            path: urlPath,
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        };
-    }
-
-    /**
-     * 
-     */
-    async authLoginGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
-        const requestOptions = await this.authLoginGetRequestOpts();
-        const response = await this.request(requestOptions, initOverrides);
-
-        return new runtime.VoidApiResponse(response);
-    }
-
-    /**
-     * 
-     */
-    async authLoginGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
-        await this.authLoginGetRaw(initOverrides);
     }
 
     /**
@@ -533,6 +469,43 @@ export class AuthApi extends runtime.BaseAPI {
      */
     async authTokenPost(requestParameters: AuthTokenPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OAuth2TokenResponse> {
         const response = await this.authTokenPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for authUserInfoGet without sending the request
+     */
+    async authUserInfoGetRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/auth/userInfo`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * 
+     */
+    async authUserInfoGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<User>> {
+        const requestOptions = await this.authUserInfoGetRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => UserFromJSON(jsonValue));
+    }
+
+    /**
+     * 
+     */
+    async authUserInfoGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<User> {
+        const response = await this.authUserInfoGetRaw(initOverrides);
         return await response.value();
     }
 

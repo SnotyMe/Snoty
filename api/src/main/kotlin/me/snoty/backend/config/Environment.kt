@@ -7,4 +7,6 @@ enum class Environment {
 
 	fun isDev() = this == DEVELOPMENT || this == TEST
 	fun isProd() = !isDev()
+
+	fun isOpenApi() = this == DEVELOPMENT
 }

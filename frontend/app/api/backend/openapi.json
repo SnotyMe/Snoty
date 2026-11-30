@@ -10,19 +10,6 @@
         }
     ],
     "paths": {
-        "/auth/callback": {
-            "get": {
-                "tags": [
-                    "auth"
-                ],
-                "summary": "",
-                "security": [
-                    {
-                        "oidc": []
-                    }
-                ]
-            }
-        },
         "/auth/keycloak/register": {
             "post": {
                 "tags": [
@@ -37,44 +24,19 @@
                             }
                         }
                     }
-                }
-            }
-        },
-        "/auth/login": {
-            "get": {
-                "tags": [
-                    "auth"
-                ],
-                "summary": "",
-                "security": [
-                    {
-                        "oidc": []
-                    }
-                ]
-            }
-        },
-        "/auth/logout": {
-            "post": {
-                "tags": [
-                    "auth"
-                ],
-                "summary": "",
-                "parameters": [
-                    {
-                        "name": "id_token",
-                        "in": "query",
-                        "description": "The ID token received from the OIDC provider, used to sign the user out of the OIDC provider as well",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
+                },
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
                         }
                     }
-                ],
-                "security": [
-                    {
-                        "jwt-auth": []
-                    }
-                ]
+                }
             }
         },
         "/auth/local/login": {
@@ -88,6 +50,35 @@
                         "application/json": {
                             "schema": {
                                 "$ref": "#/components/schemas/LocalAuthLoginRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LocalAuthLoginResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/local/refresh": {
+            "post": {
+                "tags": [
+                    "auth"
+                ],
+                "summary": "",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LocalAuthRefreshRequest"
                             }
                         }
                     }
@@ -135,28 +126,51 @@
                 }
             }
         },
-        "/auth/local/refresh": {
+        "/auth/logout": {
             "post": {
                 "tags": [
                     "auth"
                 ],
                 "summary": "",
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/LocalAuthRefreshRequest"
-                            }
+                "parameters": [
+                    {
+                        "name": "id_token",
+                        "in": "query",
+                        "description": "The ID token received from the OIDC provider, used to sign the user out of the OIDC provider as well",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {}
                         }
                     }
                 },
+                "security": [
+                    {
+                        "jwt-auth": []
+                    }
+                ]
+            }
+        },
+        "/auth/metadata": {
+            "get": {
+                "tags": [
+                    "auth"
+                ],
+                "summary": "",
                 "responses": {
                     "200": {
                         "description": "",
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "$ref": "#/components/schemas/LocalAuthLoginResponse"
+                                    "$ref": "#/components/schemas/AuthenticationMetadata"
                                 }
                             }
                         }
@@ -215,12 +229,7 @@
                             }
                         }
                     }
-                },
-                "security": [
-                    {
-                        "jwt-auth": []
-                    }
-                ]
+                }
             }
         },
         "/auth/token": {
@@ -269,7 +278,7 @@
                 }
             }
         },
-        "/auth/metadata": {
+        "/auth/userInfo": {
             "get": {
                 "tags": [
                     "auth"
@@ -281,12 +290,17 @@
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "$ref": "#/components/schemas/AuthenticationMetadata"
+                                    "$ref": "#/components/schemas/User"
                                 }
                             }
                         }
                     }
-                }
+                },
+                "security": [
+                    {
+                        "jwt-auth": []
+                    }
+                ]
             }
         },
         "/info": {
@@ -1864,120 +1878,6 @@
                     }
                 }
             },
-            "BuildInfo": {
-                "type": "object",
-                "title": "BuildInfo",
-                "required": [
-                    "gitBranch",
-                    "gitCommit",
-                    "gitCommitDate",
-                    "buildDate",
-                    "version",
-                    "application"
-                ],
-                "properties": {
-                    "gitBranch": {
-                        "type": "string"
-                    },
-                    "gitCommit": {
-                        "type": "string"
-                    },
-                    "gitCommitDate": {
-                        "type": "string",
-                        "format": "date-time"
-                    },
-                    "buildDate": {
-                        "type": "string",
-                        "format": "date-time"
-                    },
-                    "version": {
-                        "type": "string"
-                    },
-                    "application": {
-                        "type": "string"
-                    }
-                }
-            },
-            "AboutResponse": {
-                "type": "object",
-                "title": "AboutResponse",
-                "required": [
-                    "serverTime",
-                    "hostname",
-                    "buildInfo"
-                ],
-                "properties": {
-                    "serverTime": {
-                        "type": "string",
-                        "format": "date-time"
-                    },
-                    "hostname": {
-                        "type": "string"
-                    },
-                    "buildInfo": {
-                        "$ref": "#/components/schemas/BuildInfo"
-                    }
-                }
-            },
-            "KeycloakIdentityProvider": {
-                "type": "object",
-                "title": "KeycloakIdentityProvider",
-                "required": [
-                    "id",
-                    "alias",
-                    "providerId"
-                ],
-                "properties": {
-                    "id": {
-                        "type": "string"
-                    },
-                    "alias": {
-                        "type": "string"
-                    },
-                    "displayName": {
-                        "type": [
-                            "string",
-                            "null"
-                        ]
-                    },
-                    "providerId": {
-                        "type": "string"
-                    }
-                }
-            },
-            "LocalSelfRegistrationMetadata": {
-                "type": [
-                    "object",
-                    "null"
-                ],
-                "title": "LocalSelfRegistrationMetadata",
-                "required": [
-                    "enabled",
-                    "emailRegex"
-                ],
-                "properties": {
-                    "enabled": {
-                        "type": "boolean"
-                    },
-                    "emailRegex": {
-                        "type": "string"
-                    }
-                }
-            },
-            "AuthenticationMetadata": {
-                "title": "AuthenticationMetadata",
-                "oneOf": [
-                    {
-                        "$ref": "#/components/schemas/KeycloakAuthenticationMetadata"
-                    },
-                    {
-                        "$ref": "#/components/schemas/LocalAuthenticationMetadata"
-                    },
-                    {
-                        "$ref": "#/components/schemas/OidcAuthenticationMetadata"
-                    }
-                ]
-            },
             "OAuth2TokenResponse": {
                 "type": "object",
                 "title": "OAuth2TokenResponse",
@@ -2007,6 +1907,26 @@
                             "string",
                             "null"
                         ]
+                    }
+                }
+            },
+            "User": {
+                "type": "object",
+                "title": "User",
+                "required": [
+                    "id",
+                    "name",
+                    "email"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
                     }
                 }
             },
@@ -2074,6 +1994,80 @@
                     }
                 }
             },
+            "KeycloakIdentityProvider": {
+                "type": "object",
+                "title": "KeycloakIdentityProvider",
+                "required": [
+                    "id",
+                    "alias",
+                    "providerId"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "alias": {
+                        "type": "string"
+                    },
+                    "displayName": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "providerId": {
+                        "type": "string"
+                    }
+                }
+            },
+            "LocalSelfRegistrationMetadata": {
+                "type": [
+                    "object",
+                    "null"
+                ],
+                "title": "LocalSelfRegistrationMetadata",
+                "required": [
+                    "enabled",
+                    "emailRegex"
+                ],
+                "properties": {
+                    "enabled": {
+                        "type": "boolean"
+                    },
+                    "emailRegex": {
+                        "type": "string"
+                    }
+                }
+            },
+            "AuthenticationMetadata": {
+                "title": "AuthenticationMetadata",
+                "oneOf": [
+                    {
+                        "$ref": "#/components/schemas/KeycloakAuthenticationMetadata"
+                    },
+                    {
+                        "$ref": "#/components/schemas/LocalAuthenticationMetadata"
+                    },
+                    {
+                        "$ref": "#/components/schemas/OidcAuthenticationMetadata"
+                    }
+                ]
+            },
+            "Role": {
+                "type": [
+                    "object",
+                    "null"
+                ],
+                "title": "Role",
+                "required": [
+                    "name"
+                ],
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    }
+                }
+            },
             "KeycloakRegisterRequest": {
                 "type": "object",
                 "title": "KeycloakRegisterRequest",
@@ -2087,6 +2081,61 @@
                     },
                     "displayName": {
                         "type": "string"
+                    }
+                }
+            },
+            "BuildInfo": {
+                "type": "object",
+                "title": "BuildInfo",
+                "required": [
+                    "gitBranch",
+                    "gitCommit",
+                    "gitCommitDate",
+                    "buildDate",
+                    "version",
+                    "application"
+                ],
+                "properties": {
+                    "gitBranch": {
+                        "type": "string"
+                    },
+                    "gitCommit": {
+                        "type": "string"
+                    },
+                    "gitCommitDate": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "buildDate": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "version": {
+                        "type": "string"
+                    },
+                    "application": {
+                        "type": "string"
+                    }
+                }
+            },
+            "AboutResponse": {
+                "type": "object",
+                "title": "AboutResponse",
+                "required": [
+                    "serverTime",
+                    "hostname",
+                    "buildInfo"
+                ],
+                "properties": {
+                    "serverTime": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "hostname": {
+                        "type": "string"
+                    },
+                    "buildInfo": {
+                        "$ref": "#/components/schemas/BuildInfo"
                     }
                 }
             },
@@ -3395,21 +3444,6 @@
                 ],
                 "properties": {
                     "id": {
-                        "type": "string"
-                    }
-                }
-            },
-            "Role": {
-                "type": [
-                    "object",
-                    "null"
-                ],
-                "title": "Role",
-                "required": [
-                    "name"
-                ],
-                "properties": {
-                    "name": {
                         "type": "string"
                     }
                 }

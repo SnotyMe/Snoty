@@ -8,7 +8,9 @@ import me.snoty.backend.authentication.oidc.RoleMapping
 import me.snoty.backend.authentication.oidc.provideOidcServerSettings
 import me.snoty.backend.config.ConfigLoader
 import me.snoty.backend.config.load
+import me.snoty.backend.server.routing.Resource
 import org.keycloak.admin.client.resource.RealmResource
+import org.koin.core.Koin
 import org.koin.core.annotation.ComponentScan
 import org.koin.core.annotation.Module
 import org.koin.core.annotation.Single
@@ -55,6 +57,11 @@ class KeycloakAdapter : AuthenticationAdapter {
 
     override fun getMetadataJsonSchema(jsonSchemaInference: JsonSchemaInference): JsonSchema =
         jsonSchemaInference.jsonSchema<KeycloakAuthenticationMetadata>()
+
+    override fun authenticationResources(koin: Koin): List<Resource> = listOf(
+        keycloakOidcAuthenticationResource(koin, forOpenapi = true),
+        keycloakAuthenticationResource(koin, forOpenApi = true),
+    )
 }
 
 data class KeycloakConfig(

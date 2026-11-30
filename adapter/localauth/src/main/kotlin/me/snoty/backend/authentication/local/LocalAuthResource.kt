@@ -3,22 +3,23 @@ package me.snoty.backend.authentication.local
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
-import io.ktor.server.routing.openapi.describe
+import io.ktor.server.routing.openapi.*
 import me.snoty.backend.authentication.local.dto.LocalAuthLoginRequest
 import me.snoty.backend.authentication.local.dto.LocalAuthRefreshRequest
 import me.snoty.backend.authentication.local.dto.LocalAuthRegisterRequest
 import me.snoty.backend.server.routing.Resource
 import me.snoty.backend.utils.NotImplementedException
 import me.snoty.backend.utils.respondStatus
+import org.koin.core.Koin
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
 
 @Single
 @Named("localAuth")
-fun localAuthResource(
-	localAuthConfig: LocalAuthConfig,
-	service: LocalAuthService,
-) = Resource {
+fun localAuthResource(koin: Koin) = Resource {
+	val localAuthConfig: LocalAuthConfig by koin.inject()
+	val service: LocalAuthService by koin.inject()
+
 	route("/auth/local") {
 		post("/register") {
 			if (!localAuthConfig.selfRegistration.enabled)

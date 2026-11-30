@@ -3,16 +3,13 @@ package me.snoty.backend.authentication.keycloak
 import com.auth0.jwt.JWT
 import com.auth0.jwt.algorithms.Algorithm
 import io.github.oshai.kotlinlogging.KotlinLogging
-import io.ktor.client.*
 import io.ktor.http.*
 import io.ktor.openapi.*
-import io.ktor.server.auth.*
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import io.ktor.server.routing.openapi.*
 import kotlinx.serialization.Serializable
-import me.snoty.backend.authentication.oidc.OidcConfig
 import me.snoty.backend.authentication.oidc.oidcAuthenticationResource
 import me.snoty.backend.config.Config
 import me.snoty.backend.mail.MailTemplateService
@@ -20,7 +17,6 @@ import me.snoty.backend.server.routing.Resource
 import me.snoty.backend.utils.ConflictException
 import me.snoty.backend.utils.InternalServerErrorException
 import me.snoty.backend.utils.NotImplementedException
-import me.snoty.backend.utils.http.INTERNAL_HTTP_CLIENT
 import me.snoty.backend.utils.respondStatus
 import org.keycloak.admin.client.resource.RealmResource
 import org.keycloak.representations.idm.UserRepresentation
@@ -33,12 +29,7 @@ import java.time.temporal.ChronoUnit
 
 @Single
 @Named("keycloakOidcAuthentication")
-fun keycloakOidcAuthenticationResource(
-	authConfig: OidcConfig,
-	@Named(INTERNAL_HTTP_CLIENT) httpClient: HttpClient,
-	serverSettings: OAuthServerSettings.OAuth2ServerSettings,
-) =
-	oidcAuthenticationResource(authConfig, httpClient, serverSettings)
+fun keycloakOidcAuthenticationResource(koin: Koin, forOpenapi: Boolean = false) = oidcAuthenticationResource(koin, forOpenApi = forOpenapi)
 
 @Serializable
 data class KeycloakRegisterRequest(
@@ -49,18 +40,23 @@ data class KeycloakRegisterRequest(
 @Single
 @Named("keycloakAuthentication")
 fun keycloakAuthenticationResource(
-	config: Config,
-	keycloakConfig: KeycloakConfig,
-	realmResource: RealmResource,
 	koin: Koin,
+	forOpenApi: Boolean = false,
 ) = Resource {
 	val logger = KotlinLogging.logger {}
+	val config: Config by koin.inject()
+	val keycloakConfig: KeycloakConfig by koin.inject()
+	val realmResource: RealmResource by koin.inject()
 
-	val mailTemplateService: MailTemplateService = try {
-		koin.get()
+	val mailTemplateService: MailTemplateService by try {
+		lazy { koin.get() }
 	} catch (_: InstanceCreationException) {
-		logger.info { "Mail Adapter not configured, some Keycloak endpoints will be unavailable." }
-		return@Resource
+		if (forOpenApi) {
+			lazy { error("Keycloak Adapter is not selected") }
+		} else {
+			logger.info { "Mail Adapter not configured, some Keycloak endpoints will be unavailable." }
+			return@Resource
+		}
 	}
 
 	val onboardingMailTemplate = javaClass

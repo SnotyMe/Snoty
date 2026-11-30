@@ -67,6 +67,7 @@ public final class me/snoty/backend/adapter/NoAdapterSelectedException : java/la
 public abstract interface class me/snoty/backend/authentication/AuthenticationAdapter : me/snoty/backend/adapter/Adapter {
 	public static final field CONFIG_GROUP Ljava/lang/String;
 	public static final field Companion Lme/snoty/backend/authentication/AuthenticationAdapter$Companion;
+	public abstract fun authenticationResources (Lorg/koin/core/Koin;)Ljava/util/List;
 	public abstract fun buildAuthenticationMetadata (Lme/snoty/backend/authentication/AuthenticationAdapter$OnBuildAuthenticationMetadata;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getMetadataJsonSchema (Lio/ktor/openapi/JsonSchemaInference;)Lio/ktor/openapi/JsonSchema;
 	public fun onLoad (Lme/snoty/backend/adapter/Adapter$OnLoad;)V
@@ -249,6 +250,7 @@ public final class me/snoty/backend/config/Environment : java/lang/Enum {
 	public static final field TEST Lme/snoty/backend/config/Environment;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public final fun isDev ()Z
+	public final fun isOpenApi ()Z
 	public final fun isProd ()Z
 	public static fun valueOf (Ljava/lang/String;)Lme/snoty/backend/config/Environment;
 	public static fun values ()[Lme/snoty/backend/config/Environment;
