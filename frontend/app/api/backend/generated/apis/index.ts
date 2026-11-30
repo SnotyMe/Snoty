@@ -9,6 +9,7 @@ export * from './NodeApi';
 export * from './NodeDiffinjectorApi';
 export * from './NodeIcalApi';
 export * from './NodeMetadataApi';
+export * from './NodeTodoistApi';
 export * from './NodeUnchangedfilterApi';
 export * from './NodeWebhookTriggerApi';
 export * from './NotificationApi';

@@ -1659,6 +1659,22 @@
                 "responses": {}
             }
         },
+        "/wiring/nodeapi/todoist/authorize": {
+            "get": {
+                "tags": [
+                    "node:todoist"
+                ],
+                "summary": ""
+            }
+        },
+        "/wiring/nodeapi/todoist/callback": {
+            "get": {
+                "tags": [
+                    "node:todoist"
+                ],
+                "summary": ""
+            }
+        },
         "/wiring/nodeapi/unchangedfilter/{nodeId}/clear": {
             "post": {
                 "tags": [
@@ -1930,6 +1946,22 @@
                     }
                 }
             },
+            "KeycloakRegisterRequest": {
+                "type": "object",
+                "title": "KeycloakRegisterRequest",
+                "required": [
+                    "email",
+                    "displayName"
+                ],
+                "properties": {
+                    "email": {
+                        "type": "string"
+                    },
+                    "displayName": {
+                        "type": "string"
+                    }
+                }
+            },
             "LocalAuthRegisterRequest": {
                 "type": "object",
                 "title": "LocalAuthRegisterRequest",
@@ -2064,22 +2096,6 @@
                 ],
                 "properties": {
                     "name": {
-                        "type": "string"
-                    }
-                }
-            },
-            "KeycloakRegisterRequest": {
-                "type": "object",
-                "title": "KeycloakRegisterRequest",
-                "required": [
-                    "email",
-                    "displayName"
-                ],
-                "properties": {
-                    "email": {
-                        "type": "string"
-                    },
-                    "displayName": {
                         "type": "string"
                     }
                 }
