@@ -36,7 +36,10 @@ class LocalAuthenticationProvider(
 					call.request.parseAuthHeader()
 				}
 
-				verifier(jwtService.verifier)
+				val jwtVerifier = jwtService.verifierBuilder()
+					.withClaim(JwtService.CLAIM_TYPE, JwtService.CLAIM_TYPE_ACCESS)
+					.build()
+				verifier(jwtVerifier)
 
 				challenge { _, _ ->
 					call.respondStatus(UnauthorizedException("JWT is invalid"))

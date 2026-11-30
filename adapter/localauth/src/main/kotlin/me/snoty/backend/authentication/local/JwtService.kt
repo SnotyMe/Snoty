@@ -4,6 +4,7 @@ import com.auth0.jwt.JWT
 import com.auth0.jwt.JWTVerifier
 import com.auth0.jwt.algorithms.Algorithm
 import com.auth0.jwt.interfaces.DecodedJWT
+import com.auth0.jwt.interfaces.Verification
 import me.snoty.backend.utils.BadRequestException
 import me.snoty.core.user.UserId
 import org.koin.core.annotation.Single
@@ -23,9 +24,10 @@ class JwtService(
 	}
 
 	private val algorithm = Algorithm.HMAC256(config.jwtSecret)
-	val verifier: JWTVerifier = JWT.require(algorithm)
+	fun verifierBuilder(): Verification = JWT.require(algorithm)
 		.withIssuer(ISSUER)
-		.build()
+
+	private val verifier: JWTVerifier = verifierBuilder().build()
 
 	fun createAccessToken(user: LocalUser): String = JWT.create()
 		.withIssuedAt(Instant.now())
