@@ -13,13 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
-import type { LocalSelfRegistrationMetadata } from './LocalSelfRegistrationMetadata';
+import type { LocalBasicMetadata } from './LocalBasicMetadata';
 import {
-    LocalSelfRegistrationMetadataFromJSON,
-    LocalSelfRegistrationMetadataFromJSONTyped,
-    LocalSelfRegistrationMetadataToJSON,
-    LocalSelfRegistrationMetadataToJSONTyped,
-} from './LocalSelfRegistrationMetadata';
+    LocalBasicMetadataFromJSON,
+    LocalBasicMetadataFromJSONTyped,
+    LocalBasicMetadataToJSON,
+    LocalBasicMetadataToJSONTyped,
+} from './LocalBasicMetadata';
+import type { LocalLoginProviderMetadata } from './LocalLoginProviderMetadata';
+import {
+    LocalLoginProviderMetadataFromJSON,
+    LocalLoginProviderMetadataFromJSONTyped,
+    LocalLoginProviderMetadataToJSON,
+    LocalLoginProviderMetadataToJSONTyped,
+} from './LocalLoginProviderMetadata';
 
 /**
  * 
@@ -29,10 +36,16 @@ import {
 export interface LocalAuthenticationMetadata {
     /**
      * 
-     * @type {LocalSelfRegistrationMetadata}
+     * @type {LocalBasicMetadata}
      * @memberof LocalAuthenticationMetadata
      */
-    selfRegistration?: LocalSelfRegistrationMetadata;
+    basic: LocalBasicMetadata;
+    /**
+     * 
+     * @type {Array<LocalLoginProviderMetadata>}
+     * @memberof LocalAuthenticationMetadata
+     */
+    providers: Array<LocalLoginProviderMetadata>;
     /**
      * 
      * @type {string}
@@ -45,6 +58,8 @@ export interface LocalAuthenticationMetadata {
  * Check if a given object implements the LocalAuthenticationMetadata interface.
  */
 export function instanceOfLocalAuthenticationMetadata(value: object): value is LocalAuthenticationMetadata {
+    if (!('basic' in value) || value['basic'] === undefined) return false;
+    if (!('providers' in value) || value['providers'] === undefined) return false;
     return true;
 }
 
@@ -61,7 +76,8 @@ export function LocalAuthenticationMetadataFromJSONTyped(json: any, ignoreDiscri
     }
     return {
         
-        'selfRegistration': json['selfRegistration'] == null ? undefined : LocalSelfRegistrationMetadataFromJSON(json['selfRegistration']),
+        'basic': LocalBasicMetadataFromJSON(json['basic']),
+        'providers': ((json['providers'] as Array<any>).map(LocalLoginProviderMetadataFromJSON)),
         'adapter': json['adapter'] == null ? undefined : json['adapter'],
     };
 }
@@ -84,7 +100,8 @@ export function LocalAuthenticationMetadataToJSONTyped(value?: LocalAuthenticati
 
     return {
         
-        'selfRegistration': LocalSelfRegistrationMetadataToJSON(value['selfRegistration']),
+        'basic': LocalBasicMetadataToJSON(value['basic']),
+        'providers': ((value['providers'] as Array<any>).map(LocalLoginProviderMetadataToJSON)),
         'adapter': value['adapter'],
     };
 }

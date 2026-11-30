@@ -1,8 +1,10 @@
 <i18n lang="yaml">
 en:
   description: The login is in progress...
+  registerDisabled: Self Registration is disabled.
 de:
   description: Der Login läuft...
+  registerDisabled: Selbstregistrierung ist deaktiviert.
 </i18n>
 
 <script lang="ts" setup>
@@ -11,9 +13,7 @@ import ShinyText from "~/components/vue-bits/ShinyText.vue"
 import { useAuth } from "~/stores/auth"
 import { useAsyncData } from "#app"
 import LoadingTexts from "~/components/ui/LoadingTexts.vue"
-import { tokenResponseToCookies } from "~/utils/auth/oidc.ts"
-import { useApi } from "~/api/backend/api-clients.ts"
-import { AuthApi } from "~/api/backend/generated"
+import type { ResponseError } from "~/api/backend/generated"
 
 const { t } = useI18n({ useScope: "local" })
 
@@ -29,19 +29,16 @@ const authStore = useAuth()
 const { authProvider } = storeToRefs(authStore)
 const { error } = useAsyncData("login", async () => {
 	const authenticationProvider = await until(authProvider).not.toBeUndefined()
-	if (authenticationProvider.getRedirectUrl == undefined) {
-		throw new Error("Authentication provider does not support redirect URL")
+	if (authenticationProvider.getRedirectUrl == undefined || authenticationProvider.exchangeCode == undefined) {
+		throw new Error("Authentication provider does not support redirect URL or exchanging code")
 	}
 
-	const authApi = useApi(AuthApi)
-	const oauthTokenResponse = await authApi.authTokenPost({
+	const actualBacklink = await authenticationProvider.exchangeCode({
 		code,
 		redirectUrl: authenticationProvider.getRedirectUrl(backlink),
 	})
 
-	tokenResponseToCookies(oauthTokenResponse)
-
-	await authStore.safeNavigateTo(backlink)
+	await authStore.safeNavigateTo(actualBacklink ?? backlink)
 }, { server: false })
 </script>
 
@@ -54,7 +51,10 @@ const { error } = useAsyncData("login", async () => {
 			class-name="text-xl"
 		/>
 		<p class="absolute mt-8">
-			<span v-if="error" class="text-error">{{ error }}</span>
+			<span v-if="error" class="text-error">
+				<template v-if="(error.cause as ResponseError)?.response?.status == 501">{{ t('registerDisabled') }}</template>
+				<template v-else>{{ error }}</template>
+			</span>
 			<LoadingTexts v-show="!error"/>
 		</p>
 	</div>

@@ -5,7 +5,8 @@ import me.snoty.core.user.UserId
 data class MongoLocalUser(
 	val _id: UserId,
 	val email: String,
-	val passwordHash: String,
+	/** `null` for provider-only accounts */
+	val passwordHash: String?,
 	val displayName: String,
 	val roles: List<String>,
 ) {

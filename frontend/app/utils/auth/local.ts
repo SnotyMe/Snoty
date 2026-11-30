@@ -1,10 +1,36 @@
-import type { AuthenticationProvider, LoginRequest, RegisterRequest } from "~/utils/auth/auth.ts"
+import type { AuthenticationProvider, ExchangeCodeRequest, LoginRequest, RegisterRequest } from "~/utils/auth/auth.ts"
 import {
-	ResponseError,
 	AuthApi,
 	type LocalAuthenticationMetadata,
-	type LocalAuthRegisterRequest } from "~/api/backend/generated"
+	type LocalAuthRegisterRequest,
+	ResponseError,
+} from "~/api/backend/generated"
 import { useApi } from "~/api/backend/api-clients.ts"
+import { decodeState, encodeState } from "~/utils/auth/oauth.ts"
+
+// backlink is not used because not all OAuth servers support it
+// instead, the backlink is encoded into the state, which is a requirement in the spec
+const getRedirectUrl = (_backlink: string | undefined, provider: string | undefined = undefined) => {
+	const url = useRequestURL()
+
+	const route = useRoute()
+	const redirectUrl = new URL(`${url.protocol}//${url.host}/auth/callback/${provider ?? route.params.provider}`)
+
+	return redirectUrl.toString()
+}
+
+const getProviders = (
+	metadata: LocalAuthenticationMetadata,
+	backlink: string | undefined,
+) => {
+	const state = encodeState({ backlink })
+	return metadata.providers
+		.map(provider => ({
+			label: provider.displayName ?? provider.id,
+			icon: `i-${provider.icon}`,
+			to: `${provider.authorizationUrl}&state=${state}&redirect_uri=${getRedirectUrl(backlink, provider.id)}`,
+		}))
+}
 
 const register = async (data: RegisterRequest) => {
 	const authApi = useApi(AuthApi)
@@ -43,6 +69,26 @@ const login = async (data: LoginRequest) => {
 	})
 }
 
+const exchangeCode = async (data: ExchangeCodeRequest) => {
+	const authStore = useAuth()
+
+	const authApi = useApi(AuthApi)
+
+	const route = useRoute()
+	const providerId = route.params.provider as string
+
+	const response = await authApi.authLocalProvidersProviderIdCallbackPost({
+		providerId,
+		localAuthProviderCallbackRequest: data,
+	})
+	authStore.setCookies({
+		accessToken: response.accessToken,
+		refreshToken: response.refreshToken ?? undefined,
+	})
+
+	return decodeState(route.query.state as string)?.backlink
+}
+
 const refresh = async () => {
 	const authStore = useAuth()
 	const refreshToken = authStore.refreshToken
@@ -62,10 +108,13 @@ const refresh = async () => {
 }
 
 export const localProvider = (metadata: LocalAuthenticationMetadata): AuthenticationProvider => ({
-	hasBasicAuth: true,
-	hasSelfRegistration: metadata.selfRegistration?.enabled,
+	hasBasicAuth: metadata.basic?.enabled,
+	hasSelfRegistration: metadata.basic?.selfRegistration?.enabled,
 	onboardingMode: "instant",
+	getProviders: backlink => getProviders(metadata, backlink),
+	getRedirectUrl,
 	register,
-	login,
+	exchangeCode,
 	refresh,
+	login,
 })

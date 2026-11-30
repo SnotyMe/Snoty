@@ -5,6 +5,7 @@ import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import io.ktor.server.routing.openapi.*
 import me.snoty.backend.authentication.local.dto.LocalAuthLoginRequest
+import me.snoty.backend.authentication.local.dto.LocalAuthProviderCallbackRequest
 import me.snoty.backend.authentication.local.dto.LocalAuthRefreshRequest
 import me.snoty.backend.authentication.local.dto.LocalAuthRegisterRequest
 import me.snoty.backend.server.routing.Resource
@@ -22,7 +23,9 @@ fun localAuthResource(koin: Koin) = Resource {
 
 	route("/auth/local") {
 		post("/register") {
-			if (!localAuthConfig.selfRegistration.enabled)
+			if (!localAuthConfig.basic.enabled)
+				return@post call.respondStatus(NotImplementedException("Basic authentication is disabled"))
+			if (!localAuthConfig.basic.selfRegistration.enabled)
 				return@post call.respondStatus(NotImplementedException("Self-registration is disabled"))
 
 			val request: LocalAuthRegisterRequest = call.receive()
@@ -37,6 +40,9 @@ fun localAuthResource(koin: Koin) = Resource {
 		}
 
 		post("/login") {
+			if (!localAuthConfig.basic.enabled)
+				return@post call.respondStatus(NotImplementedException("Basic authentication is disabled"))
+
 			val request: LocalAuthLoginRequest = call.receive()
 
 			val response = service.loginUser(
@@ -52,6 +58,19 @@ fun localAuthResource(koin: Koin) = Resource {
 
 			val response = service.refreshToken(
 				refreshToken = request.refreshToken,
+			)
+
+			return@post call.respond(response)
+		}
+
+		post("/providers/{providerId}/callback") {
+			val providerId = call.parameters["providerId"]!!
+			val request: LocalAuthProviderCallbackRequest = call.receive()
+
+			val response = service.loginWithProvider(
+				providerId = providerId,
+				code = request.code,
+				redirectUrl = request.redirectUrl,
 			)
 
 			return@post call.respond(response)

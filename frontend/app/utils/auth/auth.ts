@@ -20,6 +20,11 @@ export interface LoginRequest {
 	password: string
 }
 
+export interface ExchangeCodeRequest {
+	code: string
+	redirectUrl: string
+}
+
 export interface AuthenticationProvider {
 	hasBasicAuth?: boolean
 	hasSelfRegistration?: boolean
@@ -30,6 +35,7 @@ export interface AuthenticationProvider {
 
 	register?: (data: RegisterRequest) => Promise<Response>
 	login: (data: LoginRequest) => Promise<void>
+	exchangeCode?: (data: ExchangeCodeRequest) => Promise<string> | Promise<void>
 	refresh?: () => Promise<void>
 	logout?: () => Promise<void>
 }
