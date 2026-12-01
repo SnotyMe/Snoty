@@ -1,8 +1,8 @@
-FROM node:24.22.1-alpine AS build
+FROM node:26.14.0-alpine AS build
 
 WORKDIR /app
 
-RUN corepack enable
+RUN npm install -g corepack@0.36.0 && corepack enable
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
@@ -12,7 +12,7 @@ COPY . ./
 
 RUN pnpm run build
 
-FROM node:24.22.1-alpine
+FROM node:26.14.0-alpine
 
 WORKDIR /app
 

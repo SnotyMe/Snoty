@@ -55,5 +55,8 @@
 		"typescript": "^6.0.3",
 		"vue-tsc": "^3.3.5"
 	},
-	"packageManager": "pnpm@10.29.2"
+	"devEngines": {
+		"packageManager": { "name": "pnpm", "version": "^12", "onFail": "download" },
+		"runtime": { "name": "node", "version": "^26", "onFail": "download" }
+	}
 }
