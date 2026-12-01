@@ -1,6 +1,7 @@
 import com.github.gradle.node.pnpm.task.PnpmTask
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
 plugins {
@@ -22,7 +23,8 @@ node {
 
     val packageJsonFile = frontendDir.file("package.json").asFile
     val packageContent = Json.decodeFromString<JsonObject>(packageJsonFile.readText())
-    pnpmVersion = packageContent["packageManager"]!!.jsonPrimitive.content.substringAfter("@")
+
+    pnpmVersion = packageContent["devEngines"]!!.jsonObject["packageManager"]!!.jsonObject["version"]!!.jsonPrimitive.content.substringAfter("^")
 }
 
 val frontendGenerate = tasks.register("frontendGenerate", PnpmTask::class) {

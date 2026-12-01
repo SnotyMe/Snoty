@@ -1,6 +1,7 @@
-ignoredBuiltDependencies:
-  - '@parcel/watcher'
-  - '@tailwindcss/oxide'
-  - esbuild
-  - unrs-resolver
-  - vue-demi
+allowBuilds:
+  '@openapitools/openapi-generator-cli': false
+  '@parcel/watcher': false
+  esbuild: true
+  unrs-resolver: false
+  vue-demi: false
+  workerd: false
