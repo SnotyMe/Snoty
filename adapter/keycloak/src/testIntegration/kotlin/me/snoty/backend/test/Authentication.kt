@@ -34,6 +34,7 @@ suspend fun getAccessToken(oidcConfig: OidcConfig, username: String, password: S
 			append("username", username)
 			append("password", password)
 			append("grant_type", "password")
+			append("scope", "openid profile email")
 			append("client_id", oidcConfig.clientId)
 			append("client_secret", oidcConfig.clientSecret)
 		}

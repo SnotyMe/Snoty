@@ -9,6 +9,7 @@ import io.ktor.client.request.forms.*
 import io.ktor.client.statement.*
 import io.ktor.http.*
 import io.ktor.openapi.*
+import io.ktor.serialization.*
 import io.ktor.server.auth.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
@@ -17,8 +18,8 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import me.snoty.backend.server.routing.Resource
 import me.snoty.backend.utils.BadRequestException
+import me.snoty.backend.utils.InternalServerErrorException
 import me.snoty.backend.utils.UnauthorizedException
-import me.snoty.backend.utils.getUser
 import me.snoty.backend.utils.http.INTERNAL_HTTP_CLIENT
 import me.snoty.backend.utils.respondStatus
 import org.koin.core.Koin
@@ -79,14 +80,21 @@ fun oidcAuthenticationResource(
 				header(HttpHeaders.Accept, ContentType.Application.Json.toString())
 			}
 			if (!response.status.isSuccess()) {
-				// TODO: add error to trace
 				val message = response.bodyAsText()
-				logger.debug {
+				logger.error {
 					"Failed to get token: ${response.status} $message"
 				}
 				return@post call.respondStatus(UnauthorizedException("Failed to get token"))
 			}
-			val token = response.body<OAuth2TokenResponse>()
+			val token = try {
+				response.body<OAuth2TokenResponse>()
+			} catch (e: JsonConvertException) {
+				val bodyAsText = response.bodyAsText()
+				logger.error {
+					"Failed to parse token response: ${e.message} - $bodyAsText"
+				}
+				return@post call.respondStatus(InternalServerErrorException("Failed to get token"))
+			}
 			token.appendToCookies(call.response)
 			call.respond(token)
 		}.describe {
@@ -106,9 +114,6 @@ fun oidcAuthenticationResource(
 			}
 
 			responses {
-				HttpStatusCode.OK {
-					schema = jsonSchema<OAuth2TokenResponse>()
-				}
 				HttpStatusCode.Unauthorized {
 					description = "Failed to get token from OIDC provider, check the response body for more details"
 				}
@@ -185,10 +190,6 @@ fun oidcAuthenticationResource(
 						this.required = true
 					}
 				}
-			}
-
-			get("/userInfo") {
-				call.respond(call.getUser())
 			}
 		}
 

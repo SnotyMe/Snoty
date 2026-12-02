@@ -5,17 +5,16 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import io.ktor.client.*
 import io.ktor.client.call.*
 import io.ktor.client.request.*
-import io.ktor.http.*
 import io.ktor.server.application.*
 import io.ktor.server.auth.*
 import io.ktor.server.auth.jwt.*
-import io.ktor.server.routing.*
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonPrimitive
 import me.snoty.backend.authentication.AuthenticationProvider
 import me.snoty.backend.authentication.Role
 import me.snoty.backend.authentication.User
+import me.snoty.backend.authentication.UserDetails
 import me.snoty.backend.config.Config
 import me.snoty.backend.utils.UnauthorizedException
 import me.snoty.backend.utils.http.INTERNAL_HTTP_CLIENT
@@ -46,13 +45,15 @@ open class OidcAuthenticationProvider(
 		return emptyList()
 	}
 
-	override suspend fun getRolesByToken(token: String): List<Role> {
-		val response = httpClient.get(oidcConfig.userInfoUrl) {
+	private suspend fun getUserInfo(token: String): JsonObject =
+		httpClient.get(oidcConfig.userInfoUrl) {
 			bearerAuth(token)
-		}
-			.body<JsonObject>()
+		}.body()
+
+	override suspend fun getRolesByToken(token: String): List<Role> {
+		val response = getUserInfo(token)
 		val remoteRoles = runCatching {
-			response[oidcConfig.rolesClaim]?.jsonArray?.toList()?.map { it.jsonPrimitive.content }
+			response[oidcConfig.claimMappings.roles]?.jsonArray?.toList()?.map { it.jsonPrimitive.content }
 		}
 			.onFailure { exception ->
 				logger.error(exception) { "Couldn't get user roles" }

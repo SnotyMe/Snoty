@@ -3,6 +3,7 @@ package me.snoty.backend.authentication.keycloak
 import io.ktor.openapi.*
 import me.snoty.backend.authentication.AuthenticationAdapter
 import me.snoty.backend.authentication.Role
+import me.snoty.backend.authentication.oidc.ClaimMapping
 import me.snoty.backend.authentication.oidc.OidcConfig
 import me.snoty.backend.authentication.oidc.RoleMapping
 import me.snoty.backend.authentication.oidc.provideOidcServerSettings
@@ -78,6 +79,9 @@ data class KeycloakConfig(
     val publicClientId: String? = null,
     val selfRegistration: KeycloakSelfRegistrationConfig? = null,
     val clientSecret: String,
+    val claimMappings: ClaimMapping = ClaimMapping(
+        displayName = "preferred_username",
+    ),
     val roleMappings: RoleMapping = mapOf(
         "snoty-admin" to Role.ADMIN.name,
     ),
@@ -93,6 +97,7 @@ fun KeycloakConfig.toOidcConfig(keycloakBaseUrl: String) = OidcConfig(
     clientId = clientId,
     publicClientId = publicClientId,
     clientSecret = clientSecret,
+    claimMappings = claimMappings,
     roleMappings = roleMappings,
 )
 

@@ -19,6 +19,7 @@ import org.koin.core.annotation.Single
 object OidcKoinModule
 
 const val OIDC_ADAPTER_TYPE = "oidc"
+private const val CONFIG_KEY = "${AuthenticationAdapter.CONFIG_GROUP}.${OIDC_ADAPTER_TYPE}"
 
 @Single
 class OidcAdapter : AuthenticationAdapter {
@@ -55,10 +56,16 @@ data class OidcConfig(
 	val clientId: String,
 	val publicClientId: String? = null,
 	val clientSecret: String,
-	val rolesClaim: String = "groups", // not standardized in OIDC
+	val claimMappings: ClaimMapping = ClaimMapping(),
 	val roleMappings: RoleMapping = mapOf(
 		"snoty-admin" to Role.ADMIN.name,
 	),
+)
+
+data class ClaimMapping(
+	val email: String = "email",
+	val displayName: String = "name",
+	val roles: String = "groups",
 )
 
 /**
@@ -68,7 +75,8 @@ data class OidcConfig(
 typealias RoleMapping = Map<String, String>
 
 @Single
-fun provideOidcConfig(configLoader: ConfigLoader): OidcConfig = configLoader.load(AuthenticationAdapter.CONFIG_GROUP)
+fun provideOidcConfig(configLoader: ConfigLoader): OidcConfig =
+	configLoader.load(CONFIG_KEY)
 
 @Single
 fun provideOidcServerSettings(oidcConfig: OidcConfig) = OAuthServerSettings.OAuth2ServerSettings(
