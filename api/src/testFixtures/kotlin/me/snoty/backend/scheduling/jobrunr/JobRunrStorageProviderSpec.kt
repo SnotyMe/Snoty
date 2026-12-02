@@ -7,6 +7,7 @@ import org.jobrunr.jobs.JobDetails
 import org.jobrunr.jobs.mappers.JobMapper
 import org.jobrunr.jobs.states.StateName
 import org.jobrunr.kotlin.utils.mapper.KotlinxSerializationJsonMapper
+import org.jobrunr.storage.StorageProviderUtils
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
 import kotlin.test.assertFalse
@@ -20,6 +21,7 @@ abstract class JobRunrStorageProviderSpec {
 	@OptIn(InternalSerializationApi::class, ExperimentalSerializationApi::class)
 	@BeforeAll
 	fun setup() {
+		storageProvider.setUpStorageProvider(StorageProviderUtils.DatabaseOptions.CREATE)
 		storageProvider.setJobMapper(JobMapper(KotlinxSerializationJsonMapper()))
 	}
 

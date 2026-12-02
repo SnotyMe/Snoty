@@ -22,7 +22,8 @@ class MongoJobRunrStorageProvider(mongoClient: MongoClient) : MongoDBStorageProv
 	/* mongoClient = */ mongoClient,
 	/* dbName = */ MONGO_DB_NAME,
 	/* collectionPrefix = */ JOBRUNR_COLLECTION_PREFIX,
-	/* databaseOptions = */ StorageProviderUtils.DatabaseOptions.CREATE
+	// explicit creation & validation after Flyway initialization
+	/* databaseOptions = */ StorageProviderUtils.DatabaseOptions.NO_VALIDATE,
 ), SnotyJobRunrStorageProvider {
 	@Suppress("UNCHECKED_CAST")
 	private val jobCollection = ReflectionUtils.getValueFromField(

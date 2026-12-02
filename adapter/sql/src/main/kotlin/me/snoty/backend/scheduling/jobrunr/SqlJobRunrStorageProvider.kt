@@ -4,6 +4,7 @@ import me.snoty.backend.database.sql.schema
 import org.jobrunr.jobs.states.StateName
 import org.jobrunr.storage.StorageException
 import org.jobrunr.storage.StorageProvider
+import org.jobrunr.storage.StorageProviderUtils
 import org.jobrunr.storage.StorageProviderUtils.Jobs.FIELD_RECURRING_JOB_ID
 import org.jobrunr.storage.sql.common.JobTable
 import org.jobrunr.storage.sql.postgres.PostgresStorageProvider
@@ -16,7 +17,9 @@ fun provideStorageProvider(dataSource: DataSource): SnotyJobRunrStorageProvider 
 
 class SqlJobRunrStorageProvider(dataSource: DataSource) : PostgresStorageProvider(
 	/* dataSource = */ dataSource,
-	/* tablePrefix = */ "${dataSource.schema}."
+	/* tablePrefix = */ "${dataSource.schema}.",
+	// explicit creation & validation after Flyway initialization
+	/* databaseOptions = */ StorageProviderUtils.DatabaseOptions.NO_VALIDATE,
 ), SnotyJobRunrStorageProvider {
 	override fun recurringJobExists(recurringJobId: String, vararg states: StateName): Boolean {
 		try {

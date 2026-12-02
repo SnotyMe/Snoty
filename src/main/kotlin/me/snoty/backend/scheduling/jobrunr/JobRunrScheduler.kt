@@ -1,9 +1,11 @@
 package me.snoty.backend.scheduling.jobrunr
 
 import io.github.oshai.kotlinlogging.KotlinLogging
+import io.micrometer.core.instrument.MeterRegistry
 import me.snoty.backend.scheduling.JobTriggerResult
 import me.snoty.backend.scheduling.Scheduler
 import me.snoty.backend.scheduling.SnotyJob
+import org.jobrunr.configuration.JobRunrMicroMeterIntegration
 import org.jobrunr.jobs.Job
 import org.jobrunr.jobs.states.StateName
 import org.jobrunr.scheduling.JobBuilder
@@ -11,6 +13,7 @@ import org.jobrunr.scheduling.JobBuilder.aJob
 import org.jobrunr.scheduling.JobRequestScheduler
 import org.jobrunr.scheduling.RecurringJobBuilder.aRecurringJob
 import org.jobrunr.server.BackgroundJobServer
+import org.jobrunr.storage.StorageProviderUtils
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
 import kotlin.reflect.KFunction
@@ -26,6 +29,7 @@ class JobRunrScheduler(
 	private val backgroundJobServer: BackgroundJobServer,
 	private val storageProvider: SnotyJobRunrStorageProvider,
 	private val jobRunrReconnecter: JobRunrReconnecter,
+	private val meterRegistry: MeterRegistry,
 ) : Scheduler {
 	private val logger = KotlinLogging.logger {}
 
@@ -36,8 +40,10 @@ class JobRunrScheduler(
 	override fun start() {
 		logger.info { "Starting JobRunr Scheduler..." }
 
+		storageProvider.setUpStorageProvider(StorageProviderUtils.DatabaseOptions.CREATE)
 		backgroundJobServer.start()
 		jobRunrReconnecter.startReconnectLoop()
+		JobRunrMicroMeterIntegration(meterRegistry).initialize(storageProvider, backgroundJobServer)
 
 		build = JobBuilder::class
 			.declaredMemberFunctions

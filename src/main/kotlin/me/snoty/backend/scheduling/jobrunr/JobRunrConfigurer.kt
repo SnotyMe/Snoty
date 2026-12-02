@@ -1,14 +1,12 @@
 package me.snoty.backend.scheduling.jobrunr
 
 import io.github.oshai.kotlinlogging.KotlinLogging
-import io.micrometer.core.instrument.MeterRegistry
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.InternalSerializationApi
 import kotlinx.serialization.modules.SerializersModule
 import me.snoty.backend.wiring.data.INTERMEDIATE_DATA_SERIALIZERS_MODULE
 import org.jobrunr.configuration.JobRunr
 import org.jobrunr.configuration.JobRunrConfiguration
-import org.jobrunr.configuration.JobRunrMicroMeterIntegration
 import org.jobrunr.dashboard.JobRunrDashboardWebServerConfiguration
 import org.jobrunr.kotlin.utils.mapper.KotlinxSerializationJsonMapper
 import org.jobrunr.scheduling.JobRequestScheduler
@@ -23,7 +21,6 @@ import org.koin.core.annotation.Single
 @Single
 @OptIn(InternalSerializationApi::class, ExperimentalSerializationApi::class)
 fun provideJobRunr(
-	meterRegistry: MeterRegistry,
 	storageProvider: StorageProvider,
 	@Named(INTERMEDIATE_DATA_SERIALIZERS_MODULE) intermediateDataSerializersModule: SerializersModule,
 	koin: Koin,
@@ -42,7 +39,6 @@ fun provideJobRunr(
 			override fun <T : Any> activateJob(type: Class<T>): T? = koin.getOrNull(type.kotlin)
 		})
 		.useBackgroundJobServer(backgroundJobServerConfiguration, false)
-		.useMetrics(JobRunrMicroMeterIntegration(meterRegistry))
 		.useDashboard(
 			JobRunrDashboardWebServerConfiguration.usingStandardDashboardConfiguration()
 				.andPort(8082)
