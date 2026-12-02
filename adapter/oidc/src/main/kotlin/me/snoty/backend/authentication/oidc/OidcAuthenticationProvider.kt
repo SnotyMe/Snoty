@@ -50,6 +50,17 @@ open class OidcAuthenticationProvider(
 			bearerAuth(token)
 		}.body()
 
+	override suspend fun getUserDetails(userId: UserId, token: String): UserDetails {
+		val response = getUserInfo(token)
+		logger.trace { "OIDC User Info: $response" }
+
+		return UserDetails(
+			id = userId,
+			email = response[oidcConfig.claimMappings.email]?.jsonPrimitive?.content ?: "",
+			displayName = response[oidcConfig.claimMappings.displayName]?.jsonPrimitive?.content,
+		)
+	}
+
 	override suspend fun getRolesByToken(token: String): List<Role> {
 		val response = getUserInfo(token)
 		val remoteRoles = runCatching {

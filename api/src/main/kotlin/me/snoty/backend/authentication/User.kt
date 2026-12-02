@@ -9,3 +9,10 @@ data class User(
 	val name: String,
 	val email: String,
 )
+
+@Serializable
+data class UserDetails(
+	val id: UserId,
+	val email: String,
+	val displayName: String?,
+)

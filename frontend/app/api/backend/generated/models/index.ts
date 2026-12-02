@@ -69,6 +69,6 @@ export * from './SchemaFieldDetailsPlaintextDetails';
 export * from './StandaloneNode';
 export * from './StandaloneWorkflow';
 export * from './Task';
-export * from './User';
+export * from './UserDetails';
 export * from './WorkflowSettings';
 export * from './WorkflowWithNodes';

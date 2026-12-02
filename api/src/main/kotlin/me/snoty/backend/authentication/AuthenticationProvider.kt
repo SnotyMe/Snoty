@@ -5,6 +5,7 @@ import me.snoty.core.user.UserId
 
 interface AuthenticationProvider {
 	suspend fun getUserById(userId: UserId): User?
+	suspend fun getUserDetails(userId: UserId, token: String): UserDetails
 
 	suspend fun getRolesByToken(token: String): List<Role>
 	suspend fun getRolesById(userId: UserId): List<Role>

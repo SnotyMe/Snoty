@@ -1,8 +1,8 @@
 export interface User {
 	id: string
 	email: string
-	name?: string
-	firstName?: string
-	lastName?: string
-	displayName?: string
+	name?: string | null
+	firstName?: string | null
+	lastName?: string | null
+	displayName?: string | null
 }

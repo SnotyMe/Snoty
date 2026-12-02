@@ -42,7 +42,7 @@ export const useAuth = defineStore("auth", () => {
 		await authProvider.value?.register?.(data)
 
 	const login = async (data: LoginRequest) =>
-		await authProvider.value?.login(data)
+		await authProvider.value?.login?.(data)
 
 	const refresh = async () =>
 		authProvider.value?.refresh?.()
@@ -57,26 +57,11 @@ export const useAuth = defineStore("auth", () => {
 		return navigateTo("/auth/login")
 	}
 
-	const jwt = computed(() => {
-		if (!accessTokenCookie.value) return undefined
-
-		return jwtDecode(accessTokenCookie.value)
-	})
-
-	const user = computed(() => {
-		// eslint-disable-next-line
-		const jwtValue = jwt.value as any | undefined
-		if (!jwtValue) return undefined
-
-		return {
-			id: jwtValue.sub,
-			email: jwtValue.email,
-			name: jwtValue.name,
-			firstName: jwtValue.given_name,
-			lastName: jwtValue.family_name,
-			displayName: jwtValue.displayName,
-		} as User
-	})
+	const { data: user } = useAsyncData(
+		"auth-user",
+		() => accessTokenCookie.value ? authApi.authUserGet() : Promise.resolve(null),
+		{ watch: [accessTokenCookie] },
+	)
 
 	const hasRole = async (role: string) => {
 		const roles = await authApi.authRolesGet() as never as Role[]

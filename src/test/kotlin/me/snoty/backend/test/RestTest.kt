@@ -1,5 +1,7 @@
 package me.snoty.backend.test
 
+import io.ktor.client.plugins.contentnegotiation.*
+import io.ktor.serialization.kotlinx.json.*
 import io.ktor.server.application.*
 import io.ktor.server.routing.*
 import io.ktor.server.testing.*
@@ -23,6 +25,12 @@ fun ktorApplicationTest(
 
 		routing {
 			routes()
+		}
+
+		client = createClient {
+			install(ContentNegotiation) {
+				json()
+			}
 		}
 
 		block()

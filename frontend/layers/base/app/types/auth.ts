@@ -1,5 +1,5 @@
 import type { User } from "./user.ts"
 
 export type AuthComposable = () => {
-	user: User | undefined
+	user: MaybeRef<User | undefined | null>
 }

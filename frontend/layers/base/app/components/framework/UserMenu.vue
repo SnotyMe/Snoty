@@ -9,9 +9,10 @@ const props = defineProps<{
 }>()
 
 const { user } = props.useAuth()
-const userDisplayName = computed(() =>
-	user?.displayName ?? user?.name ?? `${user?.firstName ?? ""} ${user?.lastName ?? ""}`.trim(),
-)
+const userDisplayName = computed(() => {
+	const u = unref(user)
+	return u?.displayName ?? u?.name ?? `${u?.firstName ?? ""} ${u?.lastName ?? ""}`.trim()
+})
 </script>
 
 <template>

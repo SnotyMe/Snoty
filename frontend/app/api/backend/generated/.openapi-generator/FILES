@@ -81,7 +81,7 @@ models/SchemaFieldDetailsPlaintextDetails.ts
 models/StandaloneNode.ts
 models/StandaloneWorkflow.ts
 models/Task.ts
-models/User.ts
+models/UserDetails.ts
 models/WorkflowSettings.ts
 models/WorkflowWithNodes.ts
 models/index.ts

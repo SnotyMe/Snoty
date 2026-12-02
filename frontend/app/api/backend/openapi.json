@@ -317,7 +317,7 @@
                 }
             }
         },
-        "/auth/userInfo": {
+        "/auth/user": {
             "get": {
                 "tags": [
                     "auth"
@@ -329,17 +329,12 @@
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "$ref": "#/components/schemas/User"
+                                    "$ref": "#/components/schemas/UserDetails"
                                 }
                             }
                         }
                     }
-                },
-                "security": [
-                    {
-                        "jwt-auth": []
-                    }
-                ]
+                }
             }
         },
         "/info": {
@@ -1943,113 +1938,6 @@
                     }
                 }
             },
-            "BuildInfo": {
-                "type": "object",
-                "title": "BuildInfo",
-                "required": [
-                    "gitBranch",
-                    "gitCommit",
-                    "gitCommitDate",
-                    "buildDate",
-                    "version",
-                    "application"
-                ],
-                "properties": {
-                    "gitBranch": {
-                        "type": "string"
-                    },
-                    "gitCommit": {
-                        "type": "string"
-                    },
-                    "gitCommitDate": {
-                        "type": "string",
-                        "format": "date-time"
-                    },
-                    "buildDate": {
-                        "type": "string",
-                        "format": "date-time"
-                    },
-                    "version": {
-                        "type": "string"
-                    },
-                    "application": {
-                        "type": "string"
-                    }
-                }
-            },
-            "AboutResponse": {
-                "type": "object",
-                "title": "AboutResponse",
-                "required": [
-                    "serverTime",
-                    "hostname",
-                    "buildInfo"
-                ],
-                "properties": {
-                    "serverTime": {
-                        "type": "string",
-                        "format": "date-time"
-                    },
-                    "hostname": {
-                        "type": "string"
-                    },
-                    "buildInfo": {
-                        "$ref": "#/components/schemas/BuildInfo"
-                    }
-                }
-            },
-            "OAuth2TokenResponse": {
-                "type": "object",
-                "title": "OAuth2TokenResponse",
-                "required": [
-                    "access_token",
-                    "token_type",
-                    "expires_in"
-                ],
-                "properties": {
-                    "access_token": {
-                        "type": "string"
-                    },
-                    "token_type": {
-                        "type": "string"
-                    },
-                    "expires_in": {
-                        "type": "integer"
-                    },
-                    "refresh_token": {
-                        "type": [
-                            "string",
-                            "null"
-                        ]
-                    },
-                    "id_token": {
-                        "type": [
-                            "string",
-                            "null"
-                        ]
-                    }
-                }
-            },
-            "User": {
-                "type": "object",
-                "title": "User",
-                "required": [
-                    "id",
-                    "name",
-                    "email"
-                ],
-                "properties": {
-                    "id": {
-                        "type": "string"
-                    },
-                    "name": {
-                        "type": "string"
-                    },
-                    "email": {
-                        "type": "string"
-                    }
-                }
-            },
             "LocalAuthRegisterRequest": {
                 "type": "object",
                 "title": "LocalAuthRegisterRequest",
@@ -2130,19 +2018,35 @@
                     }
                 }
             },
-            "KeycloakRegisterRequest": {
+            "OAuth2TokenResponse": {
                 "type": "object",
-                "title": "KeycloakRegisterRequest",
+                "title": "OAuth2TokenResponse",
                 "required": [
-                    "email",
-                    "displayName"
+                    "access_token",
+                    "token_type",
+                    "expires_in"
                 ],
                 "properties": {
-                    "email": {
+                    "access_token": {
                         "type": "string"
                     },
-                    "displayName": {
+                    "token_type": {
                         "type": "string"
+                    },
+                    "expires_in": {
+                        "type": "integer"
+                    },
+                    "refresh_token": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "id_token": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
                     }
                 }
             },
@@ -2246,6 +2150,28 @@
                     }
                 ]
             },
+            "UserDetails": {
+                "type": "object",
+                "title": "UserDetails",
+                "required": [
+                    "id",
+                    "email"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "displayName": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
             "Role": {
                 "type": [
                     "object",
@@ -2258,6 +2184,77 @@
                 "properties": {
                     "name": {
                         "type": "string"
+                    }
+                }
+            },
+            "KeycloakRegisterRequest": {
+                "type": "object",
+                "title": "KeycloakRegisterRequest",
+                "required": [
+                    "email",
+                    "displayName"
+                ],
+                "properties": {
+                    "email": {
+                        "type": "string"
+                    },
+                    "displayName": {
+                        "type": "string"
+                    }
+                }
+            },
+            "BuildInfo": {
+                "type": "object",
+                "title": "BuildInfo",
+                "required": [
+                    "gitBranch",
+                    "gitCommit",
+                    "gitCommitDate",
+                    "buildDate",
+                    "version",
+                    "application"
+                ],
+                "properties": {
+                    "gitBranch": {
+                        "type": "string"
+                    },
+                    "gitCommit": {
+                        "type": "string"
+                    },
+                    "gitCommitDate": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "buildDate": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "version": {
+                        "type": "string"
+                    },
+                    "application": {
+                        "type": "string"
+                    }
+                }
+            },
+            "AboutResponse": {
+                "type": "object",
+                "title": "AboutResponse",
+                "required": [
+                    "serverTime",
+                    "hostname",
+                    "buildInfo"
+                ],
+                "properties": {
+                    "serverTime": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "hostname": {
+                        "type": "string"
+                    },
+                    "buildInfo": {
+                        "$ref": "#/components/schemas/BuildInfo"
                     }
                 }
             },

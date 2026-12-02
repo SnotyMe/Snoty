@@ -1,15 +1,18 @@
 package me.snoty.backend.server
 
 import dasniko.testcontainers.keycloak.KeycloakContainer
-import io.ktor.client.*
+import io.ktor.client.call.*
 import io.ktor.client.request.*
 import io.ktor.client.statement.*
 import io.ktor.http.*
 import io.ktor.server.application.*
 import io.ktor.server.routing.*
+import io.opentelemetry.api.OpenTelemetry
+import me.snoty.backend.authentication.UserDetails
 import me.snoty.backend.authentication.keycloak.*
 import me.snoty.backend.dev.authentication.KeycloakConfigurer
 import me.snoty.backend.dev.authentication.REALM_NAME
+import me.snoty.backend.server.resources.AuthResource
 import me.snoty.backend.server.routing.register
 import me.snoty.backend.test.TestConfig
 import me.snoty.backend.test.assertErrorResponse
@@ -17,6 +20,7 @@ import me.snoty.backend.test.createAndLoginUser
 import me.snoty.backend.test.ktorApplicationTest
 import me.snoty.backend.utils.UnauthorizedException
 import me.snoty.backend.utils.http.INTERNAL_HTTP_CLIENT
+import me.snoty.backend.utils.http.provideInternalHttpClient
 import org.json.JSONObject
 import org.junit.jupiter.api.Assertions.assertDoesNotThrow
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -57,7 +61,7 @@ class AuthenticationTest {
 		oidcProvider = provideKeycloakServerSettings(oidcConfig),
 		realm = keycloakContainer.keycloakAdminClient.realm(REALM_NAME),
 		config = TestConfig,
-		httpClient = HttpClient {}
+		httpClient = provideInternalHttpClient(OpenTelemetry.noop())
 	)
 	private val configure: Application.() -> Unit = {
 		keycloakAuthenticationProvider.configureKtor(this)
@@ -66,16 +70,18 @@ class AuthenticationTest {
 				koin.loadModules(listOf(module {
 					single { oidcConfig }
 					single { provideKeycloakServerSettings(oidcConfig) }
-					single(named(INTERNAL_HTTP_CLIENT)) { HttpClient() }
+					single(named(INTERNAL_HTTP_CLIENT)) { provideInternalHttpClient(OpenTelemetry.noop()) }
 				}))
 			keycloakOidcAuthenticationResource(koin)
+				.register(this)
+			AuthResource(keycloakAuthenticationProvider, koin)
 				.register(this)
 		}
 	}
 
 	@Test
 	fun `test unauthorized`() = ktorApplicationTest(configure = configure) {
-		client.get("/auth/userInfo").apply {
+		client.get("/auth/user").apply {
 			assertEquals(HttpStatusCode.Unauthorized, status)
 			val body = JSONObject(bodyAsText())
 
@@ -92,16 +98,16 @@ class AuthenticationTest {
 				email = email
 			)
 
-		client.get("/auth/userInfo") {
+		client.get("/auth/user") {
 			header("Authorization", "Bearer ${user.accessToken}")
 		}.apply {
 			assertEquals(HttpStatusCode.OK, status)
-			val body = JSONObject(bodyAsText()).toMap()
+			val userDetails: UserDetails = body()
 
-			assertEquals(user.properties.email, body["email"])
-			assertEquals(user.properties.username, body["name"])
+			assertEquals(user.properties.email, userDetails.email)
+			assertEquals(user.properties.username, userDetails.displayName)
 			assertDoesNotThrow {
-				Uuid.parse(body["id"] as String)
+				Uuid.parse(userDetails.id.value)
 			}
 		}
 	}

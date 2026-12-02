@@ -6,6 +6,7 @@ import io.ktor.server.auth.jwt.*
 import me.snoty.backend.authentication.AuthenticationProvider
 import me.snoty.backend.authentication.Role
 import me.snoty.backend.authentication.User
+import me.snoty.backend.authentication.UserDetails
 import me.snoty.backend.utils.UnauthorizedException
 import me.snoty.backend.utils.parseAuthHeader
 import me.snoty.backend.utils.respondStatus
@@ -28,6 +29,16 @@ class LocalAuthenticationProvider(
 
 	override suspend fun getRolesById(userId: UserId): List<Role> =
 		localAuthPersistenceService.getRolesByUserId(userId)
+
+	override suspend fun getUserDetails(userId: UserId, token: String): UserDetails {
+		val user = localAuthPersistenceService.getUserById(userId)
+			?: throw UnauthorizedException("User not found")
+		return UserDetails(
+			id = user.id,
+			email = user.email,
+			displayName = user.displayName,
+		)
+	}
 
 	override fun configureKtor(application: Application): Unit = with(application) {
 		install(Authentication) {
