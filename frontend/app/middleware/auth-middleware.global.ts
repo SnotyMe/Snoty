@@ -1,6 +1,6 @@
 import { useAuth } from "~/stores/auth"
 import { jwtDecode } from "jwt-decode"
-import { validateSession } from "~/utils/auth"
+import { tryJwtDecode, validateSession } from "~/utils/auth"
 
 export default defineNuxtRouteMiddleware(async (to, _) => {
 	if (to.path.startsWith("/auth")) return
@@ -17,7 +17,7 @@ export default defineNuxtRouteMiddleware(async (to, _) => {
 	const refreshToken = auth.refreshToken
 
 	const jwt = jwtDecode(accessToken)
-	const refreshJwt = refreshToken ? jwtDecode(refreshToken) : null
+	const refreshJwt = refreshToken ? tryJwtDecode(refreshToken) : null
 	const refreshType = validateSession(jwt, refreshJwt)
 	if (refreshType == false) return // token is up to date :D
 

@@ -34,7 +34,7 @@ export interface AuthenticationProvider {
 	getRedirectUrl?: (backlink: string | undefined) => string
 
 	register?: (data: RegisterRequest) => Promise<Response>
-	login: (data: LoginRequest) => Promise<void>
+	login?: (data: LoginRequest) => Promise<void>
 	exchangeCode?: (data: ExchangeCodeRequest) => Promise<string> | Promise<void>
 	refresh?: () => Promise<void>
 	logout?: () => Promise<void>
