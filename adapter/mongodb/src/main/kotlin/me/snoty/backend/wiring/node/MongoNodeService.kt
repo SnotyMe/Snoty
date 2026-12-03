@@ -50,6 +50,16 @@ class MongoNodeService(
 		node.toRelational(settings)
 	}
 
+	override fun getByType(userId: UserId, type: NodeType): Flow<StandaloneNode> = collection.find(
+		Filters.and(
+			Filters.eq(MongoNode::userId, userId),
+			Filters.eq(MongoNode::type, type),
+		)
+	).map {
+		val settings = settingsDeserializationService.deserializeOrInvalid(it)
+		it.toStandalone(settings)
+	}
+
 	override suspend fun <S : NodeSettings> create(
 		userId: UserId,
 		flow: Workflow,

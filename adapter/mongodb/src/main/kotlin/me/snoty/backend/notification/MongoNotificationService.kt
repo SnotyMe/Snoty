@@ -1,8 +1,9 @@
 package me.snoty.backend.notification
 
+import com.mongodb.client.model.FindOneAndUpdateOptions
 import com.mongodb.client.model.IndexModel
 import com.mongodb.client.model.IndexOptions
-import com.mongodb.client.model.UpdateOptions
+import com.mongodb.client.model.ReturnDocument
 import com.mongodb.kotlin.client.coroutine.MongoDatabase
 import com.mongodb.kotlin.client.model.Filters
 import com.mongodb.kotlin.client.model.Indexes
@@ -24,10 +25,12 @@ import me.snoty.core.user.UserId
 import org.bson.Document
 import org.bson.conversions.Bson
 import org.bson.types.ObjectId
+import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
 import kotlin.time.Clock
 
 @Single
+@Named("adapter")
 class MongoNotificationService(
 	db: MongoDatabase,
 ) : NotificationService {
@@ -58,7 +61,7 @@ class MongoNotificationService(
 		Filters.eq(MongoNotification::resolvedAt, null),
 	)
 
-	override suspend fun send(userId: UserId, attributes: NotificationAttributes, title: String, description: String?) {
+	override suspend fun send(userId: UserId, attributes: NotificationAttributes, title: String, description: String?): Notification {
 		val filter = buildUnresolvedFilter(userId, buildAttributesFilter(attributes))
 		val update = Updates.combine(
 			Updates.setOnInsert(MongoNotification::_id, ObjectId()),
@@ -69,7 +72,10 @@ class MongoNotificationService(
 			Updates.set(MongoNotification::description, description),
 			Updates.inc(MongoNotification::count, 1)
 		)
-		collection.updateOne(filter, update, UpdateOptions().upsert(true))
+		return collection.findOneAndUpdate(filter, update, FindOneAndUpdateOptions().upsert(true).returnDocument(ReturnDocument.AFTER))
+			?.toNotification()
+			// shouldn't happen because of upsert
+			?: error("No notification inserted")
 	}
 
 	override suspend fun resolve(userId: UserId, id: NotificationId) {

@@ -54,6 +54,12 @@ class SqlNodeService(
 		}
 	}
 
+	override fun getByType(userId: UserId, type: NodeType): Flow<StandaloneNode> = db.flowTransaction {
+		nodeTable.selectAll()
+			.where { nodeTable.userId eq userId and (nodeTable.type eq type) }
+			.map { it.toStandalone(nodeTable, json, nodeRegistry) }
+	}
+
 	override suspend fun <S : NodeSettings> create(
 		userId: UserId,
 		flow: Workflow,

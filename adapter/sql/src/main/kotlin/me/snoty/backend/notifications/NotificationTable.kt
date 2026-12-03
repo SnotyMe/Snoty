@@ -41,3 +41,14 @@ class NotificationTable(json: Json) : IdTable<NotificationId>("notification") {
 		}
 	}
 }
+
+fun ResultRow.toNotification(notificationTable: NotificationTable) = Notification(
+	id = this[notificationTable.id].value,
+	userId = this[notificationTable.userId],
+	attributes = this[notificationTable.attributes],
+	resolvedAt = this[notificationTable.resolvedAt],
+	lastSeenAt = this[notificationTable.lastSeenAt],
+	count = this[notificationTable.count],
+	title = this[notificationTable.title],
+	description = this[notificationTable.description],
+)

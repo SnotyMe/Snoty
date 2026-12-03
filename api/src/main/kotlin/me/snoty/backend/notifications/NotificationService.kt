@@ -5,7 +5,7 @@ import me.snoty.core.notification.NotificationId
 import me.snoty.core.user.UserId
 
 interface NotificationService {
-	suspend fun send(userId: UserId, attributes: NotificationAttributes, title: String, description: String? = null)
+	suspend fun send(userId: UserId, attributes: NotificationAttributes, title: String, description: String? = null): Notification
 
 	suspend fun resolve(userId: UserId, attributes: NotificationAttributes)
 	suspend fun resolve(userId: UserId, id: NotificationId)

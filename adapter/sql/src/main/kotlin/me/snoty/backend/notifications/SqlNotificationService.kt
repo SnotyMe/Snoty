@@ -7,12 +7,14 @@ import me.snoty.core.user.UserId
 import org.jetbrains.exposed.v1.core.*
 import org.jetbrains.exposed.v1.datetime.CurrentTimestamp
 import org.jetbrains.exposed.v1.jdbc.*
+import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
 
 @Single
+@Named("adapter")
 class SqlNotificationService(private val db: Database, private val table: NotificationTable) : NotificationService {
-	override suspend fun send(userId: UserId, attributes: NotificationAttributes, title: String, description: String?): Unit = db.suspendTransaction {
-		table.upsert(
+	override suspend fun send(userId: UserId, attributes: NotificationAttributes, title: String, description: String?) = db.suspendTransaction {
+		table.upsertReturning(
 			table.userId, table.attributes, table.open,
 			onUpdate = {
 				it[table.count] = table.count + 1
@@ -28,7 +30,7 @@ class SqlNotificationService(private val db: Database, private val table: Notifi
 
 			it[table.title] = title
 			it[table.description] = description
-		}
+		}.first().toNotification(table)
 	}
 
 	override suspend fun resolve(userId: UserId, attributes: NotificationAttributes) =
@@ -51,16 +53,7 @@ class SqlNotificationService(private val db: Database, private val table: Notifi
 			.where { table.userId eq userId }
 			.orderBy(table.lastSeenAt, SortOrder.DESC)
 			.map {
-				Notification(
-					id = it[table.id].value,
-					userId = it[table.userId],
-					attributes = it[table.attributes],
-					resolvedAt = it[table.resolvedAt],
-					lastSeenAt = it[table.lastSeenAt],
-					count = it[table.count],
-					title = it[table.title],
-					description = it[table.description],
-				)
+				it.toNotification(table)
 			}
 	}
 

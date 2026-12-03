@@ -582,6 +582,9 @@ public final class me/snoty/backend/notifications/NotificationKt {
 	public static final fun NotificationAttributes-_o6ClJs (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Lkotlin/Pair;)Ljava/util/Map;
 }
 
+public abstract interface class me/snoty/backend/notifications/NotificationSentHook : me/snoty/backend/hooks/LifecycleHook {
+}
+
 public abstract interface class me/snoty/backend/notifications/NotificationService {
 	public abstract fun delete-66ICvKk (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun findByUser-nxKDBKo (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
@@ -594,6 +597,16 @@ public abstract interface class me/snoty/backend/notifications/NotificationServi
 
 public final class me/snoty/backend/notifications/NotificationService$DefaultImpls {
 	public static synthetic fun send-TNKfxuw$default (Lme/snoty/backend/notifications/NotificationService;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class me/snoty/backend/notifications/NotificationServiceInterceptor : me/snoty/backend/notifications/NotificationService {
+	public fun <init> (Lme/snoty/backend/notifications/NotificationService;Lme/snoty/backend/hooks/HookRegistry;)V
+	public fun delete-66ICvKk (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun findByUser-nxKDBKo (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun resolve-66ICvKk (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun resolve-MXlV3RE (Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun send-TNKfxuw (Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun unresolvedByUser-M1MOLx8 (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public final class me/snoty/backend/observability/ContextPropagator : java/lang/Enum {
@@ -2315,6 +2328,7 @@ public abstract interface class me/snoty/backend/wiring/node/NodeService {
 	public abstract fun disconnect (Lme/snoty/core/node/Node;Lme/snoty/core/node/Node;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun get-m1iW5FE (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getByFlow-uS22NpI (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun getByType-_VTVDCA (Ljava/lang/String;Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
 	public abstract fun patch (Lme/snoty/core/node/Node;Lme/snoty/backend/wiring/node/NodePatch;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun updateSettings (Lme/snoty/core/node/Node;Lme/snoty/backend/wiring/node/NodeSettings;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
@@ -2327,6 +2341,7 @@ public final class me/snoty/backend/wiring/node/NodeServiceInterceptor : me/snot
 	public fun disconnect (Lme/snoty/core/node/Node;Lme/snoty/core/node/Node;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun get-m1iW5FE (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getByFlow-uS22NpI (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun getByType-_VTVDCA (Ljava/lang/String;Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
 	public fun patch (Lme/snoty/core/node/Node;Lme/snoty/backend/wiring/node/NodePatch;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun updateSettings (Lme/snoty/core/node/Node;Lme/snoty/backend/wiring/node/NodeSettings;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
@@ -2454,7 +2469,9 @@ public abstract interface class me/snoty/backend/wiring/node/persistence/NodeSco
 public abstract interface class me/snoty/backend/wiring/node/registry/NodeRegistry {
 	public abstract fun getHandlers ()Ljava/util/Map;
 	public abstract fun getMetadata ()Ljava/util/Map;
+	public fun getMetadata (Lkotlin/reflect/KClass;)Lme/snoty/backend/wiring/node/metadata/NodeMetadata;
 	public fun getMetadata-d5fXedA (Ljava/lang/String;)Lme/snoty/backend/wiring/node/metadata/NodeMetadata;
+	public fun getMetadataOrNull (Lkotlin/reflect/KClass;)Lme/snoty/backend/wiring/node/metadata/NodeMetadata;
 	public fun getMetadataOrNull-d5fXedA (Ljava/lang/String;)Lme/snoty/backend/wiring/node/metadata/NodeMetadata;
 	public abstract fun lookupHandler-d5fXedA (Ljava/lang/String;)Lme/snoty/backend/wiring/node/NodeHandler;
 	public abstract fun lookupTypesByStereotype (Lme/snoty/backend/wiring/node/metadata/NodeStereotype;)Ljava/util/List;
@@ -2462,7 +2479,9 @@ public abstract interface class me/snoty/backend/wiring/node/registry/NodeRegist
 }
 
 public final class me/snoty/backend/wiring/node/registry/NodeRegistry$DefaultImpls {
+	public static fun getMetadata (Lme/snoty/backend/wiring/node/registry/NodeRegistry;Lkotlin/reflect/KClass;)Lme/snoty/backend/wiring/node/metadata/NodeMetadata;
 	public static fun getMetadata-d5fXedA (Lme/snoty/backend/wiring/node/registry/NodeRegistry;Ljava/lang/String;)Lme/snoty/backend/wiring/node/metadata/NodeMetadata;
+	public static fun getMetadataOrNull (Lme/snoty/backend/wiring/node/registry/NodeRegistry;Lkotlin/reflect/KClass;)Lme/snoty/backend/wiring/node/metadata/NodeMetadata;
 	public static fun getMetadataOrNull-d5fXedA (Lme/snoty/backend/wiring/node/registry/NodeRegistry;Ljava/lang/String;)Lme/snoty/backend/wiring/node/metadata/NodeMetadata;
 }
 
@@ -2470,7 +2489,9 @@ public final class me/snoty/backend/wiring/node/registry/NodeRegistryImpl : me/s
 	public fun <init> ()V
 	public fun getHandlers ()Ljava/util/Map;
 	public fun getMetadata ()Ljava/util/Map;
+	public fun getMetadata (Lkotlin/reflect/KClass;)Lme/snoty/backend/wiring/node/metadata/NodeMetadata;
 	public fun getMetadata-d5fXedA (Ljava/lang/String;)Lme/snoty/backend/wiring/node/metadata/NodeMetadata;
+	public fun getMetadataOrNull (Lkotlin/reflect/KClass;)Lme/snoty/backend/wiring/node/metadata/NodeMetadata;
 	public fun getMetadataOrNull-d5fXedA (Ljava/lang/String;)Lme/snoty/backend/wiring/node/metadata/NodeMetadata;
 	public fun lookupHandler-d5fXedA (Ljava/lang/String;)Lme/snoty/backend/wiring/node/NodeHandler;
 	public fun lookupTypesByStereotype (Lme/snoty/backend/wiring/node/metadata/NodeStereotype;)Ljava/util/List;

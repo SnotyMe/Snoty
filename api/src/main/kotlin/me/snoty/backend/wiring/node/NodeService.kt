@@ -13,6 +13,7 @@ import java.util.*
 interface NodeService {
 	suspend fun get(userId: UserId?, id: NodeId): StandaloneNode?
 	fun getByFlow(flowId: FlowId): Flow<FlowNode>
+	fun getByType(userId: UserId, type: NodeType): Flow<StandaloneNode>
 
 	suspend fun <S : NodeSettings> create(
 		userId: UserId,
