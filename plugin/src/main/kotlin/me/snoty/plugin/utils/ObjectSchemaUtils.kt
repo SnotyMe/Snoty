@@ -5,10 +5,7 @@ import com.google.devtools.ksp.getDeclaredProperties
 import com.google.devtools.ksp.getJavaClassByName
 import com.google.devtools.ksp.getKotlinClassByName
 import com.google.devtools.ksp.processing.Resolver
-import com.google.devtools.ksp.symbol.KSAnnotated
-import com.google.devtools.ksp.symbol.KSClassDeclaration
-import com.google.devtools.ksp.symbol.KSPropertyDeclaration
-import com.google.devtools.ksp.symbol.KSType
+import com.google.devtools.ksp.symbol.*
 import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.asClassName
 import com.squareup.kotlinpoet.ksp.toClassName
@@ -59,9 +56,11 @@ fun generateObjectSchema(resolver: Resolver, clazz: KSClassDeclaration, visited:
 fun Resolver.getDetails(
 	prop: KSPropertyDeclaration,
 	visited: List<ClassName>,
-	type: KSType = prop.type.resolve(),
+	rawType: KSType = prop.type.resolve(),
 	annotated: KSAnnotated = prop,
 ): SchemaFieldDetails? {
+	// typealiases resolve to a KSType whose declaration is the alias itself (with the alias' own, usually empty, type arguments)
+	val type = rawType.expandTypeAliases()
 	val propertyFqdn = "${prop.parentDeclaration?.qualifiedName?.asString()}#${prop.simpleName.asString()}"
 
 	// work around `KSType#toClassName` throwing an exception when the type has type parameters
@@ -133,6 +132,15 @@ fun Resolver.getDetails(
 
 		else -> null
 	}
+}
+
+/**
+ * Resolves (nested) typealiases to their underlying type
+ */
+private tailrec fun KSType.expandTypeAliases(): KSType {
+	val alias = declaration as? KSTypeAlias ?: return this
+	val expanded = alias.type.resolve()
+	return (if (isMarkedNullable) expanded.makeNullable() else expanded).expandTypeAliases()
 }
 
 @OptIn(KspExperimental::class)
