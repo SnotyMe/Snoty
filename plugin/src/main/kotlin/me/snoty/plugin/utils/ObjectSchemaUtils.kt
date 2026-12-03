@@ -38,7 +38,7 @@ fun generateObjectSchema(resolver: Resolver, clazz: KSClassDeclaration, visited:
 		val details = resolver.getDetails(prop, visited)
 		val type = details?.let {
 			resolver.getKotlinClassByName(details::class.qualifiedName!!)?.getAnnotation<SerialName>()?.value
-		} ?: prop.type.toString()
+		} ?: prop.type.unwrapValueClasses().toString()
 		SchemaField(
 			name = name.asString(),
 			type = type,
@@ -65,6 +65,7 @@ fun Resolver.getDetails(
 
 	// work around `KSType#toClassName` throwing an exception when the type has type parameters
 	val className = type.toClassNameOrNull() ?: (type.declaration as KSClassDeclaration).toClassName()
+	val valueClassProperty = type.valueClassProperty()
 	return when {
 		Collection::class.isAssignableFrom(type, this) -> {
 			val typeRef = type.arguments.single().type!!
@@ -77,7 +78,7 @@ fun Resolver.getDetails(
 		}
 
 		Enum::class.isAssignableFrom(type, this) ->
-			getEnumDetails(prop)
+			getEnumDetails(type)
 
 		String::class.isAssignableFrom(type, this) ->
 			SchemaFieldDetails.PlaintextDetails(
@@ -119,6 +120,10 @@ fun Resolver.getDetails(
 			)
 		}
 
+		// value classes are serialized as their single underlying value,
+		// so the field is described as if it had the underlying type directly
+		valueClassProperty != null -> getDetails(prop, visited, valueClassProperty.type.resolve(), annotated)
+
 		Any::class.isAssignableFrom(type, this) && !className.packageName.startsWith("java") && !className.packageName.startsWith("kotlin") -> {
 			if (visited.contains(className)) {
 				throw IllegalStateException("Circular reference detected: $visited")
@@ -143,6 +148,25 @@ private tailrec fun KSType.expandTypeAliases(): KSType {
 	return (if (isMarkedNullable) expanded.makeNullable() else expanded).expandTypeAliases()
 }
 
+/**
+ * Returns the single underlying property if this type is a value class.
+ * Value classes from the standard library (e.g. [Duration], [UInt]) are excluded,
+ * as they have their own (de)serialization and must not be unwrapped.
+ */
+private fun KSType.valueClassProperty(): KSPropertyDeclaration? {
+	val clazz = declaration as? KSClassDeclaration ?: return null
+	// compiled classes from other modules (e.g. `api`) only carry the `INLINE` modifier, not `VALUE` (for some god damn reason wtf)
+	if (Modifier.VALUE !in clazz.modifiers && Modifier.INLINE !in clazz.modifiers) return null
+	val packageName = clazz.packageName.asString()
+	if (packageName.startsWith("kotlin") || packageName.startsWith("java")) return null
+
+	val parameter = clazz.primaryConstructor?.parameters?.singleOrNull() ?: return null
+	return clazz.getDeclaredProperties().firstOrNull { it.simpleName == parameter.name }
+}
+
+private fun KSTypeReference.unwrapValueClasses(): KSTypeReference =
+	resolve().expandTypeAliases().valueClassProperty()?.type?.unwrapValueClasses() ?: this
+
 @OptIn(KspExperimental::class)
 private fun KClass<*>.isAssignableFrom(type: KSType, resolver: Resolver): Boolean {
 	return resolver
@@ -151,10 +175,8 @@ private fun KClass<*>.isAssignableFrom(type: KSType, resolver: Resolver): Boolea
 		.isAssignableFrom(type.makeNotNullable())
 }
 
-@OptIn(KspExperimental::class)
-private fun Resolver.getEnumDetails(prop: KSPropertyDeclaration): SchemaFieldDetails.EnumDetails {
-	val test = getKotlinClassByName(prop.type.resolve().toClassName().canonicalName)!!
-	val elements = test.declarations
+private fun getEnumDetails(type: KSType): SchemaFieldDetails.EnumDetails {
+	val elements = (type.declaration as KSClassDeclaration).declarations
 		.filterIsInstance<KSClassDeclaration>()
 		.filter { !it.isCompanionObject }
 		.map {
