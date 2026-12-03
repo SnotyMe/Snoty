@@ -99,12 +99,9 @@ dependencies { with(libs) {
     implementation(ktorLibs.server.auth.jwt)
     implementation(ktorLibs.server.contentNegotiation)
     implementation(ktorLibs.server.swagger)
-    implementation(ktorLibs.server.openapi)
     implementation(ktorLibs.server.routingOpenapi)
     implementation(cohort.ktor)
     implementation(koin.ktor)
-
-    implementation(libraries.swagger.codegen)
 
     // monitoring
     implementation(monitoring.ktor.opentelemetry)
@@ -154,11 +151,6 @@ application {
     if (isDevelopment) {
         applicationDefaultJvmArgs += "-Dio.ktor.development=$isDevelopment"
     }
-}
-
-tasks.withType<JavaExec>().configureEach {
-    // https://github.com/swagger-api/swagger-codegen-generators/issues/1015
-    systemProperty("logback.configurationFile", file("src/main/resources/logback.xml").absolutePath)
 }
 
 tasks.test {

@@ -81,8 +81,6 @@ cohort-hikari = { group = "com.sksamuel.cohort", name = "cohort-hikari", version
 cohort-mongo = { group = "com.sksamuel.cohort", name = "cohort-mongo", version.ref = "cohort" }
 cohort-redis-lettuce = { group = "com.sksamuel.cohort", name = "cohort-lettuce", version.ref = "cohort" }
 
-libraries-swagger-codegen = { group = "io.swagger.codegen.v3", name = "swagger-codegen-generators", version = "1.0.60" }
-
 libraries-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "coroutines" }
 libraries-coroutines-reactive = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-reactive", version.ref = "coroutines" }
 libraries-bson-kotlin = { group = "org.mongodb", name = "bson-kotlin", version.ref = "mongodb" }
