@@ -84,10 +84,7 @@ export default defineNuxtConfig({
 		optimizeDeps: {
 			include: [
 				"@scalar/api-reference",
-				"@vue-flow/background",
-				"@vue-flow/controls",
-				"@vue-flow/core",
-				"@vue-flow/node-resizer",
+				"@xyflow/vue",
 				"cronstrue/i18n", // CJS
 				"elkjs/lib/elk.bundled.js", // CJS
 				"eventsource",

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BaseEdge, EdgeLabelRenderer, type EdgeProps, getBezierPath, useVueFlow } from "@vue-flow/core"
+import { BaseEdge, EdgeLabelRenderer, type EdgeProps, getBezierPath, useVueFlow } from "@xyflow/vue"
 
 const props = defineProps<EdgeProps>()
 

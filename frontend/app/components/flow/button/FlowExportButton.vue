@@ -9,7 +9,7 @@ en:
 </i18n>
 
 <script setup lang="ts">
-import { ControlButton } from "@vue-flow/controls"
+import { ControlButton } from "@xyflow/vue"
 import { downloadText } from "~/utils/download"
 import { type ExportOptions, FlowApi, type StandaloneWorkflow } from "~/api/backend/generated"
 import { useApi } from "~/api/backend/api-clients.ts"

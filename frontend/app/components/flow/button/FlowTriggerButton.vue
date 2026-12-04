@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ControlButton } from "@vue-flow/controls"
+import { ControlButton } from "@xyflow/vue"
 import { type NodeMetadata, NodeMetadataStereotypeEnum } from "~/api/backend/generated"
 import { useFlowNode } from "~/composables/node/useFlowNode.ts"
 import { useNodeTriggerStateMachine } from "~/composables/node/useNodeTriggerStateMachine.ts"

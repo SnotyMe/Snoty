@@ -1,6 +1,6 @@
 import type { ElkNode } from "elkjs/lib/elk-api"
-import type { Edge, Node } from "@vue-flow/core"
-import { Position, useVueFlow } from "@vue-flow/core"
+import type { Edge, Node } from "@xyflow/vue"
+import { Position, useVueFlow } from "@xyflow/vue"
 
 const options = {
 	"elk.algorithm": "layered",
@@ -11,7 +11,7 @@ const options = {
 }
 
 export const useElkLayout = () => {
-	const { findNode } = useVueFlow()
+	const { getNode } = useVueFlow()
 
 	async function layout(nodes: Node[], edges: Edge[], direction: "LR" | "TB") {
 		if (!import.meta.client) return nodes
@@ -31,8 +31,8 @@ export const useElkLayout = () => {
 			targetPosition: isHorizontal ? Position.Left : Position.Top,
 			sourcePosition: isHorizontal ? Position.Right : Position.Bottom,
 
-			width: findNode(node.id)?.dimensions.width || 850,
-			height: findNode(node.id)?.dimensions.height || 550,
+			width: getNode(node.id)?.width || 850,
+			height: getNode(node.id)?.height || 550,
 		}))
 		const graph: ElkNode = {
 			id: "root",

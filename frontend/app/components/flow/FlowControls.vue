@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { useElkLayout } from "~/composables/flow/useElkLayout"
-import { ControlButton, Controls } from "@vue-flow/controls"
+import { ControlButton, Controls, useVueFlow } from "@xyflow/vue"
 import FlowExportButton from "~/components/flow/button/FlowExportButton.vue"
 import FlowJournalPanel from "~/components/flow/panel/FlowJournalPanel.vue"
 import NodeAddPanel from "~/components/flow/panel/NodeAddPanel.vue"
 import { useFlowState } from "~/composables/flow/useFlowState.ts"
-import { useVueFlow } from "@vue-flow/core"
 import type { WorkflowWithNodes } from "~/api/backend/generated"
 import { useFlow } from "~/composables/flow/useFlow.ts"
 import FlowTriggerButton from "~/components/flow/button/FlowTriggerButton.vue"
@@ -27,7 +26,7 @@ async function doLayoutGraph(direction: "LR" | "TB") {
 		nodes.value = layouted
 	}
 
-	await nextTick(() => fitView({ padding: "10%" }))
+	await fitView({ padding: "10%" })
 }
 
 const { executeImmediate: layoutGraph } = useAsyncState(doLayoutGraph, null, { immediate: false })

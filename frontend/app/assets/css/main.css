@@ -1,8 +1,8 @@
-@layer scalar-base, scalar-theme, scalar-config, theme, base, components, utilities;
+@layer scalar-base, scalar-theme, scalar-config, theme, base, xyflow, components, utilities;
 
 @import "tailwindcss";
 @import "@nuxt/ui";
-@import "@vue-flow/core/dist/style.css";
+@import "@xyflow/vue/dist/base.css";
 
 @theme static {
 	--flow-control-padding: 0.5em;
@@ -37,6 +37,13 @@
 			box-shadow: 0 0 1em rgb(from light-dark(var(--color-surface-900), var(--color-surface-100)) r g b / 0.5);
 		}
 	}
+
+	--xy-node-border: 1px solid var(--ui-bg-accented);
+	--xy-node-border-selected: 1px solid var(--color-primary);
+}
+
+.vue-flow__node {
+	@apply rounded
 }
 
 .vue-flow__panel {

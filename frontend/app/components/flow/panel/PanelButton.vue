@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useFlowPanelStore } from "~/stores/flowPanel.ts"
-import { ControlButton } from "@vue-flow/controls"
+import { ControlButton } from "@xyflow/vue"
 
 const props = defineProps<{
 	panel: FlowPanel
