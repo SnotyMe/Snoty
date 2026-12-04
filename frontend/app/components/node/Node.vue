@@ -6,13 +6,12 @@ en:
 </i18n>
 
 <script setup lang="ts">
-import { type Dimensions, Handle, Position, useNode, type XYPosition } from "@vue-flow/core"
-import { NodeResizer } from "@vue-flow/node-resizer"
+import { type Dimensions, Handle, Position, useNode, type XYPosition } from "@xyflow/vue"
+import { NodeResizer } from "@xyflow/vue"
 import type { DynamicFormValues } from "~/types/node"
 import { useNodeMetadataStore } from "~/stores/nodeMetadata"
 import NodeSettings from "~/components/node/NodeSettings.vue"
 
-import "@vue-flow/node-resizer/dist/style.css"
 import LogLevelSelect from "~/components/primitives/LogLevelSelect.vue"
 import {
 	NodeMetadataStereotypeEnum,
@@ -53,8 +52,8 @@ const { updatePosition, updateName, updateProperties, updateSettings, trigger } 
 
 useOnChanged(
 	() => [
-		node.node.position,
-		node.node.dimensions,
+		node.node.value!.position,
+		{ width: node.node.value!.width!, height: node.node.value!.height! },
 	] satisfies [XYPosition, Dimensions],
 	([
 		pos,
@@ -100,7 +99,7 @@ watch(settings, debouncedSettingsUpdate, { deep: true })
 
 		<div
 			v-if="metadata"
-			class="h-full flex flex-col cursor-auto flow-node p-2 card bg-muted border border-accented rounded overflow-hidden"
+			class="h-full flex flex-col cursor-auto flow-node p-2 card bg-muted rounded overflow-hidden"
 			:class="{ '*:opacity-50': properties.suspended }"
 		>
 			<NodeResizer :min-width="250" :min-height="150"/>

@@ -1,4 +1,4 @@
-import { type Edge as VueEdge, type Node as VueNode, useVueFlow } from "@vue-flow/core"
+import { type Edge as VueEdge, type Node as VueNode, useVueFlow } from "@xyflow/vue"
 import { snotyNodeToVueFlowNode } from "~/utils/vueFlow.ts"
 import type { StandaloneNode } from "~/api/backend/generated"
 
@@ -21,8 +21,8 @@ const createFlowState = () => {
 			vueFlowNode,
 		]
 		await setCenter(
-			vueFlowNode.position.x + (vueFlowNode.dimensions?.width ?? created.position.width) / 2,
-			vueFlowNode.position.y + (vueFlowNode.dimensions?.height ?? created.position.height) / 2,
+			vueFlowNode.position.x + (vueFlowNode.width ?? created.position.width) / 2,
+			vueFlowNode.position.y + (vueFlowNode.height ?? created.position.height) / 2,
 			{ zoom: 1, duration: 500 },
 		)
 	}
