@@ -53,6 +53,8 @@ class FlowRunnerImpl(
 		startNode: FlowNode,
 		input: NodeInput,
 	) {
+		if (startNode.properties.suspended == true) return
+
 		val kLogger = KotlinLogging.logger(logger)
 		val rootSpan = flowTracing.createRootSpan(jobId, flow)
 		flowExecutionService.create(jobId, flow, triggeredBy)

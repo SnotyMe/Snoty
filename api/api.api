@@ -2861,13 +2861,15 @@ public final class me/snoty/core/node/NodeKt {
 public final class me/snoty/core/node/NodeProperties {
 	public static final field Companion Lme/snoty/core/node/NodeProperties$Companion;
 	public fun <init> ()V
-	public fun <init> (Lorg/slf4j/event/Level;)V
-	public synthetic fun <init> (Lorg/slf4j/event/Level;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lorg/slf4j/event/Level;Ljava/lang/Boolean;)V
+	public synthetic fun <init> (Lorg/slf4j/event/Level;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lorg/slf4j/event/Level;
-	public final fun copy (Lorg/slf4j/event/Level;)Lme/snoty/core/node/NodeProperties;
-	public static synthetic fun copy$default (Lme/snoty/core/node/NodeProperties;Lorg/slf4j/event/Level;ILjava/lang/Object;)Lme/snoty/core/node/NodeProperties;
+	public final fun component2 ()Ljava/lang/Boolean;
+	public final fun copy (Lorg/slf4j/event/Level;Ljava/lang/Boolean;)Lme/snoty/core/node/NodeProperties;
+	public static synthetic fun copy$default (Lme/snoty/core/node/NodeProperties;Lorg/slf4j/event/Level;Ljava/lang/Boolean;ILjava/lang/Object;)Lme/snoty/core/node/NodeProperties;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getLogLevel ()Lorg/slf4j/event/Level;
+	public final fun getSuspended ()Ljava/lang/Boolean;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }

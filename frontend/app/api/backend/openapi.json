@@ -2793,6 +2793,12 @@
                             "DEBUG",
                             "TRACE"
                         ]
+                    },
+                    "suspended": {
+                        "type": [
+                            "boolean",
+                            "null"
+                        ]
                     }
                 }
             },

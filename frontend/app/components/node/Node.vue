@@ -101,6 +101,7 @@ watch(settings, debouncedSettingsUpdate, { deep: true })
 		<div
 			v-if="metadata"
 			class="h-full flex flex-col cursor-auto flow-node p-2 card bg-muted border border-accented rounded overflow-hidden"
+			:class="{ '*:opacity-50': properties.suspended }"
 		>
 			<NodeResizer :min-width="250" :min-height="150"/>
 
@@ -148,9 +149,9 @@ watch(settings, debouncedSettingsUpdate, { deep: true })
 				</div>
 
 				<div class="flex gap-1">
-					<NodeTriggerButton v-if="metadata.stereotype == NodeMetadataStereotypeEnum.Trigger && (metadata.output == undefined || metadata.output.length == 0)" @trigger="input => trigger(input)"/>
 					<NodeTriggerButton
 						v-if="metadata.stereotype == NodeMetadataStereotypeEnum.Trigger && (metadata.output == undefined || metadata.output.length == 0)"
+						:disabled="properties.suspended"
 						@trigger="trigger"
 					/>
 					<LogLevelSelect

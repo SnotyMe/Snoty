@@ -19,7 +19,8 @@ const entrypoint = computed(() => {
 			metadata: nodeMetadata,
 		}
 	})?.filter((item): item is typeof item & { metadata: NodeMetadata } =>
-		item.metadata?.stereotype == NodeMetadataStereotypeEnum.Trigger,
+		item.metadata?.stereotype == NodeMetadataStereotypeEnum.Trigger
+		&& item.node.properties.suspended != true,
 	)
 
 	if (triggerNodes?.length == 1) {

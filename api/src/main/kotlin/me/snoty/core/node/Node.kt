@@ -37,6 +37,13 @@ data class NodeProperties(
 	@EncodeDefault(EncodeDefault.Mode.NEVER)
 	val logLevel: Level? = null,
 
+	/**
+	 * Only applies to [NodeStereotype.TRIGGER][me.snoty.backend.wiring.node.metadata.NodeStereotype.TRIGGER] Nodes
+	 */
+	@EncodeDefault(EncodeDefault.Mode.NEVER)
+	val suspended: Boolean? = null,
+)
+
 /**
  * High-level representation of a node in the context of a flow.
  * Contains a list of the next nodes in the flow.

@@ -19,7 +19,11 @@ class ScheduleNodeCreatedUpdatedHook(private val nodeScheduler: NodeScheduler) :
 	override suspend fun invoke(node: NodeWithSettings) {
 		val schedule = node.settings.schedule ?: return
 
-		nodeScheduler.schedule(node, schedule)
+		if (node.properties.suspended == true) {
+			nodeScheduler.unschedule(node)
+		} else {
+			nodeScheduler.schedule(node, schedule)
+		}
 	}
 }
 
