@@ -15,7 +15,7 @@ export const useNodeTriggerStateMachine = (runTrigger: (data: []) => Promise<Job
 		}
 	}
 
-	useFlowExecutionEvent("FlowStarted", (_, data) => {
+	useFlowExecutionEvent("FlowEnded", (_, data) => {
 		const waitingFor = runningJobId.value
 		if (waitingFor === null || data.jobId === waitingFor) {
 			runningJobId.value = undefined
