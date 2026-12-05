@@ -89,6 +89,42 @@ export interface AuthTokenPostRequest {
 export class AuthApi extends runtime.BaseAPI {
 
     /**
+     * Creates request options for authCallbackGet without sending the request
+     */
+    async authCallbackGetRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/auth/callback`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * 
+     */
+    async authCallbackGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.authCallbackGetRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * 
+     */
+    async authCallbackGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.authCallbackGetRaw(initOverrides);
+    }
+
+    /**
      * Creates request options for authKeycloakRegisterPost without sending the request
      */
     async authKeycloakRegisterPostRequestOpts(requestParameters: AuthKeycloakRegisterPostRequest): Promise<runtime.RequestOpts> {
@@ -298,6 +334,42 @@ export class AuthApi extends runtime.BaseAPI {
     async authLocalRegisterPost(requestParameters: AuthLocalRegisterPostRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LocalAuthLoginResponse> {
         const response = await this.authLocalRegisterPostRaw(requestParameters, initOverrides);
         return await response.value();
+    }
+
+    /**
+     * Creates request options for authLoginGet without sending the request
+     */
+    async authLoginGetRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/auth/login`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * 
+     */
+    async authLoginGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.authLoginGetRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * 
+     */
+    async authLoginGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.authLoginGetRaw(initOverrides);
     }
 
     /**

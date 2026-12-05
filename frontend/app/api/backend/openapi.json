@@ -2,7 +2,7 @@
     "openapi": "3.1.1",
     "info": {
         "title": "snoty-backend",
-        "version": "0.8.1"
+        "version": "0.9.0"
     },
     "servers": [
         {
@@ -10,6 +10,30 @@
         }
     ],
     "paths": {
+        "/auth/callback": {
+            "get": {
+                "tags": [
+                    "auth"
+                ],
+                "summary": "",
+                "responses": {
+                    "302": {
+                        "description": ""
+                    },
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "text/plain": {}
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "oidc": []
+                    }
+                ]
+            }
+        },
         "/auth/keycloak/register": {
             "post": {
                 "tags": [
@@ -165,6 +189,19 @@
                 }
             }
         },
+        "/auth/login": {
+            "get": {
+                "tags": [
+                    "auth"
+                ],
+                "summary": "",
+                "security": [
+                    {
+                        "oidc": []
+                    }
+                ]
+            }
+        },
         "/auth/logout": {
             "post": {
                 "tags": [
@@ -268,7 +305,12 @@
                             }
                         }
                     }
-                }
+                },
+                "security": [
+                    {
+                        "jwt-auth": []
+                    }
+                ]
             }
         },
         "/auth/token": {
@@ -334,7 +376,12 @@
                             }
                         }
                     }
-                }
+                },
+                "security": [
+                    {
+                        "jwt-auth": []
+                    }
+                ]
             }
         },
         "/info": {
@@ -1938,115 +1985,58 @@
                     }
                 }
             },
-            "LocalAuthRegisterRequest": {
+            "BuildInfo": {
                 "type": "object",
-                "title": "LocalAuthRegisterRequest",
+                "title": "BuildInfo",
                 "required": [
-                    "displayName",
-                    "email",
-                    "password"
+                    "gitBranch",
+                    "gitCommit",
+                    "gitCommitDate",
+                    "buildDate",
+                    "version",
+                    "application"
                 ],
                 "properties": {
-                    "displayName": {
+                    "gitBranch": {
                         "type": "string"
                     },
-                    "email": {
+                    "gitCommit": {
                         "type": "string"
                     },
-                    "password": {
+                    "gitCommitDate": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "buildDate": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "version": {
+                        "type": "string"
+                    },
+                    "application": {
                         "type": "string"
                     }
                 }
             },
-            "LocalAuthLoginResponse": {
+            "AboutResponse": {
                 "type": "object",
-                "title": "LocalAuthLoginResponse",
+                "title": "AboutResponse",
                 "required": [
-                    "accessToken",
-                    "refreshToken"
+                    "serverTime",
+                    "hostname",
+                    "buildInfo"
                 ],
                 "properties": {
-                    "accessToken": {
+                    "serverTime": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "hostname": {
                         "type": "string"
                     },
-                    "refreshToken": {
-                        "type": "string"
-                    }
-                }
-            },
-            "LocalAuthLoginRequest": {
-                "type": "object",
-                "title": "LocalAuthLoginRequest",
-                "required": [
-                    "email",
-                    "password"
-                ],
-                "properties": {
-                    "email": {
-                        "type": "string"
-                    },
-                    "password": {
-                        "type": "string"
-                    }
-                }
-            },
-            "LocalAuthRefreshRequest": {
-                "type": "object",
-                "title": "LocalAuthRefreshRequest",
-                "required": [
-                    "refreshToken"
-                ],
-                "properties": {
-                    "refreshToken": {
-                        "type": "string"
-                    }
-                }
-            },
-            "LocalAuthProviderCallbackRequest": {
-                "type": "object",
-                "title": "LocalAuthProviderCallbackRequest",
-                "required": [
-                    "code",
-                    "redirectUrl"
-                ],
-                "properties": {
-                    "code": {
-                        "type": "string"
-                    },
-                    "redirectUrl": {
-                        "type": "string"
-                    }
-                }
-            },
-            "OAuth2TokenResponse": {
-                "type": "object",
-                "title": "OAuth2TokenResponse",
-                "required": [
-                    "access_token",
-                    "token_type",
-                    "expires_in"
-                ],
-                "properties": {
-                    "access_token": {
-                        "type": "string"
-                    },
-                    "token_type": {
-                        "type": "string"
-                    },
-                    "expires_in": {
-                        "type": "integer"
-                    },
-                    "refresh_token": {
-                        "type": [
-                            "string",
-                            "null"
-                        ]
-                    },
-                    "id_token": {
-                        "type": [
-                            "string",
-                            "null"
-                        ]
+                    "buildInfo": {
+                        "$ref": "#/components/schemas/BuildInfo"
                     }
                 }
             },
@@ -2187,6 +2177,38 @@
                     }
                 }
             },
+            "OAuth2TokenResponse": {
+                "type": "object",
+                "title": "OAuth2TokenResponse",
+                "required": [
+                    "access_token",
+                    "token_type",
+                    "expires_in"
+                ],
+                "properties": {
+                    "access_token": {
+                        "type": "string"
+                    },
+                    "token_type": {
+                        "type": "string"
+                    },
+                    "expires_in": {
+                        "type": "integer"
+                    },
+                    "refresh_token": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "id_token": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
             "KeycloakRegisterRequest": {
                 "type": "object",
                 "title": "KeycloakRegisterRequest",
@@ -2203,58 +2225,83 @@
                     }
                 }
             },
-            "BuildInfo": {
+            "LocalAuthRegisterRequest": {
                 "type": "object",
-                "title": "BuildInfo",
+                "title": "LocalAuthRegisterRequest",
                 "required": [
-                    "gitBranch",
-                    "gitCommit",
-                    "gitCommitDate",
-                    "buildDate",
-                    "version",
-                    "application"
+                    "displayName",
+                    "email",
+                    "password"
                 ],
                 "properties": {
-                    "gitBranch": {
+                    "displayName": {
                         "type": "string"
                     },
-                    "gitCommit": {
+                    "email": {
                         "type": "string"
                     },
-                    "gitCommitDate": {
-                        "type": "string",
-                        "format": "date-time"
-                    },
-                    "buildDate": {
-                        "type": "string",
-                        "format": "date-time"
-                    },
-                    "version": {
-                        "type": "string"
-                    },
-                    "application": {
+                    "password": {
                         "type": "string"
                     }
                 }
             },
-            "AboutResponse": {
+            "LocalAuthLoginResponse": {
                 "type": "object",
-                "title": "AboutResponse",
+                "title": "LocalAuthLoginResponse",
                 "required": [
-                    "serverTime",
-                    "hostname",
-                    "buildInfo"
+                    "accessToken",
+                    "refreshToken"
                 ],
                 "properties": {
-                    "serverTime": {
-                        "type": "string",
-                        "format": "date-time"
-                    },
-                    "hostname": {
+                    "accessToken": {
                         "type": "string"
                     },
-                    "buildInfo": {
-                        "$ref": "#/components/schemas/BuildInfo"
+                    "refreshToken": {
+                        "type": "string"
+                    }
+                }
+            },
+            "LocalAuthLoginRequest": {
+                "type": "object",
+                "title": "LocalAuthLoginRequest",
+                "required": [
+                    "email",
+                    "password"
+                ],
+                "properties": {
+                    "email": {
+                        "type": "string"
+                    },
+                    "password": {
+                        "type": "string"
+                    }
+                }
+            },
+            "LocalAuthRefreshRequest": {
+                "type": "object",
+                "title": "LocalAuthRefreshRequest",
+                "required": [
+                    "refreshToken"
+                ],
+                "properties": {
+                    "refreshToken": {
+                        "type": "string"
+                    }
+                }
+            },
+            "LocalAuthProviderCallbackRequest": {
+                "type": "object",
+                "title": "LocalAuthProviderCallbackRequest",
+                "required": [
+                    "code",
+                    "redirectUrl"
+                ],
+                "properties": {
+                    "code": {
+                        "type": "string"
+                    },
+                    "redirectUrl": {
+                        "type": "string"
                     }
                 }
             },
@@ -2730,6 +2777,25 @@
                     }
                 }
             },
+            "NodeProperties": {
+                "type": "object",
+                "title": "NodeProperties",
+                "properties": {
+                    "logLevel": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "enum": [
+                            "ERROR",
+                            "WARN",
+                            "INFO",
+                            "DEBUG",
+                            "TRACE"
+                        ]
+                    }
+                }
+            },
             "StandaloneNode": {
                 "type": "object",
                 "title": "StandaloneNode",
@@ -2740,6 +2806,7 @@
                     "type",
                     "name",
                     "position",
+                    "properties",
                     "createdAt",
                     "modifiedAt",
                     "settings"
@@ -2760,21 +2827,11 @@
                     "name": {
                         "type": "string"
                     },
-                    "logLevel": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "enum": [
-                            "ERROR",
-                            "WARN",
-                            "INFO",
-                            "DEBUG",
-                            "TRACE"
-                        ]
-                    },
                     "position": {
                         "$ref": "#/components/schemas/NodePosition"
+                    },
+                    "properties": {
+                        "$ref": "#/components/schemas/NodeProperties"
                     },
                     "createdAt": {
                         "type": "string",
@@ -2809,8 +2866,8 @@
                     "position": {
                         "$ref": "#/components/schemas/NodePosition"
                     },
-                    "logLevel": {
-                        "$ref": "#/components/schemas/JsonElement?"
+                    "properties": {
+                        "$ref": "#/components/schemas/NodeProperties"
                     },
                     "settings": {
                         "$ref": "#/components/schemas/JsonElement?"
@@ -3055,6 +3112,7 @@
                     "type",
                     "name",
                     "position",
+                    "properties",
                     "settings",
                     "createdAt",
                     "modifiedAt"
@@ -3075,21 +3133,11 @@
                     "name": {
                         "type": "string"
                     },
-                    "logLevel": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "enum": [
-                            "ERROR",
-                            "WARN",
-                            "INFO",
-                            "DEBUG",
-                            "TRACE"
-                        ]
-                    },
                     "position": {
                         "$ref": "#/components/schemas/NodePosition"
+                    },
+                    "properties": {
+                        "$ref": "#/components/schemas/NodeProperties"
                     },
                     "settings": {
                         "type": "object"

@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { NodeProperties } from './NodeProperties';
+import {
+    NodePropertiesFromJSON,
+    NodePropertiesFromJSONTyped,
+    NodePropertiesToJSON,
+    NodePropertiesToJSONTyped,
+} from './NodeProperties';
 import type { NodePosition } from './NodePosition';
 import {
     NodePositionFromJSON,
@@ -59,16 +66,16 @@ export interface StandaloneNode {
     name: string;
     /**
      * 
-     * @type {StandaloneNodeLogLevelEnum}
-     * @memberof StandaloneNode
-     */
-    logLevel?: StandaloneNodeLogLevelEnum | null;
-    /**
-     * 
      * @type {NodePosition}
      * @memberof StandaloneNode
      */
     position: NodePosition;
+    /**
+     * 
+     * @type {NodeProperties}
+     * @memberof StandaloneNode
+     */
+    properties: NodeProperties;
     /**
      * 
      * @type {Date}
@@ -89,20 +96,6 @@ export interface StandaloneNode {
     settings: object;
 }
 
-
-/**
- * @export
- */
-export const StandaloneNodeLogLevelEnum = {
-    Error: 'ERROR',
-    Warn: 'WARN',
-    Info: 'INFO',
-    Debug: 'DEBUG',
-    Trace: 'TRACE'
-} as const;
-export type StandaloneNodeLogLevelEnum = typeof StandaloneNodeLogLevelEnum[keyof typeof StandaloneNodeLogLevelEnum];
-
-
 /**
  * Check if a given object implements the StandaloneNode interface.
  */
@@ -113,6 +106,7 @@ export function instanceOfStandaloneNode(value: object): value is StandaloneNode
     if (!('type' in value) || value['type'] === undefined) return false;
     if (!('name' in value) || value['name'] === undefined) return false;
     if (!('position' in value) || value['position'] === undefined) return false;
+    if (!('properties' in value) || value['properties'] === undefined) return false;
     if (!('createdAt' in value) || value['createdAt'] === undefined) return false;
     if (!('modifiedAt' in value) || value['modifiedAt'] === undefined) return false;
     if (!('settings' in value) || value['settings'] === undefined) return false;
@@ -134,8 +128,8 @@ export function StandaloneNodeFromJSONTyped(json: any, ignoreDiscriminator: bool
         'userId': json['userId'],
         'type': json['type'],
         'name': json['name'],
-        'logLevel': json['logLevel'] == null ? undefined : json['logLevel'],
         'position': NodePositionFromJSON(json['position']),
+        'properties': NodePropertiesFromJSON(json['properties']),
         'createdAt': (new Date(json['createdAt'])),
         'modifiedAt': (new Date(json['modifiedAt'])),
         'settings': json['settings'],
@@ -158,8 +152,8 @@ export function StandaloneNodeToJSONTyped(value?: StandaloneNode | null, ignoreD
         'userId': value['userId'],
         'type': value['type'],
         'name': value['name'],
-        'logLevel': value['logLevel'],
         'position': NodePositionToJSON(value['position']),
+        'properties': NodePropertiesToJSON(value['properties']),
         'createdAt': value['createdAt'].toISOString(),
         'modifiedAt': value['modifiedAt'].toISOString(),
         'settings': value['settings'],

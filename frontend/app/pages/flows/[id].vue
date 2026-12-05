@@ -82,9 +82,10 @@ const progress = computed(() => {
 		</template>
 		<template #node-default="node">
 			<Node
-				v-model:log-level="node.data.logLevel"
-				v-model:settings="node.data.settings"
 				v-model:name="node.data.name"
+				v-model:log-level="node.data.logLevel"
+				v-model:properties="node.data.properties"
+				v-model:settings="node.data.settings"
 				:type="node.data.type"
 				:highlight="node.data.highlight"
 				:data="node.data"

@@ -3,13 +3,13 @@ package me.snoty.backend.wiring.node
 import me.snoty.backend.database.mongo.toFlowId
 import me.snoty.backend.database.mongo.toNodeId
 import me.snoty.core.node.FlowNode
+import me.snoty.core.node.NodeProperties
 import me.snoty.core.node.NodeType
 import me.snoty.core.node.StandaloneNode
 import me.snoty.core.user.UserId
 import org.bson.Document
 import org.bson.codecs.pojo.annotations.BsonId
 import org.bson.types.ObjectId
-import org.slf4j.event.Level
 import kotlin.time.Instant
 
 /**
@@ -23,8 +23,8 @@ data class MongoNode(
 	val userId: UserId,
 	val type: NodeType,
 	val name: String,
-	val logLevel: Level? = null,
 	val position: NodePosition,
+	val properties: NodeProperties,
 	val settings: Document,
 	val next: List<ObjectId>?,
 	val createdAt: Instant,
@@ -39,8 +39,8 @@ fun MongoNode.toStandalone(
 	userId = userId,
 	type = type,
 	name = name,
-	logLevel = logLevel,
 	position = position,
+	properties = properties,
 	createdAt = createdAt,
 	modifiedAt = modifiedAt,
 	settings = settings,
@@ -54,8 +54,8 @@ fun MongoNode.toRelational(
 	userId = userId,
 	type = type,
 	name = name,
-	logLevel = logLevel,
 	position = position,
+	properties = properties,
 	settings = settings,
 	createdAt = createdAt,
 	modifiedAt = modifiedAt,

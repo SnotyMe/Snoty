@@ -1,6 +1,7 @@
 package me.snoty.core.node
 
 import kotlinx.serialization.Contextual
+import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.Serializable
 import me.snoty.backend.wiring.node.NodePosition
 import me.snoty.backend.wiring.node.NodeSettings
@@ -15,8 +16,8 @@ interface Node {
 	val userId: UserId
 	val type: NodeType
 	val name: String
-	val logLevel: Level?
 	val position: NodePosition
+	val properties: NodeProperties
 	val createdAt: Instant
 	val modifiedAt: Instant
 }
@@ -29,6 +30,14 @@ interface NodeWithSettings : Node {
 }
 
 /**
+ * Additional properties, some of them only applicable selectively
+ */
+@Serializable
+data class NodeProperties(
+	@EncodeDefault(EncodeDefault.Mode.NEVER)
+	val logLevel: Level? = null,
+
+/**
  * High-level representation of a node in the context of a flow.
  * Contains a list of the next nodes in the flow.
  */
@@ -39,8 +48,8 @@ data class FlowNode(
 	override val userId: UserId,
 	override val type: NodeType,
 	override val name: String,
-	override val logLevel: Level?,
 	override val position: NodePosition,
+	override val properties: NodeProperties,
 	override val settings: NodeSettings,
 	override val createdAt: Instant,
 	override val modifiedAt: Instant,
@@ -54,8 +63,8 @@ data class StandaloneNode(
 	override val userId: UserId,
 	override val type: NodeType,
 	override val name: String,
-	override val logLevel: Level?,
 	override val position: NodePosition,
+	override val properties: NodeProperties,
 	override val createdAt: Instant,
 	override val modifiedAt: Instant,
 	@Contextual
@@ -68,9 +77,9 @@ fun StandaloneNode.toRelational(next: List<NodeId>?) = FlowNode(
 	userId = userId,
 	type = type,
 	name = name,
-	logLevel = logLevel,
 	settings = settings,
 	position = position,
+	properties = properties,
 	createdAt = createdAt,
 	modifiedAt = modifiedAt,
 	next = next ?: emptyList(),

@@ -6,6 +6,7 @@ import me.snoty.backend.wiring.node.NodeSettings
 import me.snoty.core.flow.FlowId
 import me.snoty.core.node.FlowNode
 import me.snoty.core.node.NodeId
+import me.snoty.core.node.NodeProperties
 import me.snoty.core.node.NodeType
 import me.snoty.core.user.UserId
 import kotlin.time.Clock
@@ -25,7 +26,7 @@ fun node(
 	type = NodeType(type),
 	name = name,
 	position = NodePosition(0, 0, 300, 200),
-	logLevel = null,
+	properties = NodeProperties(),
 	settings = settings,
 	createdAt = Clock.System.now(),
 	modifiedAt = Clock.System.now(),

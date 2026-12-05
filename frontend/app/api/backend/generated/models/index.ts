@@ -49,6 +49,7 @@ export * from './NodeLogEntryDto';
 export * from './NodeMetadata';
 export * from './NodePatchRequest';
 export * from './NodePosition';
+export * from './NodeProperties';
 export * from './NodeTriggerRequest';
 export * from './Notification';
 export * from './OAuth2TokenResponse';

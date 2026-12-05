@@ -124,8 +124,8 @@ class SqlNodeService(
 			it[nodeTable.height] = position.height
 		}
 
-		patchRequest.logLevel?.let { logLevel ->
-			it[nodeTable.logLevel] = logLevel.orElse(null)
+		patchRequest.properties?.let { properties ->
+			it[nodeTable.properties] = properties
 		}
 
 		patchRequest.settings?.let { settings ->

@@ -1,5 +1,6 @@
 import { useApi } from "~/api/backend/api-clients"
-import { NodeApi, type NodePosition, StandaloneNodeLogLevelEnum } from "~/api/backend/generated"
+import { NodeApi, type NodePosition, type NodeProperties } from "~/api/backend/generated"
+import { LogLevels } from "~/types/node.ts"
 
 export const useFlowNode = (nodeId: string) => {
 	const nodeApi = useApi(NodeApi)
@@ -10,8 +11,8 @@ export const useFlowNode = (nodeId: string) => {
 	const updatePosition = (position: NodePosition) =>
 		nodeApi.wiringNodeIdPatch({ id: nodeId, nodePatchRequest: { position } })
 
-	const updateLogLevel = (logLevel: StandaloneNodeLogLevelEnum | undefined) =>
-		nodeApi.wiringNodeIdPatch({ id: nodeId, nodePatchRequest: { logLevel: (logLevel as never as object) ?? null } })
+	const updateProperties = (properties: NodeProperties) =>
+		nodeApi.wiringNodeIdPatch({ id: nodeId, nodePatchRequest: { properties } })
 
 	const updateSettings = (settings: object) =>
 		nodeApi.wiringNodeIdPut({ id: nodeId, body: settings })
@@ -19,16 +20,16 @@ export const useFlowNode = (nodeId: string) => {
 	const trigger = (input: object[]) =>
 		nodeApi.wiringNodeIdTriggerPost({
 			id: nodeId, nodeTriggerRequest: {
-				logLevel: StandaloneNodeLogLevelEnum.Debug,
+				logLevel: LogLevels.Debug,
 				input,
 			},
 		})
 
 	return {
 		updateName,
-		updateSettings,
 		updatePosition,
-		updateLogLevel,
+		updateProperties,
+		updateSettings,
 		trigger,
 	}
 }

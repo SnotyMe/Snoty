@@ -11,13 +11,14 @@ import kotlin.uuid.Uuid
 class SqlNodeServiceTest : NodeServiceSpec() {
 	private val db = PostgresTest.getPostgresDatabase {}
 
-	val flowTable = FlowTable(snotyJson {})
-	private val nodeTable = NodeTable(flowTable)
+	private val json = snotyJson {}
+	val flowTable = FlowTable(json)
+	private val nodeTable = NodeTable(flowTable, json)
 	private val nodeConnectionTable = NodeConnectionTable(nodeTable)
 
 	override val service: NodeService = SqlNodeService(
 		db = db,
-		json = snotyJson {},
+		json = json,
 		nodeRegistry = nodeRegistry,
 		nodeTable = nodeTable,
 		nodeConnectionTable = nodeConnectionTable,

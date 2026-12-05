@@ -23,8 +23,9 @@ import me.snoty.core.node.NodeId
 import kotlin.uuid.Uuid
 
 class SqlEntityStateServiceTest : EntityStateServiceSpec({ NodeId(Uuid.random().toString()) }) {
-	private val flowTable = FlowTable(snotyJson {})
-	private val nodeTable = NodeTable(flowTable)
+	private val json = snotyJson {}
+	private val flowTable = FlowTable(json)
+	private val nodeTable = NodeTable(flowTable, json)
 	private val entityStateTable = EntityStateTable(nodeType, nodeTable)
 
 	private val db = PostgresTest.getPostgresDatabase(

@@ -75,6 +75,7 @@ class MongoNodeService(
 			type = type,
 			name = name,
 			position = position,
+			properties = NodeProperties(),
 			settings = collection.codecRegistry.encode(settings),
 			next = emptyList(),
 			createdAt = now,
@@ -120,12 +121,7 @@ class MongoNodeService(
 		listOfNotNull(
 			patchRequest.name?.let { Updates.set(MongoNode::name, it) },
 			patchRequest.position?.let { Updates.set(MongoNode::position, it) },
-			patchRequest.logLevel?.let { logLevel ->
-				when {
-					logLevel.isPresent -> Updates.set(MongoNode::logLevel, logLevel.get())
-					else -> Updates.unset(MongoNode::logLevel)
-				}
-			},
+			patchRequest.properties?.let { Updates.set(MongoNode::properties, it) },
 			patchRequest.settings?.let {
 				Updates.set(MongoNode::settings, collection.codecRegistry.encode(it))
 			}

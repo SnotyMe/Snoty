@@ -14,7 +14,11 @@ import NodeSettings from "~/components/node/NodeSettings.vue"
 
 import "@vue-flow/node-resizer/dist/style.css"
 import LogLevelSelect from "~/components/primitives/LogLevelSelect.vue"
-import { NodeMetadataStereotypeEnum, type StandaloneNode, type StandaloneNodeLogLevelEnum } from "~/api/backend/generated"
+import {
+	NodeMetadataStereotypeEnum,
+	type NodeProperties,
+	type StandaloneNode,
+} from "~/api/backend/generated"
 import NodeDeleteButton from "~/components/node/NodeDeleteButton.vue"
 import { useFlowNode } from "~/composables/node/useFlowNode"
 import { useDebouncedAction } from "~/composables/utils/useDebouncedAction"
@@ -37,15 +41,15 @@ const props = defineProps<{
 
 const metadata = computed(() => nodeMetadata?.find(it => it.type === props.type)?.metadata)
 
-const logLevel = defineModel<StandaloneNodeLogLevelEnum>("logLevel", { required: true })
-const settings = defineModel<DynamicFormValues>("settings", { required: true })
 const name = defineModel<string>("name", { required: true })
+const properties = defineModel<NodeProperties>("properties", { required: true })
+const settings = defineModel<DynamicFormValues>("settings", { required: true })
 
 const node = useNode()
 const hasInputEdges = computed(() => node.connectedEdges.value.filter(it => it.target === node.id).length > 0)
 const hasOutputEdges = computed(() => node.connectedEdges.value.filter(it => it.source === node.id).length > 0)
 
-const { updatePosition, updateName, updateLogLevel, updateSettings, trigger } = useFlowNode(node.id)
+const { updatePosition, updateName, updateProperties, updateSettings, trigger } = useFlowNode(node.id)
 
 useOnChanged(
 	() => [
@@ -67,6 +71,8 @@ useOnChanged(
 		maxWait: 2500,
 	},
 )
+
+watch(properties, updateProperties, { deep: true })
 
 const { call: debouncedSettingsUpdate, isUpdating, isAwaitingUpdate, error, isUpdateDone } = useDebouncedAction(
 	updateSettings,
@@ -110,6 +116,10 @@ watch(settings, debouncedSettingsUpdate, { deep: true })
 					@change="updateName(name)"
 				/>
 
+				<NodePauseButton
+					v-if="metadata.stereotype === NodeMetadataStereotypeEnum.Trigger"
+					v-model:properties="properties"
+				/>
 				<NodeDropdownMenuButton :node="data" class="nodrag"/>
 			</div>
 
@@ -139,11 +149,14 @@ watch(settings, debouncedSettingsUpdate, { deep: true })
 
 				<div class="flex gap-1">
 					<NodeTriggerButton v-if="metadata.stereotype == NodeMetadataStereotypeEnum.Trigger && (metadata.output == undefined || metadata.output.length == 0)" @trigger="input => trigger(input)"/>
+					<NodeTriggerButton
+						v-if="metadata.stereotype == NodeMetadataStereotypeEnum.Trigger && (metadata.output == undefined || metadata.output.length == 0)"
+						@trigger="trigger"
+					/>
 					<LogLevelSelect
-						v-model="logLevel"
+						v-model="properties.logLevel"
 						class="w-32"
 						placeholder="Log Level"
-						@update:model-value="updateLogLevel"
 					/>
 					<NodeHelpButton :metadata="metadata"/>
 				</div>

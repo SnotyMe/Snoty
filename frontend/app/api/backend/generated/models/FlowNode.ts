@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { NodeProperties } from './NodeProperties';
+import {
+    NodePropertiesFromJSON,
+    NodePropertiesFromJSONTyped,
+    NodePropertiesToJSON,
+    NodePropertiesToJSONTyped,
+} from './NodeProperties';
 import type { NodePosition } from './NodePosition';
 import {
     NodePositionFromJSON,
@@ -59,16 +66,16 @@ export interface FlowNode {
     name: string;
     /**
      * 
-     * @type {FlowNodeLogLevelEnum}
-     * @memberof FlowNode
-     */
-    logLevel?: FlowNodeLogLevelEnum | null;
-    /**
-     * 
      * @type {NodePosition}
      * @memberof FlowNode
      */
     position: NodePosition;
+    /**
+     * 
+     * @type {NodeProperties}
+     * @memberof FlowNode
+     */
+    properties: NodeProperties;
     /**
      * 
      * @type {object}
@@ -95,20 +102,6 @@ export interface FlowNode {
     next?: Array<string>;
 }
 
-
-/**
- * @export
- */
-export const FlowNodeLogLevelEnum = {
-    Error: 'ERROR',
-    Warn: 'WARN',
-    Info: 'INFO',
-    Debug: 'DEBUG',
-    Trace: 'TRACE'
-} as const;
-export type FlowNodeLogLevelEnum = typeof FlowNodeLogLevelEnum[keyof typeof FlowNodeLogLevelEnum];
-
-
 /**
  * Check if a given object implements the FlowNode interface.
  */
@@ -119,6 +112,7 @@ export function instanceOfFlowNode(value: object): value is FlowNode {
     if (!('type' in value) || value['type'] === undefined) return false;
     if (!('name' in value) || value['name'] === undefined) return false;
     if (!('position' in value) || value['position'] === undefined) return false;
+    if (!('properties' in value) || value['properties'] === undefined) return false;
     if (!('settings' in value) || value['settings'] === undefined) return false;
     if (!('createdAt' in value) || value['createdAt'] === undefined) return false;
     if (!('modifiedAt' in value) || value['modifiedAt'] === undefined) return false;
@@ -140,8 +134,8 @@ export function FlowNodeFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
         'userId': json['userId'],
         'type': json['type'],
         'name': json['name'],
-        'logLevel': json['logLevel'] == null ? undefined : json['logLevel'],
         'position': NodePositionFromJSON(json['position']),
+        'properties': NodePropertiesFromJSON(json['properties']),
         'settings': json['settings'],
         'createdAt': (new Date(json['createdAt'])),
         'modifiedAt': (new Date(json['modifiedAt'])),
@@ -165,8 +159,8 @@ export function FlowNodeToJSONTyped(value?: FlowNode | null, ignoreDiscriminator
         'userId': value['userId'],
         'type': value['type'],
         'name': value['name'],
-        'logLevel': value['logLevel'],
         'position': NodePositionToJSON(value['position']),
+        'properties': NodePropertiesToJSON(value['properties']),
         'settings': value['settings'],
         'createdAt': value['createdAt'].toISOString(),
         'modifiedAt': value['modifiedAt'].toISOString(),

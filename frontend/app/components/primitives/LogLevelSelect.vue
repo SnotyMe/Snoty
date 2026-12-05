@@ -18,8 +18,7 @@ de:
 </i18n>
 
 <script setup lang="ts" generic="M extends LogLevel | LogLevel[]">
-import { FlowNodeLogLevelEnum } from "~/api/backend/generated"
-import type { LogLevel } from "~/types/node"
+import { type LogLevel, LogLevels } from "~/types/node"
 import type { SelectMenuProps } from "#ui/components/SelectMenu.vue"
 import type { ChipProps } from "#ui/components/Chip.vue"
 
@@ -31,11 +30,11 @@ const props = defineProps<{
 }>()
 
 const items = [
-	{ value: FlowNodeLogLevelEnum.Trace, color: "neutral", cssColor: "var(--color-log-trace)" },
-	{ value: FlowNodeLogLevelEnum.Debug, color: "neutral", cssColor: "var(--color-log-debug)" },
-	{ value: FlowNodeLogLevelEnum.Info, color: "success", cssColor: "var(--color-log-info)" },
-	{ value: FlowNodeLogLevelEnum.Warn, color: "warning", cssColor: "var(--color-log-warn)" },
-	{ value: FlowNodeLogLevelEnum.Error, color: "error", cssColor: "var(--color-log-error)" },
+	{ value: LogLevels.Trace, color: "neutral", cssColor: "var(--color-log-trace)" },
+	{ value: LogLevels.Debug, color: "neutral", cssColor: "var(--color-log-debug)" },
+	{ value: LogLevels.Info, color: "success", cssColor: "var(--color-log-info)" },
+	{ value: LogLevels.Warn, color: "warning", cssColor: "var(--color-log-warn)" },
+	{ value: LogLevels.Error, color: "error", cssColor: "var(--color-log-error)" },
 ].map(level => ({
 	...level,
 	label: t(`level.${level.value}`),
@@ -44,7 +43,7 @@ const items = [
 	},
 })) satisfies SelectMenuProps["items"]
 
-const model = defineModel<M | undefined>({ required: true })
+const model = defineModel<M | undefined | null>({ required: true })
 const sortedModel = computed<M | undefined>({
 	get: () => {
 		const modelValue = model.value

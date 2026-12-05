@@ -1,7 +1,8 @@
-import type { FlowNodeLogLevelEnum } from "~/api/backend/generated"
+import { NodePropertiesLogLevelEnum } from "~/api/backend/generated"
 
 export type NodeType = string
 
 export type DynamicFormValues = Record<string, never>
 
-export type LogLevel = `${FlowNodeLogLevelEnum}`
+export type LogLevel = NodePropertiesLogLevelEnum
+export const LogLevels = NodePropertiesLogLevelEnum

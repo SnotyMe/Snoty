@@ -182,7 +182,7 @@ class FlowRunnerImpl(
 			logger = logger.underlyingLogger,
 		)
 
-		KMDC.put(APPENDER_LOG_LEVEL, (node.logLevel ?: logLevel).name)
+		KMDC.put(APPENDER_LOG_LEVEL, (node.properties.logLevel ?: logLevel).name)
 
 		return flow {
 			logger.debug { "Processing $nodeLogName with $input" }

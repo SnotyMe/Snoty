@@ -7,13 +7,13 @@ import type {
 	FlowExecutionEventFlowStartedEvent,
 	NodeLogEntryDto,
 } from "~/api/backend/generated"
-import { FlowNodeLogLevelEnum } from "~/api/backend/generated"
 import LogLevelSelect from "~/components/primitives/LogLevelSelect.vue"
 import { useFlowExecutions } from "~/composables/flow/useFlowExecutions.ts"
 import DateTimeFormat from "~/components/primitives/DateTimeFormat.vue"
 import LogTable from "~/components/logs/LogTable.vue"
 import FlowExecutionStatus from "~/components/flow/FlowExecutionStatus.vue"
 import FlowMenuPanel from "~/components/flow/panel/FlowMenuPanel.vue"
+import { type LogLevel, LogLevels } from "~/types/node"
 
 const props = defineProps<{
 	flowId: string
@@ -22,7 +22,7 @@ const props = defineProps<{
 const PAGE_SIZE = 10
 
 const scrollContainer = ref<HTMLElement | null>(null)
-const filterLogLevel = ref<FlowNodeLogLevelEnum[]>(Object.values(FlowNodeLogLevelEnum))
+const filterLogLevel = ref<LogLevel[]>(Object.values(LogLevels))
 const isLoadingMore = ref(false)
 const hasMore = ref(true)
 

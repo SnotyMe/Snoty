@@ -2282,18 +2282,18 @@ public final class me/snoty/backend/wiring/node/NodeHandlerContributor$DefaultIm
 
 public final class me/snoty/backend/wiring/node/NodePatch {
 	public fun <init> ()V
-	public fun <init> (Ljava/lang/String;Lme/snoty/backend/wiring/node/NodePosition;Ljava/util/Optional;Lme/snoty/backend/wiring/node/NodeSettings;)V
-	public synthetic fun <init> (Ljava/lang/String;Lme/snoty/backend/wiring/node/NodePosition;Ljava/util/Optional;Lme/snoty/backend/wiring/node/NodeSettings;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Lme/snoty/backend/wiring/node/NodePosition;Lme/snoty/core/node/NodeProperties;Lme/snoty/backend/wiring/node/NodeSettings;)V
+	public synthetic fun <init> (Ljava/lang/String;Lme/snoty/backend/wiring/node/NodePosition;Lme/snoty/core/node/NodeProperties;Lme/snoty/backend/wiring/node/NodeSettings;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Lme/snoty/backend/wiring/node/NodePosition;
-	public final fun component3 ()Ljava/util/Optional;
+	public final fun component3 ()Lme/snoty/core/node/NodeProperties;
 	public final fun component4 ()Lme/snoty/backend/wiring/node/NodeSettings;
-	public final fun copy (Ljava/lang/String;Lme/snoty/backend/wiring/node/NodePosition;Ljava/util/Optional;Lme/snoty/backend/wiring/node/NodeSettings;)Lme/snoty/backend/wiring/node/NodePatch;
-	public static synthetic fun copy$default (Lme/snoty/backend/wiring/node/NodePatch;Ljava/lang/String;Lme/snoty/backend/wiring/node/NodePosition;Ljava/util/Optional;Lme/snoty/backend/wiring/node/NodeSettings;ILjava/lang/Object;)Lme/snoty/backend/wiring/node/NodePatch;
+	public final fun copy (Ljava/lang/String;Lme/snoty/backend/wiring/node/NodePosition;Lme/snoty/core/node/NodeProperties;Lme/snoty/backend/wiring/node/NodeSettings;)Lme/snoty/backend/wiring/node/NodePatch;
+	public static synthetic fun copy$default (Lme/snoty/backend/wiring/node/NodePatch;Ljava/lang/String;Lme/snoty/backend/wiring/node/NodePosition;Lme/snoty/core/node/NodeProperties;Lme/snoty/backend/wiring/node/NodeSettings;ILjava/lang/Object;)Lme/snoty/backend/wiring/node/NodePatch;
 	public fun equals (Ljava/lang/Object;)Z
-	public final fun getLogLevel ()Ljava/util/Optional;
 	public final fun getName ()Ljava/lang/String;
 	public final fun getPosition ()Lme/snoty/backend/wiring/node/NodePosition;
+	public final fun getProperties ()Lme/snoty/core/node/NodeProperties;
 	public final fun getSettings ()Lme/snoty/backend/wiring/node/NodeSettings;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
@@ -2788,8 +2788,8 @@ public final class me/snoty/core/flow/WorkflowWithNodes$Companion {
 
 public final class me/snoty/core/node/FlowNode : me/snoty/core/node/NodeWithSettings {
 	public static final field Companion Lme/snoty/core/node/FlowNode$Companion;
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/slf4j/event/Level;Lme/snoty/backend/wiring/node/NodePosition;Lme/snoty/backend/wiring/node/NodeSettings;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/slf4j/event/Level;Lme/snoty/backend/wiring/node/NodePosition;Lme/snoty/backend/wiring/node/NodeSettings;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lme/snoty/backend/wiring/node/NodePosition;Lme/snoty/core/node/NodeProperties;Lme/snoty/backend/wiring/node/NodeSettings;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lme/snoty/backend/wiring/node/NodePosition;Lme/snoty/core/node/NodeProperties;Lme/snoty/backend/wiring/node/NodeSettings;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1-cGcz6qw ()Ljava/lang/String;
 	public final fun component10 ()Lkotlin/time/Instant;
 	public final fun component11 ()Ljava/util/List;
@@ -2797,21 +2797,21 @@ public final class me/snoty/core/node/FlowNode : me/snoty/core/node/NodeWithSett
 	public final fun component3-nVF4Fqw ()Ljava/lang/String;
 	public final fun component4-EVnYJLk ()Ljava/lang/String;
 	public final fun component5 ()Ljava/lang/String;
-	public final fun component6 ()Lorg/slf4j/event/Level;
-	public final fun component7 ()Lme/snoty/backend/wiring/node/NodePosition;
+	public final fun component6 ()Lme/snoty/backend/wiring/node/NodePosition;
+	public final fun component7 ()Lme/snoty/core/node/NodeProperties;
 	public final fun component8 ()Lme/snoty/backend/wiring/node/NodeSettings;
 	public final fun component9 ()Lkotlin/time/Instant;
-	public final fun copy-rqII0oc (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/slf4j/event/Level;Lme/snoty/backend/wiring/node/NodePosition;Lme/snoty/backend/wiring/node/NodeSettings;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/util/List;)Lme/snoty/core/node/FlowNode;
-	public static synthetic fun copy-rqII0oc$default (Lme/snoty/core/node/FlowNode;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/slf4j/event/Level;Lme/snoty/backend/wiring/node/NodePosition;Lme/snoty/backend/wiring/node/NodeSettings;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/util/List;ILjava/lang/Object;)Lme/snoty/core/node/FlowNode;
+	public final fun copy-rqII0oc (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lme/snoty/backend/wiring/node/NodePosition;Lme/snoty/core/node/NodeProperties;Lme/snoty/backend/wiring/node/NodeSettings;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/util/List;)Lme/snoty/core/node/FlowNode;
+	public static synthetic fun copy-rqII0oc$default (Lme/snoty/core/node/FlowNode;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lme/snoty/backend/wiring/node/NodePosition;Lme/snoty/core/node/NodeProperties;Lme/snoty/backend/wiring/node/NodeSettings;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/util/List;ILjava/lang/Object;)Lme/snoty/core/node/FlowNode;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getCreatedAt ()Lkotlin/time/Instant;
 	public fun getFlowId-L9EeXao ()Ljava/lang/String;
 	public fun getId-cGcz6qw ()Ljava/lang/String;
-	public fun getLogLevel ()Lorg/slf4j/event/Level;
 	public fun getModifiedAt ()Lkotlin/time/Instant;
 	public fun getName ()Ljava/lang/String;
 	public final fun getNext ()Ljava/util/List;
 	public fun getPosition ()Lme/snoty/backend/wiring/node/NodePosition;
+	public fun getProperties ()Lme/snoty/core/node/NodeProperties;
 	public fun getSettings ()Lme/snoty/backend/wiring/node/NodeSettings;
 	public fun getType-EVnYJLk ()Ljava/lang/String;
 	public fun getUserId-nVF4Fqw ()Ljava/lang/String;
@@ -2827,10 +2827,10 @@ public abstract interface class me/snoty/core/node/Node {
 	public abstract fun getCreatedAt ()Lkotlin/time/Instant;
 	public abstract fun getFlowId-L9EeXao ()Ljava/lang/String;
 	public abstract fun getId-cGcz6qw ()Ljava/lang/String;
-	public abstract fun getLogLevel ()Lorg/slf4j/event/Level;
 	public abstract fun getModifiedAt ()Lkotlin/time/Instant;
 	public abstract fun getName ()Ljava/lang/String;
 	public abstract fun getPosition ()Lme/snoty/backend/wiring/node/NodePosition;
+	public abstract fun getProperties ()Lme/snoty/core/node/NodeProperties;
 	public abstract fun getType-EVnYJLk ()Ljava/lang/String;
 	public abstract fun getUserId-nVF4Fqw ()Ljava/lang/String;
 }
@@ -2856,6 +2856,24 @@ public final class me/snoty/core/node/NodeId$Companion {
 
 public final class me/snoty/core/node/NodeKt {
 	public static final fun toRelational (Lme/snoty/core/node/StandaloneNode;Ljava/util/List;)Lme/snoty/core/node/FlowNode;
+}
+
+public final class me/snoty/core/node/NodeProperties {
+	public static final field Companion Lme/snoty/core/node/NodeProperties$Companion;
+	public fun <init> ()V
+	public fun <init> (Lorg/slf4j/event/Level;)V
+	public synthetic fun <init> (Lorg/slf4j/event/Level;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/slf4j/event/Level;
+	public final fun copy (Lorg/slf4j/event/Level;)Lme/snoty/core/node/NodeProperties;
+	public static synthetic fun copy$default (Lme/snoty/core/node/NodeProperties;Lorg/slf4j/event/Level;ILjava/lang/Object;)Lme/snoty/core/node/NodeProperties;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLogLevel ()Lorg/slf4j/event/Level;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/core/node/NodeProperties$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
 public final class me/snoty/core/node/NodeType {
@@ -2888,27 +2906,27 @@ public abstract interface class me/snoty/core/node/NodeWithSettings : me/snoty/c
 
 public final class me/snoty/core/node/StandaloneNode : me/snoty/core/node/NodeWithSettings {
 	public static final field Companion Lme/snoty/core/node/StandaloneNode$Companion;
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/slf4j/event/Level;Lme/snoty/backend/wiring/node/NodePosition;Lkotlin/time/Instant;Lkotlin/time/Instant;Lme/snoty/backend/wiring/node/NodeSettings;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lme/snoty/backend/wiring/node/NodePosition;Lme/snoty/core/node/NodeProperties;Lkotlin/time/Instant;Lkotlin/time/Instant;Lme/snoty/backend/wiring/node/NodeSettings;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1-cGcz6qw ()Ljava/lang/String;
 	public final fun component10 ()Lme/snoty/backend/wiring/node/NodeSettings;
 	public final fun component2-L9EeXao ()Ljava/lang/String;
 	public final fun component3-nVF4Fqw ()Ljava/lang/String;
 	public final fun component4-EVnYJLk ()Ljava/lang/String;
 	public final fun component5 ()Ljava/lang/String;
-	public final fun component6 ()Lorg/slf4j/event/Level;
-	public final fun component7 ()Lme/snoty/backend/wiring/node/NodePosition;
+	public final fun component6 ()Lme/snoty/backend/wiring/node/NodePosition;
+	public final fun component7 ()Lme/snoty/core/node/NodeProperties;
 	public final fun component8 ()Lkotlin/time/Instant;
 	public final fun component9 ()Lkotlin/time/Instant;
-	public final fun copy-3JjxIsU (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/slf4j/event/Level;Lme/snoty/backend/wiring/node/NodePosition;Lkotlin/time/Instant;Lkotlin/time/Instant;Lme/snoty/backend/wiring/node/NodeSettings;)Lme/snoty/core/node/StandaloneNode;
-	public static synthetic fun copy-3JjxIsU$default (Lme/snoty/core/node/StandaloneNode;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/slf4j/event/Level;Lme/snoty/backend/wiring/node/NodePosition;Lkotlin/time/Instant;Lkotlin/time/Instant;Lme/snoty/backend/wiring/node/NodeSettings;ILjava/lang/Object;)Lme/snoty/core/node/StandaloneNode;
+	public final fun copy-3JjxIsU (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lme/snoty/backend/wiring/node/NodePosition;Lme/snoty/core/node/NodeProperties;Lkotlin/time/Instant;Lkotlin/time/Instant;Lme/snoty/backend/wiring/node/NodeSettings;)Lme/snoty/core/node/StandaloneNode;
+	public static synthetic fun copy-3JjxIsU$default (Lme/snoty/core/node/StandaloneNode;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lme/snoty/backend/wiring/node/NodePosition;Lme/snoty/core/node/NodeProperties;Lkotlin/time/Instant;Lkotlin/time/Instant;Lme/snoty/backend/wiring/node/NodeSettings;ILjava/lang/Object;)Lme/snoty/core/node/StandaloneNode;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getCreatedAt ()Lkotlin/time/Instant;
 	public fun getFlowId-L9EeXao ()Ljava/lang/String;
 	public fun getId-cGcz6qw ()Ljava/lang/String;
-	public fun getLogLevel ()Lorg/slf4j/event/Level;
 	public fun getModifiedAt ()Lkotlin/time/Instant;
 	public fun getName ()Ljava/lang/String;
 	public fun getPosition ()Lme/snoty/backend/wiring/node/NodePosition;
+	public fun getProperties ()Lme/snoty/core/node/NodeProperties;
 	public fun getSettings ()Lme/snoty/backend/wiring/node/NodeSettings;
 	public fun getType-EVnYJLk ()Ljava/lang/String;
 	public fun getUserId-nVF4Fqw ()Ljava/lang/String;

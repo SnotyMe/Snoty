@@ -7,8 +7,6 @@ import me.snoty.core.flow.FlowId
 import me.snoty.core.flow.Workflow
 import me.snoty.core.node.*
 import me.snoty.core.user.UserId
-import org.slf4j.event.Level
-import java.util.*
 
 interface NodeService {
 	suspend fun get(userId: UserId?, id: NodeId): StandaloneNode?
@@ -44,6 +42,6 @@ object NodeServiceResults {
 data class NodePatch(
 	val name: String? = null,
 	val position: NodePosition? = null,
-	val logLevel: Optional<Level?>? = null,
+	val properties: NodeProperties? = null,
 	val settings: NodeSettings? = null,
 )

@@ -10,6 +10,7 @@ import me.snoty.backend.wiring.flow.FlowService
 import me.snoty.backend.wiring.flow.ImportFlow
 import me.snoty.backend.wiring.node.MongoNode
 import me.snoty.core.flow.FlowId
+import me.snoty.core.node.NodeProperties
 import me.snoty.core.user.UserId
 import org.koin.core.annotation.Single
 import kotlin.time.Clock
@@ -32,6 +33,7 @@ class MongoFlowImportService(
 				type = it.type,
 				name = it.name,
 				position = it.position,
+				properties = NodeProperties(),
 				settings = it.settings,
 				next = emptyList(),
 				createdAt = now,

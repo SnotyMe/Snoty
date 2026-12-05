@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { NodeProperties } from './NodeProperties';
+import {
+    NodePropertiesFromJSON,
+    NodePropertiesFromJSONTyped,
+    NodePropertiesToJSON,
+    NodePropertiesToJSONTyped,
+} from './NodeProperties';
 import type { NodePosition } from './NodePosition';
 import {
     NodePositionFromJSON,
@@ -41,10 +48,10 @@ export interface NodePatchRequest {
     position?: NodePosition;
     /**
      * 
-     * @type {object}
+     * @type {NodeProperties}
      * @memberof NodePatchRequest
      */
-    logLevel?: object | null;
+    properties?: NodeProperties;
     /**
      * 
      * @type {object}
@@ -72,7 +79,7 @@ export function NodePatchRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
         
         'name': json['name'] == null ? undefined : json['name'],
         'position': json['position'] == null ? undefined : NodePositionFromJSON(json['position']),
-        'logLevel': json['logLevel'] == null ? undefined : json['logLevel'],
+        'properties': json['properties'] == null ? undefined : NodePropertiesFromJSON(json['properties']),
         'settings': json['settings'] == null ? undefined : json['settings'],
     };
 }
@@ -90,7 +97,7 @@ export function NodePatchRequestToJSONTyped(value?: NodePatchRequest | null, ign
         
         'name': value['name'],
         'position': NodePositionToJSON(value['position']),
-        'logLevel': value['logLevel'],
+        'properties': NodePropertiesToJSON(value['properties']),
         'settings': value['settings'],
     };
 }
