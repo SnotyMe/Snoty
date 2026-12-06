@@ -111,7 +111,7 @@ const confirmAuthentication = async (payload: Schema) => {
 <template>
 	<AuthContainer :ui="{ wrapper: 'space-y-4' }">
 		<div class="text-start flex items-center justify-center gap-3">
-			<UAvatar :alt="displayName" size="xl"/>
+			<UAvatar :alt="displayName ?? undefined" size="xl"/>
 			<div>
 				<p class="font-medium text-highlighted">{{ displayName }}</p>
 				<p class="text-sm text-muted">{{ email }}</p>
