@@ -34,6 +34,11 @@ export const vueFlowDefaults: Partial<VueFlowProps> = {
 	autoPanOnNodeFocus: true,
 	autoPanOnSelection: true,
 
+	multiSelectionKeyCode: "Control",
+
+	selectionKeyCode: "Shift",
+	selectionMode: SelectionMode.Partial,
+
 	proOptions: {
 		// unfortunately, as an open source project with a painfully negative monthly revenue, there's no money to buy xyflow's pro yet
 		// to prevent seeming unprofessional, attribution is disabled for now.
