@@ -10,14 +10,15 @@ export type FlowState = ReturnType<typeof createFlowState>
  * Does NOT communicate with the Backend!
  */
 const createFlowState = () => {
-	const { removeNodes, setCenter, getViewport } = useVueFlow()
+	const { removeNodes, setCenter, getViewport, removeSelectedNodes, getSelectedNodes } = useVueFlow()
 	const store = useVueFlowStore()
 
 	const nodes = shallowRef<VueNode[]>([])
 	const edges = shallowRef<VueEdge[]>([])
 
 	const createNode = async (created: StandaloneNode) => {
-		const vueFlowNode = snotyNodeToVueFlowNode(created, { highlight: true })
+		removeSelectedNodes(getSelectedNodes.value as never)
+		const vueFlowNode = snotyNodeToVueFlowNode(created, { highlight: true }, { selected: true })
 		nodes.value = [
 			...nodes.value,
 			vueFlowNode,
