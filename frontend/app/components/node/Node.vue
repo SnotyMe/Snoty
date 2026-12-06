@@ -163,13 +163,15 @@ watch(settings, debouncedSettingsUpdate, { deep: true })
 			</div>
 		</div>
 
-		<Handle
-			v-if="metadata?.output !== null"
-			type="source"
-			:position="Position.Right"
-			class="handle size-2 rounded border border-inverted"
-			:class="metadata?.stereotype !== 'END' && !hasOutputEdges ? 'bg-red-500!' : ''"
-		/>
+		<NodeSourceHandleContextMenu>
+			<Handle
+				v-if="metadata?.output !== null"
+				type="source"
+				:position="Position.Right"
+				class="handle size-2 rounded border border-inverted"
+				:class="metadata?.stereotype !== 'END' && !hasOutputEdges ? 'bg-red-500!' : ''"
+			/>
+		</NodeSourceHandleContextMenu>
 	</div>
 </template>
 

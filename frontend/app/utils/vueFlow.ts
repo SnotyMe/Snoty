@@ -1,7 +1,18 @@
 import type { FlowNode } from "~/api/backend/generated"
-import type { Dimensions, Node as VueNode, Rect, VueFlowProps, XYPosition } from "@xyflow/vue"
+import {
+	type Dimensions,
+	type Node as VueNode,
+	type Rect,
+	SelectionMode,
+	type VueFlowProps,
+	type XYPosition,
+} from "@xyflow/vue"
 
-export const snotyNodeToVueFlowNode = (node: FlowNode, additionalData?: Record<string, unknown>) => ({
+export const snotyNodeToVueFlowNode = (
+	node: FlowNode,
+	additionalData?: Record<string, unknown>,
+	additionalNode?: Partial<VueNode>,
+) => ({
 	id: node.id,
 	position: node.position,
 	width: node.position.width,
@@ -11,6 +22,7 @@ export const snotyNodeToVueFlowNode = (node: FlowNode, additionalData?: Record<s
 		...additionalData,
 	},
 	type: "default",
+	...additionalNode,
 }) satisfies VueNode
 
 export const vueFlowDefaults: Partial<VueFlowProps> = {
