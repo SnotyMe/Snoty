@@ -22,10 +22,12 @@ import { useFlowState } from "~/composables/flow/useFlowState.ts"
 import PillFilter from "~/components/ui/PillFilter.vue"
 import FlowMenuPanel from "~/components/flow/panel/FlowMenuPanel.vue"
 import { useFlowPanelStore } from "~/stores/flowPanel.ts"
+import { useVueFlow } from "@xyflow/vue"
 
 const { t } = useI18n({ useScope: "local" })
 const { createNode } = useFlowNodes()
 const flowState = useFlowState()
+const { getSelectedNodes } = useVueFlow()
 
 const query = ref("")
 
@@ -67,14 +69,15 @@ async function addNode(metadata: NodeMetadata) {
 		name: metadata.displayName,
 	}
 
+	const selected = getSelectedNodes.value.at(-1)
+
+	const size = { width: 350, height: 250 }
 	const created = await createNode({
 		type: metadata.type,
 		name: metadata.displayName,
 		position: {
-			x: 0,
-			y: 0,
-			width: 350,
-			height: 250,
+			...flowState.findNewNodePosition(size, selected),
+			...size,
 		},
 		settings,
 	})

@@ -1,12 +1,13 @@
-import type { ElkNode } from "elkjs/lib/elk-api"
+import type { ElkNode, LayoutOptions } from "elkjs/lib/elk-api"
 import type { Edge, Node } from "@xyflow/vue"
 import { Position, useVueFlow } from "@xyflow/vue"
+import { NODE_SPACING } from "~/utils/flow.ts"
 
-const options = {
+const options: LayoutOptions = {
 	"elk.algorithm": "layered",
 	"elk.layered.spacing.nodeNodeBetweenLayers": "100",
 	// fixes overlapping nodes
-	"elk.spacing.edgeNode": "50",
+	"elk.spacing.edgeNode": `${NODE_SPACING}`,
 	"elk.edgeRouting": "SPLINES",
 }
 

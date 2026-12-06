@@ -1,6 +1,7 @@
-import { type Edge as VueEdge, type Node as VueNode, useVueFlow } from "@xyflow/vue"
-import { snotyNodeToVueFlowNode } from "~/utils/vueFlow.ts"
+import { type Dimensions, type Edge as VueEdge, type Node as VueNode, type XYPosition, useVueFlow, useVueFlowStore } from "@xyflow/vue"
+import { findFreePosition, snotyNodeToVueFlowNode, toRect } from "~/utils/vueFlow.ts"
 import type { StandaloneNode } from "~/api/backend/generated"
+import { NODE_SPACING } from "~/utils/flow.ts"
 
 export type FlowState = ReturnType<typeof createFlowState>
 
@@ -9,7 +10,8 @@ export type FlowState = ReturnType<typeof createFlowState>
  * Does NOT communicate with the Backend!
  */
 const createFlowState = () => {
-	const { removeNodes, setCenter } = useVueFlow()
+	const { removeNodes, setCenter, getViewport } = useVueFlow()
+	const store = useVueFlowStore()
 
 	const nodes = shallowRef<VueNode[]>([])
 	const edges = shallowRef<VueEdge[]>([])
@@ -27,6 +29,25 @@ const createFlowState = () => {
 		)
 	}
 
+	const findNewNodePosition = (size: Dimensions, selected?: VueNode): XYPosition => {
+		const occupied = nodes.value.map(toRect)
+
+		let anchor: XYPosition
+		if (selected) {
+			const rect = toRect(selected)
+			anchor = { x: rect.x + rect.width + NODE_SPACING, y: rect.y }
+		} else {
+			const { x, y, zoom } = getViewport()
+			const { width, height } = store.dimensions
+			anchor = {
+				x: (width / 2 - x) / zoom - size.width / 2,
+				y: (height / 2 - y) / zoom - size.height / 2,
+			}
+		}
+
+		return findFreePosition(anchor, size, occupied, NODE_SPACING)
+	}
+
 	const deleteNode = (nodeId: string) => {
 		nodes.value = nodes.value.filter(it => it.id !== nodeId)
 		removeNodes(nodeId)
@@ -37,6 +58,7 @@ const createFlowState = () => {
 		edges,
 		createNode,
 		deleteNode,
+		findNewNodePosition,
 	}
 }
 
