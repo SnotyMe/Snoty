@@ -2,6 +2,7 @@ import { type Dimensions, type Edge as VueEdge, type Node as VueNode, type XYPos
 import { findFreePosition, snotyNodeToVueFlowNode, toRect } from "~/utils/vueFlow.ts"
 import type { StandaloneNode } from "~/api/backend/generated"
 import { NODE_SPACING } from "~/utils/flow.ts"
+import type { SnotyVueFlowNode } from "~/types/node.ts"
 
 export type FlowState = ReturnType<typeof createFlowState>
 
@@ -13,7 +14,7 @@ const createFlowState = () => {
 	const { removeNodes, setCenter, getViewport, removeSelectedNodes, getSelectedNodes } = useVueFlow()
 	const store = useVueFlowStore()
 
-	const nodes = shallowRef<VueNode[]>([])
+	const nodes = shallowRef<SnotyVueFlowNode[]>([])
 	const edges = shallowRef<VueEdge[]>([])
 
 	const createNode = async (created: StandaloneNode) => {
