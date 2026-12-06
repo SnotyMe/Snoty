@@ -35,7 +35,7 @@ export interface AuthenticationProvider {
 
 	register?: (data: RegisterRequest) => Promise<Response>
 	login?: (data: LoginRequest) => Promise<void>
-	exchangeCode?: (data: ExchangeCodeRequest) => Promise<string> | Promise<void>
+	exchangeCode?: (data: ExchangeCodeRequest) => Promise<string | undefined> | Promise<void>
 	refresh?: () => Promise<void>
 	logout?: () => Promise<void>
 }
