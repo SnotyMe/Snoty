@@ -1,5 +1,5 @@
 import type { ElkNode, LayoutOptions } from "elkjs/lib/elk-api"
-import type { Edge, Node } from "@xyflow/vue"
+import type { Edge } from "@xyflow/vue"
 import { Position, useVueFlow } from "@xyflow/vue"
 import { NODE_SPACING } from "~/utils/flow.ts"
 
@@ -14,7 +14,7 @@ const options: LayoutOptions = {
 export const useElkLayout = () => {
 	const { getNode } = useVueFlow()
 
-	async function layout(nodes: Node[], edges: Edge[], direction: "LR" | "TB") {
+	async function layout(nodes: SnotyVueFlowNode[], edges: Edge[], direction: "LR" | "TB"): Promise<SnotyVueFlowNode[]> {
 		if (!import.meta.client) return nodes
 
 		const { default: ELK } = await import("elkjs/lib/elk.bundled.js")
@@ -49,7 +49,7 @@ export const useElkLayout = () => {
 			targetPosition: isHorizontal ? Position.Left : Position.Top,
 			sourcePosition: isHorizontal ? Position.Right : Position.Bottom,
 			position: { x: elkNode.x ?? 0, y: elkNode.y ?? 0 },
-		})) as Node[]
+		})) as SnotyVueFlowNode[]
 	}
 
 	return {

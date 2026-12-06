@@ -34,7 +34,7 @@ const entrypoint = computed(() => {
 })
 
 const { loading, onTrigger } = useNodeTriggerStateMachine(input =>
-	useFlowNode(entrypoint.value.id).trigger(input),
+	useFlowNode(entrypoint.value!.id).trigger(input),
 )
 
 const appConfig = useAppConfig()

@@ -7,25 +7,32 @@ import {
 	type VueFlowProps,
 	type XYPosition,
 } from "@xyflow/vue"
+import type { SnotyVueFlowNode } from "~/types/node.ts"
 
 export const snotyNodeToVueFlowNode = (
 	node: FlowNode,
-	additionalData?: Record<string, unknown>,
-	additionalNode?: Partial<VueNode>,
-) => ({
-	id: node.id,
-	position: node.position,
-	width: node.position.width,
-	height: node.position.height,
-	data: {
+	additionalData?: Partial<SnotyNodeData>,
+	additionalNode?: Partial<SnotyVueFlowNode>,
+): SnotyVueFlowNode => {
+	const data = {
 		...node,
 		...additionalData,
-	},
-	type: "default",
-	...additionalNode,
-}) satisfies VueNode
+	}
+	return ({
+		id: node.id,
+		position: node.position,
+		width: node.position.width,
+		height: node.position.height,
+		data: {
+			...data,
+			settings: data.settings as DynamicFormValues,
+		},
+		type: "default",
+		...additionalNode,
+	})
+}
 
-export const vueFlowDefaults: Partial<VueFlowProps> = {
+export const vueFlowDefaults = {
 	panOnDrag: true,
 	zoomOnScroll: true,
 	zoomOnPinch: true,
@@ -57,7 +64,7 @@ export const vueFlowDefaults: Partial<VueFlowProps> = {
 		// Once Snoty makes enough money to afford it, I am really looking forward to supporting a major part of Snoty's success!
 		hideAttribution: true,
 	},
-} as const
+} as const satisfies Partial<VueFlowProps>
 
 export const toRect = (node: VueNode): Rect => ({
 	x: node.position.x,

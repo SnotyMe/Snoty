@@ -7,6 +7,7 @@ import type { UseAsyncStateReturn } from "@vueuse/core"
 import { useNodeMetadataStore } from "~/stores/nodeMetadata.ts"
 import { useFlowEdges } from "~/composables/edge/useFlowEdges.ts"
 import { vueFlowDefaults } from "~/utils/vueFlow.ts"
+import type { SnotyVueFlowNode } from "~/types/node.ts"
 
 const props = defineProps<{
 	flowState: UseAsyncStateReturn<WorkflowWithNodes | null, [], false>
@@ -65,15 +66,17 @@ onMounted(async () => {
 		<template #edge-default="edge">
 			<EdgeButton v-bind="edge"/>
 		</template>
-		<template #node-default="node">
-			<Node
-				v-model:name="node.data.name"
-				v-model:settings="node.data.settings"
-				v-model:properties="node.data.properties"
-				:type="node.data.type"
-				:highlight="node.data.highlight"
-				:data="node.data"
-			/>
+		<template #node-default="brokenNode">
+			<template v-for="node in [brokenNode as unknown as SnotyVueFlowNode]" :key="node.id">
+				<Node
+					v-model:name="node.data.name"
+					v-model:settings="node.data.settings"
+					v-model:properties="node.data.properties"
+					:type="node.data.type"
+					:highlight="node.data.highlight"
+					:data="node.data"
+				/>
+			</template>
 		</template>
 		<Transition leave-active-class="duration-500 ease-out" leave-from-class="opacity-100" leave-to-class="opacity-0">
 			<div v-show="progress < 100" class="absolute z-6 size-full flex justify-center items-center">
