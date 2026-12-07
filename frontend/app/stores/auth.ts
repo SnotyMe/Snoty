@@ -1,7 +1,5 @@
 import { useApi } from "~/api/backend/api-clients"
 import { AuthApi, type AuthenticationMetadata, type Role } from "~/api/backend/generated"
-import { jwtDecode } from "jwt-decode"
-import type { User } from "#layers/base/app/types/user.ts"
 import type { AuthComposable } from "#layers/base/app/types/auth.ts"
 import { getAuthenticationProvider, type LoginRequest, type RegisterRequest } from "~/utils/auth/auth.ts"
 import { ifDefined } from "~/utils/utils.ts"
