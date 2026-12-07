@@ -1,6 +1,5 @@
 package me.snoty.node.http
 
-import io.ktor.client.*
 import kotlinx.serialization.Serializable
 import me.snoty.backend.schema.FieldDefaultValue
 import me.snoty.backend.schema.FieldDescription
@@ -29,10 +28,6 @@ data class HttpNodeInput(
 	@FieldDefaultValue("false")
 	val expectSuccess: Boolean = true, // set to true for backwards compatibility
 )
-
-fun HttpClient.applyConfig(httpNodeInput: HttpNodeInput) = config {
-	expectSuccess = httpNodeInput.expectSuccess
-}
 
 enum class HttpMethod {
 	GET,

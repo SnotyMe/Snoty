@@ -8,8 +8,6 @@ import io.opentelemetry.extension.kotlin.asContextElement
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.slf4j.MDCContext
 import me.snoty.backend.logging.KMDC
-import me.snoty.backend.notifications.NotificationAttributes
-import me.snoty.backend.notifications.NotificationService
 import me.snoty.backend.observability.APPENDER_LOG_LEVEL
 import me.snoty.backend.observability.setException
 import me.snoty.backend.observability.subspan
@@ -18,7 +16,9 @@ import me.snoty.backend.wiring.credential.CredentialService
 import me.snoty.backend.wiring.data.IntermediateDataMapperRegistry
 import me.snoty.backend.wiring.data.NodeInput
 import me.snoty.backend.wiring.data.NodeOutput
-import me.snoty.backend.wiring.execution.*
+import me.snoty.backend.wiring.execution.FlowExecutionException
+import me.snoty.backend.wiring.execution.FlowExecutionStatus
+import me.snoty.backend.wiring.execution.NodeExecutionException
 import me.snoty.backend.wiring.flow.FlowRunner
 import me.snoty.backend.wiring.node.NodeHandleContextImpl
 import me.snoty.backend.wiring.node.registry.NodeRegistry
@@ -31,8 +31,6 @@ import org.koin.core.annotation.Single
 import org.slf4j.Logger
 import org.slf4j.event.Level
 
-private const val FLOW_FAILURE = "flow.failure"
-
 @Single
 class FlowRunnerImpl(
 	private val koin: Koin,
@@ -42,7 +40,7 @@ class FlowRunnerImpl(
 	private val flowTracing: FlowTracing,
 	private val flowExecutionService: FlowExecutionService,
 	private val flowExecutionEventService: FlowExecutionEventService,
-	private val notificationService: NotificationService,
+	private val flowErrorHandling: FlowErrorHandling,
 ) : FlowRunner {
 	override suspend fun execute(
 		jobId: String,
@@ -93,21 +91,7 @@ class FlowRunnerImpl(
 					status,
 				)
 
-				val node = it?.unwrapNodeException()?.node
-				val attributes =
-					if (node == null) NotificationAttributes(FLOW_FAILURE, flowId = flow.id)
-					else NotificationAttributes(FLOW_FAILURE, flowId = flow.id, nodeId = node.id)
-				if (it == null) {
-					notificationService.resolve(flow.userId, attributes)
-				} else {
-					val exception = it.unwrap()
-					notificationService.send(
-						userId = flow.userId,
-						attributes = attributes,
-						title = "Flow ${flow.name} failed",
-						description = "Something went wrong during the execution of this Flow!\n$exception",
-					)
-				}
+				flowErrorHandling.handleFlowCompletion(it, flow)
 			}
 			.collect()
 	}

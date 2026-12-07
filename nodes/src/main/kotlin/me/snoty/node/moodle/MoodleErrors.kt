@@ -1,6 +1,7 @@
 package me.snoty.node.moodle
 
 import kotlinx.serialization.Serializable
+import me.snoty.backend.errors.NodeFailureException
 
 @Serializable
 data class MoodleRpcException(
@@ -13,9 +14,17 @@ fun MoodleRpcException.map() = when (errorcode) {
 	else -> MoodleUnknownException(errorcode, message)
 }
 
-abstract class MoodleException(message: String) : Exception("Moodle API error: $message")
-class MoodleInvalidTokenException : MoodleException("invalid token provided")
+abstract class MoodleException(type: String? = null, title: String? = null, description: String) : NodeFailureException(
+	type = type ?: "moodle.genericfailure",
+	title = title ?: "Moodle API error",
+	description = description,
+)
+class MoodleInvalidTokenException : MoodleException(
+	type = "moodle.authfailure",
+	title = "Moodle Authentication Error",
+	description = "Failed to authenticate with Moodle. Please check your credentials. They may have expired.",
+)
 class MoodleUnknownException(
 	errorCode: String,
 	message: String,
-) : MoodleException("$errorCode - $message")
+) : MoodleException(description = "$errorCode - $message")

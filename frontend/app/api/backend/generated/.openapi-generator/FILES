@@ -64,6 +64,7 @@ models/NodePosition.ts
 models/NodeProperties.ts
 models/NodeTriggerRequest.ts
 models/Notification.ts
+models/NotificationAttribute.ts
 models/OAuth2TokenResponse.ts
 models/OidcAuthenticationMetadata.ts
 models/PotentiallyAccessibleCredentialDto.ts

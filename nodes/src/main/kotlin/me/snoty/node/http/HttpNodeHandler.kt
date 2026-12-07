@@ -3,7 +3,11 @@ package me.snoty.node.http
 import io.ktor.client.*
 import io.ktor.client.request.*
 import io.ktor.client.statement.*
+import io.ktor.http.*
 import io.ktor.util.*
+import me.snoty.backend.errors.NodeFailureException
+import me.snoty.backend.notifications.NotificationAttribute
+import me.snoty.backend.notifications.NotificationAttributes
 import me.snoty.backend.utils.TextParser
 import me.snoty.backend.wiring.credential.resolveOrNull
 import me.snoty.backend.wiring.data.NodeInput
@@ -31,9 +35,14 @@ import org.koin.core.annotation.Single
 )
 @Single
 class HttpNodeHandler(
-	private val httpClient: HttpClient,
+	httpClient: HttpClient,
 	private val serializationUtils: TextParser,
 ) : NodeHandler {
+	private val httpClient = httpClient.config {
+		// explicitly handled during processing
+		expectSuccess = false
+	}
+
 	context(_: NodeHandleContext)
 	override suspend fun process(node: NodeWithSettings, input: NodeInput): NodeOutput {
 		val settings = node.getConfig<HttpNodeSettings>()
@@ -43,7 +52,6 @@ class HttpNodeHandler(
 		val output = requests.map { request ->
 			val response = httpClient
 				.withOptionalProxy(proxy)
-				.applyConfig(request)
 				.request {
 					url(request.url)
 					method = request.method.ktor
@@ -54,6 +62,20 @@ class HttpNodeHandler(
 				}
 
 			val bodyText = response.bodyAsText()
+
+			if (request.expectSuccess && !response.status.isSuccess()) {
+				val description = "The HTTP request returned an unexpected status code: ${response.status}"
+				throw NodeFailureException(
+					type = "http.requestfailed",
+					title = "HTTP Request failed",
+					description = description,
+					attributes = NotificationAttributes(
+						NotificationAttribute.DEBUG_DETAILS_CONTENT to bodyText,
+						NotificationAttribute.DEBUG_DETAILS_LANGUAGE to CONTENT_TYPE_MARKDOWN_MAP[response.contentType()],
+					)
+				)
+			}
+
 			val body = serializationUtils.parse(settings.serializeOutputAs, bodyText)
 
 			HttpNodeOutput(

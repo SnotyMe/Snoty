@@ -1,7 +1,5 @@
 package me.snoty.node.moodle
 
-import me.snoty.backend.notifications.NotificationAttributes
-import me.snoty.backend.notifications.NotificationService
 import me.snoty.backend.utils.filterIfNot
 import me.snoty.backend.wiring.credential.resolve
 import me.snoty.backend.wiring.data.NodeInput
@@ -27,7 +25,6 @@ import org.slf4j.event.Level
 )
 @Single
 class MoodleAssignmentsNodeHandler(
-	private val notificationService: NotificationService,
 	private val moodleAPI: MoodleAPI,
 ) : NodeHandler {
 	context(_: NodeHandleContext)
@@ -38,26 +35,7 @@ class MoodleAssignmentsNodeHandler(
 		val moodleSettings = node.getConfig<MoodleSettings>()
 		val credentials = moodleSettings.credentials.resolve(node.userId)
 
-		val authFailureAttributes = NotificationAttributes(type = "moodle.authfailure", flowId = node.flowId, nodeId = node.id)
-		val assignments = try {
-			moodleAPI.getCalendarUpcoming(credentials)
-		} catch (e: MoodleException) {
-			when (e) {
-				is MoodleInvalidTokenException -> {
-					val message = "Failed to authenticate with Moodle. Please check your credentials. They may have expired."
-					logger.warn(message)
-					notificationService.send(
-						userId = node.userId,
-						title = "Moodle Authentication Error",
-						description = message,
-						attributes = authFailureAttributes,
-					)
-					return emptyList()
-				}
-				else -> throw e
-			}
-		}
-		notificationService.resolve(node.userId, authFailureAttributes)
+		val assignments = moodleAPI.getCalendarUpcoming(credentials)
 
 		logger.atLevel(
 			if (assignments.isEmpty()) Level.WARN

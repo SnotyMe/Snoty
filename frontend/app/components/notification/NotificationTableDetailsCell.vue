@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import type { Notification } from "~/api/backend/generated"
+import { type Notification, NotificationAttribute } from "~/api/backend/generated"
+import CodeBlock from "~/components/primitives/CodeBlock.vue"
 
-defineProps<{
+const props = defineProps<{
 	notification: Notification
 }>()
 
@@ -9,11 +10,22 @@ const expanded = ref(false)
 
 const descriptionElement = useTemplateRef("description")
 
+const debugDetails = computed(() => {
+	const content = props.notification.attributes[NotificationAttribute.DebugDetailsContent]
+	if (!content) return undefined
+
+	return {
+		content,
+		lang: props.notification.attributes[NotificationAttribute.DebugDetailsLanguage],
+	}
+})
+
 const canExpand = computed(() => {
 	const descriptionElementValue = descriptionElement.value
-	if (!descriptionElementValue) return false
+	if (!descriptionElementValue) return debugDetails.value != undefined
 
 	return descriptionElementValue.offsetWidth < descriptionElementValue.scrollWidth
+		|| debugDetails.value != undefined
 })
 </script>
 
@@ -36,6 +48,14 @@ const canExpand = computed(() => {
 		}"
 		@click="expanded = !expanded"
 	>
+		<UIcon v-if="debugDetails" name="i-lucide-menu" class="align-[central]"/>
 		{{ notification.description }}
 	</p>
+
+	<ClientOnly v-if="expanded && debugDetails">
+		<CodeBlock
+			:value="debugDetails.content"
+			:lang="debugDetails.lang"
+		/>
+	</ClientOnly>
 </template>

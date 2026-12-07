@@ -328,6 +328,15 @@ public final class me/snoty/backend/errors/InvalidIdException : me/snoty/backend
 	public synthetic fun getCause ()Ljava/lang/Throwable;
 }
 
+public class me/snoty/backend/errors/NodeFailureException : java/lang/RuntimeException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAttributes ()Ljava/util/Map;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+}
+
 public class me/snoty/backend/errors/ServiceResult {
 	public static final field Companion Lme/snoty/backend/errors/ServiceResult$Companion;
 	public synthetic fun <init> (IILjava/lang/String;Ljava/lang/String;Lkotlinx/serialization/internal/SerializationConstructorMarker;)V
@@ -575,9 +584,24 @@ public final class me/snoty/backend/notifications/Notification$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class me/snoty/backend/notifications/NotificationKt {
-	public static final field NOTIFICATION_TYPE Ljava/lang/String;
+public final class me/snoty/backend/notifications/NotificationAttribute : java/lang/Enum {
+	public static final field Companion Lme/snoty/backend/notifications/NotificationAttribute$Companion;
+	public static final field DEBUG_DETAILS_CONTENT Lme/snoty/backend/notifications/NotificationAttribute;
+	public static final field DEBUG_DETAILS_LANGUAGE Lme/snoty/backend/notifications/NotificationAttribute;
+	public static final field TYPE Lme/snoty/backend/notifications/NotificationAttribute;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getKey ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lme/snoty/backend/notifications/NotificationAttribute;
+	public static fun values ()[Lme/snoty/backend/notifications/NotificationAttribute;
+}
+
+public final class me/snoty/backend/notifications/NotificationAttribute$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/backend/notifications/NotificationAttributesKt {
 	public static final fun NotificationAttributes (Ljava/lang/String;[Lkotlin/Pair;)Ljava/util/Map;
+	public static final fun NotificationAttributes ([Lkotlin/Pair;)Ljava/util/Map;
 	public static final fun NotificationAttributes-Y9fSMsU (Ljava/lang/String;Ljava/lang/String;[Lkotlin/Pair;)Ljava/util/Map;
 	public static final fun NotificationAttributes-_o6ClJs (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Lkotlin/Pair;)Ljava/util/Map;
 }
@@ -1499,7 +1523,7 @@ public abstract interface class me/snoty/backend/wiring/credential/CredentialDef
 	public abstract fun lookupByType (Ljava/lang/String;)Lme/snoty/backend/wiring/credential/CredentialDefinition;
 }
 
-public final class me/snoty/backend/wiring/credential/CredentialMissingException : java/lang/Exception {
+public final class me/snoty/backend/wiring/credential/CredentialMissingException : me/snoty/backend/errors/NodeFailureException {
 	public fun <init> (Ljava/lang/String;)V
 }
 

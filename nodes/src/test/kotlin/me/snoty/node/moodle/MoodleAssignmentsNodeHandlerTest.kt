@@ -29,7 +29,6 @@ import kotlin.uuid.Uuid
 
 class MoodleAssignmentsNodeHandlerTest {
 	fun createNodeHandler(moodleAPI: MoodleAPI) = MoodleAssignmentsNodeHandler(
-		notificationService = mockk(relaxed = true),
 		moodleAPI = moodleAPI,
 	)
 

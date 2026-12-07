@@ -1,0 +1,24 @@
+package me.snoty.backend.notifications
+
+import io.ktor.openapi.*
+import org.koin.core.annotation.Named
+import org.koin.core.annotation.Single
+
+/**
+ * Manually registers the NotificationAttribute enum schema for JSON serialization
+ * Obsolete once something explicitly uses the type, but that's unlikely because it only provides a subset of the available attribute names
+ */
+@Single
+@Named("NotificationAttributeJsonSchema")
+fun provideNotificationAttributeEnumSchema(jsonSchemaInference: JsonSchemaInference): JsonSchema {
+	val inferred = jsonSchemaInference.jsonSchema<NotificationAttribute>()
+
+	// for some reason, the title is not being set automatically - maybe because the compiler plugin is missing from the api module
+	// couldn't care less rn
+	return inferred.copy(
+		title = NotificationAttribute::class.simpleName,
+		enum = NotificationAttribute.entries.map {
+			GenericElement(it.key)
+		}
+	)
+}
