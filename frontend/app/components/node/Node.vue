@@ -16,7 +16,6 @@ import LogLevelSelect from "~/components/primitives/LogLevelSelect.vue"
 import {
 	NodeMetadataStereotypeEnum,
 	type NodeProperties,
-	type StandaloneNode,
 } from "~/api/backend/generated"
 import NodeDeleteButton from "~/components/node/NodeDeleteButton.vue"
 import { useFlowNode } from "~/composables/node/useFlowNode"
@@ -33,18 +32,19 @@ const highlightedNode = route.query.highlightedNode
 const { metadata: nodeMetadata } = useNodeMetadataStore()
 
 const props = defineProps<{
-	data: StandaloneNode
+	data: SnotyNodeData
 	type: string
 	highlight?: boolean
 }>()
 
 const metadata = computed(() => nodeMetadata?.find(it => it.type === props.type)?.metadata)
 
-const name = defineModel<string>("name", { required: true })
-const properties = defineModel<NodeProperties>("properties", { required: true })
-const settings = defineModel<DynamicFormValues>("settings", { required: true })
-
 const node = useNode()
+
+const name = ref<string>(props.data.name)
+const properties = ref<NodeProperties>(props.data.properties)
+const settings = ref<DynamicFormValues>(props.data.settings)
+
 const hasInputEdges = computed(() => node.connectedEdges.value.filter(it => it.target === node.id).length > 0)
 const hasOutputEdges = computed(() => node.connectedEdges.value.filter(it => it.source === node.id).length > 0)
 

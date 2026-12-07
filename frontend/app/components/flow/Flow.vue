@@ -69,9 +69,6 @@ onMounted(async () => {
 		<template #node-default="brokenNode">
 			<template v-for="node in [brokenNode as unknown as SnotyVueFlowNode]" :key="node.id">
 				<Node
-					v-model:name="node.data.name"
-					v-model:settings="node.data.settings"
-					v-model:properties="node.data.properties"
 					:type="node.data.type"
 					:highlight="node.data.highlight"
 					:data="node.data"
