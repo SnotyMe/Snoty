@@ -5,7 +5,7 @@ import me.snoty.backend.wiring.node.NodeHandleContext
 import me.snoty.core.user.UserId
 
 class CredentialMissingException(credentialType: String) :
-    NodeFailureException(title = "Missing credential of type '$credentialType'")
+    NodeFailureException(type = "credential.missing", title = "Missing credential of type '$credentialType'")
 
 context(context: NodeHandleContext)
 suspend inline fun <reified T : Credential> CredentialRef<T>?.resolve(userId: UserId) = resolveOrNull(userId)

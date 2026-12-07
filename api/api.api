@@ -329,10 +329,11 @@ public final class me/snoty/backend/errors/InvalidIdException : me/snoty/backend
 }
 
 public class me/snoty/backend/errors/NodeFailureException : java/lang/RuntimeException {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/Throwable;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ZLjava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ZLjava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getAttributes ()Ljava/util/Map;
 	public final fun getDescription ()Ljava/lang/String;
+	public final fun getGraceful ()Z
 	public final fun getTitle ()Ljava/lang/String;
 	public final fun getType ()Ljava/lang/String;
 }
@@ -652,6 +653,7 @@ public final class me/snoty/backend/observability/OpenTelemetrySemconvKt {
 	public static final fun getFLOW_ID ()Lio/opentelemetry/api/common/AttributeKey;
 	public static final fun getJOB_ID ()Lio/opentelemetry/api/common/AttributeKey;
 	public static final fun getNODE_ID ()Lio/opentelemetry/api/common/AttributeKey;
+	public static final fun getNOTIFICATION_ID ()Lio/opentelemetry/api/common/AttributeKey;
 	public static final fun getUSER_ID ()Lio/opentelemetry/api/common/AttributeKey;
 }
 
@@ -1408,6 +1410,22 @@ public final class me/snoty/backend/utils/http/KtorUtilsKt {
 public final class me/snoty/backend/utils/http/NodeErrorsKt {
 	public static final fun invalidNodeId (Lio/ktor/server/application/ApplicationCall;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static final fun nodeNotFound-GLa--o0 (Lio/ktor/server/application/ApplicationCall;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class me/snoty/backend/utils/http/NodeHttpErrorHandlingConfig {
+	public field displayName Ljava/lang/String;
+	public field failureDomain Ljava/lang/String;
+	public fun <init> ()V
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getExposeResponseContent ()Z
+	public final fun getFailureDomain ()Ljava/lang/String;
+	public final fun setDisplayName (Ljava/lang/String;)V
+	public final fun setExposeResponseContent (Z)V
+	public final fun setFailureDomain (Ljava/lang/String;)V
+}
+
+public final class me/snoty/backend/utils/http/NodeHttpErrorHandlingKt {
+	public static final fun getNodeHttpErrorHandling ()Lio/ktor/client/plugins/api/ClientPlugin;
 }
 
 public final class me/snoty/backend/utils/http/ProxyConfig {

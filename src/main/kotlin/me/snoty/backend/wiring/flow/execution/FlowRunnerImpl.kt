@@ -77,7 +77,12 @@ class FlowRunnerImpl(
 
 		executionContext.executeStartNode(rootSpan, startNode, input)
 			.onCompletion {
-				logger.info("Flow completed.")
+				if (it != null) {
+					logger.error("Flow failed: ${flowErrorHandling.getExceptionMessage(it)}")
+				} else {
+					logger.info("Flow completed.")
+				}
+
 				rootSpan.end()
 				val status = if (it == null) FlowExecutionStatus.SUCCESS else FlowExecutionStatus.FAILED
 				flowExecutionEventService.offer(FlowExecutionEvent.FlowEndedEvent(
@@ -108,7 +113,6 @@ class FlowRunnerImpl(
 		executeImpl(subspan, node, input, visited = emptyList(), depth = 0)
 			.flowOn(subspan.asContextElement() + MDCContext())
 			.catch { nodeException ->
-				logger.error(nodeException) { "Exception during flow execution" }
 				val flowException = FlowExecutionException(nodeException)
 				rootSpan.setException(flowException)
 				throw flowException

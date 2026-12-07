@@ -1,14 +1,12 @@
 package me.snoty.node.http
 
 import io.ktor.client.*
+import io.ktor.client.plugins.*
 import io.ktor.client.request.*
 import io.ktor.client.statement.*
-import io.ktor.http.*
 import io.ktor.util.*
-import me.snoty.backend.errors.NodeFailureException
-import me.snoty.backend.notifications.NotificationAttribute
-import me.snoty.backend.notifications.NotificationAttributes
 import me.snoty.backend.utils.TextParser
+import me.snoty.backend.utils.http.NodeHttpErrorHandling
 import me.snoty.backend.wiring.credential.resolveOrNull
 import me.snoty.backend.wiring.data.NodeInput
 import me.snoty.backend.wiring.data.NodeOutput
@@ -23,6 +21,7 @@ import me.snoty.core.credential.withOptionalProxy
 import me.snoty.core.node.NodeWithSettings
 import me.snoty.core.node.getConfig
 import org.koin.core.annotation.Single
+import kotlin.time.Duration.Companion.seconds
 
 @RegisterNode(
 	name = "http",
@@ -41,6 +40,17 @@ class HttpNodeHandler(
 	private val httpClient = httpClient.config {
 		// explicitly handled during processing
 		expectSuccess = false
+
+		install(NodeHttpErrorHandling) {
+			failureDomain = "http"
+			displayName = "HTTP"
+		}
+
+		install(HttpTimeout) {
+			connectTimeoutMillis = 10.seconds.inWholeMilliseconds
+			socketTimeoutMillis = 15.seconds.inWholeMilliseconds
+			requestTimeoutMillis = 30.seconds.inWholeMilliseconds
+		}
 	}
 
 	context(_: NodeHandleContext)
@@ -53,6 +63,8 @@ class HttpNodeHandler(
 			val response = httpClient
 				.withOptionalProxy(proxy)
 				.request {
+					expectSuccess = request.expectSuccess
+
 					url(request.url)
 					method = request.method.ktor
 					request.headers.forEach { (key, value) ->
@@ -62,19 +74,6 @@ class HttpNodeHandler(
 				}
 
 			val bodyText = response.bodyAsText()
-
-			if (request.expectSuccess && !response.status.isSuccess()) {
-				val description = "The HTTP request returned an unexpected status code: ${response.status}"
-				throw NodeFailureException(
-					type = "http.requestfailed",
-					title = "HTTP Request failed",
-					description = description,
-					attributes = NotificationAttributes(
-						NotificationAttribute.DEBUG_DETAILS_CONTENT to bodyText,
-						NotificationAttribute.DEBUG_DETAILS_LANGUAGE to CONTENT_TYPE_MARKDOWN_MAP[response.contentType()],
-					)
-				)
-			}
 
 			val body = serializationUtils.parse(settings.serializeOutputAs, bodyText)
 

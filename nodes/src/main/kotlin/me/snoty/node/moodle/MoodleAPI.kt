@@ -9,6 +9,7 @@ import io.ktor.http.*
 import io.ktor.serialization.*
 import io.ktor.util.*
 import io.ktor.util.reflect.*
+import me.snoty.backend.utils.http.NodeHttpErrorHandling
 import me.snoty.node.moodle.param.MoodleParam
 import org.koin.core.annotation.Single
 
@@ -27,8 +28,14 @@ suspend inline fun <reified T> MoodleAPI.request(request: MoodleRequest): T = re
 const val MOODLE_WS = "/webservice/rest/server.php"
 
 @Single
-class MoodleAPIImpl(private val httpClient: HttpClient) : MoodleAPI {
+class MoodleAPIImpl(httpClient: HttpClient) : MoodleAPI {
 	private val logger = KotlinLogging.logger {}
+	private val httpClient = httpClient.config {
+		install(NodeHttpErrorHandling) {
+			failureDomain = "moodle"
+			displayName = "Moodle"
+		}
+	}
 
 	override suspend fun <T> request(type: TypeInfo, request: MoodleRequest): T {
 		val response = httpClient.post(request.toUrl()) {
