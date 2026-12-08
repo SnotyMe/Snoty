@@ -1306,6 +1306,11 @@ public final class me/snoty/backend/utils/bson/CodecsKt {
 	public static final fun provideApiCodec (Lorg/bson/codecs/BsonTypeClassMap;)Lme/snoty/backend/utils/bson/CodecRegistryProvider;
 }
 
+public final class me/snoty/backend/utils/bson/DocumentCoercionKt {
+	public static final fun coerceTo (Lorg/bson/Document;Lkotlinx/serialization/descriptors/SerialDescriptor;)Lorg/bson/Document;
+	public static final fun coerceValue (Ljava/lang/Object;Lkotlinx/serialization/descriptors/SerialDescriptor;)Ljava/lang/Object;
+}
+
 public final class me/snoty/backend/utils/bson/DocumentGetSetConstantsKt {
 	public static final fun getARRAY_INDEX_REGEX ()Lkotlin/text/Regex;
 	public static final fun getESCAPE_REGEX ()Lkotlin/text/Regex;

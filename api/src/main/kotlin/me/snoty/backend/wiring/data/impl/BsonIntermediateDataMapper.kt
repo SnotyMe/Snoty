@@ -1,5 +1,7 @@
 package me.snoty.backend.wiring.data.impl
 
+import kotlinx.serialization.ExperimentalSerializationApi
+import kotlinx.serialization.InternalSerializationApi
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.descriptors.buildClassSerialDescriptor
 import kotlinx.serialization.descriptors.serialDescriptor
@@ -7,8 +9,11 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.encoding.decodeStructure
 import kotlinx.serialization.encoding.encodeStructure
+import kotlinx.serialization.serializerOrNull
+import me.snoty.backend.utils.bson.coerceTo
 import me.snoty.backend.utils.bson.decode
 import me.snoty.backend.utils.bson.encode
+import me.snoty.backend.utils.kotlinxSerializersModule
 import me.snoty.backend.wiring.data.IntermediateData
 import me.snoty.backend.wiring.data.IntermediateDataMapper
 import org.bson.Document
@@ -34,8 +39,17 @@ class BsonIntermediateDataMapper(private val codecRegistry: CodecRegistry, priva
 			return intermediateData.value as R
 		}
 
-		return codecRegistry.decode(clazz, intermediateData.value)
+		// templated data (e.g. from the Mapper Node) is always a string - coerce to the target's schema where possible
+		val document = serializerFor(clazz)
+			?.let { intermediateData.value.coerceTo(it.descriptor) }
+			?: intermediateData.value
+
+		return codecRegistry.decode(clazz, document)
 	}
+
+	@OptIn(InternalSerializationApi::class, ExperimentalSerializationApi::class)
+	private fun serializerFor(clazz: KClass<*>): KSerializer<*>? =
+		kotlinxSerializersModule.getContextual(clazz) ?: clazz.serializerOrNull()
 
 	override fun <R : Any> serialize(data: R) = BsonIntermediateData(
 		when (data) {
