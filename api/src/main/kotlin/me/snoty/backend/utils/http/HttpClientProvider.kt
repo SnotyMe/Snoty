@@ -16,30 +16,36 @@ import me.snoty.backend.config.Config
 import me.snoty.backend.logging.KMDC
 import me.snoty.backend.observability.NODE_ID
 import me.snoty.backend.utils.BaseSnotyJson
+import me.snoty.backend.wiring.node.metadata.NodeMetadata
+import org.koin.core.annotation.Factory
 import org.koin.core.annotation.Provided
-import org.koin.core.annotation.Single
 
 private val logger = KotlinLogging.logger {}
 
 /**
- * Provides an opinionated Ktor [HttpClient].
+ * Provides an opinionated Ktor [HttpClient] for Node Handlers.
  *
  * Includes out-of-the-box support for Tracing and Serialization using [BaseSnotyJson]
  *
  * Prefer to utilize this function if you need http client functionality as this will guarantee the best compatibility and observability.
  */
-@Single
+@Factory
 fun httpClient(
 	@Provided openTelemetry: OpenTelemetry,
 	@Provided proxyConfigWrapper: ProxyConfigWrapper,
 	buildInfo: BuildInfo,
 	config: Config,
+	metadata: NodeMetadata,
 ) = HttpClient(OkHttp) {
 	configureBase(openTelemetry)
 
 	proxyConfigWrapper.defaultProxy?.let {
-		logger.info { "Configuring default HTTP Client with proxy $it" }
 		configureProxy(it)
+	}
+
+	install(NodeHttpErrorHandling) {
+		failureDomain = metadata.type.value
+		displayName = metadata.displayName
 	}
 
 	install(UserAgent) {

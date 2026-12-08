@@ -14,7 +14,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import me.snoty.backend.utils.jsonrpc.*
 import me.snoty.node.untis.param.UntisParam
-import org.koin.core.annotation.Single
+import org.koin.core.annotation.Factory
 
 interface WebUntisAPI {
 	suspend fun <T> request(type: TypeInfo, request: UntisRequest): JsonRpcResponse<T>
@@ -28,7 +28,7 @@ interface WebUntisAPI {
  */
 suspend inline fun <reified T> WebUntisAPI.request(request: UntisRequest): T = request<T>(typeInfo<JsonRpcResponse<T>>(), request).result
 
-@Single
+@Factory
 class WebUntisAPIImpl(client: HttpClient) : WebUntisAPI {
 	private val logger = KotlinLogging.logger {}
 	private val httpClient = client.rpcConfig {

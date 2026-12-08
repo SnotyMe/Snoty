@@ -52,6 +52,7 @@ export * from './NodePosition';
 export * from './NodeProperties';
 export * from './NodeTriggerRequest';
 export * from './Notification';
+export * from './NotificationAttribute';
 export * from './OAuth2TokenResponse';
 export * from './OidcAuthenticationMetadata';
 export * from './PotentiallyAccessibleCredentialDto';

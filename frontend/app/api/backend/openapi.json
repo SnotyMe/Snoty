@@ -1826,6 +1826,15 @@
     },
     "components": {
         "schemas": {
+            "NotificationAttribute": {
+                "type": "string",
+                "title": "NotificationAttribute",
+                "enum": [
+                    "notificationType",
+                    "debugDetails.content",
+                    "debugDetails.language"
+                ]
+            },
             "KeycloakAuthenticationMetadata": {
                 "type": "object",
                 "title": "KeycloakAuthenticationMetadata",
@@ -1985,58 +1994,19 @@
                     }
                 }
             },
-            "BuildInfo": {
+            "KeycloakRegisterRequest": {
                 "type": "object",
-                "title": "BuildInfo",
+                "title": "KeycloakRegisterRequest",
                 "required": [
-                    "gitBranch",
-                    "gitCommit",
-                    "gitCommitDate",
-                    "buildDate",
-                    "version",
-                    "application"
+                    "email",
+                    "displayName"
                 ],
                 "properties": {
-                    "gitBranch": {
+                    "email": {
                         "type": "string"
                     },
-                    "gitCommit": {
+                    "displayName": {
                         "type": "string"
-                    },
-                    "gitCommitDate": {
-                        "type": "string",
-                        "format": "date-time"
-                    },
-                    "buildDate": {
-                        "type": "string",
-                        "format": "date-time"
-                    },
-                    "version": {
-                        "type": "string"
-                    },
-                    "application": {
-                        "type": "string"
-                    }
-                }
-            },
-            "AboutResponse": {
-                "type": "object",
-                "title": "AboutResponse",
-                "required": [
-                    "serverTime",
-                    "hostname",
-                    "buildInfo"
-                ],
-                "properties": {
-                    "serverTime": {
-                        "type": "string",
-                        "format": "date-time"
-                    },
-                    "hostname": {
-                        "type": "string"
-                    },
-                    "buildInfo": {
-                        "$ref": "#/components/schemas/BuildInfo"
                     }
                 }
             },
@@ -2209,22 +2179,6 @@
                     }
                 }
             },
-            "KeycloakRegisterRequest": {
-                "type": "object",
-                "title": "KeycloakRegisterRequest",
-                "required": [
-                    "email",
-                    "displayName"
-                ],
-                "properties": {
-                    "email": {
-                        "type": "string"
-                    },
-                    "displayName": {
-                        "type": "string"
-                    }
-                }
-            },
             "LocalAuthRegisterRequest": {
                 "type": "object",
                 "title": "LocalAuthRegisterRequest",
@@ -2302,6 +2256,61 @@
                     },
                     "redirectUrl": {
                         "type": "string"
+                    }
+                }
+            },
+            "BuildInfo": {
+                "type": "object",
+                "title": "BuildInfo",
+                "required": [
+                    "gitBranch",
+                    "gitCommit",
+                    "gitCommitDate",
+                    "buildDate",
+                    "version",
+                    "application"
+                ],
+                "properties": {
+                    "gitBranch": {
+                        "type": "string"
+                    },
+                    "gitCommit": {
+                        "type": "string"
+                    },
+                    "gitCommitDate": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "buildDate": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "version": {
+                        "type": "string"
+                    },
+                    "application": {
+                        "type": "string"
+                    }
+                }
+            },
+            "AboutResponse": {
+                "type": "object",
+                "title": "AboutResponse",
+                "required": [
+                    "serverTime",
+                    "hostname",
+                    "buildInfo"
+                ],
+                "properties": {
+                    "serverTime": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "hostname": {
+                        "type": "string"
+                    },
+                    "buildInfo": {
+                        "$ref": "#/components/schemas/BuildInfo"
                     }
                 }
             },

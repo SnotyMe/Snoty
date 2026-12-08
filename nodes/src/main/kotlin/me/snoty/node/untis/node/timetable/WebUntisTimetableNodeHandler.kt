@@ -6,7 +6,6 @@ import me.snoty.backend.wiring.data.NodeInput
 import me.snoty.backend.wiring.data.NodeOutput
 import me.snoty.backend.wiring.data.iterableStructOutput
 import me.snoty.backend.wiring.node.*
-import me.snoty.backend.wiring.node.metadata.NodeMetadata
 import me.snoty.backend.wiring.node.metadata.NodeStereotype
 import me.snoty.core.node.NodeWithSettings
 import me.snoty.core.node.getConfig
@@ -26,7 +25,6 @@ import org.koin.core.annotation.Single
 )
 @Single
 class WebUntisTimetableNodeHandler(
-	val metadata: NodeMetadata,
 	private val untisAPI: WebUntisAPI
 ) : NodeHandler {
 	context(_: NodeHandleContext)

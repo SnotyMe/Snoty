@@ -1,6 +1,7 @@
 package me.snoty.node.http
 
 import io.ktor.client.*
+import io.ktor.client.plugins.*
 import io.ktor.client.request.*
 import io.ktor.client.statement.*
 import io.ktor.util.*
@@ -19,6 +20,7 @@ import me.snoty.core.credential.withOptionalProxy
 import me.snoty.core.node.NodeWithSettings
 import me.snoty.core.node.getConfig
 import org.koin.core.annotation.Single
+import kotlin.time.Duration.Companion.seconds
 
 @RegisterNode(
 	name = "http",
@@ -31,9 +33,20 @@ import org.koin.core.annotation.Single
 )
 @Single
 class HttpNodeHandler(
-	private val httpClient: HttpClient,
+	httpClient: HttpClient,
 	private val serializationUtils: TextParser,
 ) : NodeHandler {
+	private val httpClient = httpClient.config {
+		// explicitly handled during processing
+		expectSuccess = false
+
+		install(HttpTimeout) {
+			connectTimeoutMillis = 10.seconds.inWholeMilliseconds
+			socketTimeoutMillis = 15.seconds.inWholeMilliseconds
+			requestTimeoutMillis = 30.seconds.inWholeMilliseconds
+		}
+	}
+
 	context(_: NodeHandleContext)
 	override suspend fun process(node: NodeWithSettings, input: NodeInput): NodeOutput {
 		val settings = node.getConfig<HttpNodeSettings>()
@@ -43,8 +56,9 @@ class HttpNodeHandler(
 		val output = requests.map { request ->
 			val response = httpClient
 				.withOptionalProxy(proxy)
-				.applyConfig(request)
 				.request {
+					expectSuccess = request.expectSuccess
+
 					url(request.url)
 					method = request.method.ktor
 					request.headers.forEach { (key, value) ->

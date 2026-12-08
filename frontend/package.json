@@ -36,6 +36,7 @@
 		"nuxt": "~4.6.4",
 		"nuxt-codemirror": "0.0.20",
 		"nuxt-email-renderer": "^2.11.2",
+		"shiki": "^4.6.0",
 		"tailwindcss": "^4.3.1",
 		"vue": "3.5.44",
 		"wrangler": "^4.123.0",
@@ -53,7 +54,15 @@
 		"vue-tsc": "^3.3.5"
 	},
 	"devEngines": {
-		"packageManager": { "name": "pnpm", "version": "^12", "onFail": "download" },
-		"runtime": { "name": "node", "version": "^26", "onFail": "download" }
+		"packageManager": {
+			"name": "pnpm",
+			"version": "^12",
+			"onFail": "download"
+		},
+		"runtime": {
+			"name": "node",
+			"version": "^26",
+			"onFail": "download"
+		}
 	}
 }

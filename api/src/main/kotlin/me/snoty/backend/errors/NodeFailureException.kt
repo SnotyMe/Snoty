@@ -1,0 +1,17 @@
+package me.snoty.backend.errors
+
+import me.snoty.backend.notifications.NotificationAttributes
+
+open class NodeFailureException(
+	val type: String? = null,
+	val title: String,
+	val description: String? = null,
+	val attributes: NotificationAttributes? = null,
+	/**
+	 * Whether the error type is known and handled well enough through the exception
+	 * If false, Snoty will raise the error to the application administrator for further inspection
+	 * (usually, this is an opportunity to add explicit error handling for this scenario)
+	 */
+	val graceful: Boolean = true,
+	cause: Throwable? = null,
+) : RuntimeException(description?.let { "$title: $it" } ?: title, cause)
