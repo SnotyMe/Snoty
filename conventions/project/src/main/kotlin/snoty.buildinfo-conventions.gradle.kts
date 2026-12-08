@@ -12,7 +12,7 @@ buildInfo {
 		listOf(project.layout.buildDirectory.get().file("info/buildinfo.properties").asFile)
 	}
 	propertiesOutputs = listOf(outputLocation)
-	this.gitInfoMode = BuildInfoExtension.MODE_ERROR
+	gitInfoMode = if (System.getenv("CI") != null) BuildInfoExtension.MODE_ERROR else BuildInfoExtension.MODE_DEFAULT
 	// ISO date
 	committerDateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX"
 	buildDateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX"

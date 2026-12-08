@@ -32,7 +32,9 @@ jib {
 		val (ghaRunId, ghaRunNumber) =
 			providers.gradleProperty("me.snoty.github.run").orNull?.split(":") ?: listOf(null, null)
 
-		Git.open(project.rootDir).use { git ->
+		runCatching {
+			Git.open(project.rootDir)
+		}.getOrNull()?.use { git ->
 			val repoUrl = git.repository.config
 				.getString("remote", "origin", "url")
 				.replace(":", "/")
