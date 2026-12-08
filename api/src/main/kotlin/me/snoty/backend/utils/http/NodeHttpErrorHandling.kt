@@ -3,8 +3,10 @@ package me.snoty.backend.utils.http
 import io.ktor.client.network.sockets.*
 import io.ktor.client.plugins.*
 import io.ktor.client.plugins.api.*
+import io.ktor.client.request.*
 import io.ktor.client.statement.*
 import io.ktor.http.*
+import io.ktor.util.*
 import me.snoty.backend.errors.NodeFailureException
 import me.snoty.backend.notifications.NotificationAttribute
 import me.snoty.backend.notifications.NotificationAttributes
@@ -22,16 +24,27 @@ class NodeHttpErrorHandlingConfig {
 	var exposeResponseContent: Boolean = true
 }
 
+private val PermittedStatusCodesKey = AttributeKey<List<HttpStatusCode>>("PermittedStatusCodes")
+var HttpRequestBuilder.permittedStatusCodes
+	get() = attributes.getOrNull(PermittedStatusCodesKey)
+	set(value) =
+		value?.let { attributes.put(PermittedStatusCodesKey, value) }
+			?: attributes.remove(PermittedStatusCodesKey)
+
 val NodeHttpErrorHandling = createClientPlugin("NodeHttpErrorHandling", ::NodeHttpErrorHandlingConfig) {
-	val displayName = pluginConfig.displayName
-	val failureDomain = "${pluginConfig.failureDomain} Request"
+	val displayName = "${pluginConfig.displayName} Request"
+	val failureDomain = pluginConfig.failureDomain
 
 	on(Send) { request ->
 		try {
 			val call = proceed(request)
 			val response = call.response
 
-			if (!request.expectSuccess || response.status.isSuccess()) {
+			if (
+				!request.expectSuccess
+				|| response.status.isSuccess()
+				|| request.permittedStatusCodes?.contains(response.status) == true
+			) {
 				return@on call
 			}
 
@@ -45,6 +58,7 @@ val NodeHttpErrorHandling = createClientPlugin("NodeHttpErrorHandling", ::NodeHt
 						NotificationAttribute.DEBUG_DETAILS_CONTENT to bodyText,
 						NotificationAttribute.DEBUG_DETAILS_LANGUAGE to CONTENT_TYPE_MARKDOWN_MAP[response.contentType()],
 					)
+
 					else -> null
 				}
 			)

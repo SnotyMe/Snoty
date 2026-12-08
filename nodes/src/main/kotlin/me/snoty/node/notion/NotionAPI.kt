@@ -10,7 +10,6 @@ import me.snoty.node.notion.page.NotionPageCreateResponse
 import me.snoty.node.notion.page.NotionPageUpdateDTO
 import org.koin.core.annotation.Factory
 import org.koin.core.annotation.InjectedParam
-import org.koin.core.annotation.Single
 
 const val NOTION_BASE_URL = "https://api.notion.com/v1"
 const val NotionVersion = "Notion-Version"
@@ -21,12 +20,11 @@ interface NotionAPI {
 	suspend fun deletePage(id: String): HttpResponse
 }
 
-@Single
+@Factory
 class NotionAPIFactory(private val client: HttpClient) {
 	operator fun invoke(token: String): NotionAPI = NotionAPIImpl(client, token)
 }
 
-@Factory
 class NotionAPIImpl(
 	private val client: HttpClient,
 	@InjectedParam private val token: String,

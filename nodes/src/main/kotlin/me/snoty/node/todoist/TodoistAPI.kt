@@ -2,16 +2,15 @@ package me.snoty.node.todoist
 
 import io.ktor.client.*
 import io.ktor.client.call.*
-import io.ktor.client.plugins.*
 import io.ktor.client.request.*
 import io.ktor.client.statement.*
 import io.ktor.http.*
+import me.snoty.backend.utils.http.permittedStatusCodes
 import me.snoty.node.todoist.model.TodoistTaskCreateDTO
 import me.snoty.node.todoist.model.TodoistTaskCreateResponse
 import me.snoty.node.todoist.model.TodoistTaskUpdateDTO
 import org.koin.core.annotation.Factory
 import org.koin.core.annotation.InjectedParam
-import org.koin.core.annotation.Single
 
 interface TodoistAPI {
 	suspend fun createTask(taskCreateDTO: TodoistTaskCreateDTO): TodoistTaskCreateResponse
@@ -21,13 +20,12 @@ interface TodoistAPI {
 
 private const val TODOIST_BASE_URL = "https://api.todoist.com/rest/v2"
 
-@Single
+@Factory
 class TodoistAPIFactory(private val client: HttpClient) {
 	operator fun invoke(token: String): TodoistAPI = TodoistAPIImpl(client, token)
 }
 
-@Factory
-class TodoistAPIImpl(val client: HttpClient, @InjectedParam private val token: String) : TodoistAPI {
+class TodoistAPIImpl(private val client: HttpClient, @InjectedParam private val token: String) : TodoistAPI {
 	override suspend fun createTask(taskCreateDTO: TodoistTaskCreateDTO): TodoistTaskCreateResponse =
 		client.post("$TODOIST_BASE_URL/tasks") {
 			header("Authorization", "Bearer $token")
@@ -43,16 +41,11 @@ class TodoistAPIImpl(val client: HttpClient, @InjectedParam private val token: S
 			setBody(taskUpdateDTO)
 		}
 
-	override suspend fun closeTask(id: String) = runCatching {
+	override suspend fun closeTask(id: String) =
 		client.post("$TODOIST_BASE_URL/tasks/$id/close") {
 			header("Authorization", "Bearer $token")
-		}
-	}.getOrElse { exception ->
-		// most likely a deleted task => closing is obsolete, consider it done
-		if (exception is ClientRequestException && exception.response.status == HttpStatusCode.NotFound) {
-			exception.response
-		}
 
-		throw exception
-	}
+			// 404 is allowed - user may have closed the task themselves
+			permittedStatusCodes = listOf(HttpStatusCode.NotFound)
+		}
 }

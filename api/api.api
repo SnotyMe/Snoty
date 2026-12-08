@@ -1389,7 +1389,7 @@ public final class me/snoty/backend/utils/http/FlowErrorsKt {
 
 public final class me/snoty/backend/utils/http/HttpClientProviderKt {
 	public static final fun configureBase (Lio/ktor/client/HttpClientConfig;Lio/opentelemetry/api/OpenTelemetry;)V
-	public static final fun httpClient (Lio/opentelemetry/api/OpenTelemetry;Lme/snoty/backend/utils/http/ProxyConfigWrapper;Lme/snoty/backend/build/BuildInfo;Lme/snoty/backend/config/Config;)Lio/ktor/client/HttpClient;
+	public static final fun httpClient (Lio/opentelemetry/api/OpenTelemetry;Lme/snoty/backend/utils/http/ProxyConfigWrapper;Lme/snoty/backend/build/BuildInfo;Lme/snoty/backend/config/Config;Lme/snoty/backend/wiring/node/metadata/NodeMetadata;)Lio/ktor/client/HttpClient;
 }
 
 public final class me/snoty/backend/utils/http/HttpHeaderUtilsKt {
@@ -1426,6 +1426,8 @@ public final class me/snoty/backend/utils/http/NodeHttpErrorHandlingConfig {
 
 public final class me/snoty/backend/utils/http/NodeHttpErrorHandlingKt {
 	public static final fun getNodeHttpErrorHandling ()Lio/ktor/client/plugins/api/ClientPlugin;
+	public static final fun getPermittedStatusCodes (Lio/ktor/client/request/HttpRequestBuilder;)Ljava/util/List;
+	public static final fun setPermittedStatusCodes (Lio/ktor/client/request/HttpRequestBuilder;Ljava/util/List;)V
 }
 
 public final class me/snoty/backend/utils/http/ProxyConfig {

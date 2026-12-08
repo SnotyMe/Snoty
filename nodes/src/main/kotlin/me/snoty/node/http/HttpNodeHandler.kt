@@ -6,7 +6,6 @@ import io.ktor.client.request.*
 import io.ktor.client.statement.*
 import io.ktor.util.*
 import me.snoty.backend.utils.TextParser
-import me.snoty.backend.utils.http.NodeHttpErrorHandling
 import me.snoty.backend.wiring.credential.resolveOrNull
 import me.snoty.backend.wiring.data.NodeInput
 import me.snoty.backend.wiring.data.NodeOutput
@@ -40,11 +39,6 @@ class HttpNodeHandler(
 	private val httpClient = httpClient.config {
 		// explicitly handled during processing
 		expectSuccess = false
-
-		install(NodeHttpErrorHandling) {
-			failureDomain = "http"
-			displayName = "HTTP"
-		}
 
 		install(HttpTimeout) {
 			connectTimeoutMillis = 10.seconds.inWholeMilliseconds

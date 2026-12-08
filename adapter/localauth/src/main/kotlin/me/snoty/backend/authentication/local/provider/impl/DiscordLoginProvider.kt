@@ -6,6 +6,8 @@ import me.snoty.backend.authentication.local.provider.ProviderClaimMappings
 import me.snoty.backend.authentication.local.provider.loginProviderConfig
 import me.snoty.backend.authentication.local.provider.stereotype.GenericOAuth2LoginProvider
 import me.snoty.backend.authentication.local.provider.stereotype.OAuthClientConfig
+import me.snoty.backend.utils.http.INTERNAL_HTTP_CLIENT
+import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
 
 data class DiscordLoginProviderConfig(
@@ -39,7 +41,7 @@ class DiscordLoginProvider(
 	)
 ) {
 	@Single
-	class Type(private val httpClient: HttpClient) : LoginProviderType<DiscordLoginProviderConfig>("discord", loginProviderConfig()) {
+	class Type(@Named(INTERNAL_HTTP_CLIENT) private val httpClient: HttpClient) : LoginProviderType<DiscordLoginProviderConfig>("discord", loginProviderConfig()) {
 		override fun create(instanceId: String, config: DiscordLoginProviderConfig) =
 			DiscordLoginProvider(instanceId, config, httpClient)
 	}
