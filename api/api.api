@@ -1405,6 +1405,7 @@ public final class me/snoty/backend/utils/http/HttpProxyUtilsKt {
 public final class me/snoty/backend/utils/http/KtorUtilsKt {
 	public static final fun clone (Lio/ktor/client/HttpClient;Lkotlin/jvm/functions/Function1;)Lio/ktor/client/HttpClient;
 	public static synthetic fun clone$default (Lio/ktor/client/HttpClient;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/ktor/client/HttpClient;
+	public static final fun isRedirect (Lio/ktor/http/HttpStatusCode;)Z
 }
 
 public final class me/snoty/backend/utils/http/NodeErrorsKt {

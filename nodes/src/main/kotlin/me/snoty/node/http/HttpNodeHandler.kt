@@ -68,7 +68,6 @@ class HttpNodeHandler(
 				}
 
 			val bodyText = response.bodyAsText()
-
 			val body = serializationUtils.parse(settings.serializeOutputAs, bodyText)
 
 			HttpNodeOutput(

@@ -5,8 +5,8 @@ import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
 
 /**
- * Manually registers the NotificationAttribute enum schema for JSON serialization
- * Obsolete once something explicitly uses the type, but that's unlikely because it only provides a subset of the available attribute names
+ * Manually registers the NotificationAttribute enum schema using the keys as the constant values
+ * This allows the Frontend to generate an enum with the correct keys
  */
 @Single
 @Named("NotificationAttributeJsonSchema")

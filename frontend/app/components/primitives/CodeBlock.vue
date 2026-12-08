@@ -5,7 +5,7 @@ const props = defineProps<{ value: string, lang?: string }>()
 
 const { data } = await useAsyncData(useId(), () => codeToTokens(props.value, {
 	lang: (props.lang ?? "text") as BundledLanguage,
-	themes: { light: "dracula", dark: "dracula" },
+	themes: { light: "github-light", dark: "dracula" },
 }))
 </script>
 

@@ -36,17 +36,20 @@ val NodeHttpErrorHandling = createClientPlugin("NodeHttpErrorHandling", ::NodeHt
 	val failureDomain = pluginConfig.failureDomain
 
 	on(Send) { request ->
+		val expectSuccess = request.expectSuccess
+		// disable Ktor's built-in validator before proceeding
+		request.expectSuccess = false
+
 		try {
 			val call = proceed(request)
 			val response = call.response
 
 			if (
-				!request.expectSuccess
+				!expectSuccess
 				|| response.status.isSuccess()
+				|| response.status.isRedirect()
 				|| request.permittedStatusCodes?.contains(response.status) == true
-			) {
-				return@on call
-			}
+			) return@on call
 
 			val bodyText = response.bodyAsText()
 			throw NodeFailureException(
@@ -56,7 +59,7 @@ val NodeHttpErrorHandling = createClientPlugin("NodeHttpErrorHandling", ::NodeHt
 				attributes = when {
 					pluginConfig.exposeResponseContent -> NotificationAttributes(
 						NotificationAttribute.DEBUG_DETAILS_CONTENT to bodyText,
-						NotificationAttribute.DEBUG_DETAILS_LANGUAGE to CONTENT_TYPE_MARKDOWN_MAP[response.contentType()],
+						NotificationAttribute.DEBUG_DETAILS_LANGUAGE to CONTENT_TYPE_MARKDOWN_MAP[response.contentType()?.withoutParameters()],
 					)
 
 					else -> null
