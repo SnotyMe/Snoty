@@ -50,6 +50,9 @@ const renameKey = (oldKey: string, newKey: string) => {
 				<th class="w-full">
 					<PolySettings v-model="modelValue[field]" :metadata="valueField"/>
 				</th>
+				<th class="pl-0!">
+					<UButton icon="i-lucide-trash-2" variant="ghost" @click="delete modelValue[field]"/>
+				</th>
 			</tr>
 		</tbody>
 	</table>
