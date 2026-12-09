@@ -15,7 +15,7 @@ import org.koin.core.annotation.Single
 import org.slf4j.event.Level
 
 @Single(binds = [Table::class])
-class FlowExecutionTable(flowTable: FlowTable) : IdTable<String>() {
+class FlowExecutionTable(flowTable: FlowTable) : IdTable<String>("flowexecution") {
 	override val id = text("id").entityId()
 	override val primaryKey = PrimaryKey(id)
 
@@ -26,7 +26,7 @@ class FlowExecutionTable(flowTable: FlowTable) : IdTable<String>() {
 }
 
 @Single(binds = [Table::class])
-class FlowExecutionLogTable(flowExecutionTable: FlowExecutionTable) : UuidTable() {
+class FlowExecutionLogTable(flowExecutionTable: FlowExecutionTable) : UuidTable("flowexecutionlog") {
 	val executionId = reference("execution_id", flowExecutionTable, onDelete = ReferenceOption.CASCADE)
 
 	val timestamp = timestamp("timestamp")

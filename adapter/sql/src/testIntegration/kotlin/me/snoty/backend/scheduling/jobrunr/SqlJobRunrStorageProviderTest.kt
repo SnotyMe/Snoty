@@ -4,5 +4,5 @@ import me.snoty.backend.database.sql.PostgresTest
 
 class SqlJobRunrStorageProviderTest : JobRunrStorageProviderSpec() {
 	private val dataSource = PostgresTest.getPostgresDataSource {}
-	override val storageProvider = SqlJobRunrStorageProvider(dataSource)
+	override val storageProvider = PostgresSqlJobRunrStorageProvider(dataSource)
 }

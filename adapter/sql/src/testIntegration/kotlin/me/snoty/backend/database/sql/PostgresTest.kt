@@ -57,6 +57,7 @@ object PostgresTest {
 			.loggers("slf4j")
 			.dataSource(dataSource)
 			.defaultSchema(dataSource.schema)
+			.locations("classpath:db/migration", "classpath:db/vendor/${db.vendor}")
 			.javaMigrations(*extraMigrations.toTypedArray())
 			.validateMigrationNaming(true)
 			.load()

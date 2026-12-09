@@ -1,6 +1,7 @@
 package me.snoty.backend.notifications
 
 import kotlinx.serialization.json.Json
+import me.snoty.backend.database.sql.utils.jsonMaybeB
 import me.snoty.backend.database.sql.utils.notificationId
 import me.snoty.backend.database.sql.utils.userId
 import me.snoty.core.notification.NotificationId
@@ -8,7 +9,6 @@ import org.jetbrains.exposed.v1.core.*
 import org.jetbrains.exposed.v1.core.dao.id.IdTable
 import org.jetbrains.exposed.v1.datetime.CurrentTimestamp
 import org.jetbrains.exposed.v1.datetime.timestamp
-import org.jetbrains.exposed.v1.json.jsonb
 import org.koin.core.annotation.Single
 import kotlin.uuid.Uuid
 
@@ -18,7 +18,7 @@ class NotificationTable(json: Json) : IdTable<NotificationId>("notification") {
 		NotificationId(Uuid.generateV7().toString())
 	}.entityId()
 	val userId = userId("user_id")
-	val attributes = jsonb<NotificationAttributes>("attributes", json)
+	val attributes = jsonMaybeB<NotificationAttributes>("attributes", json)
 	/**
 	 * Set to null when the notification is resolved. Due to the fact that null != null (lol), it'll allow multiple resolved notifications.
 	 */
@@ -33,7 +33,7 @@ class NotificationTable(json: Json) : IdTable<NotificationId>("notification") {
 	val description = text("description").nullable()
 
 	init {
-		uniqueIndex(userId, attributes, open)
+		uniqueIndex("notification_user_id_attributes_open_unique", userId, attributes, open)
 
 		check("notification_open_resolved_at_consistent") {
 			((open eq true) and (resolvedAt eq null)) or

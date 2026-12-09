@@ -2,6 +2,7 @@ package me.snoty.backend.wiring.flow
 
 import kotlinx.serialization.json.Json
 import me.snoty.backend.database.sql.utils.flowId
+import me.snoty.backend.database.sql.utils.jsonMaybeB
 import me.snoty.backend.database.sql.utils.userId
 import me.snoty.core.flow.FlowId
 import me.snoty.core.flow.StandaloneWorkflow
@@ -12,7 +13,6 @@ import org.jetbrains.exposed.v1.core.dao.id.IdTable
 import org.jetbrains.exposed.v1.datetime.CurrentTimestamp
 import org.jetbrains.exposed.v1.datetime.timestamp
 import org.jetbrains.exposed.v1.jdbc.select
-import org.jetbrains.exposed.v1.json.jsonb
 import org.koin.core.annotation.Single
 import kotlin.uuid.Uuid
 
@@ -25,7 +25,7 @@ class FlowTable(json: Json) : IdTable<FlowId>("flow") {
 
 	val userId = userId("user_id")
 	val name = text("name")
-	val settings = jsonb<WorkflowSettings>("settings", json).nullable() // nullable for backwards compatibility
+	val settings = jsonMaybeB<WorkflowSettings>("settings", json).nullable() // nullable for backwards compatibility
 
 	val createdAt = timestamp("created_at").defaultExpression(CurrentTimestamp)
 	val modifiedAt = timestamp("modified_at").defaultExpression(CurrentTimestamp)

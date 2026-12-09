@@ -3,10 +3,7 @@ package me.snoty.backend.wiring.node
 import kotlinx.serialization.InternalSerializationApi
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.serializer
-import me.snoty.backend.database.sql.utils.nodeId
-import me.snoty.backend.database.sql.utils.nodeType
-import me.snoty.backend.database.sql.utils.rawJsonb
-import me.snoty.backend.database.sql.utils.userId
+import me.snoty.backend.database.sql.utils.*
 import me.snoty.backend.wiring.flow.FlowTable
 import me.snoty.backend.wiring.node.registry.NodeRegistry
 import me.snoty.core.node.NodeId
@@ -18,7 +15,6 @@ import org.jetbrains.exposed.v1.core.Table
 import org.jetbrains.exposed.v1.core.dao.id.IdTable
 import org.jetbrains.exposed.v1.datetime.CurrentTimestamp
 import org.jetbrains.exposed.v1.datetime.timestamp
-import org.jetbrains.exposed.v1.json.jsonb
 import org.koin.core.annotation.Single
 import org.slf4j.event.Level
 import kotlin.uuid.Uuid
@@ -47,7 +43,7 @@ class NodeTable(flowTable: FlowTable, json: Json) : IdTable<NodeId>("node") {
 	val positionY = integer("position_y")
 	val width = integer("width")
 	val height = integer("height")
-	val properties = jsonb<NodeProperties>("properties", json).default(NodeProperties())
+	val properties = jsonMaybeB<NodeProperties>("properties", json).default(NodeProperties())
 	val settings = rawJsonb<NodeSettings>("settings")
 
 	val createdAt = timestamp("created_at").defaultExpression(CurrentTimestamp)
