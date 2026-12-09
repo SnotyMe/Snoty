@@ -10,8 +10,8 @@ hoplite = "2.9.0"
 cohort = "2.9.10"
 
 mongodb = "5.13.0"
-exposed = "1.5.0"
-flyway = "12.0.3"
+exposed = "1.6.1"
+flyway = "13.13.0"
 
 opentelemetry = "1.48.0"
 opentelemetry-semconv = "1.30.0"
@@ -61,6 +61,7 @@ database-exposed-migration-core = { module = "org.jetbrains.exposed:exposed-migr
 database-exposed-migration-jdbc = { module = "org.jetbrains.exposed:exposed-migration-jdbc", version.ref = "exposed" }
 database-hikari = { module = "com.zaxxer:HikariCP", version = "7.0.0" }
 database-postgres = { group = "org.postgresql", name = "postgresql", version = "42.7.7" }
+database-sqlite = { group = "org.xerial", name = "sqlite-jdbc", version = "3.54.1.0" }
 database-p6spy = { group = "p6spy", name = "p6spy", version = "3.9.1" }
 database-jdbc-opentelemetry = { group = "io.opentelemetry.instrumentation", name = "opentelemetry-jdbc", version.ref = "opentelemetry-instrumentation" }
 database-flyway-core = { group = "org.flywaydb", name = "flyway-core", version.ref = "flyway" }

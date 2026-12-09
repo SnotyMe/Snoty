@@ -6,6 +6,7 @@ featureFlags:
   adapter: flagd
 database:
   adapter: sql
+  type: Postgres
 authentication:
   adapter: keycloak
 redis:

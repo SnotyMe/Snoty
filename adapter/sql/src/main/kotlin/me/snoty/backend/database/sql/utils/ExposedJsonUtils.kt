@@ -1,11 +1,16 @@
 package me.snoty.backend.database.sql.utils
 
+import kotlinx.serialization.KSerializer
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.serializer
 import org.jetbrains.exposed.v1.core.Column
 import org.jetbrains.exposed.v1.core.ColumnType
 import org.jetbrains.exposed.v1.core.Table
 import org.jetbrains.exposed.v1.core.vendors.H2Dialect
 import org.jetbrains.exposed.v1.core.vendors.PostgreSQLDialect
+import org.jetbrains.exposed.v1.core.vendors.SQLiteDialect
 import org.jetbrains.exposed.v1.core.vendors.currentDialect
+import org.jetbrains.exposed.v1.json.JsonColumnType
 import org.postgresql.util.PGobject
 
 
@@ -38,3 +43,30 @@ fun <T : Any> Table.rawJsonb(
 	name: String,
 ): Column<String> =
 	registerColumn(name, RawJsonBColumnType<T>())
+
+/**
+ * Drop-in replacement for Exposed's `JsonBColumnType` that stores as text in SQLite.
+ *
+ * Since SQLite doesn't have native JSON(B), it would store it in a BLOB,
+ * which Exposed cannot deal with in `RETURNING ...` queries.
+ */
+class JsonMaybeBColumnType<T : Any>(
+	serialize: (T) -> String,
+	deserialize: (String) -> T,
+) : JsonColumnType<T>(serialize, deserialize) {
+	override val usesBinaryFormat: Boolean
+		get() = currentDialect !is SQLiteDialect
+}
+
+/** Use instead of `org.jetbrains.exposed.v1.json.jsonb`, see [JsonMaybeBColumnType]. */
+inline fun <reified T : Any> Table.jsonMaybeB(
+	name: String,
+	jsonConfig: Json,
+	kSerializer: KSerializer<T> = serializer<T>(),
+): Column<T> = registerColumn(
+	name,
+	JsonMaybeBColumnType(
+		serialize = { jsonConfig.encodeToString(kSerializer, it) },
+		deserialize = { jsonConfig.decodeFromString(kSerializer, it) },
+	),
+)

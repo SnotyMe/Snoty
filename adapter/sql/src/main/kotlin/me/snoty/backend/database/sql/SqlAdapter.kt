@@ -4,6 +4,7 @@ import com.p6spy.engine.spy.P6DataSource
 import com.sksamuel.hoplite.ConfigAlias
 import com.sksamuel.hoplite.ConfigLoaderBuilder
 import com.sksamuel.hoplite.Masked
+import com.sksamuel.hoplite.Undefined
 import com.zaxxer.hikari.HikariDataSource
 import io.opentelemetry.api.OpenTelemetry
 import io.opentelemetry.instrumentation.jdbc.datasource.JdbcTelemetry
@@ -13,7 +14,9 @@ import me.snoty.backend.injection.DiModule
 import org.koin.core.annotation.ComponentScan
 import org.koin.core.annotation.Module
 import org.koin.core.annotation.Single
+import org.sqlite.SQLiteConfig
 import javax.sql.DataSource
+import com.sksamuel.hoplite.ConfigLoader as HopliteConfigLoader
 
 const val SQL_ADAPTER_TYPE = "sql"
 private const val CONFIG_KEY = "${DatabaseAdapter.CONFIG_GROUP}.${SQL_ADAPTER_TYPE}"
@@ -27,7 +30,7 @@ class SqlAdapter : DatabaseAdapter {
 	override val supportedTypes: List<String> = listOf(SQL_ADAPTER_TYPE, "postgres")
 	override val koinModule: DiModule = SqlKoinModule.module()
 
-	override fun autoconfigure(configLoader: ConfigLoaderBuilder) = configLoader.autoconfigForSql()
+	override fun autoconfigure(configLoader: ConfigLoaderBuilder) = configLoader.autoconfigForSql(configLoader.build())
 }
 
 /**
@@ -40,8 +43,8 @@ data class SqlConfigWrapper(
 @Single
 fun provideDataSource(environment: Environment, configLoader: ConfigLoader, openTelemetry: OpenTelemetry): DataSource =
 	configLoader.load<SqlConfigWrapper>(DatabaseAdapter.CONFIG_GROUP) {
+		autoconfigForSql(configLoader.build {})
 		defaultConfig()
-		autoconfigForSql()
 	}
 		.sql
 		.let {
@@ -77,13 +80,56 @@ data class PostgresContainerConfig(
 	val port: Int = 5432
 )
 
-fun ConfigLoaderBuilder.autoconfigForSql() {
-	loadContainerConfig<PostgresContainerConfig>("database").map {
-		addProperties(mapOf(
-			"${DatabaseAdapter.CONFIG_GROUP}.adapter" to "sql",
-			"${CONFIG_KEY}.username" to it.user,
-			"${CONFIG_KEY}.password" to it.password.value,
-			"${CONFIG_KEY}.jdbcUrl" to "jdbc:postgresql://localhost:${it.port}/${it.db}",
-		))
+data class SqlPresetConfigWrapper(
+	val database: SqlPresetConfig,
+)
+
+sealed class SqlPresetConfig {
+	data object Postgres : SqlPresetConfig()
+
+	data class SQLite(
+		val location: SQLiteLocation = SQLiteLocation.Memory,
+		val settings: Map<String, String> = emptyMap(),
+	) : SqlPresetConfig() {
+		sealed class SQLiteLocation(val jdbcValue: String) {
+			object Memory : SQLiteLocation("file:/snoty?vfs=memdb")
+			class File(path: String = "./data/database.db") : SQLiteLocation(path)
+		}
+	}
+}
+
+fun ConfigLoaderBuilder.autoconfigForSql(configLoader: HopliteConfigLoader) {
+	val presetConfig: SqlPresetConfig = when (configLoader.loadNodeOrThrow()["database"]["type"]) {
+		// no explicit database selected -> default to in-memory SQLite
+		is Undefined -> SqlPresetConfig.SQLite()
+		else -> configLoader.loadConfigOrThrow<SqlPresetConfigWrapper>().database
+	}
+
+	when (presetConfig) {
+		is SqlPresetConfig.SQLite -> {
+			val settings = buildMap {
+				put("foreign_keys", "true")
+				put("transaction_mode", SQLiteConfig.TransactionMode.IMMEDIATE)
+				put("busy_timeout", "10000")
+
+				putAll(presetConfig.settings)
+			}
+			addProperties(mapOf(
+				"${CONFIG_KEY}.jdbcUrl" to "jdbc:sqlite:${presetConfig.location.jdbcValue}",
+				"${CONFIG_KEY}.schema" to "", // SQLite doesn't support schemas
+				*settings.entries.map {
+					"${CONFIG_KEY}.dataSource.${it.key}" to it.value
+				}.toTypedArray()
+			))
+		}
+		is SqlPresetConfig.Postgres -> {
+			loadContainerConfig<PostgresContainerConfig>("database").map {
+				addProperties(mapOf(
+					"${CONFIG_KEY}.username" to it.user,
+					"${CONFIG_KEY}.password" to it.password.value,
+					"${CONFIG_KEY}.jdbcUrl" to "jdbc:postgresql://localhost:${it.port}/${it.db}",
+				))
+			}
+		}
 	}
 }

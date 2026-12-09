@@ -19,6 +19,7 @@ dependencies { with (libs) {
 
 	implementation(database.hikari)
 	implementation(database.postgres)
+	implementation(database.sqlite)
 	implementation(database.jdbc.opentelemetry)
 	implementation(database.p6spy)
 

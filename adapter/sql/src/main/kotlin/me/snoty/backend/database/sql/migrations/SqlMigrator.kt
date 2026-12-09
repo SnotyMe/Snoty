@@ -6,6 +6,7 @@ import me.snoty.backend.database.sql.schema
 import me.snoty.backend.database.sql.suspendTransaction
 import me.snoty.backend.database.utils.SqlTableRegistry
 import me.snoty.backend.injection.getFromAllScopes
+import me.snoty.backend.utils.orNull
 import org.flywaydb.core.Flyway
 import org.flywaydb.core.api.migration.BaseJavaMigration
 import org.jetbrains.exposed.v1.core.Table
@@ -31,7 +32,8 @@ class SqlMigrator(
 		val flyway = Flyway.configure()
 			.loggers("slf4j")
 			.dataSource(dataSource)
-			.defaultSchema(dataSource.schema)
+			.defaultSchema(dataSource.schema.orNull())
+			.locations("classpath:db/migration", "classpath:db/vendor/${database.vendor}")
 			.target("${sanitizedVersion}.${"9".repeat(10)}?")
 			.javaMigrations(*koin.getFromAllScopes<BaseJavaMigration>().toTypedArray())
 			.validateMigrationNaming(true)
