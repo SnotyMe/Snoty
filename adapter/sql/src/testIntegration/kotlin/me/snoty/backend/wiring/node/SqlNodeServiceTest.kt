@@ -1,6 +1,6 @@
 package me.snoty.backend.wiring.node
 
-import me.snoty.backend.database.sql.PostgresTest
+import me.snoty.backend.database.sql.testDatabaseProvider
 import me.snoty.backend.utils.snotyJson
 import me.snoty.backend.wiring.flow.FlowTable
 import me.snoty.backend.wiring.flow.SqlFlowService
@@ -9,7 +9,7 @@ import me.snoty.core.user.UserId
 import kotlin.uuid.Uuid
 
 class SqlNodeServiceTest : NodeServiceSpec() {
-	private val db = PostgresTest.getPostgresDatabase {}
+	private val db = testDatabaseProvider.getDatabase {}
 
 	private val json = snotyJson {}
 	val flowTable = FlowTable(json)

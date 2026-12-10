@@ -32,3 +32,26 @@ dependencies { with (libs) {
 
 	testImplementation(tests.testcontainers.postgres)
 }}
+
+tasks.named<Test>("testIntegration") {
+	enabled = false
+}
+
+fun registerDatabaseTest(dbName: String, dbCode: String) {
+	val testIntegration = tasks.register("testIntegration${dbName}", Test::class) {
+		description = "Runs the integration tests for the $dbName database"
+		group = LifecycleBasePlugin.VERIFICATION_GROUP
+		testClassesDirs = sourceSets.testIntegration.get().output.classesDirs
+		classpath = sourceSets.testIntegration.get().runtimeClasspath
+		useJUnitPlatform()
+		systemProperty("snoty.test.database", dbCode)
+		systemProperty("junit.jupiter.displayname.generator.default", "me.snoty.backend.test.DatabaseDisplayNameGenerator")
+	}
+
+	tasks.check {
+		dependsOn(testIntegration)
+	}
+}
+
+registerDatabaseTest("Postgres", "postgres")
+registerDatabaseTest("SQLite", "sqlite")

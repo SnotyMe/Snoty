@@ -1,6 +1,6 @@
 package me.snoty.backend.notification
 
-import me.snoty.backend.database.sql.PostgresTest
+import me.snoty.backend.database.sql.testDatabaseProvider
 import me.snoty.backend.notifications.NotificationServiceSpec
 import me.snoty.backend.notifications.NotificationTable
 import me.snoty.backend.notifications.SqlNotificationService
@@ -13,7 +13,7 @@ import org.junit.jupiter.api.assertThrows
 import kotlin.time.Clock
 
 class SqlNotificationServiceTest : NotificationServiceSpec() {
-	val db = PostgresTest.getPostgresDatabase {}
+	val db = testDatabaseProvider.getDatabase {}
 
 	private val notificationTable = NotificationTable(snotyJson {})
 

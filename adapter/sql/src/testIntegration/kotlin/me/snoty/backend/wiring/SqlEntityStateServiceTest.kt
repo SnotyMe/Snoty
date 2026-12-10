@@ -1,9 +1,9 @@
 package me.snoty.backend.wiring
 
 import io.mockk.mockk
-import me.snoty.backend.database.sql.PostgresTest
 import me.snoty.backend.database.sql.TestSqlTableRegistry
 import me.snoty.backend.database.sql.migrations.impl.`V0_2_0_1772393750__entity-state`
+import me.snoty.backend.database.sql.testDatabaseProvider
 import me.snoty.backend.database.utils.EntityStateTable
 import me.snoty.backend.database.utils.SqlEntityStateService
 import me.snoty.backend.utils.bson.CodecRegistryProvider
@@ -28,7 +28,7 @@ class SqlEntityStateServiceTest : EntityStateServiceSpec({ NodeId(Uuid.random().
 	private val nodeTable = NodeTable(flowTable, json)
 	private val entityStateTable = EntityStateTable(nodeType, nodeTable)
 
-	private val db = PostgresTest.getPostgresDatabase(
+	private val db = testDatabaseProvider.getDatabase(
 		extraMigrations = listOf(
 			`V0_2_0_1772393750__entity-state`(TestSqlTableRegistry(entityStateTable))
 		)
