@@ -5,10 +5,10 @@ import me.snoty.backend.database.sql.suspendTransaction
 import me.snoty.core.notification.NotificationId
 import me.snoty.core.user.UserId
 import org.jetbrains.exposed.v1.core.*
-import org.jetbrains.exposed.v1.datetime.CurrentTimestamp
 import org.jetbrains.exposed.v1.jdbc.*
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
+import kotlin.time.Clock
 
 @Single
 @Named("adapter")
@@ -18,7 +18,7 @@ class SqlNotificationService(private val db: Database, private val table: Notifi
 			table.userId, table.attributes, table.open,
 			onUpdate = {
 				it[table.count] = table.count + 1
-				it[table.lastSeenAt] = CurrentTimestamp
+				it[table.lastSeenAt] = Clock.System.now()
 
 				it[table.title] = title
 				it[table.description] = description
@@ -44,7 +44,7 @@ class SqlNotificationService(private val db: Database, private val table: Notifi
 			(table.open eq true) and (table.userId eq userId) and matcher()
 		}) {
 			it[table.open] = null // null, not false, to allow multiple resolved notifications (null != null)
-			it[table.resolvedAt] = CurrentTimestamp
+			it[table.resolvedAt] = Clock.System.now()
 		}
 	}
 

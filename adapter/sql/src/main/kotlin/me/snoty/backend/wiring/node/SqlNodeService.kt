@@ -16,10 +16,10 @@ import org.jetbrains.exposed.v1.core.and
 import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.core.inList
 import org.jetbrains.exposed.v1.core.statements.UpdateStatement
-import org.jetbrains.exposed.v1.datetime.CurrentTimestamp
 import org.jetbrains.exposed.v1.jdbc.*
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
+import kotlin.time.Clock
 
 @Single
 @Named("adapter")
@@ -88,7 +88,7 @@ class SqlNodeService(
 		}.insertedCount
 
 		nodeTable.update({ nodeTable.id eq from.id }) {
-			it[nodeTable.modifiedAt] = CurrentTimestamp
+			it[nodeTable.modifiedAt] = Clock.System.now()
 		}
 
 		when (insertCount) {
@@ -103,7 +103,7 @@ class SqlNodeService(
 		}
 
 		nodeTable.update({ nodeTable.id eq from.id }) {
-			it[nodeTable.modifiedAt] = CurrentTimestamp
+			it[nodeTable.modifiedAt] = Clock.System.now()
 		}
 
 		when (deleteCount) {
@@ -140,7 +140,7 @@ class SqlNodeService(
 	private suspend fun updateNode(node: Node, update: NodeTable.(UpdateStatement) -> Unit): ServiceResult = db.suspendTransaction {
 		val result = nodeTable.updateReturning(where = { nodeTable.id eq node.id }) {
 			update(it)
-			it[nodeTable.modifiedAt] = CurrentTimestamp
+			it[nodeTable.modifiedAt] = Clock.System.now()
 		}
 
 		return@suspendTransaction when (val changedNode = result.singleOrNull()) {

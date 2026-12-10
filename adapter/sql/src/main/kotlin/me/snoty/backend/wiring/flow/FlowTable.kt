@@ -4,14 +4,13 @@ import kotlinx.serialization.json.Json
 import me.snoty.backend.database.sql.utils.flowId
 import me.snoty.backend.database.sql.utils.jsonMaybeB
 import me.snoty.backend.database.sql.utils.userId
+import me.snoty.backend.database.sql.utils.utcTimestamp
 import me.snoty.core.flow.FlowId
 import me.snoty.core.flow.StandaloneWorkflow
 import me.snoty.core.flow.WorkflowSettings
 import org.jetbrains.exposed.v1.core.ResultRow
 import org.jetbrains.exposed.v1.core.Table
 import org.jetbrains.exposed.v1.core.dao.id.IdTable
-import org.jetbrains.exposed.v1.datetime.CurrentTimestamp
-import org.jetbrains.exposed.v1.datetime.timestamp
 import org.jetbrains.exposed.v1.jdbc.select
 import org.koin.core.annotation.Single
 import kotlin.uuid.Uuid
@@ -27,8 +26,8 @@ class FlowTable(json: Json) : IdTable<FlowId>("flow") {
 	val name = text("name")
 	val settings = jsonMaybeB<WorkflowSettings>("settings", json).nullable() // nullable for backwards compatibility
 
-	val createdAt = timestamp("created_at").defaultExpression(CurrentTimestamp)
-	val modifiedAt = timestamp("modified_at").defaultExpression(CurrentTimestamp)
+	val createdAt = utcTimestamp("created_at", defaultNow = true)
+	val modifiedAt = utcTimestamp("modified_at", defaultNow = true)
 
 	val standaloneColumns = listOf(id, userId, name, settings, createdAt, modifiedAt)
 	fun selectStandalone() = select(standaloneColumns)

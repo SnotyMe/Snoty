@@ -13,8 +13,6 @@ import org.jetbrains.exposed.v1.core.ReferenceOption
 import org.jetbrains.exposed.v1.core.ResultRow
 import org.jetbrains.exposed.v1.core.Table
 import org.jetbrains.exposed.v1.core.dao.id.IdTable
-import org.jetbrains.exposed.v1.datetime.CurrentTimestamp
-import org.jetbrains.exposed.v1.datetime.timestamp
 import org.koin.core.annotation.Single
 import org.slf4j.event.Level
 import kotlin.uuid.Uuid
@@ -46,8 +44,8 @@ class NodeTable(flowTable: FlowTable, json: Json) : IdTable<NodeId>("node") {
 	val properties = jsonMaybeB<NodeProperties>("properties", json).default(NodeProperties())
 	val settings = rawJsonb<NodeSettings>("settings")
 
-	val createdAt = timestamp("created_at").defaultExpression(CurrentTimestamp)
-	val modifiedAt = timestamp("modified_at").defaultExpression(CurrentTimestamp)
+	val createdAt = utcTimestamp("created_at", defaultNow = true)
+	val modifiedAt = utcTimestamp("modified_at", defaultNow = true)
 }
 
 @OptIn(InternalSerializationApi::class)
