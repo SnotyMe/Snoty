@@ -43,7 +43,7 @@ const modelValue = defineModel({ required: true })
 			:field="field"
 		/>
 		<UInputNumber
-			v-else-if="field.type === 'Int'"
+			v-else-if="field.type.match(/^Int\??$/)"
 			v-model="modelValue as never"
 			:format-options="{ useGrouping: false }"
 			variant="outline"
