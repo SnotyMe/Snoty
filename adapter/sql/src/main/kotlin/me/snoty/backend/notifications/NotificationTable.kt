@@ -4,11 +4,10 @@ import kotlinx.serialization.json.Json
 import me.snoty.backend.database.sql.utils.jsonMaybeB
 import me.snoty.backend.database.sql.utils.notificationId
 import me.snoty.backend.database.sql.utils.userId
+import me.snoty.backend.database.sql.utils.utcTimestamp
 import me.snoty.core.notification.NotificationId
 import org.jetbrains.exposed.v1.core.*
 import org.jetbrains.exposed.v1.core.dao.id.IdTable
-import org.jetbrains.exposed.v1.datetime.CurrentTimestamp
-import org.jetbrains.exposed.v1.datetime.timestamp
 import org.koin.core.annotation.Single
 import kotlin.uuid.Uuid
 
@@ -24,10 +23,10 @@ class NotificationTable(json: Json) : IdTable<NotificationId>("notification") {
 	 */
 	val open = bool("open").nullable().default(true)
 
-	val resolvedAt = timestamp("resolved_at").nullable().default(null)
+	val resolvedAt = utcTimestamp("resolved_at").nullable().default(null)
 
 	val count = integer("count").default(1)
-	val lastSeenAt = timestamp("last_seen_at").defaultExpression(CurrentTimestamp)
+	val lastSeenAt = utcTimestamp("last_seen_at", defaultNow = true)
 
 	val title = text("title")
 	val description = text("description").nullable()

@@ -1,8 +1,8 @@
 package me.snoty.backend.authentication.local
 
+import me.snoty.backend.database.sql.utils.utcTimestamp
 import org.jetbrains.exposed.v1.core.ReferenceOption
 import org.jetbrains.exposed.v1.core.Table
-import org.jetbrains.exposed.v1.datetime.timestamp
 import org.koin.core.annotation.Single
 
 /**
@@ -14,7 +14,7 @@ class IdentityTable(accountTable: AccountTable) : Table("localauth_identity") {
 	val subject = text("subject")
 	val userId = reference("user_id", accountTable, onDelete = ReferenceOption.CASCADE)
 	val email = text("email").nullable()
-	val createdAt = timestamp("created_at")
+	val createdAt = utcTimestamp("created_at", defaultNow = true)
 
 	override val primaryKey = PrimaryKey(provider, subject)
 }

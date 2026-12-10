@@ -10,10 +10,13 @@ import me.snoty.core.user.UserId
 import org.jetbrains.exposed.v1.core.Op
 import org.jetbrains.exposed.v1.core.and
 import org.jetbrains.exposed.v1.core.eq
-import org.jetbrains.exposed.v1.datetime.CurrentTimestamp
-import org.jetbrains.exposed.v1.jdbc.*
+import org.jetbrains.exposed.v1.jdbc.Database
+import org.jetbrains.exposed.v1.jdbc.deleteWhere
+import org.jetbrains.exposed.v1.jdbc.insertReturning
+import org.jetbrains.exposed.v1.jdbc.update
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
+import kotlin.time.Clock
 
 @Single
 @Named("adapter")
@@ -72,14 +75,14 @@ class SqlFlowService(
 	override suspend fun rename(flow: Workflow, name: String) = db.suspendTransaction<Unit> {
 		flowTable.update({ flowTable.id eq flow.id }) {
 			it[flowTable.name] = name
-			it[flowTable.modifiedAt] = CurrentTimestamp
+			it[flowTable.modifiedAt] = Clock.System.now()
 		}
 	}
 
 	override suspend fun updateSettings(flow: Workflow, settings: WorkflowSettings): Unit = db.suspendTransaction {
 		flowTable.update({ flowTable.id eq flow.id }) {
 			it[flowTable.settings] = settings
-			it[flowTable.modifiedAt] = CurrentTimestamp
+			it[flowTable.modifiedAt] = Clock.System.now()
 		}
 	}
 
