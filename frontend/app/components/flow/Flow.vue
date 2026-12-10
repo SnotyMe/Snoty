@@ -80,6 +80,10 @@ onMounted(async () => {
 				<UProgress v-model="progress" class="w-lg"/>
 			</div>
 		</Transition>
-		<Background :class="{ 'bg-default z-5': progress < 100 }"/>
+		<Background
+			:class="{ 'bg-default z-5': progress < 100 }"
+			:gap="40"
+			:size="2"
+		/>
 	</VueFlow>
 </template>

@@ -40,6 +40,8 @@
 
 	--xy-node-border: 1px solid var(--ui-bg-accented);
 	--xy-node-border-selected: 1px solid var(--color-primary);
+	--xy-background-color: var(--ui-bg);
+	--xy-background-pattern-color: var(--ui-text-dimmed);
 }
 
 .vue-flow__node {
