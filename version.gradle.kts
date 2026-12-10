@@ -1,2 +1,2 @@
 group = "me.snoty"
-version = "0.10.0-rc.1"
+version = "0.10.0"
