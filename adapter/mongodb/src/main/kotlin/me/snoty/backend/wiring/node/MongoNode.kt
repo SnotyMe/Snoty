@@ -24,7 +24,7 @@ data class MongoNode(
 	val type: NodeType,
 	val name: String,
 	val position: NodePosition,
-	val properties: NodeProperties,
+	val properties: NodeProperties = NodeProperties(),
 	val settings: Document,
 	val next: List<ObjectId>?,
 	val createdAt: Instant,
