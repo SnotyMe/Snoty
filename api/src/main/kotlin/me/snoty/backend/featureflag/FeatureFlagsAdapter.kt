@@ -1,4 +1,4 @@
-package me.snoty.backend.featureflags
+package me.snoty.backend.featureflag
 
 import me.snoty.extension.adapter.Adapter
 

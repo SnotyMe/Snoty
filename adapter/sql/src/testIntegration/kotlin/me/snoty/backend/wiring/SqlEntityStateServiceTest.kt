@@ -11,13 +11,10 @@ import me.snoty.backend.utils.bson.bsonTypeClassMap
 import me.snoty.backend.utils.bson.provideApiCodec
 import me.snoty.backend.utils.bson.provideCodecRegistry
 import me.snoty.backend.utils.snotyJson
-import me.snoty.backend.wiring.flow.FlowService
 import me.snoty.backend.wiring.flow.FlowTable
 import me.snoty.backend.wiring.flow.SqlFlowService
-import me.snoty.backend.wiring.node.NodeService
 import me.snoty.backend.wiring.node.NodeTable
 import me.snoty.backend.wiring.node.SqlNodeService
-import me.snoty.node.persistence.EntityStateService
 import me.snoty.backend.wiring.node.state.provideStateCodecRegistry
 import me.snoty.core.node.NodeId
 import kotlin.uuid.Uuid
@@ -36,13 +33,13 @@ class SqlEntityStateServiceTest : EntityStateServiceSpec({ NodeId(Uuid.random().
 
 	val bsonTypeClassMap = bsonTypeClassMap()
 	private val codecRegistry = provideCodecRegistry(CodecRegistryProvider(provideStateCodecRegistry(bsonTypeClassMap, provideApiCodec(bsonTypeClassMap).registry)))
-	override val nodeService: NodeService = SqlNodeService(
+	override val nodeService = SqlNodeService(
 		db = db,
 		nodeTable = nodeTable,
 		json = snotyJson {},
 		nodeRegistry = mockk(),
 		nodeConnectionTable = mockk(),
 	)
-	override val flowService: FlowService = SqlFlowService(db, nodeService, flowTable)
-	override val service: EntityStateService = SqlEntityStateService(db, codecRegistry, entityStateTable)
+	override val flowService = SqlFlowService(db, nodeService, flowTable)
+	override val service = SqlEntityStateService(db, codecRegistry, entityStateTable)
 }

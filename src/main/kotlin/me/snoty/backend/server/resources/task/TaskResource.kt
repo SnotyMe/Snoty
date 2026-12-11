@@ -11,10 +11,10 @@ import me.snoty.backend.authentication.Role
 import me.snoty.backend.scheduling.AdminTasks
 import me.snoty.backend.scheduling.Task
 import me.snoty.backend.server.routing.Resource
-import me.snoty.backend.utils.BadRequestException
-import me.snoty.backend.utils.NotFoundException
 import me.snoty.backend.utils.getUserRoles
 import me.snoty.backend.utils.requireAnyRole
+import me.snoty.utils.http.BadRequestException
+import me.snoty.utils.http.NotFoundException
 import me.snoty.utils.http.respondStatus
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single

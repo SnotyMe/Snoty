@@ -1,12 +1,11 @@
 package me.snoty.node.http
 
-import credential.withOptionalProxy
 import io.ktor.client.*
 import io.ktor.client.plugins.*
 import io.ktor.client.request.*
 import io.ktor.client.statement.*
 import io.ktor.util.*
-import me.snoty.backend.utils.TextParser
+import me.snoty.extension.credential.impl.withOptionalProxy
 import me.snoty.extension.credential.resolveOrNull
 import me.snoty.extension.data.NodeInput
 import me.snoty.extension.data.NodeOutput
@@ -14,6 +13,7 @@ import me.snoty.extension.data.getOrNull
 import me.snoty.extension.data.iterableStructOutput
 import me.snoty.node.*
 import me.snoty.node.metadata.NodeStereotype
+import me.snoty.utils.TextParser
 import org.koin.core.annotation.Single
 import kotlin.time.Duration.Companion.seconds
 

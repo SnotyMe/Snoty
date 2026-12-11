@@ -1,4 +1,4 @@
-package me.snoty.backend.utils
+package me.snoty.utils
 
 import me.snoty.utils.bson.parseJson
 import org.bson.codecs.BsonTypeClassMap

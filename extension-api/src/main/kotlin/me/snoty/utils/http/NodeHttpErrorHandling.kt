@@ -1,4 +1,4 @@
-package me.snoty.backend.utils.http
+package me.snoty.utils.http
 
 import io.ktor.client.network.sockets.*
 import io.ktor.client.plugins.*
@@ -10,7 +10,6 @@ import io.ktor.util.*
 import me.snoty.extension.errors.NodeFailureException
 import me.snoty.extension.notification.NotificationAttribute
 import me.snoty.extension.notification.NotificationAttributes
-import me.snoty.utils.http.isRedirect
 import java.net.ConnectException
 import java.net.UnknownHostException
 

@@ -1,5 +1,9 @@
+@file:UsesBackendApi
+
 package me.snoty.node.mail
 
+import me.snoty.backend.UsesBackendApi
+import me.snoty.backend.mail.MailSendRequest
 import me.snoty.extension.data.NodeInput
 import me.snoty.extension.data.NodeOutput
 import me.snoty.extension.data.get

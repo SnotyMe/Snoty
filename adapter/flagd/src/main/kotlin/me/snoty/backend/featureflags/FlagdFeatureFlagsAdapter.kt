@@ -2,6 +2,7 @@ package me.snoty.backend.featureflags
 
 import com.sksamuel.hoplite.ConfigAlias
 import com.sksamuel.hoplite.ConfigLoaderBuilder
+import me.snoty.backend.featureflag.FeatureFlagsAdapter
 import me.snoty.extension.config.ConfigLoader
 import me.snoty.extension.config.load
 import me.snoty.extension.injection.DiModule

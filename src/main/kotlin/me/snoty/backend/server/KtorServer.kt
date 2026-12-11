@@ -8,9 +8,9 @@ import io.netty.handler.codec.http.HttpServerCodec
 import io.opentelemetry.api.OpenTelemetry
 import kotlinx.serialization.json.Json
 import me.snoty.backend.authentication.AuthenticationProvider
-import me.snoty.backend.config.Config
 import me.snoty.backend.server.plugins.*
 import me.snoty.backend.server.routing.addResources
+import me.snoty.extension.config.Config
 import org.koin.core.Koin
 import org.koin.core.annotation.Single
 import org.koin.ktor.plugin.setKoin
@@ -19,6 +19,7 @@ import org.koin.ktor.plugin.setKoin
 class KtorServer(
 	private val koin: Koin,
 	private val config: Config,
+	private val serverConfig: ServerConfig,
 	private val openTelemetry: OpenTelemetry,
 	private val metricsRegistry: MeterRegistry,
 	private val json: Json,
@@ -33,13 +34,13 @@ class KtorServer(
 			}
 		) {
 			connectors += EngineConnectorBuilder().apply {
-				port = config.port.toInt()
+				port = serverConfig.port.toInt()
 				host = "0.0.0.0"
 			}
 			httpServerCodec = {
 				HttpServerCodec(
 					/* maxInitialLineLength = */ maxInitialLineLength,
-					/* maxHeaderSize = */ config.server.maxHeaderSize,
+					/* maxHeaderSize = */ serverConfig.maxHeaderSize,
 					/* maxChunkSize = */ maxChunkSize
 				)
 			}
@@ -48,8 +49,8 @@ class KtorServer(
 
 	private fun Application.installModules() {
 		setKoin(koin)
-		configureMonitoring(koin, config, openTelemetry, metricsRegistry)
-		configureHTTP(config)
+		configureMonitoring(koin, serverConfig, openTelemetry, metricsRegistry)
+		configureHTTP(config.environment, serverConfig)
 		authenticationProvider.configureKtor(this)
 		configureSerialization(json)
 		configureRouting(config)

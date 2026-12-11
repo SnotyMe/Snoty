@@ -4,9 +4,10 @@ import me.snoty.core.node.NodeType
 import me.snoty.node.NodeHandler
 import me.snoty.node.metadata.NodeMetadata
 import me.snoty.node.metadata.NodeStereotype
+import me.snoty.node.registry.NodeRegistry
 import org.koin.core.annotation.Single
 
-@Single
+@Single(binds = [NodeRegistry::class, NodeRegistryInternal::class])
 class NodeRegistryImpl : NodeRegistryInternal {
 	/**
 	 * Handlers that can be used for specific nodes.

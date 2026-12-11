@@ -1,14 +1,14 @@
-package credential
+package me.snoty.extension.credential.impl
 
-import me.snoty.utils.http.ProxyConfig as ApiProxyConfig
-import me.snoty.utils.http.ProxyType as ApiProxyType
 import io.ktor.client.*
 import kotlinx.serialization.Serializable
-import me.snoty.backend.utils.http.configureProxy
 import me.snoty.extension.credential.Credential
 import me.snoty.extension.credential.RegisterCredential
 import me.snoty.extension.schema.DisplayName
 import me.snoty.extension.schema.FieldDefaultValue
+import me.snoty.utils.http.configureProxy
+import me.snoty.utils.http.ProxyConfig as ApiProxyConfig
+import me.snoty.utils.http.ProxyType as ApiProxyType
 
 enum class ProxyType {
 	@DisplayName("HTTP")

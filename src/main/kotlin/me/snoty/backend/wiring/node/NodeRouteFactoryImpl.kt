@@ -6,7 +6,6 @@ import io.ktor.server.auth.*
 import io.ktor.server.routing.*
 import io.ktor.server.routing.openapi.*
 import me.snoty.backend.hooks.impl.NodeapiRoutesHook
-import me.snoty.backend.utils.BadRequestException
 import me.snoty.backend.utils.getUserOrNull
 import me.snoty.backend.utils.http.nodeNotFound
 import me.snoty.core.node.NodeId
@@ -14,7 +13,8 @@ import me.snoty.core.node.NodeType
 import me.snoty.extension.hook.HookRegistry
 import me.snoty.extension.hook.register
 import me.snoty.node.NodeWithSettings
-import me.snoty.node.routing.routing.NodeRouteFactory
+import me.snoty.node.routing.NodeRouteFactory
+import me.snoty.utils.http.BadRequestException
 import me.snoty.utils.http.respondStatus
 import org.koin.core.annotation.Factory
 import org.koin.core.annotation.Provided
@@ -36,7 +36,7 @@ internal class NodeRouteFactoryImpl(
 			logger.debug { "Registering route for $nodeType node: $route" }
 
 			fun Route.doRoute() = route("${nodeType.value}/{nodeId}/$route") {
-				val nodeService: NodeService by inject()
+				val nodeService: NodeServiceInternal by inject()
 				method(method) {
 					handle {
 						logger.debug { "Handling route for $nodeType node: $route" }

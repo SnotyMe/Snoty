@@ -10,11 +10,11 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.encodeToJsonElement
 import me.snoty.backend.server.plugins.respondCaching
-import me.snoty.node.metadata.NodeMetadata
-import me.snoty.backend.wiring.node.registry.NodeRegistry
-import me.snoty.node.template.NodeMetadataFeatureFlags
+import me.snoty.backend.wiring.node.registry.NodeRegistryInternal
 import me.snoty.backend.wiring.node.template.NodeTemplateRegistry
 import me.snoty.core.node.NodeType
+import me.snoty.node.metadata.NodeMetadata
+import me.snoty.node.template.NodeMetadataFeatureFlags
 import org.koin.ktor.ext.get as getDependency
 
 fun Route.nodeMetadataResource() = route("node/metadata") {
@@ -28,7 +28,7 @@ fun Route.nodeMetadataResource() = route("node/metadata") {
 
 private fun Route.metadataEndpoint(featureFlags: NodeMetadataFeatureFlags, json: Json) {
 	val logger = KotlinLogging.logger {}
-	val nodeRegistry: NodeRegistry = getDependency()
+	val nodeRegistry: NodeRegistryInternal = getDependency()
 
 	@Serializable
 	data class NodeDescription(val type: NodeType, val metadata: NodeMetadata)

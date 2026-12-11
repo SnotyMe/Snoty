@@ -1,16 +1,16 @@
+@file:UsesBackendApi
+
 package me.snoty.node.mail.smtp
 
+import me.snoty.backend.UsesBackendApi
 import me.snoty.backend.mail.MailSendRequest
 import me.snoty.backend.mail.impl.smtp.SmtpMailService
 import me.snoty.extension.data.NodeInput
 import me.snoty.extension.data.NodeOutput
-import me.snoty.node.Icon
-import me.snoty.node.NodeHandleContext
-import me.snoty.node.NodeHandler
-import me.snoty.node.RegisterNode
-import me.snoty.node.metadata.NodeStereotype
-import me.snoty.node.NodeWithSettings
+import me.snoty.extension.data.get
+import me.snoty.node.*
 import me.snoty.node.mail.MailInput
+import me.snoty.node.metadata.NodeStereotype
 import org.koin.core.annotation.Single
 
 @RegisterNode(

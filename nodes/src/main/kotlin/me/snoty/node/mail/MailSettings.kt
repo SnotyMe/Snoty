@@ -1,9 +1,12 @@
+@file:UsesBackendApi
+
 package me.snoty.node.mail
 
 import kotlinx.serialization.Serializable
+import me.snoty.backend.UsesBackendApi
 import me.snoty.backend.mail.TEXT_HTML_UTF8
-import me.snoty.backend.schema.FieldDefaultValue
-import me.snoty.backend.schema.FieldHidden
+import me.snoty.extension.schema.FieldDefaultValue
+import me.snoty.extension.schema.FieldHidden
 import me.snoty.node.NodeSettings
 
 @Serializable

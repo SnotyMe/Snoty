@@ -4,7 +4,6 @@ import io.ktor.http.*
 import io.ktor.server.response.*
 import kotlinx.coroutines.flow.toList
 import kotlinx.serialization.Serializable
-import me.snoty.backend.utils.BadRequestException
 import me.snoty.extension.data.NodeInput
 import me.snoty.extension.data.NodeOutput
 import me.snoty.extension.data.get
@@ -16,6 +15,7 @@ import me.snoty.node.persistence.NodePersistenceFactory
 import me.snoty.node.persistence.invoke
 import me.snoty.node.routing.NodeHandlerRouteFactory
 import me.snoty.node.todoist.oauth.TodoistOAuth
+import me.snoty.utils.http.BadRequestException
 import me.snoty.utils.http.respondStatus
 import org.bson.Document
 import org.koin.core.annotation.Single

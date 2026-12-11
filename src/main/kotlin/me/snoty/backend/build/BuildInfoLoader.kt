@@ -1,7 +1,7 @@
 package me.snoty.backend.build
 
 import me.snoty.backend.config.ApplicationConfigLoader
-import me.snoty.backend.config.Config
+import me.snoty.extension.config.Environment
 import org.koin.core.annotation.Single
 import kotlin.time.Clock
 
@@ -15,13 +15,13 @@ val DevBuildInfo = BuildInfo(
 )
 
 @Single
-fun provideBuildInfo(config: Config, configLoader: ApplicationConfigLoader): BuildInfo = try {
+fun provideBuildInfo(environment: Environment, configLoader: ApplicationConfigLoader): BuildInfo = try {
 		configLoader.loadBuildInfo()
 	} catch (e: Exception) {
 		when {
 			// when ran without gradle, the build info is not available
 			// it'll just default to dev build info in this case
-			config.environment.isDev() -> DevBuildInfo
+			environment.isDev() -> DevBuildInfo
 			else -> throw e
 		}
 	}

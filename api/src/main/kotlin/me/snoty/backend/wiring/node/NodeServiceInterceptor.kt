@@ -9,7 +9,7 @@ import me.snoty.node.*
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
 
-@Single
+@Single(binds = [NodeService::class, NodeServiceInternal::class])
 class NodeServiceInterceptor(
     @Named("adapter") private val delegate: NodeServiceInternal,
     private val hookRegistry: HookRegistry,

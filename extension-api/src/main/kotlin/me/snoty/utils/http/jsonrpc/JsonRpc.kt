@@ -8,6 +8,7 @@ import io.opentelemetry.api.common.AttributesBuilder
 import io.opentelemetry.instrumentation.ktor.v3_0.KtorClientTelemetry
 import io.opentelemetry.semconv.incubating.RpcIncubatingAttributes
 
+@Suppress("UnusedReceiverParameter") // used for namespacing
 val ContentType.Application.JsonRpc: ContentType
 	get() = ContentType("application", "json-rpc")
 

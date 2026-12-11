@@ -3,17 +3,17 @@ package me.snoty.backend.wiring.node
 import com.sksamuel.hoplite.ConfigFailure
 import io.github.oshai.kotlinlogging.KotlinLogging
 import me.snoty.backend.adapter.AdapterConfig
+import me.snoty.backend.utils.simpleClassName
+import me.snoty.backend.wiring.node.registry.NodeRegistryInternal
+import me.snoty.extension.ExtensionContributor
 import me.snoty.extension.config.ConfigException
 import me.snoty.extension.config.ConfigWrapper
 import me.snoty.extension.injection.getFromAllScopes
-import me.snoty.backend.utils.simpleClassName
-import me.snoty.node.metadata.NodeMetadata
-import me.snoty.node.metadata.metadataJson
-import me.snoty.backend.wiring.node.registry.NodeRegistry
-import me.snoty.extension.ExtensionContributor
 import me.snoty.node.NodeHandler
 import me.snoty.node.NodeHandlerContributor
 import me.snoty.node.SkipRegisterIfMissing
+import me.snoty.node.metadata.NodeMetadata
+import me.snoty.node.metadata.metadataJson
 import org.koin.core.Koin
 import org.koin.core.annotation.Single
 import org.koin.core.error.InstanceCreationException
@@ -29,7 +29,7 @@ import kotlin.reflect.jvm.jvmErasure
 class NodeHandlerContributorLookup(private val koin: Koin) {
 	val logger = KotlinLogging.logger {}
 
-	val nodeRegistry: NodeRegistry by koin.inject()
+	val nodeRegistry: NodeRegistryInternal by koin.inject()
 
 	data class NodeHandlerContributorData(
 		val contributor: NodeHandlerContributor,

@@ -11,11 +11,13 @@ import io.opentelemetry.api.OpenTelemetry
 import io.opentelemetry.instrumentation.api.instrumenter.SpanNameExtractor
 import io.opentelemetry.instrumentation.ktor.v3_0.KtorClientTelemetry
 import me.snoty.backend.build.BuildInfo
-import me.snoty.backend.config.Config
+import me.snoty.backend.config.AntiAbuseConfigWrapper
 import me.snoty.backend.logging.KMDC
 import me.snoty.backend.utils.BaseSnotyJson
 import me.snoty.extension.observability.NODE_ID
 import me.snoty.node.metadata.NodeMetadata
+import me.snoty.utils.http.NodeHttpErrorHandling
+import me.snoty.utils.http.configureProxy
 import org.koin.core.annotation.Factory
 import org.koin.core.annotation.Provided
 
@@ -31,7 +33,7 @@ fun httpClient(
 	@Provided openTelemetry: OpenTelemetry,
 	@Provided defaultProxyWrapper: DefaultProxyWrapper,
 	buildInfo: BuildInfo,
-	config: Config,
+	config: AntiAbuseConfigWrapper,
 	metadata: NodeMetadata,
 ) = HttpClient(OkHttp) {
 	configureBase(openTelemetry)

@@ -1,4 +1,4 @@
-package me.snoty.backend.utils
+package me.snoty.utils.http
 
 import io.ktor.http.*
 import kotlinx.serialization.EncodeDefault

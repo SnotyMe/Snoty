@@ -13,10 +13,10 @@ import kotlinx.serialization.Serializable
 import me.snoty.backend.authentication.oidc.oidcAuthenticationResource
 import me.snoty.backend.mail.MailTemplateService
 import me.snoty.backend.server.routing.Resource
-import me.snoty.backend.utils.ConflictException
-import me.snoty.backend.utils.InternalServerErrorException
-import me.snoty.backend.utils.NotImplementedException
 import me.snoty.extension.config.Config
+import me.snoty.utils.http.ConflictException
+import me.snoty.utils.http.InternalServerErrorException
+import me.snoty.utils.http.NotImplementedException
 import me.snoty.utils.http.respondStatus
 import org.keycloak.admin.client.resource.RealmResource
 import org.keycloak.representations.idm.UserRepresentation

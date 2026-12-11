@@ -10,12 +10,12 @@ import io.ktor.server.routing.openapi.*
 import kotlinx.serialization.json.Json
 import me.snoty.backend.authentication.Role
 import me.snoty.backend.build.BuildInfo
-import me.snoty.backend.config.Config
-import me.snoty.extension.config.Environment
-import me.snoty.extension.injection.getFromAllScopes
+import me.snoty.backend.server.ServerConfig
 import me.snoty.backend.server.plugins.RbacPlugin
 import me.snoty.backend.server.routing.API_BASE_PATH
 import me.snoty.backend.server.routing.Resource
+import me.snoty.extension.config.Environment
+import me.snoty.extension.injection.getFromAllScopes
 import org.koin.core.Koin
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
@@ -23,15 +23,15 @@ import org.koin.ktor.ext.get as getDependency
 
 @Single
 @Named("openApiResource")
-fun openApiResource(environment: Environment, config: Config) = Resource {
+fun openApiResource(environment: Environment, serverConfig: ServerConfig) = Resource {
 	val apiRoot = this
 
-	val openApiEnabled = config.server.openApi.enabled ?: environment.isDev()
+	val openApiEnabled = serverConfig.openApi.enabled ?: environment.isDev()
 	if (!openApiEnabled) return@Resource
 
 	val koin: Koin = getDependency()
 
-	val openApiAuthorized = config.server.openApi.authorized ?: environment.isProd()
+	val openApiAuthorized = serverConfig.openApi.authorized ?: environment.isProd()
 	if (openApiAuthorized) {
 		authenticate("jwt-auth") {
 			install(RbacPlugin) {

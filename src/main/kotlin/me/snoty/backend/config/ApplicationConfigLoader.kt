@@ -3,6 +3,7 @@ package me.snoty.backend.config
 import com.sksamuel.hoplite.ConfigLoaderBuilder
 import com.sksamuel.hoplite.addResourceSource
 import me.snoty.backend.build.BuildInfo
+import me.snoty.extension.config.Config
 import me.snoty.extension.config.ConfigLoader
 import me.snoty.extension.config.load
 import me.snoty.extension.config.saneDefault

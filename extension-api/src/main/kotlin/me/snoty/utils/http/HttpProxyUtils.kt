@@ -1,18 +1,8 @@
-package me.snoty.backend.utils.http
+package me.snoty.utils.http
 
-import com.sksamuel.hoplite.ConfigFailure
-import com.sksamuel.hoplite.fp.getOrElse
 import io.ktor.client.*
 import io.ktor.client.engine.*
 import io.ktor.http.*
-import me.snoty.extension.config.ConfigException
-import me.snoty.extension.config.ConfigLoader
-import me.snoty.extension.config.ConfigWrapper
-import me.snoty.extension.config.loadConfig
-import me.snoty.utils.http.ProxyConfig
-import me.snoty.utils.http.ProxyType
-import org.koin.core.annotation.Provided
-import org.koin.core.annotation.Single
 
 fun HttpClientConfig<*>.configureProxy(proxyConfig: ProxyConfig) {
 	engine {
