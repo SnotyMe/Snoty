@@ -6,14 +6,54 @@ public final class me/snoty/backend/MeSnotyBackendBackendApiKoinModuleModuleKt {
 	public static final fun module (Lme/snoty/backend/BackendApiKoinModule;)Lorg/koin/core/module/Module;
 }
 
+public abstract interface class me/snoty/backend/adapter/Adapter {
+	public fun autoconfigure (Lcom/sksamuel/hoplite/ConfigLoaderBuilder;)V
+	public abstract fun getKoinModule ()Lorg/koin/core/module/Module;
+	public abstract fun getSupportedTypes ()Ljava/util/List;
+	public fun onLoad (Lme/snoty/backend/adapter/Adapter$OnLoad;)V
+	public fun registerAlwaysOn (Lme/snoty/backend/adapter/Adapter$OnRegisterAlwaysOn;)V
+}
+
+public final class me/snoty/backend/adapter/Adapter$DefaultImpls {
+	public static fun autoconfigure (Lme/snoty/backend/adapter/Adapter;Lcom/sksamuel/hoplite/ConfigLoaderBuilder;)V
+	public static fun onLoad (Lme/snoty/backend/adapter/Adapter;Lme/snoty/backend/adapter/Adapter$OnLoad;)V
+	public static fun registerAlwaysOn (Lme/snoty/backend/adapter/Adapter;Lme/snoty/backend/adapter/Adapter$OnRegisterAlwaysOn;)V
+}
+
+public final class me/snoty/backend/adapter/Adapter$OnLoad {
+	public fun <init> (Lorg/koin/core/Koin;)V
+	public final fun component1 ()Lorg/koin/core/Koin;
+	public final fun copy (Lorg/koin/core/Koin;)Lme/snoty/backend/adapter/Adapter$OnLoad;
+	public static synthetic fun copy$default (Lme/snoty/backend/adapter/Adapter$OnLoad;Lorg/koin/core/Koin;ILjava/lang/Object;)Lme/snoty/backend/adapter/Adapter$OnLoad;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKoin ()Lorg/koin/core/Koin;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/backend/adapter/Adapter$OnRegisterAlwaysOn {
+	public fun <init> (Lorg/koin/core/Koin;)V
+	public final fun component1 ()Lorg/koin/core/Koin;
+	public final fun copy (Lorg/koin/core/Koin;)Lme/snoty/backend/adapter/Adapter$OnRegisterAlwaysOn;
+	public static synthetic fun copy$default (Lme/snoty/backend/adapter/Adapter$OnRegisterAlwaysOn;Lorg/koin/core/Koin;ILjava/lang/Object;)Lme/snoty/backend/adapter/Adapter$OnRegisterAlwaysOn;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKoin ()Lorg/koin/core/Koin;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/backend/adapter/AdapterKt {
+	public static final fun getPrimaryType (Lme/snoty/backend/adapter/Adapter;)Ljava/lang/String;
+}
+
 public abstract interface class me/snoty/backend/adapter/AdapterSelector {
-	public abstract fun load (Lkotlin/reflect/KClass;Ljava/lang/String;)Lme/snoty/extension/adapter/Adapter;
-	public fun loadOptional (Lkotlin/reflect/KClass;Ljava/lang/String;)Lme/snoty/extension/adapter/Adapter;
-	public abstract fun select (Lkotlin/reflect/KClass;Ljava/lang/String;)Lme/snoty/extension/adapter/Adapter;
+	public abstract fun load (Lkotlin/reflect/KClass;Ljava/lang/String;)Lme/snoty/backend/adapter/Adapter;
+	public fun loadOptional (Lkotlin/reflect/KClass;Ljava/lang/String;)Lme/snoty/backend/adapter/Adapter;
+	public abstract fun select (Lkotlin/reflect/KClass;Ljava/lang/String;)Lme/snoty/backend/adapter/Adapter;
 }
 
 public final class me/snoty/backend/adapter/AdapterSelector$DefaultImpls {
-	public static fun loadOptional (Lme/snoty/backend/adapter/AdapterSelector;Lkotlin/reflect/KClass;Ljava/lang/String;)Lme/snoty/extension/adapter/Adapter;
+	public static fun loadOptional (Lme/snoty/backend/adapter/AdapterSelector;Lkotlin/reflect/KClass;Ljava/lang/String;)Lme/snoty/backend/adapter/Adapter;
 }
 
 public final class me/snoty/backend/adapter/MultipleAdaptersSelectedException : java/lang/RuntimeException {
@@ -24,14 +64,14 @@ public final class me/snoty/backend/adapter/NoAdapterSelectedException : java/la
 	public fun <init> (Ljava/lang/String;)V
 }
 
-public abstract interface class me/snoty/backend/authentication/AuthenticationAdapter : me/snoty/extension/adapter/Adapter {
+public abstract interface class me/snoty/backend/authentication/AuthenticationAdapter : me/snoty/backend/adapter/Adapter {
 	public static final field CONFIG_GROUP Ljava/lang/String;
 	public static final field Companion Lme/snoty/backend/authentication/AuthenticationAdapter$Companion;
 	public abstract fun authenticationResources (Lorg/koin/core/Koin;)Ljava/util/List;
 	public abstract fun buildAuthenticationMetadata (Lme/snoty/backend/authentication/AuthenticationAdapter$OnBuildAuthenticationMetadata;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getMetadataJsonSchema (Lio/ktor/openapi/JsonSchemaInference;)Lio/ktor/openapi/JsonSchema;
-	public fun onLoad (Lme/snoty/extension/adapter/Adapter$OnLoad;)V
-	public fun registerAlwaysOn (Lme/snoty/extension/adapter/Adapter$OnRegisterAlwaysOn;)V
+	public fun onLoad (Lme/snoty/backend/adapter/Adapter$OnLoad;)V
+	public fun registerAlwaysOn (Lme/snoty/backend/adapter/Adapter$OnRegisterAlwaysOn;)V
 }
 
 public final class me/snoty/backend/authentication/AuthenticationAdapter$Companion {
@@ -40,8 +80,8 @@ public final class me/snoty/backend/authentication/AuthenticationAdapter$Compani
 
 public final class me/snoty/backend/authentication/AuthenticationAdapter$DefaultImpls {
 	public static fun autoconfigure (Lme/snoty/backend/authentication/AuthenticationAdapter;Lcom/sksamuel/hoplite/ConfigLoaderBuilder;)V
-	public static fun onLoad (Lme/snoty/backend/authentication/AuthenticationAdapter;Lme/snoty/extension/adapter/Adapter$OnLoad;)V
-	public static fun registerAlwaysOn (Lme/snoty/backend/authentication/AuthenticationAdapter;Lme/snoty/extension/adapter/Adapter$OnRegisterAlwaysOn;)V
+	public static fun onLoad (Lme/snoty/backend/authentication/AuthenticationAdapter;Lme/snoty/backend/adapter/Adapter$OnLoad;)V
+	public static fun registerAlwaysOn (Lme/snoty/backend/authentication/AuthenticationAdapter;Lme/snoty/backend/adapter/Adapter$OnRegisterAlwaysOn;)V
 }
 
 public final class me/snoty/backend/authentication/AuthenticationAdapter$OnBuildAuthenticationMetadata {
@@ -196,7 +236,7 @@ public final class me/snoty/backend/data/impl/BsonIntermediateDataMapper : kotli
 	public fun supports (Lkotlin/reflect/KClass;)Z
 }
 
-public abstract interface class me/snoty/backend/database/DatabaseAdapter : me/snoty/extension/adapter/Adapter {
+public abstract interface class me/snoty/backend/database/DatabaseAdapter : me/snoty/backend/adapter/Adapter {
 	public static final field CONFIG_GROUP Ljava/lang/String;
 	public static final field Companion Lme/snoty/backend/database/DatabaseAdapter$Companion;
 }
@@ -207,8 +247,8 @@ public final class me/snoty/backend/database/DatabaseAdapter$Companion {
 
 public final class me/snoty/backend/database/DatabaseAdapter$DefaultImpls {
 	public static fun autoconfigure (Lme/snoty/backend/database/DatabaseAdapter;Lcom/sksamuel/hoplite/ConfigLoaderBuilder;)V
-	public static fun onLoad (Lme/snoty/backend/database/DatabaseAdapter;Lme/snoty/extension/adapter/Adapter$OnLoad;)V
-	public static fun registerAlwaysOn (Lme/snoty/backend/database/DatabaseAdapter;Lme/snoty/extension/adapter/Adapter$OnRegisterAlwaysOn;)V
+	public static fun onLoad (Lme/snoty/backend/database/DatabaseAdapter;Lme/snoty/backend/adapter/Adapter$OnLoad;)V
+	public static fun registerAlwaysOn (Lme/snoty/backend/database/DatabaseAdapter;Lme/snoty/backend/adapter/Adapter$OnRegisterAlwaysOn;)V
 }
 
 public class me/snoty/backend/error/ServiceResult {
@@ -232,7 +272,7 @@ public final class me/snoty/backend/error/ServiceResultKt {
 	public static final fun respondServiceResult (Lio/ktor/server/application/ApplicationCall;Lme/snoty/backend/error/ServiceResult;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
-public abstract interface class me/snoty/backend/featureflag/FeatureFlagsAdapter : me/snoty/extension/adapter/Adapter {
+public abstract interface class me/snoty/backend/featureflag/FeatureFlagsAdapter : me/snoty/backend/adapter/Adapter {
 	public static final field CONFIG_GROUP Ljava/lang/String;
 	public static final field Companion Lme/snoty/backend/featureflag/FeatureFlagsAdapter$Companion;
 }
@@ -243,8 +283,8 @@ public final class me/snoty/backend/featureflag/FeatureFlagsAdapter$Companion {
 
 public final class me/snoty/backend/featureflag/FeatureFlagsAdapter$DefaultImpls {
 	public static fun autoconfigure (Lme/snoty/backend/featureflag/FeatureFlagsAdapter;Lcom/sksamuel/hoplite/ConfigLoaderBuilder;)V
-	public static fun onLoad (Lme/snoty/backend/featureflag/FeatureFlagsAdapter;Lme/snoty/extension/adapter/Adapter$OnLoad;)V
-	public static fun registerAlwaysOn (Lme/snoty/backend/featureflag/FeatureFlagsAdapter;Lme/snoty/extension/adapter/Adapter$OnRegisterAlwaysOn;)V
+	public static fun onLoad (Lme/snoty/backend/featureflag/FeatureFlagsAdapter;Lme/snoty/backend/adapter/Adapter$OnLoad;)V
+	public static fun registerAlwaysOn (Lme/snoty/backend/featureflag/FeatureFlagsAdapter;Lme/snoty/backend/adapter/Adapter$OnRegisterAlwaysOn;)V
 }
 
 public abstract interface class me/snoty/backend/hooks/impl/NodeapiRoutesHook : me/snoty/extension/hook/LifecycleHook {
@@ -263,7 +303,7 @@ public final class me/snoty/backend/logging/LogbackExtensionsKt {
 	public static final fun toSLF4JLevel (Lch/qos/logback/classic/Level;)Lorg/slf4j/event/Level;
 }
 
-public abstract interface class me/snoty/backend/mail/MailAdapter : me/snoty/extension/adapter/Adapter {
+public abstract interface class me/snoty/backend/mail/MailAdapter : me/snoty/backend/adapter/Adapter {
 	public static final field CONFIG_GROUP Ljava/lang/String;
 	public static final field Companion Lme/snoty/backend/mail/MailAdapter$Companion;
 	public abstract fun provideModule (Ljava/lang/String;)Lorg/koin/core/module/Module;
@@ -275,8 +315,8 @@ public final class me/snoty/backend/mail/MailAdapter$Companion {
 
 public final class me/snoty/backend/mail/MailAdapter$DefaultImpls {
 	public static fun autoconfigure (Lme/snoty/backend/mail/MailAdapter;Lcom/sksamuel/hoplite/ConfigLoaderBuilder;)V
-	public static fun onLoad (Lme/snoty/backend/mail/MailAdapter;Lme/snoty/extension/adapter/Adapter$OnLoad;)V
-	public static fun registerAlwaysOn (Lme/snoty/backend/mail/MailAdapter;Lme/snoty/extension/adapter/Adapter$OnRegisterAlwaysOn;)V
+	public static fun onLoad (Lme/snoty/backend/mail/MailAdapter;Lme/snoty/backend/adapter/Adapter$OnLoad;)V
+	public static fun registerAlwaysOn (Lme/snoty/backend/mail/MailAdapter;Lme/snoty/backend/adapter/Adapter$OnRegisterAlwaysOn;)V
 }
 
 public final class me/snoty/backend/mail/MailConstantsKt {
@@ -1096,7 +1136,7 @@ public final class me/snoty/backend/wiring/flow/ImportNodeDescriptor$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public abstract interface class me/snoty/backend/wiring/flow/execution/ExecutionEventAdapter : me/snoty/extension/adapter/Adapter {
+public abstract interface class me/snoty/backend/wiring/flow/execution/ExecutionEventAdapter : me/snoty/backend/adapter/Adapter {
 	public static final field CONFIG_GROUP Ljava/lang/String;
 	public static final field Companion Lme/snoty/backend/wiring/flow/execution/ExecutionEventAdapter$Companion;
 }
@@ -1107,8 +1147,8 @@ public final class me/snoty/backend/wiring/flow/execution/ExecutionEventAdapter$
 
 public final class me/snoty/backend/wiring/flow/execution/ExecutionEventAdapter$DefaultImpls {
 	public static fun autoconfigure (Lme/snoty/backend/wiring/flow/execution/ExecutionEventAdapter;Lcom/sksamuel/hoplite/ConfigLoaderBuilder;)V
-	public static fun onLoad (Lme/snoty/backend/wiring/flow/execution/ExecutionEventAdapter;Lme/snoty/extension/adapter/Adapter$OnLoad;)V
-	public static fun registerAlwaysOn (Lme/snoty/backend/wiring/flow/execution/ExecutionEventAdapter;Lme/snoty/extension/adapter/Adapter$OnRegisterAlwaysOn;)V
+	public static fun onLoad (Lme/snoty/backend/wiring/flow/execution/ExecutionEventAdapter;Lme/snoty/backend/adapter/Adapter$OnLoad;)V
+	public static fun registerAlwaysOn (Lme/snoty/backend/wiring/flow/execution/ExecutionEventAdapter;Lme/snoty/backend/adapter/Adapter$OnRegisterAlwaysOn;)V
 }
 
 public abstract class me/snoty/backend/wiring/flow/execution/FlowExecutionEvent {

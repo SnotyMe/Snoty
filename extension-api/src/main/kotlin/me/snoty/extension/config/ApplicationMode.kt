@@ -1,4 +1,4 @@
-package me.snoty.extension.adapter
+package me.snoty.extension.config
 
 enum class ApplicationMode(
     val withFrontend: Boolean,

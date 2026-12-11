@@ -2,10 +2,10 @@ package me.snoty.backend.authentication
 
 import io.ktor.openapi.*
 import kotlinx.coroutines.runBlocking
-import me.snoty.extension.adapter.Adapter
-import me.snoty.extension.adapter.primaryType
-import me.snoty.extension.config.Environment
+import me.snoty.backend.adapter.Adapter
+import me.snoty.backend.adapter.primaryType
 import me.snoty.backend.server.routing.Resource
+import me.snoty.extension.config.Environment
 import org.koin.core.Koin
 import org.koin.core.component.getScopeName
 import org.koin.core.qualifier.StringQualifier

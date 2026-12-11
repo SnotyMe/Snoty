@@ -1,6 +1,6 @@
 package me.snoty.backend.featureflag
 
-import me.snoty.extension.adapter.Adapter
+import me.snoty.backend.adapter.Adapter
 
 interface FeatureFlagsAdapter : Adapter {
 	companion object {

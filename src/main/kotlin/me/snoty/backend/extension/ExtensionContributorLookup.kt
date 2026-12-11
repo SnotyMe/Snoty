@@ -1,7 +1,7 @@
 package me.snoty.backend.extension
 
 import io.github.oshai.kotlinlogging.KotlinLogging
-import me.snoty.extension.adapter.Adapter
+import me.snoty.backend.adapter.Adapter
 import me.snoty.extension.ExtensionContributor
 import org.koin.core.Koin
 import org.koin.core.annotation.KoinInternalApi

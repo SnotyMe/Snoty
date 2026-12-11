@@ -1,7 +1,5 @@
 package me.snoty.extension.config
 
-import me.snoty.extension.adapter.ApplicationMode
-
 data class Config(
     val applicationMode: ApplicationMode,
     val environment: Environment,

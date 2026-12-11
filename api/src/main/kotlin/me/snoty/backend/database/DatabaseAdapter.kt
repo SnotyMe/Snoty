@@ -1,6 +1,6 @@
 package me.snoty.backend.database
 
-import me.snoty.extension.adapter.Adapter
+import me.snoty.backend.adapter.Adapter
 
 interface DatabaseAdapter : Adapter {
 	companion object {

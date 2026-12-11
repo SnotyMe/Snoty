@@ -1,7 +1,6 @@
 package me.snoty.backend.adapter
 
 import io.github.oshai.kotlinlogging.KotlinLogging
-import me.snoty.extension.adapter.Adapter
 import kotlin.reflect.KClass
 
 private val logger = KotlinLogging.logger {}

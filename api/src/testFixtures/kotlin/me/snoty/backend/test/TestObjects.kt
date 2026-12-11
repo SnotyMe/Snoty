@@ -6,7 +6,7 @@ import me.snoty.backend.utils.bson.provideApiCodec
 import me.snoty.backend.utils.bson.provideCodecRegistry
 import me.snoty.backend.wiring.data.IntermediateDataMapperRegistryImpl
 import me.snoty.core.node.NodeType
-import me.snoty.extension.adapter.ApplicationMode
+import me.snoty.extension.config.ApplicationMode
 import me.snoty.extension.config.Config
 import me.snoty.extension.config.Environment
 import me.snoty.extension.data.impl.SimpleIntermediateDataMapper

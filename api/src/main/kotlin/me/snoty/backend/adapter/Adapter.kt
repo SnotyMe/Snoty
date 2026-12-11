@@ -1,4 +1,4 @@
-package me.snoty.extension.adapter
+package me.snoty.backend.adapter
 
 import com.sksamuel.hoplite.ConfigLoaderBuilder
 import org.koin.core.Koin

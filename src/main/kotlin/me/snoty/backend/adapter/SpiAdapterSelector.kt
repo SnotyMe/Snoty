@@ -6,7 +6,6 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import me.snoty.extension.config.ConfigException
 import me.snoty.extension.config.ConfigLoader
 import me.snoty.extension.config.loadConfig
-import me.snoty.extension.adapter.Adapter
 import org.koin.core.Koin
 import org.koin.core.annotation.Single
 import org.koin.dsl.module
