@@ -6,6 +6,7 @@ import me.snoty.extension.credential.Credential
 import me.snoty.extension.credential.RegisterCredential
 import me.snoty.extension.schema.DisplayName
 import me.snoty.extension.schema.FieldDefaultValue
+import me.snoty.utils.http.clone
 import me.snoty.utils.http.configureProxy
 import me.snoty.utils.http.ProxyConfig as ApiProxyConfig
 import me.snoty.utils.http.ProxyType as ApiProxyType
@@ -40,6 +41,6 @@ fun HttpClient.withOptionalProxy(proxyCredential: ProxyCredential?): HttpClient 
 	if (proxyCredential != null) this.withProxy(proxyCredential)
 	else this
 
-fun HttpClient.withProxy(proxyCredential: ProxyCredential): HttpClient = this.config {
+fun HttpClient.withProxy(proxyCredential: ProxyCredential): HttpClient = this.clone {
 	configureProxy(proxyCredential.toProxyConfig())
 }
