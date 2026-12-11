@@ -6,11 +6,11 @@ import io.ktor.server.auth.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import io.ktor.server.routing.openapi.*
-import me.snoty.backend.notifications.Notification
-import me.snoty.backend.notifications.NotificationService
+import me.snoty.backend.notification.NotificationService
 import me.snoty.backend.server.routing.Resource
 import me.snoty.backend.utils.getUser
 import me.snoty.core.notification.NotificationId
+import me.snoty.extension.notification.Notification
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
 

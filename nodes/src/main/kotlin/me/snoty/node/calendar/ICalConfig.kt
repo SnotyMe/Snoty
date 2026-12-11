@@ -1,8 +1,8 @@
 package me.snoty.node.calendar
 
-import me.snoty.backend.config.Config
-import me.snoty.backend.config.ConfigLoader
-import me.snoty.backend.config.load
+import me.snoty.extension.config.Config
+import me.snoty.extension.config.ConfigLoader
+import me.snoty.extension.config.load
 import org.koin.core.annotation.Single
 
 data class ICalConfig(

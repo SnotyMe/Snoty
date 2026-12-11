@@ -10,7 +10,7 @@ import me.snoty.backend.wiring.flow.FlowService
 import me.snoty.backend.wiring.flow.ImportFlow
 import me.snoty.backend.wiring.node.MongoNode
 import me.snoty.core.flow.FlowId
-import me.snoty.core.node.NodeProperties
+import me.snoty.node.NodeProperties
 import me.snoty.core.user.UserId
 import org.koin.core.annotation.Single
 import kotlin.time.Clock

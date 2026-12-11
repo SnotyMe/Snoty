@@ -4,6 +4,8 @@ import kotlinx.coroutines.runBlocking
 import me.snoty.backend.test.IntermediateDataMapperRegistry
 import me.snoty.backend.test.TestCredentialService
 import me.snoty.backend.test.getClassNameFromBlock
+import me.snoty.node.NodeHandleContext
+import me.snoty.node.NodeHandler
 import org.koin.core.Koin
 import org.slf4j.LoggerFactory
 

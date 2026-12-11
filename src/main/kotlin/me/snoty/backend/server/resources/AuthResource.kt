@@ -1,21 +1,20 @@
 package me.snoty.backend.server.resources
 
 import io.ktor.http.*
-import io.ktor.http.auth.HttpAuthHeader
+import io.ktor.http.auth.*
 import io.ktor.openapi.*
-import io.ktor.server.auth.authenticate
+import io.ktor.server.auth.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import io.ktor.server.routing.openapi.*
 import me.snoty.backend.authentication.AuthenticationMetadata
 import me.snoty.backend.authentication.AuthenticationProvider
-import me.snoty.backend.authentication.Role
-import me.snoty.backend.injection.getFromAllScopes
 import me.snoty.backend.server.routing.Resource
-import me.snoty.backend.utils.UnauthorizedException
 import me.snoty.backend.utils.getUser
 import me.snoty.backend.utils.getUserRoles
 import me.snoty.backend.utils.parseAuthHeader
+import me.snoty.extension.error.UnauthorizedException
+import me.snoty.extension.injection.getFromAllScopes
 import org.koin.core.Koin
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single

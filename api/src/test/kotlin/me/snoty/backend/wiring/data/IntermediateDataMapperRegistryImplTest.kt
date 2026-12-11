@@ -1,10 +1,11 @@
 package me.snoty.backend.wiring.data
 
+import me.snoty.backend.data.impl.BsonIntermediateDataMapper
 import me.snoty.backend.test.TestCodecRegistry
-import me.snoty.backend.wiring.data.impl.BsonIntermediateData
-import me.snoty.backend.wiring.data.impl.BsonIntermediateDataMapper
-import me.snoty.backend.wiring.data.impl.SimpleIntermediateData
-import me.snoty.backend.wiring.data.impl.SimpleIntermediateDataMapper
+import me.snoty.extension.data.IntermediateDataMapperRegistry
+import me.snoty.extension.data.impl.BsonIntermediateData
+import me.snoty.extension.data.impl.SimpleIntermediateData
+import me.snoty.extension.data.impl.SimpleIntermediateDataMapper
 import org.bson.Document
 import org.bson.codecs.DocumentCodec
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -12,7 +13,8 @@ import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Test
 
 class IntermediateDataMapperRegistryImplTest {
-	private val bson = BsonIntermediateDataMapper(TestCodecRegistry, TestCodecRegistry.get(Document::class.java) as DocumentCodec)
+	private val bson =
+		BsonIntermediateDataMapper(TestCodecRegistry, TestCodecRegistry.get(Document::class.java) as DocumentCodec)
 	private val simple = SimpleIntermediateDataMapper()
 
 	@Test

@@ -3,17 +3,17 @@ package me.snoty.backend.wiring.flow
 import me.snoty.backend.dev.randomString
 import me.snoty.backend.test.node
 import me.snoty.backend.test.nodeMetadata
-import me.snoty.backend.wiring.data.NodeInput
-import me.snoty.backend.wiring.node.NodeHandleContext
-import me.snoty.backend.wiring.node.NodeHandler
-import me.snoty.backend.wiring.node.metadata.NodeStereotype
-import me.snoty.backend.wiring.node.registry.NodeRegistry
+import me.snoty.backend.wiring.node.registry.NodeRegistryInternal
 import me.snoty.core.flow.FlowId
 import me.snoty.core.flow.WorkflowSettings
 import me.snoty.core.flow.WorkflowWithNodes
-import me.snoty.core.node.FlowNode
-import me.snoty.core.node.NodeWithSettings
 import me.snoty.core.user.UserId
+import me.snoty.extension.data.NodeInput
+import me.snoty.node.FlowNode
+import me.snoty.node.NodeHandleContext
+import me.snoty.node.NodeHandler
+import me.snoty.node.NodeWithSettings
+import me.snoty.node.metadata.NodeStereotype
 import kotlin.time.Clock
 import kotlin.uuid.Uuid
 
@@ -38,7 +38,7 @@ object EmitHandler : NodeHandler {
 	context(_: NodeHandleContext)
 	override suspend fun process(node: NodeWithSettings, input: NodeInput) = input
 }
-fun NodeRegistry.registerEmitHandler() {
+fun NodeRegistryInternal.registerEmitHandler() {
 	registerHandler(EmitHandler.metadata, EmitHandler)
 }
 fun emitNode(vararg next: FlowNode) = node(

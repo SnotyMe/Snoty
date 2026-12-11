@@ -1,15 +1,13 @@
 package me.snoty.node.json.emit
 
 import kotlinx.serialization.Serializable
-import me.snoty.backend.schema.EmptySchema
-import me.snoty.backend.schema.Language
-import me.snoty.backend.wiring.data.NodeInput
-import me.snoty.backend.wiring.data.NodeOutput
-import me.snoty.backend.wiring.data.iterableStructOutput
-import me.snoty.backend.wiring.node.*
-import me.snoty.backend.wiring.node.metadata.NodeStereotype
-import me.snoty.core.node.NodeWithSettings
-import me.snoty.core.node.getConfig
+import me.snoty.extension.data.NodeInput
+import me.snoty.extension.data.NodeOutput
+import me.snoty.extension.data.iterableStructOutput
+import me.snoty.extension.schema.EmptySchema
+import me.snoty.extension.schema.Language
+import me.snoty.node.*
+import me.snoty.node.metadata.NodeStereotype
 import org.bson.Document
 import org.koin.core.annotation.Single
 

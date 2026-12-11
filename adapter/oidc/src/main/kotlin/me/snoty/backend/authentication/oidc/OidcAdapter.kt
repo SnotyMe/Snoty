@@ -5,10 +5,10 @@ import io.ktor.openapi.*
 import io.ktor.server.auth.*
 import me.snoty.backend.authentication.AuthenticationAdapter
 import me.snoty.backend.authentication.Role
-import me.snoty.backend.config.ConfigLoader
-import me.snoty.backend.config.load
-import me.snoty.backend.injection.DiModule
+import me.snoty.extension.config.ConfigLoader
+import me.snoty.extension.config.load
 import me.snoty.backend.server.routing.Resource
+import me.snoty.extension.injection.DiModule
 import org.koin.core.Koin
 import org.koin.core.annotation.ComponentScan
 import org.koin.core.annotation.Module

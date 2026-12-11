@@ -8,7 +8,7 @@ import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
-import me.snoty.backend.utils.DateTimeUtils
+import me.snoty.utils.DateTimeUtils
 import org.bson.BsonReader
 import org.bson.BsonWriter
 import org.bson.codecs.Codec

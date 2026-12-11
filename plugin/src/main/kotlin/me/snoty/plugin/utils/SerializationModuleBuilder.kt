@@ -6,8 +6,8 @@ import com.squareup.kotlinpoet.*
 import com.squareup.kotlinpoet.ksp.toClassName
 import kotlinx.serialization.InternalSerializationApi
 import kotlinx.serialization.modules.SerializersModule
-import me.snoty.backend.wiring.node.NodeSettings
-import me.snoty.backend.wiring.node.RegisterNode
+import me.snoty.node.NodeSettings
+import me.snoty.node.RegisterNode
 import me.snoty.plugin.utils.koin.KoinScopeReferences
 import org.koin.core.annotation.Scope
 import org.koin.core.annotation.Scoped

@@ -1,6 +1,6 @@
 package me.snoty.backend.hooks.impl
 
-import me.snoty.backend.hooks.LifecycleHook
+import me.snoty.extension.hook.LifecycleHook
 import org.koin.core.Koin
 
 /**

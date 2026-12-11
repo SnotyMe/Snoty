@@ -1,7 +1,7 @@
 package me.snoty.backend.wiring.flow
 
-import me.snoty.backend.hooks.LifecycleHook
 import me.snoty.core.flow.Workflow
+import me.snoty.extension.hook.LifecycleHook
 
 fun interface FlowCreatedHook : LifecycleHook<Workflow>
 

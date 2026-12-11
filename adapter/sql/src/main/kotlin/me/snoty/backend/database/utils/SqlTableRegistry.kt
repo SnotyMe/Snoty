@@ -1,6 +1,6 @@
 package me.snoty.backend.database.utils
 
-import me.snoty.backend.injection.getFromAllScopes
+import me.snoty.extension.injection.getFromAllScopes
 import org.jetbrains.exposed.v1.core.Table
 import org.koin.core.Koin
 import org.koin.core.annotation.Single

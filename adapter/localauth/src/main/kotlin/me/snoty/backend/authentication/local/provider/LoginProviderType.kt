@@ -2,8 +2,8 @@ package me.snoty.backend.authentication.local.provider
 
 import me.snoty.backend.authentication.AuthenticationAdapter
 import me.snoty.backend.authentication.local.LocalAuthConfig
-import me.snoty.backend.config.ConfigLoader
-import me.snoty.backend.config.load
+import me.snoty.extension.config.ConfigLoader
+import me.snoty.extension.config.load
 
 /**
  * Describes a kind of login provider (e.g. `github`) and builds configured instances of it

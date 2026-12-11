@@ -2,7 +2,7 @@ package me.snoty.backend.utils
 
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.plus
-import me.snoty.backend.injection.getFromAllScopes
+import me.snoty.extension.injection.getFromAllScopes
 import org.koin.core.Koin
 import org.koin.core.annotation.Single
 

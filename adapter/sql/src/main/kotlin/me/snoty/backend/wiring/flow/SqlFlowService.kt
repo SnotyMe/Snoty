@@ -4,7 +4,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.toList
 import me.snoty.backend.database.sql.flowTransaction
 import me.snoty.backend.database.sql.suspendTransaction
-import me.snoty.backend.wiring.node.NodeService
+import me.snoty.backend.wiring.node.NodeServiceInternal
 import me.snoty.core.flow.*
 import me.snoty.core.user.UserId
 import org.jetbrains.exposed.v1.core.Op
@@ -22,7 +22,7 @@ import kotlin.time.Clock
 @Named("adapter")
 class SqlFlowService(
 	private val db: Database,
-	private val nodeService: NodeService,
+	private val nodeService: NodeServiceInternal,
 	private val flowTable: FlowTable,
 ) : FlowService {
 	override suspend fun create(userId: UserId, name: String, settings: WorkflowSettings): StandaloneWorkflow = db.suspendTransaction {

@@ -1,6 +1,6 @@
 package me.snoty.backend.scheduling.jobrunr
 
-import me.snoty.backend.scheduling.JobSchedule
+import me.snoty.extension.scheduling.JobSchedule
 import org.jobrunr.scheduling.RecurringJobBuilder
 import kotlin.time.toJavaDuration
 

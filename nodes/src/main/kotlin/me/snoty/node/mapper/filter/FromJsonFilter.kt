@@ -2,8 +2,8 @@ package me.snoty.node.mapper.filter
 
 import liqp.TemplateContext
 import liqp.filters.Filter
-import me.snoty.backend.utils.bson.parseJson
 import me.snoty.node.mapper.FilterFactory
+import me.snoty.utils.bson.parseJson
 import org.bson.codecs.BsonTypeClassMap
 import org.bson.codecs.configuration.CodecRegistry
 import org.koin.core.annotation.Single

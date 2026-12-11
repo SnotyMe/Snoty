@@ -17,14 +17,15 @@ import io.micrometer.core.instrument.MeterRegistry
 import io.micrometer.prometheusmetrics.PrometheusMeterRegistry
 import io.opentelemetry.api.OpenTelemetry
 import io.opentelemetry.instrumentation.ktor.v3_0.server.KtorServerTracing
-import me.snoty.backend.config.Config
-import me.snoty.backend.injection.getFromAllScopes
+import me.snoty.backend.server.ServerConfig
+import me.snoty.extension.config.Environment
+import me.snoty.extension.injection.getFromAllScopes
 import org.koin.core.Koin
 import org.koin.core.annotation.Single
 import org.slf4j.event.Level
 import ch.qos.logback.classic.Level as LogbackLevel
 
-fun Application.configureMonitoring(koin: Koin, config: Config, openTelemetry: OpenTelemetry, meterRegistry: MeterRegistry) {
+fun Application.configureMonitoring(koin: Koin, config: ServerConfig, openTelemetry: OpenTelemetry, meterRegistry: MeterRegistry) {
 	install(MicrometerMetrics) {
 		registry = meterRegistry
 	}
@@ -68,8 +69,8 @@ fun Application.configureMonitoring(koin: Koin, config: Config, openTelemetry: O
 }
 
 @Single
-class MonitoringServerFilter(config: Config) : Filter<ILoggingEvent>() {
-	private val isDev = config.environment.isDev()
+class MonitoringServerFilter(environment: Environment) : Filter<ILoggingEvent>() {
+	private val isDev = environment.isDev()
 
 	override fun decide(event: ILoggingEvent): FilterReply {
 		if (!isDev) {
