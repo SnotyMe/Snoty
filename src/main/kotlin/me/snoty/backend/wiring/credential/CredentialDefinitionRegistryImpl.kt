@@ -3,11 +3,12 @@ package me.snoty.backend.wiring.credential
 import me.snoty.extension.credential.Credential
 import me.snoty.extension.credential.CredentialDefinition
 import me.snoty.extension.credential.CredentialDefinitionContributor
+import me.snoty.extension.credential.CredentialDefinitionRegistry
 import me.snoty.node.metadata.metadataJson
 import org.koin.core.annotation.Single
 import java.util.*
 
-@Single
+@Single(binds = [CredentialDefinitionRegistry::class, CredentialDefinitionRegistryInternal::class])
 class CredentialDefinitionRegistryImpl : CredentialDefinitionRegistryInternal {
 	private val registry = mutableMapOf<String, CredentialDefinition>()
 
