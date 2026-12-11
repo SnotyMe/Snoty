@@ -7,7 +7,6 @@ import kotlinx.coroutines.runBlocking
 import me.snoty.backend.adapter.AdapterSelector
 import me.snoty.backend.authentication.AuthenticationAdapter
 import me.snoty.backend.database.DatabaseAdapter
-import me.snoty.backend.event.EventHandler
 import me.snoty.backend.featureflag.FeatureFlagsAdapter
 import me.snoty.backend.featureflag.setupFeatureFlags
 import me.snoty.backend.logging.setupLogbackFilters
@@ -54,10 +53,6 @@ fun startApplication(vararg extraModules: Module) = runBlocking {
 	setupLogbackFilters(postAdapterFilters.filter { it !in initialFilters })
 	val postAdapterFeatureFlags = koin.getFromAllScopes<LogFeatureFlagsContainer>()
 	setupFeatureFlags(koin.get(), postAdapterFeatureFlags.filter { it !in initialFeatureFlags })
-
-	koin.getAll<EventHandler>()
-		// allows to register hooks that need to be executed in the application lifecycle
-		.forEach { it.handleInitializationEvent(koin.get()) }
 
 	val application: Application = koin.get()
 	try {

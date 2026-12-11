@@ -232,14 +232,6 @@ public final class me/snoty/backend/error/ServiceResultKt {
 	public static final fun respondServiceResult (Lio/ktor/server/application/ApplicationCall;Lme/snoty/backend/error/ServiceResult;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
-public abstract interface class me/snoty/backend/event/EventHandler {
-	public fun handleInitializationEvent (Lme/snoty/extension/hook/HookRegistry;)V
-}
-
-public final class me/snoty/backend/event/EventHandler$DefaultImpls {
-	public static fun handleInitializationEvent (Lme/snoty/backend/event/EventHandler;Lme/snoty/extension/hook/HookRegistry;)V
-}
-
 public abstract interface class me/snoty/backend/featureflag/FeatureFlagsAdapter : me/snoty/extension/adapter/Adapter {
 	public static final field CONFIG_GROUP Ljava/lang/String;
 	public static final field Companion Lme/snoty/backend/featureflag/FeatureFlagsAdapter$Companion;
