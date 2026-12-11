@@ -4,7 +4,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.json.Json
 import me.snoty.backend.database.sql.flowTransaction
 import me.snoty.backend.database.sql.suspendTransaction
-import me.snoty.backend.errors.ServiceResult
+import me.snoty.backend.error.ServiceResult
 import me.snoty.backend.utils.hackyEncodeToString
 import me.snoty.core.flow.FlowId
 import me.snoty.core.flow.Workflow

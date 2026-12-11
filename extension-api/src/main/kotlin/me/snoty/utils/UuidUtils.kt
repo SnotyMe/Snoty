@@ -1,6 +1,6 @@
 package me.snoty.utils
 
-import me.snoty.extension.errors.InvalidIdException
+import me.snoty.extension.error.InvalidIdException
 import kotlin.uuid.Uuid
 
 fun String.toUuid() = try {

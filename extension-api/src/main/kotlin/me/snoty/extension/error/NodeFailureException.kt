@@ -1,4 +1,4 @@
-package me.snoty.extension.errors
+package me.snoty.extension.error
 
 import me.snoty.extension.notification.NotificationAttributes
 

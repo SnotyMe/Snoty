@@ -3,7 +3,7 @@ package me.snoty.backend.authentication.local
 import io.github.oshai.kotlinlogging.KotlinLogging
 import me.snoty.backend.authentication.local.dto.LocalAuthLoginResponse
 import me.snoty.backend.authentication.local.provider.LoginProviderRegistry
-import me.snoty.utils.http.*
+import me.snoty.extension.error.*
 import org.koin.core.annotation.Single
 import org.springframework.security.crypto.argon2.Argon2PasswordEncoder
 import org.springframework.security.crypto.keygen.KeyGenerators

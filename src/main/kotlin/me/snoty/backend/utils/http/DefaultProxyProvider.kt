@@ -9,8 +9,6 @@ import me.snoty.utils.http.ProxyConfig
 import org.koin.core.annotation.Provided
 import org.koin.core.annotation.Single
 
-// TODO: check why no usages are found
-
 @Single
 fun provideProxyConfig(@Provided configLoader: ConfigLoader): DefaultProxyWrapper = configLoader.loadConfig<ProxyConfig>("defaultProxy")
     .getOrElse { failure ->

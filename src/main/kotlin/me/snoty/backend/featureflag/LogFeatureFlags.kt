@@ -1,4 +1,4 @@
-package me.snoty.backend.featureflags
+package me.snoty.backend.featureflag
 
 import dev.openfeature.sdk.Client
 import me.snoty.extension.config.Environment

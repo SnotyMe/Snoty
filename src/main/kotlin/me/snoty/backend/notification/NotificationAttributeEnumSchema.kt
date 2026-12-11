@@ -1,4 +1,4 @@
-package me.snoty.backend.notifications
+package me.snoty.backend.notification
 
 import io.ktor.openapi.*
 import me.snoty.extension.notification.NotificationAttribute

@@ -1,4 +1,4 @@
-package me.snoty.backend.notifications
+package me.snoty.backend.notification
 
 import kotlinx.serialization.json.Json
 import me.snoty.backend.database.sql.utils.jsonMaybeB

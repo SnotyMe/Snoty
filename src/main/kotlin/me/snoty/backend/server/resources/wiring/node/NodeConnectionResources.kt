@@ -3,8 +3,8 @@ package me.snoty.backend.server.resources.wiring.node
 import io.ktor.server.request.*
 import io.ktor.server.routing.*
 import kotlinx.serialization.Serializable
-import me.snoty.backend.errors.ServiceResult
-import me.snoty.backend.errors.respondServiceResult
+import me.snoty.backend.error.ServiceResult
+import me.snoty.backend.error.respondServiceResult
 import me.snoty.backend.utils.getUser
 import me.snoty.backend.utils.http.nodeNotFound
 import me.snoty.backend.wiring.node.NodeServiceInternal

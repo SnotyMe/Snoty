@@ -12,7 +12,7 @@ import me.snoty.backend.database.mongo.EMPTY
 import me.snoty.backend.database.mongo.NODE_COLLECTION_NAME
 import me.snoty.backend.database.mongo.deserializeOrInvalid
 import me.snoty.backend.database.mongo.objectId
-import me.snoty.backend.errors.ServiceResult
+import me.snoty.backend.error.ServiceResult
 import me.snoty.core.flow.FlowId
 import me.snoty.core.flow.Workflow
 import me.snoty.core.node.NodeId

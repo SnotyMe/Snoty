@@ -9,8 +9,8 @@ import me.snoty.backend.authentication.AuthenticationProvider
 import me.snoty.backend.authentication.Role
 import me.snoty.backend.authentication.User
 import me.snoty.core.user.UserId
-import me.snoty.utils.http.ForbiddenException
-import me.snoty.utils.http.UnauthorizedException
+import me.snoty.extension.error.ForbiddenException
+import me.snoty.extension.error.UnauthorizedException
 import org.koin.ktor.ext.get
 
 fun ApplicationRequest.parseAuthHeader() =

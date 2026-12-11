@@ -1,4 +1,4 @@
-package me.snoty.utils.http
+package me.snoty.extension.error
 
 import io.ktor.http.*
 import kotlinx.serialization.EncodeDefault

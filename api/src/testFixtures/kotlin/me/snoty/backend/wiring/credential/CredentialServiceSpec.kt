@@ -12,7 +12,7 @@ import me.snoty.backend.test.TestIds.USER_ID_2
 import me.snoty.backend.test.TestIds.USER_ID_CONTROL
 import me.snoty.backend.wiring.credential.dto.CredentialScope
 import me.snoty.extension.credential.Credential
-import me.snoty.utils.http.NotFoundException
+import me.snoty.extension.error.NotFoundException
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertNotNull
 import org.junit.jupiter.api.assertNull

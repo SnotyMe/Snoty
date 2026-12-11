@@ -1,7 +1,7 @@
 package me.snoty.backend.test
 
 import kotlinx.coroutines.runBlocking
-import me.snoty.utils.http.HttpStatusException
+import me.snoty.extension.error.HttpStatusException
 import org.json.JSONObject
 import org.junit.jupiter.api.Assertions.*
 import kotlin.reflect.KFunction

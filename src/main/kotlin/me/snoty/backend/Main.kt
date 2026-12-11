@@ -7,9 +7,9 @@ import kotlinx.coroutines.runBlocking
 import me.snoty.backend.adapter.AdapterSelector
 import me.snoty.backend.authentication.AuthenticationAdapter
 import me.snoty.backend.database.DatabaseAdapter
-import me.snoty.backend.events.EventHandler
+import me.snoty.backend.event.EventHandler
 import me.snoty.backend.featureflag.FeatureFlagsAdapter
-import me.snoty.backend.featureflags.setupFeatureFlags
+import me.snoty.backend.featureflag.setupFeatureFlags
 import me.snoty.backend.logging.setupLogbackFilters
 import me.snoty.backend.mail.MailAdapter
 import me.snoty.backend.wiring.flow.execution.ExecutionEventAdapter

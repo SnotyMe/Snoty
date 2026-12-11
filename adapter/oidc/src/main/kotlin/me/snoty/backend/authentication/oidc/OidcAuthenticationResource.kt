@@ -18,9 +18,9 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import me.snoty.backend.server.routing.Resource
 import me.snoty.backend.utils.http.INTERNAL_HTTP_CLIENT
-import me.snoty.utils.http.BadRequestException
-import me.snoty.utils.http.InternalServerErrorException
-import me.snoty.utils.http.UnauthorizedException
+import me.snoty.extension.error.BadRequestException
+import me.snoty.extension.error.InternalServerErrorException
+import me.snoty.extension.error.UnauthorizedException
 import me.snoty.utils.http.respondStatus
 import org.koin.core.Koin
 import org.koin.core.annotation.Named

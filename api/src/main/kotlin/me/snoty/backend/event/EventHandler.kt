@@ -1,4 +1,4 @@
-package me.snoty.backend.events
+package me.snoty.backend.event
 
 import me.snoty.extension.hook.HookRegistry
 

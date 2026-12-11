@@ -1,4 +1,4 @@
-package me.snoty.backend.notifications
+package me.snoty.backend.notification
 
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.single

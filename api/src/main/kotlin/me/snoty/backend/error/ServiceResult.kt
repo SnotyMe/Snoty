@@ -1,4 +1,4 @@
-package me.snoty.backend.errors
+package me.snoty.backend.error
 
 import io.ktor.http.*
 import io.ktor.server.application.*

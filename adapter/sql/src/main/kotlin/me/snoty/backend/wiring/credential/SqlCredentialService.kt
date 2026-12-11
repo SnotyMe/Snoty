@@ -16,7 +16,7 @@ import me.snoty.extension.credential.Credential
 import me.snoty.extension.credential.CredentialDefinition
 import me.snoty.extension.credential.CredentialService
 import me.snoty.extension.credential.ResolvedCredential
-import me.snoty.utils.http.NotFoundException
+import me.snoty.extension.error.NotFoundException
 import me.snoty.utils.toUuid
 import org.jetbrains.exposed.v1.core.*
 import org.jetbrains.exposed.v1.jdbc.*

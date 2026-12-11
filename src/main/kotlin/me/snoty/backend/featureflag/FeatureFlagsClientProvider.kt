@@ -1,9 +1,8 @@
-package me.snoty.backend.featureflags
+package me.snoty.backend.featureflag
 
 import dev.openfeature.sdk.Client
 import dev.openfeature.sdk.FeatureProvider
 import dev.openfeature.sdk.OpenFeatureAPI
-import me.snoty.backend.featureflag.FeatureFlagsAdapter
 import org.koin.core.annotation.Single
 
 @Single

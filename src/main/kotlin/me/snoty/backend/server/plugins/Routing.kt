@@ -8,9 +8,9 @@ import io.ktor.server.plugins.statuspages.*
 import me.snoty.backend.utils.ifDev
 import me.snoty.backend.utils.otherwise
 import me.snoty.extension.config.Config
-import me.snoty.utils.http.HttpStatusException
-import me.snoty.utils.http.InternalServerErrorException
-import me.snoty.utils.http.NotFoundException
+import me.snoty.extension.error.HttpStatusException
+import me.snoty.extension.error.InternalServerErrorException
+import me.snoty.extension.error.NotFoundException
 import me.snoty.utils.http.respondStatus
 
 fun Application.configureRouting(config: Config) {

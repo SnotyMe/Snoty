@@ -5,7 +5,7 @@ import io.ktor.server.application.*
 import io.ktor.server.application.hooks.*
 import io.ktor.server.request.*
 import me.snoty.backend.utils.http.XSnoty
-import me.snoty.utils.http.ForbiddenException
+import me.snoty.extension.error.ForbiddenException
 
 val SelfCallRejectionPlugin = createApplicationPlugin(name = "SelfCallRejection") {
     on(CallSetup) { call ->

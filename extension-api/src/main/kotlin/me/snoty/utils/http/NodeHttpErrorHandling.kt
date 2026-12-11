@@ -7,7 +7,7 @@ import io.ktor.client.request.*
 import io.ktor.client.statement.*
 import io.ktor.http.*
 import io.ktor.util.*
-import me.snoty.extension.errors.NodeFailureException
+import me.snoty.extension.error.NodeFailureException
 import me.snoty.extension.notification.NotificationAttribute
 import me.snoty.extension.notification.NotificationAttributes
 import java.net.ConnectException

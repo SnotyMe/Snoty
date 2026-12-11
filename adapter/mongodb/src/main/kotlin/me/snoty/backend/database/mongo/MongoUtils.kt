@@ -13,7 +13,7 @@ import me.snoty.core.flow.FlowId
 import me.snoty.core.flow.Workflow
 import me.snoty.core.node.NodeId
 import me.snoty.core.notification.NotificationId
-import me.snoty.extension.errors.InvalidIdException
+import me.snoty.extension.error.InvalidIdException
 import me.snoty.node.Node
 import org.bson.Document
 import org.bson.conversions.Bson

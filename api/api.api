@@ -211,8 +211,8 @@ public final class me/snoty/backend/database/DatabaseAdapter$DefaultImpls {
 	public static fun registerAlwaysOn (Lme/snoty/backend/database/DatabaseAdapter;Lme/snoty/extension/adapter/Adapter$OnRegisterAlwaysOn;)V
 }
 
-public class me/snoty/backend/errors/ServiceResult {
-	public static final field Companion Lme/snoty/backend/errors/ServiceResult$Companion;
+public class me/snoty/backend/error/ServiceResult {
+	public static final field Companion Lme/snoty/backend/error/ServiceResult$Companion;
 	public synthetic fun <init> (IILjava/lang/String;Ljava/lang/String;Lkotlinx/serialization/internal/SerializationConstructorMarker;)V
 	public fun <init> (ILjava/lang/String;Ljava/lang/String;)V
 	public synthetic fun <init> (ILjava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -221,23 +221,23 @@ public class me/snoty/backend/errors/ServiceResult {
 	public final fun getDetails ()Ljava/lang/String;
 	public final fun getHttpCode ()I
 	public final fun getMessage ()Ljava/lang/String;
-	public static final synthetic fun write$Self (Lme/snoty/backend/errors/ServiceResult;Lkotlinx/serialization/encoding/CompositeEncoder;Lkotlinx/serialization/descriptors/SerialDescriptor;)V
+	public static final synthetic fun write$Self (Lme/snoty/backend/error/ServiceResult;Lkotlinx/serialization/encoding/CompositeEncoder;Lkotlinx/serialization/descriptors/SerialDescriptor;)V
 }
 
-public final class me/snoty/backend/errors/ServiceResult$Companion {
+public final class me/snoty/backend/error/ServiceResult$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class me/snoty/backend/errors/ServiceResultKt {
-	public static final fun respondServiceResult (Lio/ktor/server/application/ApplicationCall;Lme/snoty/backend/errors/ServiceResult;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+public final class me/snoty/backend/error/ServiceResultKt {
+	public static final fun respondServiceResult (Lio/ktor/server/application/ApplicationCall;Lme/snoty/backend/error/ServiceResult;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
-public abstract interface class me/snoty/backend/events/EventHandler {
+public abstract interface class me/snoty/backend/event/EventHandler {
 	public fun handleInitializationEvent (Lme/snoty/extension/hook/HookRegistry;)V
 }
 
-public final class me/snoty/backend/events/EventHandler$DefaultImpls {
-	public static fun handleInitializationEvent (Lme/snoty/backend/events/EventHandler;Lme/snoty/extension/hook/HookRegistry;)V
+public final class me/snoty/backend/event/EventHandler$DefaultImpls {
+	public static fun handleInitializationEvent (Lme/snoty/backend/event/EventHandler;Lme/snoty/extension/hook/HookRegistry;)V
 }
 
 public abstract interface class me/snoty/backend/featureflag/FeatureFlagsAdapter : me/snoty/extension/adapter/Adapter {
@@ -344,22 +344,22 @@ public final class me/snoty/backend/mail/impl/smtp/SmtpMailService : me/snoty/ba
 	public fun send (Ljava/util/Collection;Ljava/lang/String;Ljava/lang/String;)V
 }
 
-public abstract interface class me/snoty/backend/notifications/NotificationService {
+public abstract interface class me/snoty/backend/notification/NotificationService {
 	public abstract fun delete-66ICvKk (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun findByUser-nxKDBKo (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
 	public abstract fun resolve-66ICvKk (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun resolve-MXlV3RE (Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun send-TNKfxuw (Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public static synthetic fun send-TNKfxuw$default (Lme/snoty/backend/notifications/NotificationService;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun send-TNKfxuw$default (Lme/snoty/backend/notification/NotificationService;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public abstract fun unresolvedByUser-M1MOLx8 (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
-public final class me/snoty/backend/notifications/NotificationService$DefaultImpls {
-	public static synthetic fun send-TNKfxuw$default (Lme/snoty/backend/notifications/NotificationService;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+public final class me/snoty/backend/notification/NotificationService$DefaultImpls {
+	public static synthetic fun send-TNKfxuw$default (Lme/snoty/backend/notification/NotificationService;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 }
 
-public final class me/snoty/backend/notifications/NotificationServiceInterceptor : me/snoty/backend/notifications/NotificationService {
-	public fun <init> (Lme/snoty/backend/notifications/NotificationService;Lme/snoty/extension/hook/HookRegistry;)V
+public final class me/snoty/backend/notification/NotificationServiceInterceptor : me/snoty/backend/notification/NotificationService {
+	public fun <init> (Lme/snoty/backend/notification/NotificationService;Lme/snoty/extension/hook/HookRegistry;)V
 	public fun delete-66ICvKk (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun findByUser-nxKDBKo (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
 	public fun resolve-66ICvKk (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -1305,23 +1305,23 @@ public final class me/snoty/backend/wiring/node/NodeServiceResults {
 	public static final field INSTANCE Lme/snoty/backend/wiring/node/NodeServiceResults;
 }
 
-public final class me/snoty/backend/wiring/node/NodeServiceResults$NodeConnected : me/snoty/backend/errors/ServiceResult {
+public final class me/snoty/backend/wiring/node/NodeServiceResults$NodeConnected : me/snoty/backend/error/ServiceResult {
 	public fun <init> (Lme/snoty/node/Node;Lme/snoty/node/Node;)V
 }
 
-public final class me/snoty/backend/wiring/node/NodeServiceResults$NodeDeleted : me/snoty/backend/errors/ServiceResult {
+public final class me/snoty/backend/wiring/node/NodeServiceResults$NodeDeleted : me/snoty/backend/error/ServiceResult {
 	public fun <init> (Lme/snoty/node/Node;)V
 }
 
-public final class me/snoty/backend/wiring/node/NodeServiceResults$NodeDisconnected : me/snoty/backend/errors/ServiceResult {
+public final class me/snoty/backend/wiring/node/NodeServiceResults$NodeDisconnected : me/snoty/backend/error/ServiceResult {
 	public fun <init> (Lme/snoty/node/Node;Lme/snoty/node/Node;)V
 }
 
-public final class me/snoty/backend/wiring/node/NodeServiceResults$NodeNotFoundError : me/snoty/backend/errors/ServiceResult {
+public final class me/snoty/backend/wiring/node/NodeServiceResults$NodeNotFoundError : me/snoty/backend/error/ServiceResult {
 	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 }
 
-public final class me/snoty/backend/wiring/node/NodeServiceResults$NodeUpdated : me/snoty/backend/errors/ServiceResult {
+public final class me/snoty/backend/wiring/node/NodeServiceResults$NodeUpdated : me/snoty/backend/error/ServiceResult {
 	public fun <init> (Lme/snoty/node/NodeWithSettings;)V
 	public final fun getNode ()Lme/snoty/node/NodeWithSettings;
 }

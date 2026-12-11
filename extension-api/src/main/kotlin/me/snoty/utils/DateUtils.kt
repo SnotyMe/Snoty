@@ -1,6 +1,6 @@
 package me.snoty.utils
 
-import me.snoty.extension.errors.NodeFailureException
+import me.snoty.extension.error.NodeFailureException
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter

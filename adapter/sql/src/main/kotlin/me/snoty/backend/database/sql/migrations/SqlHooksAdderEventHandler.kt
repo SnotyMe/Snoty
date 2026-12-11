@@ -1,6 +1,6 @@
 package me.snoty.backend.database.sql.migrations
 
-import me.snoty.backend.events.EventHandler
+import me.snoty.backend.event.EventHandler
 import me.snoty.backend.hooks.impl.PreBusinessStartupHook
 import me.snoty.extension.hook.HookRegistry
 import me.snoty.extension.hook.register

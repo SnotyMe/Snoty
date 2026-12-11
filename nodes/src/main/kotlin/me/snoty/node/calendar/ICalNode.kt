@@ -6,6 +6,7 @@ import kotlinx.serialization.Serializable
 import me.snoty.extension.data.NodeInput
 import me.snoty.extension.data.NodeOutput
 import me.snoty.extension.data.get
+import me.snoty.extension.error.ForbiddenException
 import me.snoty.extension.schema.FieldCensored
 import me.snoty.extension.schema.FieldDescription
 import me.snoty.node.*
@@ -14,7 +15,6 @@ import me.snoty.node.persistence.NodePersistenceFactory
 import me.snoty.node.persistence.invoke
 import me.snoty.node.routing.NodeRouteFactory
 import me.snoty.utils.filterNot
-import me.snoty.utils.http.ForbiddenException
 import me.snoty.utils.http.respondStatus
 import net.fortuna.ical4j.data.CalendarOutputter
 import org.koin.core.annotation.Single

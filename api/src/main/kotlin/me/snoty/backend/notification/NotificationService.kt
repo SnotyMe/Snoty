@@ -1,4 +1,4 @@
-package me.snoty.backend.notifications
+package me.snoty.backend.notification
 
 import kotlinx.coroutines.flow.Flow
 import me.snoty.core.notification.NotificationId

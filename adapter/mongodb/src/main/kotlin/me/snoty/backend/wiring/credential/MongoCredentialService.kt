@@ -19,9 +19,9 @@ import me.snoty.core.user.UserId
 import me.snoty.extension.credential.Credential
 import me.snoty.extension.credential.CredentialService
 import me.snoty.extension.credential.ResolvedCredential
+import me.snoty.extension.error.NotFoundException
 import me.snoty.utils.bson.decode
 import me.snoty.utils.bson.encode
-import me.snoty.utils.http.NotFoundException
 import org.bson.Document
 import org.bson.codecs.configuration.CodecRegistry
 import org.koin.core.annotation.Single

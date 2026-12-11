@@ -19,7 +19,7 @@ import me.snoty.backend.utils.http.INTERNAL_HTTP_CLIENT
 import me.snoty.backend.utils.parseAuthHeader
 import me.snoty.core.user.UserId
 import me.snoty.extension.config.Config
-import me.snoty.utils.http.UnauthorizedException
+import me.snoty.extension.error.UnauthorizedException
 import me.snoty.utils.http.respondStatus
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single

@@ -8,10 +8,10 @@ import io.ktor.server.routing.openapi.*
 import me.snoty.backend.hooks.impl.NodeapiRoutesHook
 import me.snoty.backend.utils.getUserOrNull
 import me.snoty.core.node.NodeType
+import me.snoty.extension.error.UnauthorizedException
 import me.snoty.extension.hook.HookRegistry
 import me.snoty.extension.hook.register
 import me.snoty.node.routing.NodeHandlerRouteFactory
-import me.snoty.utils.http.UnauthorizedException
 import me.snoty.utils.http.respondStatus
 import org.koin.core.annotation.Factory
 import org.koin.core.annotation.Provided

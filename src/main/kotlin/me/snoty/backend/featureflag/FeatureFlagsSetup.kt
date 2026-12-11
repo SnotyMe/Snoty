@@ -1,4 +1,4 @@
-package me.snoty.backend.featureflags
+package me.snoty.backend.featureflag
 
 import ch.qos.logback.classic.Level
 import ch.qos.logback.classic.Logger

@@ -1,11 +1,11 @@
 package me.snoty.backend.wiring.flow.execution
 
 import io.github.oshai.kotlinlogging.KotlinLogging
-import me.snoty.backend.notifications.NotificationService
+import me.snoty.backend.notification.NotificationService
 import me.snoty.backend.wiring.execution.unwrap
 import me.snoty.backend.wiring.execution.unwrapNodeException
 import me.snoty.core.flow.WorkflowWithNodes
-import me.snoty.extension.errors.NodeFailureException
+import me.snoty.extension.error.NodeFailureException
 import me.snoty.extension.notification.Notification
 import me.snoty.extension.notification.NotificationAttributes
 import me.snoty.extension.observability.FLOW_ID

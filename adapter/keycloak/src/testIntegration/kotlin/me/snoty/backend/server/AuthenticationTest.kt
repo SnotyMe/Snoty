@@ -20,7 +20,7 @@ import me.snoty.backend.test.createAndLoginUser
 import me.snoty.backend.test.ktorApplicationTest
 import me.snoty.backend.utils.http.INTERNAL_HTTP_CLIENT
 import me.snoty.backend.utils.http.provideInternalHttpClient
-import me.snoty.utils.http.UnauthorizedException
+import me.snoty.extension.error.UnauthorizedException
 import org.json.JSONObject
 import org.junit.jupiter.api.Assertions.assertDoesNotThrow
 import org.junit.jupiter.api.Assertions.assertEquals

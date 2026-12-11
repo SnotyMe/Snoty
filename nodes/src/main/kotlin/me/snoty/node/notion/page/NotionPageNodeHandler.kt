@@ -7,6 +7,7 @@ import kotlinx.serialization.Serializable
 import me.snoty.extension.data.NodeInput
 import me.snoty.extension.data.NodeOutput
 import me.snoty.extension.data.get
+import me.snoty.extension.error.BadRequestException
 import me.snoty.extension.state.DiffResult
 import me.snoty.node.*
 import me.snoty.node.metadata.NodeStereotype
@@ -17,7 +18,6 @@ import me.snoty.node.notion.oauth.NotionOAuth
 import me.snoty.node.persistence.NodePersistenceFactory
 import me.snoty.node.persistence.invoke
 import me.snoty.node.routing.NodeHandlerRouteFactory
-import me.snoty.utils.http.BadRequestException
 import me.snoty.utils.http.respondStatus
 import org.bson.Document
 import org.koin.core.annotation.Single

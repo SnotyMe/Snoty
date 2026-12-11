@@ -1,7 +1,7 @@
 package me.snoty.extension.credential
 
 import me.snoty.core.user.UserId
-import me.snoty.extension.errors.NodeFailureException
+import me.snoty.extension.error.NodeFailureException
 import me.snoty.node.NodeHandleContext
 
 class CredentialMissingException(credentialType: String) :

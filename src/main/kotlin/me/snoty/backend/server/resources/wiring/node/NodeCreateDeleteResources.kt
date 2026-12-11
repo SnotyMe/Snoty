@@ -6,7 +6,7 @@ import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
-import me.snoty.backend.errors.respondServiceResult
+import me.snoty.backend.error.respondServiceResult
 import me.snoty.backend.utils.getUser
 import me.snoty.backend.utils.http.flowNotFound
 import me.snoty.backend.wiring.flow.FlowService

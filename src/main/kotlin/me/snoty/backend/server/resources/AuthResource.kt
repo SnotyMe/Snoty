@@ -13,8 +13,8 @@ import me.snoty.backend.server.routing.Resource
 import me.snoty.backend.utils.getUser
 import me.snoty.backend.utils.getUserRoles
 import me.snoty.backend.utils.parseAuthHeader
+import me.snoty.extension.error.UnauthorizedException
 import me.snoty.extension.injection.getFromAllScopes
-import me.snoty.utils.http.UnauthorizedException
 import org.koin.core.Koin
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single

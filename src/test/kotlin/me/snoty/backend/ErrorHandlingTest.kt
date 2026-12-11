@@ -8,7 +8,7 @@ import me.snoty.backend.test.TestConfig
 import me.snoty.backend.test.assertErrorResponse
 import me.snoty.backend.test.ktorApplicationTest
 import me.snoty.extension.config.Environment
-import me.snoty.utils.http.NotFoundException
+import me.snoty.extension.error.NotFoundException
 import org.json.JSONObject
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test

@@ -1,4 +1,4 @@
-package me.snoty.backend.notifications
+package me.snoty.backend.notification
 
 import me.snoty.core.user.UserId
 import me.snoty.extension.hook.HookRegistry

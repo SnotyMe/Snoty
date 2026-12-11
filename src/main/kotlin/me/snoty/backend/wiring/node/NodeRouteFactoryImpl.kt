@@ -10,11 +10,11 @@ import me.snoty.backend.utils.getUserOrNull
 import me.snoty.backend.utils.http.nodeNotFound
 import me.snoty.core.node.NodeId
 import me.snoty.core.node.NodeType
+import me.snoty.extension.error.BadRequestException
 import me.snoty.extension.hook.HookRegistry
 import me.snoty.extension.hook.register
 import me.snoty.node.NodeWithSettings
 import me.snoty.node.routing.NodeRouteFactory
-import me.snoty.utils.http.BadRequestException
 import me.snoty.utils.http.respondStatus
 import org.koin.core.annotation.Factory
 import org.koin.core.annotation.Provided

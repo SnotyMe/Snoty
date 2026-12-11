@@ -6,7 +6,7 @@ import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
-import me.snoty.backend.errors.respondServiceResult
+import me.snoty.backend.error.respondServiceResult
 import me.snoty.backend.wiring.node.NodePatch
 import me.snoty.backend.wiring.node.NodeServiceInternal
 import me.snoty.node.NodePosition

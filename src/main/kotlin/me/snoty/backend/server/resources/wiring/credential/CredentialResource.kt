@@ -14,8 +14,8 @@ import me.snoty.backend.wiring.credential.CredentialDefinitionRegistryInternal
 import me.snoty.backend.wiring.credential.CredentialServiceInternal
 import me.snoty.backend.wiring.credential.dto.CredentialScope
 import me.snoty.backend.wiring.credential.dto.EnumeratedCredentialDto
-import me.snoty.utils.http.BadRequestException
-import me.snoty.utils.http.NotFoundException
+import me.snoty.extension.error.BadRequestException
+import me.snoty.extension.error.NotFoundException
 import me.snoty.utils.http.respondStatus
 import org.koin.ktor.ext.get as getDependency
 
