@@ -3,8 +3,8 @@ package me.snoty.extension.state
 import org.bson.Document
 
 data class Change<T1 : Any, T2 : Any>(
-    val old: T1?,
-    val new: T2?,
+	val old: T1?,
+	val new: T2?,
 )
 
 fun Document.getOld(): String? = getString(Change<String, String>::old.name)

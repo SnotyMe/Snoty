@@ -5,7 +5,7 @@ import me.snoty.extension.error.NodeFailureException
 import me.snoty.node.NodeHandleContext
 
 class CredentialMissingException(credentialType: String) :
-    NodeFailureException(type = "credential.missing", title = "Missing credential of type '$credentialType'")
+	NodeFailureException(type = "credential.missing", title = "Missing credential of type '$credentialType'")
 
 context(context: NodeHandleContext)
 suspend inline fun <reified T : Credential> CredentialRef<T>?.resolve(userId: UserId) = resolveOrNull(userId)
@@ -13,12 +13,12 @@ suspend inline fun <reified T : Credential> CredentialRef<T>?.resolve(userId: Us
 
 context(context: NodeHandleContext)
 suspend inline fun <reified T : Credential> CredentialRef<T>?.resolveOrNull(userId: UserId): T? =
-    this?.let {
-        context.credentialService.resolve(userId, this.credentialId, T::class)?.data
-            ?: throw missingCredential<T>()
-    }
+	this?.let {
+		context.credentialService.resolve(userId, this.credentialId, T::class)?.data
+			?: throw missingCredential<T>()
+	}
 
 context(context: NodeHandleContext)
 inline fun <reified T : Credential> missingCredential() = CredentialMissingException(
-    credentialType = context.koin.get<CredentialDefinitionRegistry>().lookupByClass(T::class.java).type,
+	credentialType = context.koin.get<CredentialDefinitionRegistry>().lookupByClass(T::class.java).type,
 )
