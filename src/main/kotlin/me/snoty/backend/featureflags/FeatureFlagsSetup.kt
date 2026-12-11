@@ -6,6 +6,9 @@ import ch.qos.logback.classic.LoggerContext
 import dev.openfeature.sdk.Client
 import dev.openfeature.sdk.ProviderEvent
 import io.github.oshai.kotlinlogging.KotlinLogging
+import me.snoty.extension.featureflags.FeatureFlag
+import me.snoty.extension.featureflags.LogFeatureFlagsContainer
+import me.snoty.extension.featureflags.LogLevelFeatureFlag
 import org.slf4j.LoggerFactory
 
 private val logger = KotlinLogging.logger {}
@@ -43,10 +46,10 @@ private fun loggerFeatureFlagListener(client: Client, flag: LogLevelFeatureFlag)
 	}
 
 class FeatureFlagChangeListener<T>(
-	private val client: Client,
-	private val flag: FeatureFlag<T>,
-	initialFire: Boolean = false,
-	private val onChange: (T) -> Unit
+    private val client: Client,
+    private val flag: FeatureFlag<T>,
+    initialFire: Boolean = false,
+    private val onChange: (T) -> Unit
 ) {
 	private var previous = flag.getValue(client)
 

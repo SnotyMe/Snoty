@@ -8,9 +8,9 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
 import me.snoty.backend.utils.respondServiceResult
 import me.snoty.backend.wiring.node.NodePatch
-import me.snoty.backend.wiring.node.NodePosition
+import me.snoty.node.NodePosition
 import me.snoty.backend.wiring.node.NodeService
-import me.snoty.core.node.NodeProperties
+import me.snoty.node.NodeProperties
 
 @Serializable
 data class NodePatchRequest(

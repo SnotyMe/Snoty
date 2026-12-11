@@ -5,11 +5,16 @@ import me.snoty.backend.scheduling.JobSchedule
 import me.snoty.backend.scheduling.Schedulable
 import me.snoty.backend.schema.DurationLimits
 import me.snoty.backend.schema.FieldDefaultValue
-import me.snoty.backend.wiring.data.NodeInput
-import me.snoty.backend.wiring.data.NodeOutput
+import me.snoty.extension.data.NodeInput
+import me.snoty.extension.data.NodeOutput
 import me.snoty.backend.wiring.node.*
-import me.snoty.backend.wiring.node.metadata.NodeStereotype
-import me.snoty.core.node.NodeWithSettings
+import me.snoty.node.metadata.NodeStereotype
+import me.snoty.node.NodeWithSettings
+import me.snoty.node.Icon
+import me.snoty.node.NodeHandleContext
+import me.snoty.node.NodeHandler
+import me.snoty.node.NodeSettings
+import me.snoty.node.RegisterNode
 import org.koin.core.annotation.Single
 import kotlin.time.Duration
 

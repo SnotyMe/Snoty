@@ -1,7 +1,7 @@
 package me.snoty.node.untis
 
 import me.snoty.backend.schema.FieldCensored
-import me.snoty.backend.wiring.node.NodeSettings
+import me.snoty.node.NodeSettings
 
 interface WebUntisSettings : NodeSettings {
 	val baseUrl: String

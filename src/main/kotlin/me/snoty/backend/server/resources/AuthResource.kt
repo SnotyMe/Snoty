@@ -9,8 +9,7 @@ import io.ktor.server.routing.*
 import io.ktor.server.routing.openapi.*
 import me.snoty.backend.authentication.AuthenticationMetadata
 import me.snoty.backend.authentication.AuthenticationProvider
-import me.snoty.backend.authentication.Role
-import me.snoty.backend.injection.getFromAllScopes
+import me.snoty.extension.injection.getFromAllScopes
 import me.snoty.backend.server.routing.Resource
 import me.snoty.backend.utils.UnauthorizedException
 import me.snoty.backend.utils.getUser

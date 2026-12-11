@@ -4,16 +4,16 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.asFlow
 import me.snoty.backend.authentication.Role
 import me.snoty.backend.utils.toUuid
-import me.snoty.backend.wiring.credential.Credential
-import me.snoty.backend.wiring.credential.CredentialService
-import me.snoty.backend.wiring.credential.ResolvedCredential
+import me.snoty.backend.wiring.credential.CredentialServiceInternal
+import me.snoty.extension.credential.Credential
+import me.snoty.extension.credential.ResolvedCredential
 import me.snoty.backend.wiring.credential.dto.*
 import me.snoty.core.user.UserId
 import kotlin.reflect.KClass
 import kotlin.uuid.Uuid
 
 @Suppress("UNCHECKED_CAST")
-object TestCredentialService : CredentialService {
+object TestCredentialService : CredentialServiceInternal {
 	data class CredentialValue(
 		val userId: UserId,
 		val type: String,

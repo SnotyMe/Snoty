@@ -6,12 +6,12 @@ import io.mockk.mockk
 import kotlinx.coroutines.runBlocking
 import me.snoty.backend.test.IntermediateDataMapperRegistry
 import me.snoty.backend.utils.bson.getIdAsString
-import me.snoty.backend.wiring.credential.CredentialRef
+import me.snoty.extension.credential.CredentialRef
 import me.snoty.backend.wiring.credential.CredentialService
-import me.snoty.backend.wiring.credential.ResolvedCredential
-import me.snoty.backend.wiring.data.impl.BsonIntermediateData
-import me.snoty.backend.wiring.node.NodeHandleContextImpl
-import me.snoty.core.node.NodeWithSettings
+import me.snoty.extension.credential.ResolvedCredential
+import me.snoty.extension.data.impl.BsonIntermediateData
+import me.snoty.node.NodeHandleContextImpl
+import me.snoty.node.NodeWithSettings
 import me.snoty.node.moodle.model.raw.MoodleAction
 import me.snoty.node.moodle.model.raw.MoodleCourse
 import me.snoty.node.moodle.model.raw.MoodleEvent

@@ -12,12 +12,12 @@ import me.snoty.backend.utils.getUser
 import me.snoty.backend.utils.http.invalidNodeId
 import me.snoty.backend.utils.http.nodeNotFound
 import me.snoty.backend.wiring.node.NodeService
-import me.snoty.backend.wiring.node.NodeSettings
-import me.snoty.backend.wiring.node.metadata.NodeMetadata
+import me.snoty.node.NodeSettings
+import me.snoty.node.metadata.NodeMetadata
 import me.snoty.backend.wiring.node.registry.NodeRegistry
 import me.snoty.core.node.NodeId
 import me.snoty.core.node.NodeType
-import me.snoty.core.node.StandaloneNode
+import me.snoty.node.StandaloneNode
 import org.koin.ktor.ext.get
 
 suspend fun RoutingContext.getPersonalNodeOrNull(): StandaloneNode? {

@@ -5,8 +5,8 @@ import ch.qos.logback.classic.Logger
 import ch.qos.logback.classic.turbo.TurboFilter
 import ch.qos.logback.core.spi.FilterReply
 import dev.openfeature.sdk.Client
-import me.snoty.backend.featureflags.FeatureFlagBoolean
-import me.snoty.backend.featureflags.FeatureFlagsContainer
+import me.snoty.extension.featureflags.FeatureFlagBoolean
+import me.snoty.extension.featureflags.FeatureFlagsContainer
 import org.koin.core.annotation.Single
 import org.koin.core.logger.KOIN_TAG
 import org.slf4j.Marker

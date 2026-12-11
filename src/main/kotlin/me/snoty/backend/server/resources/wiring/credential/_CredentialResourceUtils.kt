@@ -4,7 +4,7 @@ import kotlinx.serialization.InternalSerializationApi
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.serializerOrNull
-import me.snoty.backend.wiring.credential.Credential
+import me.snoty.extension.credential.Credential
 import me.snoty.backend.wiring.credential.CredentialDefinitionRegistry
 
 @OptIn(InternalSerializationApi::class)

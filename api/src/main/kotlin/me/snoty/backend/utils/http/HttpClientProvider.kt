@@ -1,6 +1,5 @@
 package me.snoty.backend.utils.http
 
-import io.github.oshai.kotlinlogging.KotlinLogging
 import io.ktor.client.*
 import io.ktor.client.engine.okhttp.*
 import io.ktor.client.plugins.*
@@ -16,11 +15,9 @@ import me.snoty.backend.config.Config
 import me.snoty.backend.logging.KMDC
 import me.snoty.backend.observability.NODE_ID
 import me.snoty.backend.utils.BaseSnotyJson
-import me.snoty.backend.wiring.node.metadata.NodeMetadata
+import me.snoty.node.metadata.NodeMetadata
 import org.koin.core.annotation.Factory
 import org.koin.core.annotation.Provided
-
-private val logger = KotlinLogging.logger {}
 
 /**
  * Provides an opinionated Ktor [HttpClient] for Node Handlers.
@@ -32,14 +29,14 @@ private val logger = KotlinLogging.logger {}
 @Factory
 fun httpClient(
 	@Provided openTelemetry: OpenTelemetry,
-	@Provided proxyConfigWrapper: ProxyConfigWrapper,
+	@Provided defaultProxyWrapper: DefaultProxyWrapper,
 	buildInfo: BuildInfo,
 	config: Config,
 	metadata: NodeMetadata,
 ) = HttpClient(OkHttp) {
 	configureBase(openTelemetry)
 
-	proxyConfigWrapper.defaultProxy?.let {
+	defaultProxyWrapper.defaultProxy?.let {
 		configureProxy(it)
 	}
 

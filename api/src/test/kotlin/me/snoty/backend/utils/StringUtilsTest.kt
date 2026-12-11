@@ -1,5 +1,6 @@
 package me.snoty.backend.utils
 
+import me.snoty.utils.toTitleCase
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 

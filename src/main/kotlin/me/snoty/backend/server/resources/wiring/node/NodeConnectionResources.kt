@@ -8,7 +8,7 @@ import me.snoty.backend.utils.getUser
 import me.snoty.backend.utils.http.nodeNotFound
 import me.snoty.backend.utils.respondServiceResult
 import me.snoty.backend.wiring.node.NodeService
-import me.snoty.core.node.Node
+import me.snoty.node.Node
 import me.snoty.core.node.NodeId
 
 @Serializable

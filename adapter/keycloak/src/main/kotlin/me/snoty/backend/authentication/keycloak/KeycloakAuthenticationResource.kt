@@ -11,13 +11,13 @@ import io.ktor.server.routing.*
 import io.ktor.server.routing.openapi.*
 import kotlinx.serialization.Serializable
 import me.snoty.backend.authentication.oidc.oidcAuthenticationResource
-import me.snoty.backend.config.Config
 import me.snoty.backend.mail.MailTemplateService
 import me.snoty.backend.server.routing.Resource
 import me.snoty.backend.utils.ConflictException
 import me.snoty.backend.utils.InternalServerErrorException
 import me.snoty.backend.utils.NotImplementedException
 import me.snoty.backend.utils.respondStatus
+import me.snoty.extension.config.Config
 import org.keycloak.admin.client.resource.RealmResource
 import org.keycloak.representations.idm.UserRepresentation
 import org.koin.core.Koin

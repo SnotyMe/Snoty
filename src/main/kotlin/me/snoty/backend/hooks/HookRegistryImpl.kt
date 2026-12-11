@@ -3,7 +3,7 @@ package me.snoty.backend.hooks
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
-import me.snoty.backend.injection.getFromAllScopes
+import me.snoty.extension.injection.getFromAllScopes
 import org.koin.core.Koin
 import org.koin.core.annotation.Single
 import kotlin.reflect.KClass

@@ -4,7 +4,7 @@ import com.github.difflib.DiffUtils
 import com.github.difflib.UnifiedDiffUtils
 import liqp.TemplateContext
 import liqp.filters.Filter
-import me.snoty.backend.utils.orNull
+import me.snoty.utils.orNull
 import me.snoty.backend.utils.skip
 import me.snoty.backend.wiring.node.state.getNew
 import me.snoty.backend.wiring.node.state.getOld

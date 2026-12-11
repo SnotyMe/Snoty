@@ -1,13 +1,17 @@
 package me.snoty.node.mail
 
 import me.snoty.backend.mail.MailSendRequest
-import me.snoty.backend.wiring.data.NodeInput
-import me.snoty.backend.wiring.data.NodeOutput
-import me.snoty.backend.wiring.data.get
+import me.snoty.extension.data.NodeInput
+import me.snoty.extension.data.NodeOutput
 import me.snoty.backend.wiring.node.*
-import me.snoty.backend.wiring.node.metadata.NodeStereotype
-import me.snoty.core.node.NodeWithSettings
-import me.snoty.core.node.getConfig
+import me.snoty.node.metadata.NodeStereotype
+import me.snoty.node.NodeWithSettings
+import me.snoty.node.getConfig
+import me.snoty.node.Icon
+import me.snoty.node.NodeHandleContext
+import me.snoty.node.NodeHandler
+import me.snoty.node.RegisterNode
+import me.snoty.node.SkipRegisterIfMissing
 import org.koin.core.annotation.Single
 
 @Single

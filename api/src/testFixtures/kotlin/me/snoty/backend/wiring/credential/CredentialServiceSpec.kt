@@ -12,6 +12,7 @@ import me.snoty.backend.test.TestIds.USER_ID_2
 import me.snoty.backend.test.TestIds.USER_ID_CONTROL
 import me.snoty.backend.utils.NotFoundException
 import me.snoty.backend.wiring.credential.dto.CredentialScope
+import me.snoty.extension.credential.Credential
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertNotNull
 import org.junit.jupiter.api.assertNull
@@ -41,7 +42,7 @@ abstract class CredentialServiceSpec(private val makeId: () -> String) {
 		} returns emptyList()
 	}
 
-	protected abstract val service: CredentialService
+	protected abstract val service: CredentialServiceInternal
 
 	@Test
 	fun testCreateAndGet(): Unit = runBlocking {

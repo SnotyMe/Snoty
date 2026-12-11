@@ -10,7 +10,7 @@ import me.snoty.backend.utils.getUser
 import me.snoty.backend.utils.http.flowNotFound
 import me.snoty.backend.utils.respondServiceResult
 import me.snoty.backend.wiring.flow.FlowService
-import me.snoty.backend.wiring.node.NodePosition
+import me.snoty.node.NodePosition
 import me.snoty.backend.wiring.node.NodeService
 import me.snoty.core.flow.FlowId
 import me.snoty.core.node.NodeType

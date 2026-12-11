@@ -10,11 +10,11 @@ import com.squareup.kotlinpoet.TypeSpec
 import com.squareup.kotlinpoet.ksp.toClassName
 import com.squareup.kotlinpoet.ksp.writeTo
 import com.squareup.kotlinpoet.metadata.specs.toTypeSpec
-import me.snoty.backend.utils.toTitleCase
-import me.snoty.backend.wiring.credential.CredentialDefinitionContributor
-import me.snoty.backend.wiring.credential.RegisterCredential
-import me.snoty.backend.wiring.node.metadata.metadataJson
+import me.snoty.extension.credential.CredentialDefinitionContributor
+import me.snoty.extension.credential.RegisterCredential
+import me.snoty.node.metadata.metadataJson
 import me.snoty.plugin.utils.*
+import me.snoty.utils.toTitleCase
 
 class CredentialDefinitionContributorProcessor(private val logger: KSPLogger, private val codeGenerator: CodeGenerator) : SymbolProcessor {
 	private val loggerPrefix = this::class.simpleName

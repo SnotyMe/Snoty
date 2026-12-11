@@ -18,7 +18,7 @@ import io.micrometer.prometheusmetrics.PrometheusMeterRegistry
 import io.opentelemetry.api.OpenTelemetry
 import io.opentelemetry.instrumentation.ktor.v3_0.server.KtorServerTracing
 import me.snoty.backend.config.Config
-import me.snoty.backend.injection.getFromAllScopes
+import me.snoty.extension.injection.getFromAllScopes
 import org.koin.core.Koin
 import org.koin.core.annotation.Single
 import org.slf4j.event.Level

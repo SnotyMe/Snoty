@@ -13,7 +13,7 @@ import me.snoty.backend.wiring.node.NodeDeletedHook
 import me.snoty.backend.wiring.node.NodeTable
 import me.snoty.backend.wiring.node.persistence.NodePersistenceFactory
 import me.snoty.backend.wiring.node.persistence.NodePersistenceService
-import me.snoty.core.node.Node
+import me.snoty.node.Node
 import me.snoty.core.node.NodeType
 import org.jetbrains.exposed.v1.core.and
 import org.jetbrains.exposed.v1.core.eq

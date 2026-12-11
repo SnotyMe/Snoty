@@ -2,7 +2,7 @@ package me.snoty.backend.database.mongo.observability.logging
 
 import com.mongodb.event.*
 import io.github.oshai.kotlinlogging.KotlinLogging
-import me.snoty.backend.config.Environment
+import me.snoty.extension.config.Environment
 import me.snoty.backend.database.mongo.observability.filter.MongoObservabilityFilter
 import me.snoty.backend.database.mongo.observability.getCollectionName
 import me.snoty.backend.utils.ifDev

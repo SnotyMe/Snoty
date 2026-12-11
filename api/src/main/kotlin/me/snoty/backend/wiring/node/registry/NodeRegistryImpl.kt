@@ -1,8 +1,8 @@
 package me.snoty.backend.wiring.node.registry
 
-import me.snoty.backend.wiring.node.NodeHandler
-import me.snoty.backend.wiring.node.metadata.NodeMetadata
-import me.snoty.backend.wiring.node.metadata.NodeStereotype
+import me.snoty.node.NodeHandler
+import me.snoty.node.metadata.NodeMetadata
+import me.snoty.node.metadata.NodeStereotype
 import me.snoty.core.node.NodeType
 import org.koin.core.annotation.Single
 

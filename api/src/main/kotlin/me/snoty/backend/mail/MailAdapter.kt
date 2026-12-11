@@ -1,6 +1,6 @@
 package me.snoty.backend.mail
 
-import me.snoty.backend.adapter.Adapter
+import me.snoty.extension.adapter.Adapter
 import org.koin.core.module.Module
 
 interface MailAdapter : Adapter {

@@ -12,6 +12,7 @@ fun VersionCatalog.getModule(name: String) =
 	getLibrary(name).module
 
 dependencies {
+	implementation(project(":extension-api"))
 	ksp(project(":plugin"))
 
 	val ktorLibs = project.rootProject.extensions

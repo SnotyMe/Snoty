@@ -2,10 +2,10 @@ package me.snoty.node.moodle
 
 import kotlinx.serialization.Serializable
 import me.snoty.backend.schema.*
-import me.snoty.backend.wiring.credential.Credential
-import me.snoty.backend.wiring.credential.CredentialRef
-import me.snoty.backend.wiring.credential.RegisterCredential
-import me.snoty.backend.wiring.node.NodeSettings
+import me.snoty.extension.credential.Credential
+import me.snoty.extension.credential.CredentialRef
+import me.snoty.extension.credential.RegisterCredential
+import me.snoty.node.NodeSettings
 
 @RegisterCredential("Moodle")
 @Serializable

@@ -1,7 +1,7 @@
 package me.snoty.backend.wiring.node
 
 import me.snoty.backend.hooks.LifecycleHook
-import me.snoty.core.node.NodeWithSettings
+import me.snoty.node.NodeWithSettings
 
 fun interface NodeCreatedHook : LifecycleHook<NodeWithSettings>
 

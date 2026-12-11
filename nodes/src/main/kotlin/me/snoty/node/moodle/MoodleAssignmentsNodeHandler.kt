@@ -1,14 +1,18 @@
 package me.snoty.node.moodle
 
 import me.snoty.backend.utils.filterIfNot
-import me.snoty.backend.wiring.credential.resolve
-import me.snoty.backend.wiring.data.NodeInput
-import me.snoty.backend.wiring.data.NodeOutput
-import me.snoty.backend.wiring.data.iterableStructOutput
+import me.snoty.extension.data.NodeInput
+import me.snoty.extension.data.NodeOutput
+import me.snoty.extension.data.iterableStructOutput
 import me.snoty.backend.wiring.node.*
-import me.snoty.backend.wiring.node.metadata.NodeStereotype
-import me.snoty.core.node.NodeWithSettings
-import me.snoty.core.node.getConfig
+import me.snoty.node.metadata.NodeStereotype
+import me.snoty.node.NodeWithSettings
+import me.snoty.node.getConfig
+import me.snoty.node.Icon
+import me.snoty.node.NodeHandleContext
+import me.snoty.node.NodeHandler
+import me.snoty.node.RegisterNode
+import me.snoty.node.logger
 import me.snoty.node.moodle.model.MoodleAssignment
 import me.snoty.node.moodle.model.MoodleAssignmentState
 import me.snoty.node.moodle.request.getCalendarUpcoming

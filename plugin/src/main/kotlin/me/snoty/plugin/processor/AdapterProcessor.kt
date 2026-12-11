@@ -9,7 +9,7 @@ import com.google.devtools.ksp.symbol.KSFile
 import com.google.devtools.ksp.symbol.KSNode
 import com.google.devtools.ksp.visitor.KSTopDownVisitor
 import com.squareup.kotlinpoet.ksp.toClassName
-import me.snoty.backend.adapter.Adapter
+import me.snoty.extension.adapter.Adapter
 import me.snoty.plugin.utils.SpiContributor
 import me.snoty.plugin.utils.writeSpiFile
 

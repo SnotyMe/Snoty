@@ -13,7 +13,7 @@ import me.snoty.backend.database.mongo.upsertOne
 import me.snoty.backend.hooks.HookRegistry
 import me.snoty.backend.hooks.register
 import me.snoty.backend.wiring.node.NodeDeletedHook
-import me.snoty.core.node.Node
+import me.snoty.node.Node
 import me.snoty.core.node.NodeType
 import org.bson.codecs.pojo.annotations.BsonId
 import org.koin.core.annotation.Factory

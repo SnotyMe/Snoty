@@ -2,7 +2,7 @@ package me.snoty.backend.test
 
 import dev.openfeature.sdk.*
 import io.github.oshai.kotlinlogging.KotlinLogging
-import me.snoty.backend.featureflags.FeatureFlag
+import me.snoty.extension.featureflags.FeatureFlag
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.reflect.KProperty0
 import kotlin.reflect.jvm.isAccessible

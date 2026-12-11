@@ -12,7 +12,7 @@ import me.snoty.backend.wiring.node.MongoNode
 import me.snoty.backend.wiring.node.NodeSettingsDeserializationService
 import me.snoty.core.flow.FlowId
 import me.snoty.core.flow.Workflow
-import me.snoty.core.node.Node
+import me.snoty.node.Node
 import me.snoty.core.node.NodeId
 import me.snoty.core.notification.NotificationId
 import org.bson.Document

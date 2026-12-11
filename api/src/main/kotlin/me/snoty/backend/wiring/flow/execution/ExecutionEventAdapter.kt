@@ -1,6 +1,6 @@
 package me.snoty.backend.wiring.flow.execution
 
-import me.snoty.backend.adapter.Adapter
+import me.snoty.extension.adapter.Adapter
 
 interface ExecutionEventAdapter : Adapter {
     companion object {

@@ -7,8 +7,10 @@ import me.snoty.backend.database.sql.utils.*
 import me.snoty.backend.wiring.flow.FlowTable
 import me.snoty.backend.wiring.node.registry.NodeRegistry
 import me.snoty.core.node.NodeId
-import me.snoty.core.node.NodeProperties
-import me.snoty.core.node.StandaloneNode
+import me.snoty.node.NodePosition
+import me.snoty.node.NodeProperties
+import me.snoty.node.StandaloneNode
+import me.snoty.node.NodeSettings
 import org.jetbrains.exposed.v1.core.ReferenceOption
 import org.jetbrains.exposed.v1.core.ResultRow
 import org.jetbrains.exposed.v1.core.Table

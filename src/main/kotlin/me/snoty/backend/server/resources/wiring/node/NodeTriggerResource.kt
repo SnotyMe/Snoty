@@ -6,7 +6,7 @@ import io.ktor.server.response.respond
 import io.ktor.server.routing.*
 import kotlinx.serialization.Serializable
 import me.snoty.backend.scheduling.NodeScheduler
-import me.snoty.backend.wiring.data.IntermediateData
+import me.snoty.extension.data.IntermediateData
 import org.slf4j.event.Level
 
 fun Route.nodeTrigger(nodeScheduler: NodeScheduler) {

@@ -1,12 +1,12 @@
 package me.snoty.backend.database.mongo
 
 import dev.openfeature.sdk.Client
-import me.snoty.backend.config.Environment
+import me.snoty.extension.config.Environment
 import me.snoty.backend.database.mongo.observability.logging.MongoCommandLogger
 import me.snoty.backend.database.mongo.observability.tracing.MongoTracing
-import me.snoty.backend.featureflags.LogFeatureFlagsContainer
-import me.snoty.backend.featureflags.LogLevelFeatureFlag
-import me.snoty.backend.featureflags.logLevelFlag
+import me.snoty.extension.featureflags.LogFeatureFlagsContainer
+import me.snoty.extension.featureflags.LogLevelFeatureFlag
+import me.snoty.extension.featureflags.logLevelFlag
 import org.koin.core.annotation.Single
 import org.slf4j.event.Level
 

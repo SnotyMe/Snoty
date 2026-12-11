@@ -1,5 +1,8 @@
 package me.snoty.backend.wiring.node.state
 
+import me.snoty.extension.state.Change
+import me.snoty.extension.state.Diff
+import me.snoty.extension.state.DiffResult
 import org.bson.Document
 
 fun Document?.diff(lastState: EntityState?): DiffResult = when {
@@ -33,7 +36,5 @@ fun Document.diff(old: Document): DiffResult {
 		else -> DiffResult.Updated(checksum(), diff)
 	}
 }
-
-typealias Diff = Map<String, Change<*, *>>
 
 fun Document.checksum() = hashCode().toLong()

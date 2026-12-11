@@ -6,6 +6,7 @@ import me.snoty.backend.wiring.credential.dto.CredentialDto
 import me.snoty.backend.wiring.credential.dto.CredentialScope
 import me.snoty.backend.wiring.credential.dto.PotentiallyAccessibleCredentialDto
 import me.snoty.core.user.UserId
+import me.snoty.extension.credential.CredentialDefinition
 import org.bson.Document
 import org.bson.codecs.configuration.CodecRegistry
 import org.bson.codecs.pojo.annotations.BsonId
@@ -30,9 +31,9 @@ data class MongoCredential(
 	)
 
 	fun toPotentiallyAccessibleDto(
-		codecRegistry: CodecRegistry,
-		definition: CredentialDefinition,
-		accessible: Boolean
+        codecRegistry: CodecRegistry,
+        definition: CredentialDefinition,
+        accessible: Boolean
 	) = PotentiallyAccessibleCredentialDto(
 		id = _id.toHexString(),
 		type = definition.type,

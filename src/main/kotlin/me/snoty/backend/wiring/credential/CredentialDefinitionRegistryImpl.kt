@@ -1,6 +1,9 @@
 package me.snoty.backend.wiring.credential
 
-import me.snoty.backend.wiring.node.metadata.metadataJson
+import me.snoty.node.metadata.metadataJson
+import me.snoty.extension.credential.Credential
+import me.snoty.extension.credential.CredentialDefinition
+import me.snoty.extension.credential.CredentialDefinitionContributor
 import org.koin.core.annotation.Single
 import java.util.*
 
@@ -13,11 +16,11 @@ class CredentialDefinitionRegistryImpl : CredentialDefinitionRegistry {
 
 		contributors.forEach {
 			val definition = CredentialDefinition(
-				type = it.type,
-				displayName = it.displayName,
-				clazz = it.clazz,
-				schema = metadataJson.decodeFromString(it.schema),
-			)
+                type = it.type,
+                displayName = it.displayName,
+                clazz = it.clazz,
+                schema = metadataJson.decodeFromString(it.schema),
+            )
 
 			if (registry.containsKey(definition.type) && registry[definition.type] != definition) {
 				throw IllegalArgumentException("Credential type ${definition.type} is already registered")

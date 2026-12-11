@@ -11,8 +11,8 @@ import kotlinx.serialization.json.Json
 import me.snoty.backend.authentication.Role
 import me.snoty.backend.build.BuildInfo
 import me.snoty.backend.config.Config
-import me.snoty.backend.config.Environment
-import me.snoty.backend.injection.getFromAllScopes
+import me.snoty.extension.config.Environment
+import me.snoty.extension.injection.getFromAllScopes
 import me.snoty.backend.server.plugins.RbacPlugin
 import me.snoty.backend.server.routing.API_BASE_PATH
 import me.snoty.backend.server.routing.Resource

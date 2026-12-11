@@ -3,7 +3,7 @@ package me.snoty.backend.dev.authentication
 import com.sksamuel.hoplite.Masked
 import me.snoty.backend.authentication.AuthenticationAdapter
 import me.snoty.backend.authentication.keycloak.KEYCLOAK_ADAPTER_TYPE
-import me.snoty.backend.config.loadContainerConfig
+import me.snoty.utils.config.loadContainerConfig
 import me.snoty.backend.dev.spi.DevRunnable
 import org.keycloak.admin.client.KeycloakBuilder
 

@@ -6,9 +6,9 @@ import me.snoty.backend.database.sql.suspendTransaction
 import me.snoty.backend.utils.bson.getIdAsString
 import me.snoty.backend.wiring.node.state.DiffResult
 import me.snoty.backend.wiring.node.state.EntityState
-import me.snoty.backend.wiring.node.state.EntityStateService
+import me.snoty.node.persistence.EntityStateService
 import me.snoty.backend.wiring.node.state.checksum
-import me.snoty.core.node.Node
+import me.snoty.node.Node
 import org.bson.Document
 import org.bson.codecs.configuration.CodecRegistry
 import org.jetbrains.exposed.v1.core.Transaction

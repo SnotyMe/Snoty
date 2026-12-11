@@ -14,6 +14,9 @@ import me.snoty.backend.utils.hasAnyRole
 import me.snoty.backend.utils.toUuid
 import me.snoty.backend.wiring.credential.dto.*
 import me.snoty.core.user.UserId
+import me.snoty.extension.credential.Credential
+import me.snoty.extension.credential.CredentialDefinition
+import me.snoty.extension.credential.ResolvedCredential
 import org.jetbrains.exposed.v1.core.*
 import org.jetbrains.exposed.v1.jdbc.*
 import org.koin.core.annotation.Single
@@ -27,7 +30,7 @@ class SqlCredentialService(
 	private val registry: CredentialDefinitionRegistry,
 	private val credentialTable: CredentialTable,
 	private val authenticationProvider: AuthenticationProvider,
-) : CredentialService {
+) : CredentialServiceInternal {
 	fun ResultRow.canReadAndWrite(userId: UserId?, userRoles: List<Role>): Boolean {
 		if (this[credentialTable.ownerId] != null && this[credentialTable.ownerId] == userId) return true
 

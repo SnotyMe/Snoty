@@ -4,6 +4,7 @@ import me.snoty.backend.database.sql.utils.UuidTable
 import me.snoty.backend.database.sql.utils.rawJsonb
 import me.snoty.backend.database.sql.utils.userId
 import me.snoty.backend.wiring.credential.dto.CredentialScope
+import me.snoty.extension.credential.Credential
 import org.jetbrains.exposed.v1.core.*
 import org.koin.core.annotation.Single
 

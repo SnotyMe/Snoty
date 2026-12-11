@@ -1,8 +1,8 @@
 package me.snoty.backend.scheduling.jobrunr.node
 
 import me.snoty.backend.scheduling.*
-import me.snoty.backend.wiring.data.NodeInput
-import me.snoty.core.node.NodeWithSettings
+import me.snoty.extension.data.NodeInput
+import me.snoty.node.NodeWithSettings
 import org.koin.core.annotation.Single
 import org.slf4j.event.Level
 

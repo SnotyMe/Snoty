@@ -5,8 +5,8 @@ import io.ktor.http.*
 import io.ktor.server.application.*
 import io.ktor.server.plugins.doublereceive.*
 import io.ktor.server.plugins.statuspages.*
-import me.snoty.backend.config.Config
 import me.snoty.backend.utils.*
+import me.snoty.extension.config.Config
 
 fun Application.configureRouting(config: Config) {
 	val logger = KotlinLogging.logger {}

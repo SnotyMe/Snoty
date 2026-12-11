@@ -16,8 +16,9 @@ import me.snoty.backend.hooks.HookRegistry
 import me.snoty.backend.hooks.register
 import me.snoty.backend.utils.bson.getIdAsString
 import me.snoty.backend.wiring.node.NodeDeletedHook
-import me.snoty.core.node.Node
+import me.snoty.node.Node
 import me.snoty.core.node.NodeType
+import me.snoty.node.persistence.EntityStateService
 import org.bson.Document
 import org.bson.codecs.configuration.CodecRegistry
 import org.bson.codecs.pojo.annotations.BsonId

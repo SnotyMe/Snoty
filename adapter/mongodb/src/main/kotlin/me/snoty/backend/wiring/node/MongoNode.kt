@@ -2,11 +2,9 @@ package me.snoty.backend.wiring.node
 
 import me.snoty.backend.database.mongo.toFlowId
 import me.snoty.backend.database.mongo.toNodeId
-import me.snoty.core.node.FlowNode
-import me.snoty.core.node.NodeProperties
 import me.snoty.core.node.NodeType
-import me.snoty.core.node.StandaloneNode
 import me.snoty.core.user.UserId
+import me.snoty.node.*
 import org.bson.Document
 import org.bson.codecs.pojo.annotations.BsonId
 import org.bson.types.ObjectId

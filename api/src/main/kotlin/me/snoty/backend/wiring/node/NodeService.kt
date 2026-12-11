@@ -5,8 +5,10 @@ import kotlinx.coroutines.flow.Flow
 import me.snoty.backend.errors.ServiceResult
 import me.snoty.core.flow.FlowId
 import me.snoty.core.flow.Workflow
-import me.snoty.core.node.*
+import me.snoty.core.node.NodeId
+import me.snoty.core.node.NodeType
 import me.snoty.core.user.UserId
+import me.snoty.node.*
 
 interface NodeService {
 	suspend fun get(userId: UserId?, id: NodeId): StandaloneNode?

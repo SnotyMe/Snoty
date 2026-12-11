@@ -4,9 +4,9 @@ import me.snoty.backend.scheduling.NodeScheduler
 import me.snoty.backend.scheduling.Schedulable
 import me.snoty.backend.wiring.node.NodeCreatedHook
 import me.snoty.backend.wiring.node.NodeDeletedHook
-import me.snoty.backend.wiring.node.NodeSettings
+import me.snoty.node.NodeSettings
 import me.snoty.backend.wiring.node.NodeUpdatedHook
-import me.snoty.core.node.NodeWithSettings
+import me.snoty.node.NodeWithSettings
 import org.koin.core.annotation.Single
 
 private val NodeSettings.schedule get() = when (this) {

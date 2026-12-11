@@ -1,8 +1,8 @@
 package me.snoty.backend.observability
 
 import dev.openfeature.sdk.Client
-import me.snoty.backend.featureflags.FeatureFlagBoolean
-import me.snoty.backend.featureflags.FeatureFlagsContainer
+import me.snoty.extension.featureflags.FeatureFlagBoolean
+import me.snoty.extension.featureflags.FeatureFlagsContainer
 import org.koin.core.annotation.Single
 
 @Single

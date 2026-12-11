@@ -1,5 +1,7 @@
 package me.snoty.backend.adapter
 
+import me.snoty.extension.adapter.Adapter
+
 class NoAdapterSelectedException(
 	configKey: String,
 ) : RuntimeException("No $configKey adapter selected!")

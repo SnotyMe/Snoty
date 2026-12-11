@@ -1,7 +1,8 @@
 package me.snoty.backend.wiring.node.persistence
 
 import kotlinx.coroutines.flow.Flow
-import me.snoty.core.node.Node
+import me.snoty.node.Node
+import me.snoty.node.persistence.NodeScopedPersistenceService
 import kotlin.reflect.KClass
 
 interface NodePersistenceService<T : Any> : NodeScopedPersistenceService {

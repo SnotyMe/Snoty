@@ -1,8 +1,10 @@
 package me.snoty.backend.wiring.credential
 
 import me.snoty.backend.errors.NodeFailureException
-import me.snoty.backend.wiring.node.NodeHandleContext
+import me.snoty.node.NodeHandleContext
 import me.snoty.core.user.UserId
+import me.snoty.extension.credential.Credential
+import me.snoty.extension.credential.CredentialRef
 
 class CredentialMissingException(credentialType: String) :
     NodeFailureException(type = "credential.missing", title = "Missing credential of type '$credentialType'")

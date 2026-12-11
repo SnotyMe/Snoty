@@ -19,6 +19,8 @@ import me.snoty.backend.utils.bson.decode
 import me.snoty.backend.utils.bson.encode
 import me.snoty.backend.wiring.credential.dto.*
 import me.snoty.core.user.UserId
+import me.snoty.extension.credential.Credential
+import me.snoty.extension.credential.ResolvedCredential
 import org.bson.Document
 import org.bson.codecs.configuration.CodecRegistry
 import org.koin.core.annotation.Single
@@ -30,7 +32,7 @@ class MongoCredentialService(
 	private val registry: CredentialDefinitionRegistry,
 	private val authenticationProvider: AuthenticationProvider,
 	private val codecRegistry: CodecRegistry
-) : CredentialService {
+) : CredentialServiceInternal {
 	private val collection = db.getCollection<MongoCredential>("credentials")
 
 	override suspend fun create(
@@ -191,17 +193,17 @@ class MongoCredentialService(
 
 		val type = typeResolver(credential)
 		return ResolvedCredential(
-			id = credential._id.toHexString(),
-			type = credential.type,
-			data = codecRegistry.decode(type, credential.data)
-		)
+            id = credential._id.toHexString(),
+            type = credential.type,
+            data = codecRegistry.decode(type, credential.data)
+        )
 	}
 
 	override suspend fun <T : Credential> update(
-		userId: UserId,
-		credential: ResolvedCredential<T>,
-		name: String,
-		data: Credential
+        userId: UserId,
+        credential: ResolvedCredential<T>,
+        name: String,
+        data: Credential
 	): CredentialDto {
 		val userRoles = authenticationProvider.getRolesById(userId)
 

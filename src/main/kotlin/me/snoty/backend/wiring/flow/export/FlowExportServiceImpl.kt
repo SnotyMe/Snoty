@@ -1,11 +1,11 @@
 package me.snoty.backend.wiring.flow.export
 
-import me.snoty.backend.schema.ObjectSchema
-import me.snoty.backend.schema.SchemaFieldDetails
+import me.snoty.extension.schema.ObjectSchema
+import me.snoty.extension.schema.SchemaFieldDetails
 import me.snoty.backend.utils.bson.encode
 import me.snoty.backend.utils.bson.setByPath
 import me.snoty.backend.wiring.flow.*
-import me.snoty.backend.wiring.node.NodeSettings
+import me.snoty.node.NodeSettings
 import me.snoty.backend.wiring.node.registry.NodeRegistry
 import me.snoty.core.flow.Workflow
 import me.snoty.core.node.NodeId

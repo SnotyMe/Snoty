@@ -17,7 +17,7 @@ import me.snoty.backend.wiring.flow.SqlFlowService
 import me.snoty.backend.wiring.node.NodeService
 import me.snoty.backend.wiring.node.NodeTable
 import me.snoty.backend.wiring.node.SqlNodeService
-import me.snoty.backend.wiring.node.state.EntityStateService
+import me.snoty.node.persistence.EntityStateService
 import me.snoty.backend.wiring.node.state.provideStateCodecRegistry
 import me.snoty.core.node.NodeId
 import kotlin.uuid.Uuid
