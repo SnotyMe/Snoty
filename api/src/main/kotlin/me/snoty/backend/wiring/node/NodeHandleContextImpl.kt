@@ -7,8 +7,8 @@ import org.koin.core.Koin
 import org.slf4j.Logger
 
 data class NodeHandleContextImpl(
-    override val koin: Koin,
-    override val intermediateDataMapperRegistry: IntermediateDataMapperRegistry,
-    override val credentialService: CredentialService,
-    override val logger: Logger,
+	override val koin: Koin,
+	override val intermediateDataMapperRegistry: IntermediateDataMapperRegistry,
+	override val credentialService: CredentialService,
+	override val logger: Logger,
 ) : NodeHandleContext
