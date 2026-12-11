@@ -1,4 +1,4 @@
-package me.snoty.backend.featureflags
+package me.snoty.backend.featureflag
 
 import dev.openfeature.contrib.providers.flagd.FlagdOptions
 import dev.openfeature.contrib.providers.flagd.FlagdProvider
