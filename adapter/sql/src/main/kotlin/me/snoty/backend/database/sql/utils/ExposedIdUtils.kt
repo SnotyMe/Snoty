@@ -1,11 +1,11 @@
 package me.snoty.backend.database.sql.utils
 
-import me.snoty.backend.utils.toUuid
 import me.snoty.core.flow.FlowId
 import me.snoty.core.node.NodeId
 import me.snoty.core.node.NodeType
 import me.snoty.core.notification.NotificationId
 import me.snoty.core.user.UserId
+import me.snoty.utils.toUuid
 import org.jetbrains.exposed.v1.core.*
 
 class UserIdColumnType : ColumnType<UserId>() {

@@ -1,12 +1,12 @@
 package me.snoty.backend.wiring.credential
 
 import me.snoty.backend.authentication.Role
-import me.snoty.backend.utils.bson.decode
 import me.snoty.backend.wiring.credential.dto.CredentialDto
 import me.snoty.backend.wiring.credential.dto.CredentialScope
 import me.snoty.backend.wiring.credential.dto.PotentiallyAccessibleCredentialDto
 import me.snoty.core.user.UserId
 import me.snoty.extension.credential.CredentialDefinition
+import me.snoty.utils.bson.decode
 import org.bson.Document
 import org.bson.codecs.configuration.CodecRegistry
 import org.bson.codecs.pojo.annotations.BsonId

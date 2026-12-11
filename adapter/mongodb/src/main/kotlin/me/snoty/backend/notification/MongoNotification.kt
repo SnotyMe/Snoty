@@ -1,8 +1,8 @@
 package me.snoty.backend.notification
 
 import me.snoty.backend.database.mongo.toNotificationId
-import me.snoty.backend.notifications.Notification
 import me.snoty.core.user.UserId
+import me.snoty.extension.notification.Notification
 import org.bson.Document
 import org.bson.codecs.pojo.annotations.BsonId
 import org.bson.types.ObjectId

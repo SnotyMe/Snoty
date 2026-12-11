@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import me.snoty.backend.test.randomString
 import me.snoty.core.user.UserId
+import me.snoty.extension.notification.NotificationAttributes
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertNotNull
 import org.junit.jupiter.api.assertNull
@@ -86,7 +87,7 @@ abstract class NotificationServiceSpec {
 		assertEquals(2, notification.count)
 		assertNotNull(notification.lastSeenAt)
 		assertNotNull(notification.resolvedAt)
-		assertTrue(notification.lastSeenAt <= notification.resolvedAt)
+		assertTrue(notification.lastSeenAt <= notification.resolvedAt!!)
 	}
 
 	@Test
@@ -112,7 +113,7 @@ abstract class NotificationServiceSpec {
 		assertEquals(attributes1, notification1.attributes)
 		assertNotNull(notification1.resolvedAt)
 		assertNotNull(notification1.lastSeenAt)
-		assertTrue(notification1.lastSeenAt <= notification1.resolvedAt)
+		assertTrue(notification1.lastSeenAt <= notification1.resolvedAt!!)
 		assertEquals(2, notification1.count)
 
 		assertEquals(userId, notification2.userId)

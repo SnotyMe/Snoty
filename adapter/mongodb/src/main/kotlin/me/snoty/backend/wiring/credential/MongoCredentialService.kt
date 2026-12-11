@@ -15,12 +15,12 @@ import me.snoty.backend.authentication.Role
 import me.snoty.backend.database.mongo.EMPTY
 import me.snoty.backend.database.mongo.objectId
 import me.snoty.backend.utils.NotFoundException
-import me.snoty.backend.utils.bson.decode
-import me.snoty.backend.utils.bson.encode
 import me.snoty.backend.wiring.credential.dto.*
 import me.snoty.core.user.UserId
 import me.snoty.extension.credential.Credential
 import me.snoty.extension.credential.ResolvedCredential
+import me.snoty.utils.bson.decode
+import me.snoty.utils.bson.encode
 import org.bson.Document
 import org.bson.codecs.configuration.CodecRegistry
 import org.koin.core.annotation.Single
@@ -29,7 +29,7 @@ import kotlin.reflect.KClass
 @Single
 class MongoCredentialService(
 	db: MongoDatabase,
-	private val registry: CredentialDefinitionRegistry,
+	private val registry: CredentialDefinitionRegistryInternal,
 	private val authenticationProvider: AuthenticationProvider,
 	private val codecRegistry: CodecRegistry
 ) : CredentialServiceInternal {

@@ -22,9 +22,6 @@ dependencies { with(libs) {
     api(ktorLibs.server.auth.jwt)
     api(ktorLibs.server.routingOpenapi)
 
-    api(ktorLibs.serialization.kotlinx.json)
-    api(monitoring.ktor.opentelemetry)
-
     api(libraries.caffeine)
     api(libraries.jakarta.mail)
 
@@ -32,10 +29,6 @@ dependencies { with(libs) {
     implementation(database.mongodb)
 
     api(monitoring.micrometer)
-    api(monitoring.opentelemetry.api)
-    api(monitoring.opentelemetry.context)
-    api(monitoring.opentelemetry.semconv)
-    implementation(monitoring.opentelemetry.semconv.incubating)
 
     testFixturesImplementation(tests.json)
     testFixturesApi(tests.junit)

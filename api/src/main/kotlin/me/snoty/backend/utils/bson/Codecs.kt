@@ -5,12 +5,12 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toKotlinLocalDateTime
 import me.snoty.backend.utils.kotlinxSerializersModule
+import me.snoty.backend.wiring.node.state.ChangeCodec
+import me.snoty.backend.wiring.node.state.DiffResultCodec
+import me.snoty.extension.state.Change
+import me.snoty.extension.state.DiffResult
 import me.snoty.node.EmptyNodeSettings
 import me.snoty.node.EmptyNodeSettingsCodec
-import me.snoty.backend.wiring.node.state.Change
-import me.snoty.backend.wiring.node.state.ChangeCodec
-import me.snoty.backend.wiring.node.state.DiffResult
-import me.snoty.backend.wiring.node.state.DiffResultCodec
 import org.bson.BsonDateTime
 import org.bson.BsonReader
 import org.bson.BsonWriter

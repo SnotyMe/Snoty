@@ -22,10 +22,10 @@ interface CredentialServiceInternal : CredentialService {
 	 * Modifies the credential with new data WITHOUT checking ownership or access rights.
 	 */
 	suspend fun <T : Credential> update(
-        userId: UserId,
-        credential: ResolvedCredential<T>,
-        name: String,
-        data: Credential,
+		userId: UserId,
+		credential: ResolvedCredential<T>,
+		name: String,
+		data: Credential,
 	): CredentialDto
 
 	suspend fun delete(credential: ResolvedCredential<*>): Boolean

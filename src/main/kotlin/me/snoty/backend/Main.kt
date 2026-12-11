@@ -9,12 +9,12 @@ import me.snoty.backend.authentication.AuthenticationAdapter
 import me.snoty.backend.database.DatabaseAdapter
 import me.snoty.backend.events.EventHandler
 import me.snoty.backend.featureflags.FeatureFlagsAdapter
-import me.snoty.extension.featureflags.LogFeatureFlagsContainer
 import me.snoty.backend.featureflags.setupFeatureFlags
-import me.snoty.extension.injection.getFromAllScopes
 import me.snoty.backend.logging.setupLogbackFilters
 import me.snoty.backend.mail.MailAdapter
 import me.snoty.backend.wiring.flow.execution.ExecutionEventAdapter
+import me.snoty.extension.featureflag.LogFeatureFlagsContainer
+import me.snoty.extension.injection.getFromAllScopes
 import org.koin.core.Koin
 import org.koin.core.logger.Level
 import org.koin.core.module.Module

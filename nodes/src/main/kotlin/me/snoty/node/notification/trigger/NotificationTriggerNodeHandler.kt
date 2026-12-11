@@ -1,23 +1,17 @@
 package me.snoty.node.notification.trigger
 
 import kotlinx.serialization.Serializable
-import me.snoty.backend.notifications.NotificationAttributes
-import me.snoty.backend.schema.FieldDefaultValue
-import me.snoty.backend.schema.FieldDescription
-import me.snoty.backend.schema.FieldHidden
+import me.snoty.core.notification.NotificationId
 import me.snoty.extension.data.NodeInput
 import me.snoty.extension.data.NodeOutput
-import me.snoty.backend.wiring.node.*
+import me.snoty.extension.notification.NotificationAttributes
+import me.snoty.extension.schema.FieldDefaultValue
+import me.snoty.extension.schema.FieldDescription
+import me.snoty.extension.schema.FieldHidden
+import me.snoty.node.*
 import me.snoty.node.metadata.NodeStereotype
-import me.snoty.node.NodeWithSettings
-import me.snoty.core.notification.NotificationId
-import me.snoty.node.Icon
-import me.snoty.node.NodeHandleContext
-import me.snoty.node.NodeHandler
-import me.snoty.node.NodeSettings
-import me.snoty.node.RegisterNode
 import org.koin.core.annotation.Single
-import me.snoty.backend.notifications.Notification as NotificationModel
+import me.snoty.extension.notification.Notification as NotificationModel
 
 @Serializable
 data class NotificationTriggerNodeSettings(

@@ -5,9 +5,9 @@ import kotlinx.datetime.toJavaLocalDateTime
 import kotlinx.datetime.toLocalDateTime
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import me.snoty.backend.utils.DateTimeParseException
 import me.snoty.node.untis.model.UntisDateTimeTest.DateWrapper.Companion.decode
 import me.snoty.node.untis.model.UntisDateTimeTest.DateWrapper.Companion.makeJson
+import me.snoty.utils.DateTimeParseException
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows

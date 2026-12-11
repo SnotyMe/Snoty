@@ -1,6 +1,5 @@
 package me.snoty.node.persistence
 
-import com.sun.org.apache.xerces.internal.impl.validation.EntityState
 import kotlinx.coroutines.flow.Flow
 import me.snoty.extension.state.DiffResult
 import me.snoty.node.Node

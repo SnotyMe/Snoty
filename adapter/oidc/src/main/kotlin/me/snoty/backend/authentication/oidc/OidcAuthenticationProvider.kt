@@ -18,9 +18,9 @@ import me.snoty.backend.authentication.UserDetails
 import me.snoty.backend.utils.UnauthorizedException
 import me.snoty.backend.utils.http.INTERNAL_HTTP_CLIENT
 import me.snoty.backend.utils.parseAuthHeader
-import me.snoty.backend.utils.respondStatus
 import me.snoty.core.user.UserId
 import me.snoty.extension.config.Config
+import me.snoty.utils.http.respondStatus
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
 import java.net.URI

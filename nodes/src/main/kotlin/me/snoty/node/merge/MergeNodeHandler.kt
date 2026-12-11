@@ -1,23 +1,15 @@
 package me.snoty.node.merge
 
 import kotlinx.serialization.Serializable
-import me.snoty.backend.schema.EmptySchema
-import me.snoty.backend.schema.FieldDefaultValue
-import me.snoty.backend.schema.FieldDescription
-import me.snoty.backend.wiring.data.*
-import me.snoty.backend.wiring.node.*
 import me.snoty.extension.data.NodeInput
 import me.snoty.extension.data.NodeOutput
 import me.snoty.extension.data.get
 import me.snoty.extension.data.iterableStructOutput
+import me.snoty.extension.schema.EmptySchema
+import me.snoty.extension.schema.FieldDefaultValue
+import me.snoty.extension.schema.FieldDescription
+import me.snoty.node.*
 import me.snoty.node.metadata.NodeStereotype
-import me.snoty.node.NodeWithSettings
-import me.snoty.node.getConfig
-import me.snoty.node.Icon
-import me.snoty.node.NodeHandleContext
-import me.snoty.node.NodeHandler
-import me.snoty.node.NodeSettings
-import me.snoty.node.RegisterNode
 import org.bson.Document
 import org.koin.core.annotation.Single
 

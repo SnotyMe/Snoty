@@ -13,8 +13,8 @@ import io.opentelemetry.instrumentation.ktor.v3_0.KtorClientTelemetry
 import me.snoty.backend.build.BuildInfo
 import me.snoty.backend.config.Config
 import me.snoty.backend.logging.KMDC
-import me.snoty.backend.observability.NODE_ID
 import me.snoty.backend.utils.BaseSnotyJson
+import me.snoty.extension.observability.NODE_ID
 import me.snoty.node.metadata.NodeMetadata
 import org.koin.core.annotation.Factory
 import org.koin.core.annotation.Provided

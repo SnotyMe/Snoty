@@ -2,9 +2,9 @@ package me.snoty.node.untis.model
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import me.snoty.backend.utils.DateParseException
 import me.snoty.node.untis.model.UntisDateTest.DateWrapper.Companion.decode
 import me.snoty.node.untis.model.UntisDateTest.DateWrapper.Companion.makeJson
+import me.snoty.utils.DateParseException
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows

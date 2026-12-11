@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 import me.snoty.extension.credential.Credential
 import me.snoty.extension.credential.CredentialDefinition
 
-class TestCredentialRegistry : CredentialDefinitionRegistry {
+class TestCredentialRegistry : CredentialDefinitionRegistryInternal {
 	private val definitions: MutableMap<String, CredentialDefinition> = mutableMapOf(
 		TestCredential.TYPE to TestCredential.DEFINITION,
 	)

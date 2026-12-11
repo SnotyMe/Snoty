@@ -14,6 +14,8 @@ dependencies { with(libs) {
 	api(log.kotlinLogging)
 
 	api(ktorLibs.openapiSchema)
+	api(ktorLibs.serialization.kotlinx.json)
+	api(monitoring.ktor.opentelemetry)
 
 	api(ktorLibs.client.core)
 	api(ktorLibs.client.okhttp)
@@ -23,4 +25,9 @@ dependencies { with(libs) {
 	api(ktorLibs.server.auth)
 
 	api(libraries.openfeature)
+
+	api(monitoring.opentelemetry.api)
+	api(monitoring.opentelemetry.context)
+	api(monitoring.opentelemetry.semconv)
+	implementation(monitoring.opentelemetry.semconv.incubating)
 } }

@@ -1,13 +1,13 @@
 package me.snoty.backend.wiring.node.registry
 
+import me.snoty.core.node.NodeType
 import me.snoty.node.NodeHandler
 import me.snoty.node.metadata.NodeMetadata
 import me.snoty.node.metadata.NodeStereotype
-import me.snoty.core.node.NodeType
 import org.koin.core.annotation.Single
 
 @Single
-class NodeRegistryImpl : NodeRegistry {
+class NodeRegistryImpl : NodeRegistryInternal {
 	/**
 	 * Handlers that can be used for specific nodes.
 	 */

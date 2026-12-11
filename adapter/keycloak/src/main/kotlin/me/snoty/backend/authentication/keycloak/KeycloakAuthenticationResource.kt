@@ -16,8 +16,8 @@ import me.snoty.backend.server.routing.Resource
 import me.snoty.backend.utils.ConflictException
 import me.snoty.backend.utils.InternalServerErrorException
 import me.snoty.backend.utils.NotImplementedException
-import me.snoty.backend.utils.respondStatus
 import me.snoty.extension.config.Config
+import me.snoty.utils.http.respondStatus
 import org.keycloak.admin.client.resource.RealmResource
 import org.keycloak.representations.idm.UserRepresentation
 import org.koin.core.Koin

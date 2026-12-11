@@ -21,7 +21,7 @@ import me.snoty.backend.utils.BadRequestException
 import me.snoty.backend.utils.InternalServerErrorException
 import me.snoty.backend.utils.UnauthorizedException
 import me.snoty.backend.utils.http.INTERNAL_HTTP_CLIENT
-import me.snoty.backend.utils.respondStatus
+import me.snoty.utils.http.respondStatus
 import org.koin.core.Koin
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single

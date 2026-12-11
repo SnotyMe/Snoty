@@ -1,6 +1,6 @@
 package me.snoty.node.untis
 
-import me.snoty.backend.schema.FieldCensored
+import me.snoty.extension.schema.FieldCensored
 import me.snoty.node.NodeSettings
 
 interface WebUntisSettings : NodeSettings {

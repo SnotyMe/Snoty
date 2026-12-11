@@ -1,6 +1,8 @@
 package me.snoty.backend.errors
 
 import io.ktor.http.*
+import io.ktor.server.application.*
+import io.ktor.server.response.*
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -18,4 +20,8 @@ open class ServiceResult(
 		message = message,
 		details = details,
 	)
+}
+
+suspend fun ApplicationCall.respondServiceResult(result: ServiceResult) {
+	respond(HttpStatusCode.fromValue(result.httpCode), result)
 }

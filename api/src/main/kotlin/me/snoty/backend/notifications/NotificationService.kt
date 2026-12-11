@@ -3,6 +3,8 @@ package me.snoty.backend.notifications
 import kotlinx.coroutines.flow.Flow
 import me.snoty.core.notification.NotificationId
 import me.snoty.core.user.UserId
+import me.snoty.extension.notification.Notification
+import me.snoty.extension.notification.NotificationAttributes
 
 interface NotificationService {
 	suspend fun send(userId: UserId, attributes: NotificationAttributes, title: String, description: String? = null): Notification

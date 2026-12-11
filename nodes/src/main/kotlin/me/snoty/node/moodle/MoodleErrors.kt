@@ -1,7 +1,7 @@
 package me.snoty.node.moodle
 
 import kotlinx.serialization.Serializable
-import me.snoty.backend.errors.NodeFailureException
+import me.snoty.extension.errors.NodeFailureException
 
 @Serializable
 data class MoodleRpcException(

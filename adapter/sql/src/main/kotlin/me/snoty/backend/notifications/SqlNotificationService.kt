@@ -4,6 +4,7 @@ import me.snoty.backend.database.sql.flowTransaction
 import me.snoty.backend.database.sql.suspendTransaction
 import me.snoty.core.notification.NotificationId
 import me.snoty.core.user.UserId
+import me.snoty.extension.notification.NotificationAttributes
 import org.jetbrains.exposed.v1.core.*
 import org.jetbrains.exposed.v1.jdbc.*
 import org.koin.core.annotation.Named

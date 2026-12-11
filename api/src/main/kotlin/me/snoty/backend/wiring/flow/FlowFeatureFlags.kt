@@ -1,9 +1,9 @@
 package me.snoty.backend.wiring.flow
 
 import dev.openfeature.sdk.Client
-import me.snoty.extension.featureflags.FeatureFlagBoolean
-import me.snoty.extension.featureflags.FeatureFlagLong
-import me.snoty.extension.featureflags.FeatureFlagsContainer
+import me.snoty.extension.featureflag.FeatureFlagBoolean
+import me.snoty.extension.featureflag.FeatureFlagLong
+import me.snoty.extension.featureflag.FeatureFlagsContainer
 import org.koin.core.annotation.Provided
 import org.koin.core.annotation.Single
 import kotlin.time.Duration.Companion.days

@@ -6,23 +6,24 @@ import io.ktor.http.*
 import io.ktor.server.response.*
 import kotlinx.coroutines.flow.fold
 import kotlinx.coroutines.flow.toList
-import me.snoty.backend.utils.NULL_UUID
-import me.snoty.backend.utils.bson.encode
-import me.snoty.backend.utils.bson.getIdAsString
 import me.snoty.extension.data.NodeInput
+import me.snoty.extension.data.get
+import me.snoty.extension.state.diff
+import me.snoty.node.Node
 import me.snoty.node.NodeHandleContext
 import me.snoty.node.NodeHandler
-import me.snoty.backend.wiring.node.routing.NodeRouteFactory
-import me.snoty.backend.wiring.node.state.EntityState
+import me.snoty.node.persistence.EntityState
 import me.snoty.node.persistence.EntityStateService
-import me.snoty.backend.wiring.node.state.checksum
-import me.snoty.backend.wiring.node.state.diff
-import me.snoty.node.Node
+import me.snoty.node.routing.NodeRouteFactory
+import me.snoty.utils.bson.checksum
+import me.snoty.utils.bson.encode
+import me.snoty.utils.bson.getIdAsString
 import org.bson.Document
 import org.bson.codecs.configuration.CodecRegistry
 import org.slf4j.Logger
+import kotlin.uuid.Uuid
 
-private val SINGLETON_ID = NULL_UUID.toString()
+private val SINGLETON_ID = Uuid.NIL.toString()
 
 abstract class DiffNodeHandler(
 	private val entityStateService: EntityStateService,

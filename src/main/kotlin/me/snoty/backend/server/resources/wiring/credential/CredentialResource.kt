@@ -9,14 +9,15 @@ import io.ktor.server.routing.openapi.*
 import kotlinx.serialization.json.Json
 import me.snoty.backend.authentication.Role
 import me.snoty.backend.utils.*
-import me.snoty.backend.wiring.credential.CredentialDefinitionRegistry
+import me.snoty.backend.wiring.credential.CredentialDefinitionRegistryInternal
 import me.snoty.backend.wiring.credential.CredentialService
 import me.snoty.backend.wiring.credential.dto.CredentialScope
 import me.snoty.backend.wiring.credential.dto.EnumeratedCredentialDto
+import me.snoty.utils.http.respondStatus
 import org.koin.ktor.ext.get as getDependency
 
 fun Route.credentialResource() = route("credential") {
-	val credentialDefinitionRegistry: CredentialDefinitionRegistry = getDependency()
+	val credentialDefinitionRegistry: CredentialDefinitionRegistryInternal = getDependency()
 	val credentialService: CredentialService = getDependency()
 	val json: Json = getDependency()
 

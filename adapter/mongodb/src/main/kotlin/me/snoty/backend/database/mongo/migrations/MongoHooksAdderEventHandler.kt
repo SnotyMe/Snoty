@@ -1,9 +1,9 @@
 package me.snoty.backend.database.mongo.migrations
 
 import me.snoty.backend.events.EventHandler
-import me.snoty.backend.hooks.HookRegistry
 import me.snoty.backend.hooks.impl.PreBusinessStartupHook
-import me.snoty.backend.hooks.register
+import me.snoty.extension.hook.HookRegistry
+import me.snoty.extension.hook.register
 import org.koin.core.annotation.Single
 
 @Single

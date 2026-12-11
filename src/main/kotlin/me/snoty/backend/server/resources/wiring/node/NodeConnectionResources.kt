@@ -6,10 +6,10 @@ import kotlinx.serialization.Serializable
 import me.snoty.backend.errors.ServiceResult
 import me.snoty.backend.utils.getUser
 import me.snoty.backend.utils.http.nodeNotFound
-import me.snoty.backend.utils.respondServiceResult
 import me.snoty.backend.wiring.node.NodeService
-import me.snoty.node.Node
 import me.snoty.core.node.NodeId
+import me.snoty.node.Node
+import me.snoty.utils.http.respondServiceResult
 
 @Serializable
 data class ConnectionRequest(val from: NodeId, val to: NodeId)

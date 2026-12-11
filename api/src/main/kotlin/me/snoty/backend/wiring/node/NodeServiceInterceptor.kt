@@ -1,22 +1,19 @@
 package me.snoty.backend.wiring.node
 
 import me.snoty.backend.errors.ServiceResult
-import me.snoty.backend.hooks.HookRegistry
 import me.snoty.core.flow.Workflow
 import me.snoty.core.node.NodeType
 import me.snoty.core.user.UserId
-import me.snoty.node.Node
-import me.snoty.node.NodePosition
-import me.snoty.node.NodeSettings
-import me.snoty.node.NodeWithSettings
+import me.snoty.extension.hook.HookRegistry
+import me.snoty.node.*
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
 
 @Single
 class NodeServiceInterceptor(
-    @Named("adapter") private val delegate: NodeService,
+    @Named("adapter") private val delegate: NodeServiceInternal,
     private val hookRegistry: HookRegistry,
-) : NodeService by delegate {
+) : NodeServiceInternal by delegate {
     override suspend fun <S : NodeSettings> create(
         userId: UserId,
         flow: Workflow,

@@ -6,9 +6,9 @@ import ch.qos.logback.classic.LoggerContext
 import dev.openfeature.sdk.Client
 import dev.openfeature.sdk.ProviderEvent
 import io.github.oshai.kotlinlogging.KotlinLogging
-import me.snoty.extension.featureflags.FeatureFlag
-import me.snoty.extension.featureflags.LogFeatureFlagsContainer
-import me.snoty.extension.featureflags.LogLevelFeatureFlag
+import me.snoty.extension.featureflag.FeatureFlag
+import me.snoty.extension.featureflag.LogFeatureFlagsContainer
+import me.snoty.extension.featureflag.LogLevelFeatureFlag
 import org.slf4j.LoggerFactory
 
 private val logger = KotlinLogging.logger {}

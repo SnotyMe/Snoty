@@ -2,20 +2,14 @@ package me.snoty.node.filter
 
 import kotlinx.serialization.Serializable
 import liqp.TemplateParser
-import me.snoty.backend.schema.FieldDescription
-import me.snoty.backend.schema.Language
-import me.snoty.backend.utils.bson.encodeObjects
 import me.snoty.extension.data.NodeInput
 import me.snoty.extension.data.NodeOutput
-import me.snoty.backend.wiring.node.*
+import me.snoty.extension.data.get
+import me.snoty.extension.schema.FieldDescription
+import me.snoty.extension.schema.Language
+import me.snoty.node.*
 import me.snoty.node.metadata.NodeStereotype
-import me.snoty.node.NodeWithSettings
-import me.snoty.node.getConfig
-import me.snoty.node.Icon
-import me.snoty.node.NodeHandleContext
-import me.snoty.node.NodeHandler
-import me.snoty.node.NodeSettings
-import me.snoty.node.RegisterNode
+import me.snoty.utils.bson.encodeObjects
 import org.bson.Document
 import org.bson.codecs.configuration.CodecRegistry
 import org.koin.core.annotation.Single

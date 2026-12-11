@@ -1,5 +1,6 @@
 package me.snoty.backend.wiring.node.state
 
+import me.snoty.extension.state.Diff
 import me.snoty.extension.state.DiffResult
 import org.bson.BsonReader
 import org.bson.BsonWriter

@@ -13,13 +13,13 @@ import me.snoty.backend.database.mongo.NODE_COLLECTION_NAME
 import me.snoty.backend.database.mongo.deserializeOrInvalid
 import me.snoty.backend.database.mongo.objectId
 import me.snoty.backend.errors.ServiceResult
-import me.snoty.backend.utils.bson.encode
 import me.snoty.core.flow.FlowId
 import me.snoty.core.flow.Workflow
 import me.snoty.core.node.NodeId
 import me.snoty.core.node.NodeType
 import me.snoty.core.user.UserId
 import me.snoty.node.*
+import me.snoty.utils.bson.encode
 import org.bson.conversions.Bson
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
@@ -30,7 +30,7 @@ import kotlin.time.Clock
 class MongoNodeService(
 	db: MongoDatabase,
 	private val settingsDeserializationService: NodeSettingsDeserializationService,
-) : NodeService {
+) : NodeServiceInternal {
 	private val collection = db.getCollection<MongoNode>(NODE_COLLECTION_NAME)
 
 	override suspend fun get(userId: UserId?, id: NodeId): StandaloneNode? {

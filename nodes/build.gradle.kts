@@ -1,5 +1,5 @@
 plugins {
-	id("snoty.extension-conventions")
+	// id("snoty.extension-conventions")
 }
 
 dependencies {

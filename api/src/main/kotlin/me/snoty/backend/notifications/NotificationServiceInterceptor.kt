@@ -1,7 +1,9 @@
 package me.snoty.backend.notifications
 
-import me.snoty.backend.hooks.HookRegistry
 import me.snoty.core.user.UserId
+import me.snoty.extension.hook.HookRegistry
+import me.snoty.extension.notification.NotificationAttributes
+import me.snoty.extension.notification.NotificationSentHook
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
 

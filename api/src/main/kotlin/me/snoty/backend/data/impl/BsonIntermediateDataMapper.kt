@@ -11,11 +11,11 @@ import kotlinx.serialization.encoding.decodeStructure
 import kotlinx.serialization.encoding.encodeStructure
 import kotlinx.serialization.serializerOrNull
 import me.snoty.backend.utils.bson.coerceTo
-import me.snoty.backend.utils.bson.decode
-import me.snoty.backend.utils.bson.encode
 import me.snoty.backend.utils.kotlinxSerializersModule
 import me.snoty.extension.data.IntermediateDataMapper
 import me.snoty.extension.data.impl.BsonIntermediateData
+import me.snoty.utils.bson.decode
+import me.snoty.utils.bson.encode
 import org.bson.Document
 import org.bson.codecs.DocumentCodec
 import org.bson.codecs.configuration.CodecRegistry

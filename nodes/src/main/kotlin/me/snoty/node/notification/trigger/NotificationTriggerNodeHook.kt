@@ -1,14 +1,14 @@
 package me.snoty.node.notification.trigger
 
 import kotlinx.coroutines.flow.filter
-import me.snoty.backend.notifications.Notification
-import me.snoty.backend.notifications.NotificationSentHook
-import me.snoty.backend.observability.FLOW_ID
-import me.snoty.backend.scheduling.NodeScheduler
-import me.snoty.backend.utils.bson.encode
-import me.snoty.backend.wiring.data.IntermediateDataMapperRegistry
-import me.snoty.backend.wiring.node.NodeService
-import me.snoty.backend.wiring.node.registry.NodeRegistry
+import me.snoty.extension.data.IntermediateDataMapperRegistry
+import me.snoty.extension.notification.Notification
+import me.snoty.extension.notification.NotificationSentHook
+import me.snoty.extension.observability.FLOW_ID
+import me.snoty.extension.scheduling.NodeScheduler
+import me.snoty.node.NodeService
+import me.snoty.node.registry.NodeRegistry
+import me.snoty.utils.bson.encode
 import org.bson.codecs.configuration.CodecRegistry
 import org.koin.core.annotation.Single
 import org.slf4j.event.Level

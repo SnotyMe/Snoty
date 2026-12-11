@@ -1,6 +1,6 @@
 package me.snoty.backend.utils
 
-import me.snoty.backend.utils.bson.parseJson
+import me.snoty.utils.bson.parseJson
 import org.bson.codecs.BsonTypeClassMap
 import org.bson.codecs.configuration.CodecRegistry
 import org.koin.core.annotation.Single

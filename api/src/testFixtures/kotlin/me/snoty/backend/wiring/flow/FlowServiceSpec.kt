@@ -8,19 +8,15 @@ import me.snoty.backend.test.TestIds.USER_ID_1
 import me.snoty.backend.test.TestIds.USER_ID_CONTROL
 import me.snoty.backend.test.assertAny
 import me.snoty.backend.test.nodeMetadata
-import me.snoty.node.EmptyNodeSettings
-import me.snoty.node.NodePosition
-import me.snoty.backend.wiring.node.NodeService
-import me.snoty.node.metadata.NodeMetadata
-import me.snoty.backend.wiring.node.registry.NodeRegistry
+import me.snoty.backend.wiring.node.NodeServiceInternal
+import me.snoty.backend.wiring.node.registry.NodeRegistryInternal
 import me.snoty.core.flow.FlowId
 import me.snoty.core.flow.Workflow
 import me.snoty.core.flow.WorkflowSettings
-import me.snoty.node.FlowNode
-import me.snoty.node.Node
 import me.snoty.core.node.NodeType
-import me.snoty.node.StandaloneNode
 import me.snoty.core.user.UserId
+import me.snoty.node.*
+import me.snoty.node.metadata.NodeMetadata
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import kotlin.test.assertNotNull
@@ -28,9 +24,9 @@ import kotlin.test.assertNull
 
 abstract class FlowServiceSpec(private val makeId: () -> FlowId) {
 	protected abstract val service: FlowService
-	protected abstract val nodeService: NodeService
+	protected abstract val nodeService: NodeServiceInternal
 
-	protected val nodeRegistry: NodeRegistry = mockk(relaxed = true)
+	protected val nodeRegistry: NodeRegistryInternal = mockk(relaxed = true)
 
 	init {
 		val typeSlot = slot<NodeType>()

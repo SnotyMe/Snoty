@@ -6,6 +6,8 @@ import me.snoty.backend.database.sql.utils.notificationId
 import me.snoty.backend.database.sql.utils.userId
 import me.snoty.backend.database.sql.utils.utcTimestamp
 import me.snoty.core.notification.NotificationId
+import me.snoty.extension.notification.Notification
+import me.snoty.extension.notification.NotificationAttributes
 import org.jetbrains.exposed.v1.core.*
 import org.jetbrains.exposed.v1.core.dao.id.IdTable
 import org.koin.core.annotation.Single

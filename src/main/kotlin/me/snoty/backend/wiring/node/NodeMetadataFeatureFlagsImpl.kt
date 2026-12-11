@@ -1,11 +1,11 @@
 package me.snoty.backend.wiring.node
 
 import dev.openfeature.sdk.Client
-import me.snoty.extension.config.Environment
-import me.snoty.extension.featureflags.FeatureFlagBoolean
-import me.snoty.extension.featureflags.FeatureFlagsContainer
 import me.snoty.backend.utils.ifDev
 import me.snoty.backend.utils.otherwise
+import me.snoty.extension.config.Environment
+import me.snoty.extension.featureflag.FeatureFlagBoolean
+import me.snoty.extension.featureflag.FeatureFlagsContainer
 import me.snoty.node.template.NodeMetadataFeatureFlags
 import org.koin.core.annotation.Single
 

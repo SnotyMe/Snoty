@@ -1,13 +1,13 @@
 package me.snoty.node.schedule
 
-import me.snoty.backend.scheduling.NodeScheduler
-import me.snoty.backend.scheduling.Schedulable
-import me.snoty.backend.wiring.node.NodeCreatedHook
-import me.snoty.backend.wiring.node.NodeDeletedHook
-import me.snoty.node.NodeSettings
-import me.snoty.backend.wiring.node.NodeUpdatedHook
-import me.snoty.node.NodeWithSettings
+import me.snoty.extension.scheduling.JobSchedule
+import me.snoty.extension.scheduling.NodeScheduler
+import me.snoty.node.*
 import org.koin.core.annotation.Single
+
+interface Schedulable {
+	fun getSchedule(): JobSchedule
+}
 
 private val NodeSettings.schedule get() = when (this) {
 	is Schedulable -> this.getSchedule()

@@ -3,7 +3,6 @@ package me.snoty.backend.server.resources
 import io.ktor.server.auth.*
 import io.ktor.server.routing.*
 import kotlinx.coroutines.runBlocking
-import me.snoty.backend.hooks.HookRegistry
 import me.snoty.backend.hooks.impl.NodeapiRoutesHook
 import me.snoty.backend.server.resources.wiring.credential.credentialResource
 import me.snoty.backend.server.resources.wiring.flow.flowExecutionResource
@@ -11,6 +10,7 @@ import me.snoty.backend.server.resources.wiring.flowResource
 import me.snoty.backend.server.resources.wiring.nodeMetadataResource
 import me.snoty.backend.server.resources.wiring.nodeResource
 import me.snoty.backend.server.routing.Resource
+import me.snoty.extension.hook.HookRegistry
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
 

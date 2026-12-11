@@ -1,12 +1,12 @@
 package me.snoty.node.http
 
+import credential.ProxyCredential
 import kotlinx.serialization.Serializable
-import me.snoty.backend.schema.FieldDefaultValue
-import me.snoty.backend.schema.FieldDescription
 import me.snoty.backend.utils.ParseFormat
 import me.snoty.extension.credential.CredentialRef
+import me.snoty.extension.schema.FieldDefaultValue
+import me.snoty.extension.schema.FieldDescription
 import me.snoty.node.NodeSettings
-import me.snoty.core.credential.ProxyCredential
 import org.bson.Document
 import io.ktor.http.HttpMethod as KtorHttpMethod
 

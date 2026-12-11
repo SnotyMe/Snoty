@@ -1,11 +1,11 @@
 package me.snoty.backend.wiring.node
 
 import io.github.oshai.kotlinlogging.KotlinLogging
-import me.snoty.backend.utils.bson.decode
-import me.snoty.backend.wiring.node.registry.NodeRegistry
 import me.snoty.core.node.NodeType
 import me.snoty.node.InvalidNodeSettings
 import me.snoty.node.NodeSettings
+import me.snoty.node.registry.NodeRegistry
+import me.snoty.utils.bson.decode
 import org.bson.Document
 import org.bson.codecs.configuration.CodecRegistry
 import org.koin.core.annotation.Single

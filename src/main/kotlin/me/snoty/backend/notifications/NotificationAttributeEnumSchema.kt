@@ -1,6 +1,7 @@
 package me.snoty.backend.notifications
 
 import io.ktor.openapi.*
+import me.snoty.extension.notification.NotificationAttribute
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
 

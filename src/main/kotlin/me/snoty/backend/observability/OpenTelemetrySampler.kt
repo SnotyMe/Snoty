@@ -7,6 +7,7 @@ import io.opentelemetry.sdk.trace.data.LinkData
 import io.opentelemetry.sdk.trace.samplers.Sampler
 import io.opentelemetry.sdk.trace.samplers.SamplingResult
 import me.snoty.backend.featureflags.FeatureFlagChangeListener
+import me.snoty.extension.observability.DB_SQL_TABLE
 import org.koin.core.Koin
 
 class OpenTelemetrySampler(val og: Sampler, koin: Koin) : Sampler by og {
