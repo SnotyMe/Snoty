@@ -1,9 +1,9 @@
 package me.snoty.node.split
 
 import me.snoty.backend.test.node
-import me.snoty.backend.wiring.data.impl.BsonIntermediateData
-import me.snoty.backend.wiring.data.impl.SimpleIntermediateData
-import me.snoty.backend.wiring.node.NodeHandleContext
+import me.snoty.extension.data.impl.BsonIntermediateData
+import me.snoty.extension.data.impl.SimpleIntermediateData
+import me.snoty.node.NodeHandleContext
 import me.snoty.backend.wiring.node.runNodeHandlerTest
 import org.bson.Document
 import org.junit.jupiter.api.Test

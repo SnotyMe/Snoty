@@ -1,8 +1,8 @@
 package me.snoty.node.mapper
 
 import liqp.TemplateParser
-import me.snoty.backend.injection.getFromAllScopes
-import me.snoty.backend.utils.bson.setByPath
+import me.snoty.extension.injection.getFromAllScopes
+import me.snoty.utils.bson.setByPath
 import org.bson.Document
 import org.koin.core.component.KoinComponent
 import org.slf4j.Logger

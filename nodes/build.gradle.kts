@@ -4,6 +4,7 @@ plugins {
 
 dependencies {
 	implementation(projects.nodeApi)
+	implementation(projects.api)
 
 	// liquid for java
 	implementation(libs.libraries.liqp)
@@ -12,4 +13,5 @@ dependencies {
 	implementation(libs.libraries.ical4j)
 
 	testImplementation(testFixtures(projects.api))
+	testImplementation(libs.tests.konsist)
 }

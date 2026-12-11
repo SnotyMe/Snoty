@@ -3,6 +3,7 @@ package me.snoty.backend.utils.bson
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.serializer
 import me.snoty.backend.test.TestCodecRegistry
+import me.snoty.utils.bson.decode
 import org.bson.Document
 import org.junit.jupiter.api.Test
 import kotlin.reflect.full.declaredMemberProperties

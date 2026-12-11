@@ -7,8 +7,8 @@ import me.snoty.backend.authentication.oidc.ClaimMapping
 import me.snoty.backend.authentication.oidc.OidcConfig
 import me.snoty.backend.authentication.oidc.RoleMapping
 import me.snoty.backend.authentication.oidc.provideOidcServerSettings
-import me.snoty.backend.config.ConfigLoader
-import me.snoty.backend.config.load
+import me.snoty.extension.config.ConfigLoader
+import me.snoty.extension.config.load
 import me.snoty.backend.server.routing.Resource
 import org.keycloak.admin.client.resource.RealmResource
 import org.koin.core.Koin

@@ -1,14 +1,14 @@
 package me.snoty.backend
 
 import io.github.oshai.kotlinlogging.KotlinLogging
-import kotlinx.coroutines.*
-import me.snoty.ApiKoinModule
+import kotlinx.coroutines.coroutineScope
+import me.snoty.ExtensionApiKoinModule
 import me.snoty.backend.extension.ExtensionContributorLookup
-import me.snoty.backend.hooks.HookRegistry
 import me.snoty.backend.hooks.impl.PreBusinessStartupHook
 import me.snoty.backend.scheduling.Scheduler
 import me.snoty.backend.server.KtorServer
 import me.snoty.backend.wiring.node.NodeHandlerContributorLookup
+import me.snoty.extension.hook.HookRegistry
 import org.koin.core.annotation.ComponentScan
 import org.koin.core.annotation.KoinApplication
 import org.koin.core.annotation.Module
@@ -20,7 +20,7 @@ import org.koin.core.component.get
 @ComponentScan
 class ApplicationKoinModule
 
-@KoinApplication(modules = [ApiKoinModule::class, ApplicationKoinModule::class])
+@KoinApplication(modules = [BackendApiKoinModule::class, ExtensionApiKoinModule::class, ApplicationKoinModule::class])
 @Single
 class Application : KoinComponent {
 	val logger = KotlinLogging.logger {}

@@ -16,7 +16,7 @@
     </root>
 
     <logger name="me.snoty" level="${LOG_LEVEL:-INFO}"/>
-    <logger name="me.snoty.backend.featureflags.FeatureFlagsSetup" level="INFO"/>
+    <logger name="me.snoty.backend.featureflag.FeatureFlagsSetup" level="INFO"/>
 
     <logger name="me.snoty.backend.database.mongo.observability.tracing" level="INFO"/>
     <logger name="me.snoty.backend.database.mongo.observability.logging" level="INFO"/>

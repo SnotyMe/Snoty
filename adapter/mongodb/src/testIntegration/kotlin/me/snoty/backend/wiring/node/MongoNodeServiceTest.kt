@@ -3,6 +3,8 @@ package me.snoty.backend.wiring.node
 import me.snoty.backend.database.mongo.MongoTest
 import me.snoty.backend.database.mongo.toFlowId
 import me.snoty.core.node.NodeType
+import me.snoty.node.EmptyNodeSettings
+import me.snoty.node.NodeSettings
 import org.bson.Document
 import org.bson.types.ObjectId
 
@@ -12,7 +14,7 @@ class MongoNodeServiceTest : NodeServiceSpec() {
 		override fun deserializeOrInvalid(
 			nodeType: NodeType,
 			nodeSettings: Document
-		): NodeSettings = EmptyNodeSettings()
+		) = EmptyNodeSettings()
 	})
 
 	override val makeFlowId = suspend { ObjectId().toFlowId() }

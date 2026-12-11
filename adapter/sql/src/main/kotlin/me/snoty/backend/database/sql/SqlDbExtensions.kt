@@ -1,7 +1,7 @@
 package me.snoty.backend.database.sql
 
-import me.snoty.backend.utils.quoted
-import me.snoty.backend.utils.unquoted
+import me.snoty.utils.quoted
+import me.snoty.utils.unquoted
 import me.snoty.core.node.NodeType
 import org.jetbrains.exposed.v1.core.Column
 import org.jetbrains.exposed.v1.core.Table

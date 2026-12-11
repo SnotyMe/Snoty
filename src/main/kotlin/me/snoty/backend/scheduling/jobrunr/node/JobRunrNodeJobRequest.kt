@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 import me.snoty.backend.scheduling.FlowTriggerReason
 import me.snoty.backend.scheduling.JobRequest
 import me.snoty.backend.utils.Slf4jLevelSerializer
-import me.snoty.backend.wiring.data.NodeInput
+import me.snoty.extension.data.NodeInput
 import me.snoty.core.flow.FlowId
 import me.snoty.core.node.NodeId
 import org.slf4j.event.Level

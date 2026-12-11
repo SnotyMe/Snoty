@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.filter
 import kotlinx.serialization.json.Json
 import me.snoty.backend.utils.getUser
 import me.snoty.backend.utils.hackyEncodeToString
-import me.snoty.backend.utils.orNull
+import me.snoty.utils.orNull
 import me.snoty.backend.wiring.execution.FlowExecution
 import me.snoty.backend.wiring.flow.execution.FlowExecutionEvent
 import me.snoty.backend.wiring.flow.execution.FlowExecutionEventService

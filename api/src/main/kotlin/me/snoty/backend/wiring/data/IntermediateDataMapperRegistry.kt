@@ -1,15 +1,10 @@
 package me.snoty.backend.wiring.data
 
+import me.snoty.extension.data.IntermediateData
+import me.snoty.extension.data.IntermediateDataMapper
+import me.snoty.extension.data.IntermediateDataMapperRegistry
 import org.koin.core.annotation.Single
 import kotlin.reflect.KClass
-
-interface IntermediateDataMapperRegistry {
-	operator fun <T : IntermediateData> get(clazz: KClass<out T>): IntermediateDataMapper<T>
-
-	fun getFirstCompatibleMapper(clazz: KClass<*>): IntermediateDataMapper<out IntermediateData>
-
-	fun getAll(): List<IntermediateDataMapper<*>>
-}
 
 @Single
 class IntermediateDataMapperRegistryImpl(dataMappers: List<IntermediateDataMapper<*>>) : IntermediateDataMapperRegistry {

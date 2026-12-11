@@ -1,8 +1,8 @@
 package me.snoty.backend.wiring.flow.execution
 
 import com.sksamuel.hoplite.ConfigLoaderBuilder
-import me.snoty.backend.config.addProperties
-import me.snoty.backend.injection.DiModule
+import me.snoty.extension.injection.DiModule
+import me.snoty.utils.config.addProperties
 import org.koin.core.annotation.ComponentScan
 import org.koin.core.annotation.Module
 import org.koin.core.annotation.Single

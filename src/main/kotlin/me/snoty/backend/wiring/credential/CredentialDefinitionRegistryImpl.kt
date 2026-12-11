@@ -1,11 +1,15 @@
 package me.snoty.backend.wiring.credential
 
-import me.snoty.backend.wiring.node.metadata.metadataJson
+import me.snoty.extension.credential.Credential
+import me.snoty.extension.credential.CredentialDefinition
+import me.snoty.extension.credential.CredentialDefinitionContributor
+import me.snoty.extension.credential.CredentialDefinitionRegistry
+import me.snoty.node.metadata.metadataJson
 import org.koin.core.annotation.Single
 import java.util.*
 
-@Single
-class CredentialDefinitionRegistryImpl : CredentialDefinitionRegistry {
+@Single(binds = [CredentialDefinitionRegistry::class, CredentialDefinitionRegistryInternal::class])
+class CredentialDefinitionRegistryImpl : CredentialDefinitionRegistryInternal {
 	private val registry = mutableMapOf<String, CredentialDefinition>()
 
 	init {
@@ -13,11 +17,11 @@ class CredentialDefinitionRegistryImpl : CredentialDefinitionRegistry {
 
 		contributors.forEach {
 			val definition = CredentialDefinition(
-				type = it.type,
-				displayName = it.displayName,
-				clazz = it.clazz,
-				schema = metadataJson.decodeFromString(it.schema),
-			)
+                type = it.type,
+                displayName = it.displayName,
+                clazz = it.clazz,
+                schema = metadataJson.decodeFromString(it.schema),
+            )
 
 			if (registry.containsKey(definition.type) && registry[definition.type] != definition) {
 				throw IllegalArgumentException("Credential type ${definition.type} is already registered")

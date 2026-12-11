@@ -4,9 +4,9 @@ import com.sksamuel.hoplite.ConfigLoaderBuilder
 import io.ktor.openapi.*
 import me.snoty.backend.authentication.AuthenticationAdapter
 import me.snoty.backend.authentication.local.provider.LoginProviderRegistry
-import me.snoty.backend.config.ConfigLoader
-import me.snoty.backend.config.addProperties
-import me.snoty.backend.config.load
+import me.snoty.extension.config.ConfigLoader
+import me.snoty.utils.config.addProperties
+import me.snoty.extension.config.load
 import me.snoty.backend.server.routing.Resource
 import org.koin.core.Koin
 import org.koin.core.annotation.ComponentScan

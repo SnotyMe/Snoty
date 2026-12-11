@@ -4,3 +4,9 @@ plugins {
 	id("snoty.publish-conventions")
 	id("snoty.publish-repo-conventions")
 }
+
+group = "me.snoty.extension"
+
+dependencies {
+	api(projects.extensionApi)
+}

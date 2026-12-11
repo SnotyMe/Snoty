@@ -1,10 +1,12 @@
+@file:UsesBackendApi
 package me.snoty.node.mail
 
+import me.snoty.backend.UsesBackendApi
 import me.snoty.backend.adapter.AdapterSelector
-import me.snoty.backend.config.ConfigLoader
-import me.snoty.backend.injection.provideOrThrow
 import me.snoty.backend.mail.MailAdapter
 import me.snoty.backend.mail.MailService
+import me.snoty.extension.config.ConfigLoader
+import me.snoty.extension.injection.provideOrThrow
 import org.koin.core.Koin
 import org.koin.core.annotation.Single
 import org.koin.dsl.module

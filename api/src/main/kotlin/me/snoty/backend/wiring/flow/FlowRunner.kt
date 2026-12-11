@@ -1,9 +1,9 @@
 package me.snoty.backend.wiring.flow
 
 import me.snoty.backend.scheduling.FlowTriggerReason
-import me.snoty.backend.wiring.data.NodeInput
+import me.snoty.extension.data.NodeInput
 import me.snoty.core.flow.WorkflowWithNodes
-import me.snoty.core.node.FlowNode
+import me.snoty.node.FlowNode
 import org.slf4j.Logger
 import org.slf4j.event.Level
 

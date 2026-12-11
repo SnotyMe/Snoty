@@ -1,7 +1,7 @@
 package me.snoty.node.discord
 
 import kotlinx.serialization.Serializable
-import me.snoty.backend.schema.Multiline
+import me.snoty.extension.schema.Multiline
 
 object DiscordWebhook {
 	@Serializable

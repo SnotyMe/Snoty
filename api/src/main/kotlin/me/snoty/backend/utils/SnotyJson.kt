@@ -5,7 +5,7 @@ import kotlinx.serialization.json.JsonBuilder
 
 /**
  * Base JSON configuration for Snoty.
- * Does NOT support [NodeSettings][me.snoty.backend.wiring.node.NodeSettings]!
+ * Does NOT support [NodeSettings][me.snoty.node.NodeSettings]!
  */
 val BaseSnotyJson = snotyJson {}
 

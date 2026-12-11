@@ -9,8 +9,8 @@ import me.snoty.backend.authentication.local.dto.LocalAuthProviderCallbackReques
 import me.snoty.backend.authentication.local.dto.LocalAuthRefreshRequest
 import me.snoty.backend.authentication.local.dto.LocalAuthRegisterRequest
 import me.snoty.backend.server.routing.Resource
-import me.snoty.backend.utils.NotImplementedException
-import me.snoty.backend.utils.respondStatus
+import me.snoty.extension.error.NotImplementedException
+import me.snoty.utils.http.respondStatus
 import org.koin.core.Koin
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single

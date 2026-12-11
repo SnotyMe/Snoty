@@ -7,8 +7,8 @@ import com.google.devtools.ksp.symbol.KSClassDeclaration
 import com.squareup.kotlinpoet.*
 import com.squareup.kotlinpoet.ksp.writeTo
 import com.squareup.kotlinpoet.metadata.specs.toTypeSpec
-import me.snoty.backend.wiring.node.RegisterNode
 import me.snoty.extension.ExtensionContributor
+import me.snoty.node.RegisterNode
 import me.snoty.plugin.utils.*
 import me.snoty.plugin.utils.koin.KoinEntities
 import me.snoty.plugin.utils.koin.writeKoinScope

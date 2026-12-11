@@ -1,10 +1,10 @@
 package me.snoty.node.diff
 
 import me.snoty.backend.test.randomString
-import me.snoty.backend.wiring.node.state.Change
-import me.snoty.backend.wiring.node.state.DiffResult
-import me.snoty.backend.wiring.node.state.EntityState
-import me.snoty.backend.wiring.node.state.checksum
+import me.snoty.extension.state.Change
+import me.snoty.extension.state.DiffResult
+import me.snoty.node.persistence.EntityState
+import me.snoty.utils.bson.checksum
 import org.bson.Document
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals

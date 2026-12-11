@@ -1,5 +1,8 @@
 package me.snoty.backend.wiring.node.state
 
+import me.snoty.extension.state.Change
+import me.snoty.extension.state.DiffResult
+import me.snoty.extension.state.diff
 import org.bson.Document
 import org.junit.jupiter.api.Assertions.assertInstanceOf
 import org.junit.jupiter.api.Assertions.assertNotNull

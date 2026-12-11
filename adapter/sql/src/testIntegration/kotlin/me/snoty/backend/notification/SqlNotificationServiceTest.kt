@@ -1,9 +1,6 @@
 package me.snoty.backend.notification
 
 import me.snoty.backend.database.sql.testDatabaseProvider
-import me.snoty.backend.notifications.NotificationServiceSpec
-import me.snoty.backend.notifications.NotificationTable
-import me.snoty.backend.notifications.SqlNotificationService
 import me.snoty.backend.utils.snotyJson
 import org.jetbrains.exposed.v1.core.and
 import org.jetbrains.exposed.v1.core.eq

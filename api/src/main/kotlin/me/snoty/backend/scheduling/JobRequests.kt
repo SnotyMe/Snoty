@@ -1,8 +1,6 @@
 package me.snoty.backend.scheduling
 
-import kotlinx.serialization.SerialName
-import kotlinx.serialization.Serializable
-import kotlin.time.Duration
+import me.snoty.extension.scheduling.JobSchedule
 import kotlin.time.Duration.Companion.minutes
 import org.jobrunr.jobs.lambdas.JobRequest as JobRunrRequest
 import org.jobrunr.jobs.lambdas.JobRequestHandler as JobRunrRequestHandler
@@ -19,20 +17,3 @@ data class SnotyJob(
 	val recurringJobId: String? = null,
 	val request: JobRequest,
 )
-
-interface Schedulable {
-	fun getSchedule(): JobSchedule
-}
-
-@Serializable
-sealed interface JobSchedule {
-	@Serializable
-	@SerialName("recurring")
-	data class Recurring(val interval: Duration) : JobSchedule
-	@Serializable
-	@SerialName("cron")
-	data class Cron(val expression: String) : JobSchedule
-	@Serializable
-	@SerialName("never")
-	object Never : JobSchedule
-}

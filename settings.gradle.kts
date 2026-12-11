@@ -12,9 +12,10 @@ fun listRootDirsIn(dir: String) =
 		.listFiles()!!
 		.filter { it.resolve("build.gradle.kts").exists() }
 
+include("extension-api")
+include("node-api")
 include("api")
 include("plugin")
-include("node-api")
 include("nodes")
 
 listRootDirsIn("adapter")

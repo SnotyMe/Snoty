@@ -13,7 +13,7 @@ kotlin {
 }
 
 dependencies { with(libs) {
-	implementation(projects.api)
+	implementation(projects.extensionApi)
 	implementation(ksp.api)
 	implementation(libs.koin.annotations)
 	implementation("org.jetbrains.kotlin:kotlin-reflect:${libs.versions.kotlin.get()}")

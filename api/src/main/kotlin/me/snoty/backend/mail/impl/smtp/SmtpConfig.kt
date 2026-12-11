@@ -1,6 +1,6 @@
 package me.snoty.backend.mail.impl.smtp
 
-import me.snoty.backend.config.toProperties
+import me.snoty.utils.config.toProperties
 
 data class SmtpConfig(
 	val host: String,

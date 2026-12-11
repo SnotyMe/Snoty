@@ -10,7 +10,12 @@ import io.opentelemetry.api.OpenTelemetry
 import io.opentelemetry.instrumentation.jdbc.datasource.JdbcTelemetry
 import me.snoty.backend.config.*
 import me.snoty.backend.database.DatabaseAdapter
-import me.snoty.backend.injection.DiModule
+import me.snoty.extension.injection.DiModule
+import me.snoty.extension.config.ConfigLoader
+import me.snoty.extension.config.Environment
+import me.snoty.extension.config.load
+import me.snoty.utils.config.addProperties
+import me.snoty.utils.config.loadContainerConfig
 import org.koin.core.annotation.ComponentScan
 import org.koin.core.annotation.Module
 import org.koin.core.annotation.Single

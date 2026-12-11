@@ -7,9 +7,10 @@ import io.ktor.server.plugins.cors.routing.*
 import io.ktor.server.plugins.defaultheaders.*
 import io.ktor.server.plugins.forwardedheaders.*
 import io.ktor.server.sse.*
-import me.snoty.backend.config.Config
+import me.snoty.backend.server.ServerConfig
+import me.snoty.extension.config.Environment
 
-fun Application.configureHTTP(config: Config) {
+fun Application.configureHTTP(environment: Environment, serverConfig: ServerConfig) {
 	install(ForwardedHeaders) // WARNING: for security, do not include this if not behind a reverse proxy
 	install(XForwardedHeaders) // WARNING: for security, do not include this if not behind a reverse proxy
 	install(DefaultHeaders) {
@@ -17,8 +18,8 @@ fun Application.configureHTTP(config: Config) {
 	}
 	install(CORS) {
 		// hosts
-		if (config.environment.isDev()) anyHost()
-		config.corsHosts.forEach(::allowHost)
+		if (environment.isDev()) anyHost()
+		serverConfig.corsHosts.forEach(::allowHost)
 
 		// methods
 		HttpMethod.DefaultMethods.forEach(::allowMethod)

@@ -1,7 +1,7 @@
 package me.snoty.backend.utils
 
-import me.snoty.backend.config.Config
-import me.snoty.backend.config.Environment
+import me.snoty.extension.config.Config
+import me.snoty.extension.config.Environment
 
 /**
  * "Tenary for kotlin" - allows different handling when in dev mode

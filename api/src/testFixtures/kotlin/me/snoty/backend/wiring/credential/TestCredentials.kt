@@ -2,8 +2,10 @@ package me.snoty.backend.wiring.credential
 
 import io.mockk.mockk
 import kotlinx.serialization.Serializable
+import me.snoty.extension.credential.Credential
+import me.snoty.extension.credential.CredentialDefinition
 
-class TestCredentialRegistry : CredentialDefinitionRegistry {
+class TestCredentialRegistry : CredentialDefinitionRegistryInternal {
 	private val definitions: MutableMap<String, CredentialDefinition> = mutableMapOf(
 		TestCredential.TYPE to TestCredential.DEFINITION,
 	)
@@ -39,10 +41,10 @@ data class TestCredential(
 		const val TYPE = "test"
 
 		val DEFINITION = CredentialDefinition(
-			type = TYPE,
-			displayName = "Test Credential",
-			clazz = TestCredential::class.java,
-			schema = mockk(),
-		)
+            type = TYPE,
+            displayName = "Test Credential",
+            clazz = TestCredential::class.java,
+            schema = mockk(),
+        )
 	}
 }

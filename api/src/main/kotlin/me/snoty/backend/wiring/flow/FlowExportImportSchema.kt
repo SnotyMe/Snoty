@@ -2,7 +2,7 @@ package me.snoty.backend.wiring.flow
 
 import kotlinx.serialization.Contextual
 import kotlinx.serialization.Serializable
-import me.snoty.backend.wiring.node.NodePosition
+import me.snoty.node.NodePosition
 import me.snoty.core.flow.WorkflowSettings
 import me.snoty.core.node.NodeType
 import org.bson.Document

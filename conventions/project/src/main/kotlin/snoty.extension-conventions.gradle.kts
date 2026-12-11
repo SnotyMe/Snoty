@@ -12,8 +12,7 @@ fun VersionCatalog.getModule(name: String) =
 	getLibrary(name).module
 
 dependencies {
-	implementation(project(":api"))
-
+	implementation(project(":extension-api"))
 	ksp(project(":plugin"))
 
 	val ktorLibs = project.rootProject.extensions
@@ -21,12 +20,6 @@ dependencies {
 		.named("ktorLibs")
 
 	kotlinCompilerPluginClasspath(ktorLibs.getLibrary("compilerPlugin"))
-}
-
-sourceSets.test.configure {
-	val api = project(":api").sourceSets.test.get().output
-	compileClasspath += api
-	runtimeClasspath += api
 }
 
 tasks.test {

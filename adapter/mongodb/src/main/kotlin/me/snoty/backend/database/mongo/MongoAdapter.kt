@@ -3,12 +3,12 @@ package me.snoty.backend.database.mongo
 import com.sksamuel.hoplite.ConfigAlias
 import com.sksamuel.hoplite.ConfigLoaderBuilder
 import com.sksamuel.hoplite.Masked
-import me.snoty.backend.config.ConfigLoader
-import me.snoty.backend.config.addProperties
-import me.snoty.backend.config.load
-import me.snoty.backend.config.loadContainerConfig
+import me.snoty.extension.config.ConfigLoader
+import me.snoty.utils.config.addProperties
+import me.snoty.extension.config.load
+import me.snoty.utils.config.loadContainerConfig
 import me.snoty.backend.database.DatabaseAdapter
-import me.snoty.backend.injection.DiModule
+import me.snoty.extension.injection.DiModule
 import org.koin.core.annotation.ComponentScan
 import org.koin.core.annotation.Module
 import org.koin.core.annotation.Single
