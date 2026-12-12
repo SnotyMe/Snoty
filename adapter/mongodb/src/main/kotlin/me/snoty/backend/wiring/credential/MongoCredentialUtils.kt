@@ -2,7 +2,7 @@ package me.snoty.backend.wiring.credential
 
 import com.mongodb.client.model.Filters
 import me.snoty.backend.authentication.Role
-import me.snoty.backend.utils.hasAnyRole
+import me.snoty.backend.authentication.canManageCredentials
 import me.snoty.backend.wiring.credential.dto.CredentialScope
 import me.snoty.core.user.UserId
 import org.bson.conversions.Bson
@@ -16,6 +16,6 @@ object CredentialFilters {
 }
 
 fun MongoCredential.canReadAndWrite(userId: UserId, userRoles: List<Role>): Boolean = when (scope) {
-	CredentialScope.GLOBAL, CredentialScope.ROLE -> userRoles.hasAnyRole(Role.ADMIN, Role.MANAGE_CREDENTIALS)
+	CredentialScope.GLOBAL, CredentialScope.ROLE -> userRoles.canManageCredentials()
 	CredentialScope.USER -> ownerId == userId
 }

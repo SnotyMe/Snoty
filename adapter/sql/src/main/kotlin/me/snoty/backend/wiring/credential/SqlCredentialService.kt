@@ -7,6 +7,7 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.serializer
 import me.snoty.backend.authentication.AuthenticationProvider
 import me.snoty.backend.authentication.Role
+import me.snoty.backend.authentication.canManageCredentials
 import me.snoty.backend.database.sql.flowTransaction
 import me.snoty.backend.database.sql.suspendTransaction
 import me.snoty.backend.utils.hasAnyRole
@@ -42,7 +43,7 @@ class SqlCredentialService(
 	 * Filter to select only credentials visible to the given user with the given roles.
 	 */
 	private fun useVisibleFilter(userId: UserId, userRoles: List<Role>): Op<Boolean> {
-		val canManage = userRoles.hasAnyRole(Role.ADMIN, Role.MANAGE_CREDENTIALS)
+		val canManage = userRoles.canManageCredentials()
 
 		var accessFilter = (credentialTable.scope eq CredentialScope.GLOBAL)
 			.or(credentialTable.ownerId eq userId)
