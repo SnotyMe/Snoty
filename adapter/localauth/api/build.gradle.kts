@@ -1,3 +1,3 @@
 dependencies {
-	compileOnly(projects.api)
+	compileOnly(projects.backendApi)
 }

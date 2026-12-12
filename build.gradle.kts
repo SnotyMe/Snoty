@@ -51,7 +51,7 @@ val devImplementation: Configuration = configurations.getByName("devImplementati
 }
 
 dependencies { with(libs) {
-    implementation(projects.api)
+    implementation(projects.backendApi)
 	implementation(projects.adapter.adapterApi)
 
     implementation(projects.adapter.inMemory)

@@ -3,7 +3,7 @@ plugins {
 }
 
 dependencies {
-	compileOnly(projects.api)
+	compileOnly(projects.backendApi)
 
 	runtimeOnly(libs.libraries.angus)
 }
