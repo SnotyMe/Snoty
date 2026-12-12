@@ -40,4 +40,4 @@ private fun autoconfigForInMemory(configLoader: ConfigLoaderBuilder) {
 
 @Single
 fun provideInMemoryFeatureFlagsConfig(configLoader: ConfigLoader): InMemoryFeatureFlagsConfig =
-	configLoader.load(FeatureFlagsAdapter.CONFIG_GROUP)
+	configLoader.load<InMemoryFeatureFlagsConfigWrapper>(FeatureFlagsAdapter.CONFIG_GROUP, ::autoconfigForInMemory).memory
