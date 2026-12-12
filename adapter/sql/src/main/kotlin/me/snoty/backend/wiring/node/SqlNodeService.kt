@@ -4,13 +4,15 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.json.Json
 import me.snoty.backend.database.sql.flowTransaction
 import me.snoty.backend.database.sql.suspendTransaction
-import me.snoty.backend.errors.ServiceResult
+import me.snoty.backend.error.ServiceResult
 import me.snoty.backend.utils.hackyEncodeToString
-import me.snoty.backend.wiring.node.registry.NodeRegistry
 import me.snoty.core.flow.FlowId
 import me.snoty.core.flow.Workflow
-import me.snoty.core.node.*
+import me.snoty.core.node.NodeId
+import me.snoty.core.node.NodeType
 import me.snoty.core.user.UserId
+import me.snoty.node.*
+import me.snoty.node.registry.NodeRegistry
 import org.jetbrains.exposed.v1.core.Op
 import org.jetbrains.exposed.v1.core.and
 import org.jetbrains.exposed.v1.core.eq
@@ -29,7 +31,7 @@ class SqlNodeService(
 	private val nodeRegistry: NodeRegistry,
 	private val nodeTable: NodeTable,
 	private val nodeConnectionTable: NodeConnectionTable,
-) : NodeService {
+) : NodeServiceInternal {
 	override suspend fun get(userId: UserId?, id: NodeId): StandaloneNode? = db.suspendTransaction {
 		nodeTable.selectAll()
 			.where { (if (userId != null) nodeTable.userId eq userId else Op.TRUE) and (nodeTable.id eq id) }

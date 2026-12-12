@@ -1,17 +1,15 @@
 package me.snoty.node.moodle
 
-import me.snoty.backend.utils.filterIfNot
-import me.snoty.backend.wiring.credential.resolve
-import me.snoty.backend.wiring.data.NodeInput
-import me.snoty.backend.wiring.data.NodeOutput
-import me.snoty.backend.wiring.data.iterableStructOutput
-import me.snoty.backend.wiring.node.*
-import me.snoty.backend.wiring.node.metadata.NodeStereotype
-import me.snoty.core.node.NodeWithSettings
-import me.snoty.core.node.getConfig
+import me.snoty.extension.credential.resolve
+import me.snoty.extension.data.NodeInput
+import me.snoty.extension.data.NodeOutput
+import me.snoty.extension.data.iterableStructOutput
+import me.snoty.node.*
+import me.snoty.node.metadata.NodeStereotype
 import me.snoty.node.moodle.model.MoodleAssignment
 import me.snoty.node.moodle.model.MoodleAssignmentState
 import me.snoty.node.moodle.request.getCalendarUpcoming
+import me.snoty.utils.filterIfNot
 import org.koin.core.annotation.Single
 import org.slf4j.event.Level
 

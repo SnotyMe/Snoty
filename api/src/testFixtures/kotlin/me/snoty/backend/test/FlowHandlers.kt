@@ -1,10 +1,14 @@
 package me.snoty.backend.test
 
-import me.snoty.backend.wiring.data.*
-import me.snoty.backend.wiring.node.NodeHandleContext
-import me.snoty.backend.wiring.node.NodeHandler
+import me.snoty.node.NodeHandleContext
+import me.snoty.node.NodeHandler
 import me.snoty.core.node.NodeId
-import me.snoty.core.node.NodeWithSettings
+import me.snoty.extension.data.NodeInput
+import me.snoty.extension.data.NodeOutput
+import me.snoty.extension.data.iterableStructOutput
+import me.snoty.extension.data.mapInput
+import me.snoty.extension.data.simpleOutput
+import me.snoty.node.NodeWithSettings
 
 const val TYPE_MAP = "map"
 const val TYPE_QUOTE = "quote"

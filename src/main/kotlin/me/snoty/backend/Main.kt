@@ -7,14 +7,13 @@ import kotlinx.coroutines.runBlocking
 import me.snoty.backend.adapter.AdapterSelector
 import me.snoty.backend.authentication.AuthenticationAdapter
 import me.snoty.backend.database.DatabaseAdapter
-import me.snoty.backend.events.EventHandler
-import me.snoty.backend.featureflags.FeatureFlagsAdapter
-import me.snoty.backend.featureflags.LogFeatureFlagsContainer
-import me.snoty.backend.featureflags.setupFeatureFlags
-import me.snoty.backend.injection.getFromAllScopes
+import me.snoty.backend.featureflag.FeatureFlagsAdapter
+import me.snoty.backend.featureflag.setupFeatureFlags
 import me.snoty.backend.logging.setupLogbackFilters
 import me.snoty.backend.mail.MailAdapter
 import me.snoty.backend.wiring.flow.execution.ExecutionEventAdapter
+import me.snoty.extension.featureflag.LogFeatureFlagsContainer
+import me.snoty.extension.injection.getFromAllScopes
 import org.koin.core.Koin
 import org.koin.core.logger.Level
 import org.koin.core.module.Module
@@ -54,10 +53,6 @@ fun startApplication(vararg extraModules: Module) = runBlocking {
 	setupLogbackFilters(postAdapterFilters.filter { it !in initialFilters })
 	val postAdapterFeatureFlags = koin.getFromAllScopes<LogFeatureFlagsContainer>()
 	setupFeatureFlags(koin.get(), postAdapterFeatureFlags.filter { it !in initialFeatureFlags })
-
-	koin.getAll<EventHandler>()
-		// allows to register hooks that need to be executed in the application lifecycle
-		.forEach { it.handleInitializationEvent(koin.get()) }
 
 	val application: Application = koin.get()
 	try {

@@ -1,14 +1,12 @@
 package me.snoty.node.untis.node.exam
 
 import kotlinx.serialization.Serializable
-import me.snoty.backend.schema.FieldCensored
-import me.snoty.backend.wiring.data.NodeInput
-import me.snoty.backend.wiring.data.NodeOutput
-import me.snoty.backend.wiring.data.iterableStructOutput
-import me.snoty.backend.wiring.node.*
-import me.snoty.backend.wiring.node.metadata.NodeStereotype
-import me.snoty.core.node.NodeWithSettings
-import me.snoty.core.node.getConfig
+import me.snoty.extension.data.NodeInput
+import me.snoty.extension.data.NodeOutput
+import me.snoty.extension.data.iterableStructOutput
+import me.snoty.extension.schema.FieldCensored
+import me.snoty.node.*
+import me.snoty.node.metadata.NodeStereotype
 import me.snoty.node.untis.WebUntisAPI
 import me.snoty.node.untis.WebUntisSettings
 import me.snoty.node.untis.model.map

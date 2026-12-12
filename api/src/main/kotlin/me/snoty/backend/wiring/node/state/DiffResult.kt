@@ -1,5 +1,7 @@
 package me.snoty.backend.wiring.node.state
 
+import me.snoty.extension.state.Diff
+import me.snoty.extension.state.DiffResult
 import org.bson.BsonReader
 import org.bson.BsonWriter
 import org.bson.Document
@@ -8,13 +10,6 @@ import org.bson.codecs.DecoderContext
 import org.bson.codecs.DocumentCodec
 import org.bson.codecs.EncoderContext
 import org.bson.codecs.configuration.CodecRegistry
-
-sealed class DiffResult {
-	data object Unchanged : DiffResult()
-	data class Created(val checksum: Long, val fields: Document) : DiffResult()
-	data class Updated(val checksum: Long, val change: Diff) : DiffResult()
-	data class Deleted(val checksum: Long, val previous: Document) : DiffResult()
-}
 
 class DiffResultCodec(
 	private val codecRegistry: CodecRegistry,

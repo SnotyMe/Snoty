@@ -1,6 +1,6 @@
 package me.snoty.backend.database.mongo.observability
 
-import me.snoty.backend.utils.orNull
+import me.snoty.utils.orNull
 import org.bson.BsonDocument
 import org.bson.BsonValue
 

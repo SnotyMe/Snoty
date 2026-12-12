@@ -7,10 +7,10 @@ import me.snoty.backend.authentication.AuthenticationProvider
 import me.snoty.backend.authentication.Role
 import me.snoty.backend.authentication.User
 import me.snoty.backend.authentication.UserDetails
-import me.snoty.backend.utils.UnauthorizedException
 import me.snoty.backend.utils.parseAuthHeader
-import me.snoty.backend.utils.respondStatus
 import me.snoty.core.user.UserId
+import me.snoty.extension.error.UnauthorizedException
+import me.snoty.utils.http.respondStatus
 import org.koin.core.annotation.Single
 
 @Single

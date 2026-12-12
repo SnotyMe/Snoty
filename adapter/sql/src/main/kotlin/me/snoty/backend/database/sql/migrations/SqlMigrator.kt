@@ -5,8 +5,8 @@ import me.snoty.backend.build.BuildInfo
 import me.snoty.backend.database.sql.schema
 import me.snoty.backend.database.sql.suspendTransaction
 import me.snoty.backend.database.utils.SqlTableRegistry
-import me.snoty.backend.injection.getFromAllScopes
-import me.snoty.backend.utils.orNull
+import me.snoty.extension.injection.getFromAllScopes
+import me.snoty.utils.orNull
 import org.flywaydb.core.Flyway
 import org.flywaydb.core.api.migration.BaseJavaMigration
 import org.jetbrains.exposed.v1.core.Table

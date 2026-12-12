@@ -7,6 +7,7 @@ import io.opentelemetry.api.trace.SpanBuilder
 import io.opentelemetry.api.trace.StatusCode
 import io.opentelemetry.api.trace.Tracer
 import io.opentelemetry.context.Context
+import me.snoty.core.node.NodeType
 import kotlin.reflect.KClass
 import kotlin.uuid.Uuid
 
@@ -23,6 +24,7 @@ fun Span.subspan(tracer: Tracer, name: String, builder: SpanBuilder.() -> Unit):
 
 
 fun SpanBuilder.setAttribute(key: AttributeKey<String>, value: Uuid) = this.setAttribute(key, value.toString())
+fun SpanBuilder.setAttribute(key: String, value: NodeType) = this.setAttribute("$key.type", value.value)
 
 fun Span.setException(e: Throwable) {
 	this.setStatus(StatusCode.ERROR)

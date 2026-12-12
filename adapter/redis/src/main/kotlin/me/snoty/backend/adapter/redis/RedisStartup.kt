@@ -5,8 +5,8 @@ import io.lettuce.core.ClientOptions
 import io.lettuce.core.MaintNotificationsConfig
 import io.lettuce.core.RedisClient
 import io.lettuce.core.RedisURI
-import me.snoty.backend.config.ConfigLoader
-import me.snoty.backend.config.load
+import me.snoty.extension.config.ConfigLoader
+import me.snoty.extension.config.load
 import org.koin.core.annotation.Single
 
 data class RedisConfig(

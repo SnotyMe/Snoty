@@ -10,11 +10,13 @@ import kotlinx.coroutines.flow.Flow
 import me.snoty.backend.database.mongo.Stages
 import me.snoty.backend.database.mongo.mongoCollectionPrefix
 import me.snoty.backend.database.mongo.upsertOne
-import me.snoty.backend.hooks.HookRegistry
-import me.snoty.backend.hooks.register
-import me.snoty.backend.wiring.node.NodeDeletedHook
-import me.snoty.core.node.Node
 import me.snoty.core.node.NodeType
+import me.snoty.extension.hook.HookRegistry
+import me.snoty.extension.hook.register
+import me.snoty.node.Node
+import me.snoty.node.NodeDeletedHook
+import me.snoty.node.persistence.NodePersistenceFactory
+import me.snoty.node.persistence.NodePersistenceService
 import org.bson.codecs.pojo.annotations.BsonId
 import org.koin.core.annotation.Factory
 import kotlin.reflect.KClass

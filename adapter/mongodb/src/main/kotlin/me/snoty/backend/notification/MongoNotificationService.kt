@@ -17,11 +17,10 @@ import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import me.snoty.backend.database.mongo.objectId
-import me.snoty.backend.notifications.Notification
-import me.snoty.backend.notifications.NotificationAttributes
-import me.snoty.backend.notifications.NotificationService
 import me.snoty.core.notification.NotificationId
 import me.snoty.core.user.UserId
+import me.snoty.extension.notification.Notification
+import me.snoty.extension.notification.NotificationAttributes
 import org.bson.Document
 import org.bson.conversions.Bson
 import org.bson.types.ObjectId

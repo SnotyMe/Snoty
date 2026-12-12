@@ -3,9 +3,9 @@ package me.snoty.backend.adapter
 import com.sksamuel.hoplite.ConfigFailure
 import com.sksamuel.hoplite.fp.getOrElse
 import io.github.oshai.kotlinlogging.KotlinLogging
-import me.snoty.backend.config.ConfigException
-import me.snoty.backend.config.ConfigLoader
-import me.snoty.backend.config.loadConfig
+import me.snoty.extension.config.ConfigException
+import me.snoty.extension.config.ConfigLoader
+import me.snoty.extension.config.loadConfig
 import org.koin.core.Koin
 import org.koin.core.annotation.Single
 import org.koin.dsl.module
@@ -29,7 +29,8 @@ class SpiAdapterSelector(
 		val adapterConfig = configLoader.loadConfig<AdapterConfig>(configKey) {
 			providers.forEach {
 				it.autoconfigure(this)
-				it.registerAlwaysOn(Adapter.OnRegisterAlwaysOn(
+				it.registerAlwaysOn(
+                    Adapter.OnRegisterAlwaysOn(
 					koin = koin,
 				))
 			}
@@ -71,7 +72,8 @@ class SpiAdapterSelector(
 					single<Adapter> { selected }.bind(adapterClass)
 				}
 				koin.loadModules(listOf(selected.koinModule, adapterModule))
-				selected.onLoad(Adapter.OnLoad(
+				selected.onLoad(
+                    Adapter.OnLoad(
 					koin = koin,
 				))
 				return selected

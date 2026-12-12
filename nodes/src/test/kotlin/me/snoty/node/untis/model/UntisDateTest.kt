@@ -2,9 +2,9 @@ package me.snoty.node.untis.model
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import me.snoty.backend.utils.DateParseException
 import me.snoty.node.untis.model.UntisDateTest.DateWrapper.Companion.decode
 import me.snoty.node.untis.model.UntisDateTest.DateWrapper.Companion.makeJson
+import me.snoty.utils.DateTimeParseException
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
@@ -44,14 +44,14 @@ class UntisDateTest {
 
 	@Test
 	fun testDeserialization_invalid_hasTime() {
-		assertThrows<DateParseException> {
+		assertThrows<DateTimeParseException> {
 			decode(makeJson("2024-04-01T00:00:00"))
 		}
 	}
 
 	@Test
 	fun testDeserialization_invalid_notADate() {
-		assertThrows<DateParseException> {
+		assertThrows<DateTimeParseException> {
 			decode(makeJson("invalid"))
 		}
 	}

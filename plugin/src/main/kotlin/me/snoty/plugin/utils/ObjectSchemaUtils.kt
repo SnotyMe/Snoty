@@ -13,10 +13,10 @@ import com.squareup.kotlinpoet.ksp.toClassNameOrNull
 import com.squareup.kotlinpoet.ksp.toTypeName
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Transient
-import me.snoty.backend.schema.*
-import me.snoty.backend.utils.toTitleCase
-import me.snoty.backend.wiring.credential.CredentialRef
-import me.snoty.backend.wiring.credential.RegisterCredential
+import me.snoty.extension.credential.CredentialRef
+import me.snoty.extension.credential.RegisterCredential
+import me.snoty.extension.schema.*
+import me.snoty.utils.toTitleCase
 import kotlin.reflect.KClass
 import kotlin.time.Duration
 

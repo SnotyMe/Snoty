@@ -4,6 +4,8 @@ import com.sksamuel.hoplite.ConfigLoaderBuilder
 import com.sksamuel.hoplite.ExperimentalHoplite
 import com.sksamuel.hoplite.addEnvironmentSource
 import com.sksamuel.hoplite.addFileSource
+import me.snoty.extension.config.ConfigLoader
+import me.snoty.extension.config.saneDefault
 import org.koin.core.annotation.Single
 
 @Single

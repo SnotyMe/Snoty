@@ -1,12 +1,12 @@
 package me.snoty.backend.test
 
-import me.snoty.backend.wiring.node.EmptyNodeSettings
-import me.snoty.backend.wiring.node.NodePosition
-import me.snoty.backend.wiring.node.NodeSettings
+import me.snoty.node.EmptyNodeSettings
+import me.snoty.node.NodePosition
+import me.snoty.node.NodeSettings
 import me.snoty.core.flow.FlowId
-import me.snoty.core.node.FlowNode
+import me.snoty.node.FlowNode
 import me.snoty.core.node.NodeId
-import me.snoty.core.node.NodeProperties
+import me.snoty.node.NodeProperties
 import me.snoty.core.node.NodeType
 import me.snoty.core.user.UserId
 import kotlin.time.Clock

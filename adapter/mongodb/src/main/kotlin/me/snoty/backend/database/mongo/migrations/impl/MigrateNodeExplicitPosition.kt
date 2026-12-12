@@ -6,7 +6,7 @@ import com.mongodb.kotlin.client.model.Updates
 import me.snoty.backend.database.mongo.NODE_COLLECTION_NAME
 import me.snoty.backend.database.mongo.migrations.MongoMigration
 import me.snoty.backend.wiring.node.MongoNode
-import me.snoty.backend.wiring.node.NodePosition
+import me.snoty.node.NodePosition
 import org.koin.core.annotation.Single
 
 @Single

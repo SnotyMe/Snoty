@@ -1,16 +1,15 @@
 package me.snoty.node.split
 
 import kotlinx.serialization.Serializable
-import me.snoty.backend.schema.EmptySchema
-import me.snoty.backend.schema.FieldDefaultValue
-import me.snoty.backend.schema.FieldDescription
-import me.snoty.backend.schema.FieldHidden
-import me.snoty.backend.utils.bson.getByPath
-import me.snoty.backend.utils.bson.setByPath
-import me.snoty.backend.wiring.data.*
-import me.snoty.backend.wiring.node.*
-import me.snoty.backend.wiring.node.metadata.NodeStereotype
-import me.snoty.core.node.NodeWithSettings
+import me.snoty.extension.data.*
+import me.snoty.extension.schema.EmptySchema
+import me.snoty.extension.schema.FieldDefaultValue
+import me.snoty.extension.schema.FieldDescription
+import me.snoty.extension.schema.FieldHidden
+import me.snoty.node.*
+import me.snoty.node.metadata.NodeStereotype
+import me.snoty.utils.bson.getByPath
+import me.snoty.utils.bson.setByPath
 import org.bson.Document
 import org.koin.core.annotation.Single
 

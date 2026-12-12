@@ -2,9 +2,9 @@ package me.snoty.backend.scheduling.jobrunr
 
 import io.github.oshai.kotlinlogging.KotlinLogging
 import io.micrometer.core.instrument.MeterRegistry
-import me.snoty.backend.scheduling.JobTriggerResult
 import me.snoty.backend.scheduling.Scheduler
 import me.snoty.backend.scheduling.SnotyJob
+import me.snoty.extension.scheduling.JobTriggerResult
 import org.jobrunr.configuration.JobRunrMicroMeterIntegration
 import org.jobrunr.jobs.Job
 import org.jobrunr.jobs.states.StateName

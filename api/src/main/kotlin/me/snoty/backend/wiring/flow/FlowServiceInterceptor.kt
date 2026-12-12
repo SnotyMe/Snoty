@@ -1,9 +1,9 @@
 package me.snoty.backend.wiring.flow
 
-import me.snoty.backend.hooks.HookRegistry
 import me.snoty.core.flow.Workflow
 import me.snoty.core.flow.WorkflowSettings
 import me.snoty.core.user.UserId
+import me.snoty.extension.hook.HookRegistry
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
 

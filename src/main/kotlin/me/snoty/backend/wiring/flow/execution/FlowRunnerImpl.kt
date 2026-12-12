@@ -8,24 +8,24 @@ import io.opentelemetry.extension.kotlin.asContextElement
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.slf4j.MDCContext
 import me.snoty.backend.logging.KMDC
-import me.snoty.backend.observability.APPENDER_LOG_LEVEL
 import me.snoty.backend.observability.setException
 import me.snoty.backend.observability.subspan
 import me.snoty.backend.scheduling.FlowTriggerReason
-import me.snoty.backend.wiring.credential.CredentialService
-import me.snoty.backend.wiring.data.IntermediateDataMapperRegistry
-import me.snoty.backend.wiring.data.NodeInput
-import me.snoty.backend.wiring.data.NodeOutput
+import me.snoty.backend.wiring.credential.CredentialServiceInternal
 import me.snoty.backend.wiring.execution.FlowExecutionException
 import me.snoty.backend.wiring.execution.FlowExecutionStatus
 import me.snoty.backend.wiring.execution.NodeExecutionException
 import me.snoty.backend.wiring.flow.FlowRunner
 import me.snoty.backend.wiring.node.NodeHandleContextImpl
-import me.snoty.backend.wiring.node.registry.NodeRegistry
+import me.snoty.backend.wiring.node.registry.NodeRegistryInternal
 import me.snoty.core.flow.WorkflowWithNodes
-import me.snoty.core.node.FlowNode
-import me.snoty.core.node.Node
 import me.snoty.core.node.NodeId
+import me.snoty.extension.data.IntermediateDataMapperRegistry
+import me.snoty.extension.data.NodeInput
+import me.snoty.extension.data.NodeOutput
+import me.snoty.extension.observability.APPENDER_LOG_LEVEL
+import me.snoty.node.FlowNode
+import me.snoty.node.Node
 import org.koin.core.Koin
 import org.koin.core.annotation.Single
 import org.slf4j.Logger
@@ -34,8 +34,8 @@ import org.slf4j.event.Level
 @Single
 class FlowRunnerImpl(
 	private val koin: Koin,
-	private val nodeRegistry: NodeRegistry,
-	private val credentialService: CredentialService,
+	private val nodeRegistry: NodeRegistryInternal,
+	private val credentialService: CredentialServiceInternal,
 	private val intermediateDataMapperRegistry: IntermediateDataMapperRegistry,
 	private val flowTracing: FlowTracing,
 	private val flowExecutionService: FlowExecutionService,

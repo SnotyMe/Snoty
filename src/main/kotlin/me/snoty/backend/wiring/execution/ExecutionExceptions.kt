@@ -1,6 +1,6 @@
 package me.snoty.backend.wiring.execution
 
-import me.snoty.core.node.Node
+import me.snoty.node.Node
 
 /**
  * A single node has failed to execute.

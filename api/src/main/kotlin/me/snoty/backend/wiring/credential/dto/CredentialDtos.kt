@@ -2,7 +2,7 @@ package me.snoty.backend.wiring.credential.dto
 
 import kotlinx.serialization.Serializable
 import me.snoty.backend.authentication.Role
-import me.snoty.backend.wiring.credential.Credential
+import me.snoty.extension.credential.Credential
 
 @Serializable
 data class PotentiallyAccessibleCredentialDto(

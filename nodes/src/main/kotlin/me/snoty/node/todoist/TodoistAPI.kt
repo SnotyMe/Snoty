@@ -5,10 +5,10 @@ import io.ktor.client.call.*
 import io.ktor.client.request.*
 import io.ktor.client.statement.*
 import io.ktor.http.*
-import me.snoty.backend.utils.http.permittedStatusCodes
 import me.snoty.node.todoist.model.TodoistTaskCreateDTO
 import me.snoty.node.todoist.model.TodoistTaskCreateResponse
 import me.snoty.node.todoist.model.TodoistTaskUpdateDTO
+import me.snoty.utils.http.permittedStatusCodes
 import org.koin.core.annotation.Factory
 import org.koin.core.annotation.InjectedParam
 

@@ -9,7 +9,7 @@ class SqlCredentialServiceTest : CredentialServiceSpec({ Uuid.random().toString(
 
 	private val credentialTable = CredentialTable()
 
-	override val service: CredentialService = SqlCredentialService(
+	override val service = SqlCredentialService(
 		db = db,
 		json = snotyJson {},
 		registry = credentialRegistry,

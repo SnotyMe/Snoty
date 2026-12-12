@@ -2,7 +2,7 @@ package me.snoty.backend.authentication.local.provider
 
 import me.snoty.backend.authentication.local.LocalAuthConfig
 import me.snoty.backend.authentication.local.LoginProviderConfig
-import me.snoty.backend.config.ConfigLoader
+import me.snoty.extension.config.ConfigLoader
 import org.koin.core.Koin
 import org.koin.core.annotation.Single
 

@@ -4,18 +4,17 @@ import io.ktor.client.*
 import io.ktor.client.request.*
 import io.ktor.http.*
 import kotlinx.serialization.Serializable
-import me.snoty.backend.schema.FieldCensored
-import me.snoty.backend.schema.FieldDescription
-import me.snoty.backend.schema.FieldName
-import me.snoty.backend.wiring.credential.Credential
-import me.snoty.backend.wiring.credential.CredentialRef
-import me.snoty.backend.wiring.credential.RegisterCredential
-import me.snoty.backend.wiring.credential.resolve
-import me.snoty.backend.wiring.data.NodeInput
-import me.snoty.backend.wiring.data.eachWithSettings
-import me.snoty.backend.wiring.node.*
-import me.snoty.backend.wiring.node.metadata.NodeStereotype
-import me.snoty.core.node.NodeWithSettings
+import me.snoty.extension.credential.Credential
+import me.snoty.extension.credential.CredentialRef
+import me.snoty.extension.credential.RegisterCredential
+import me.snoty.extension.credential.resolve
+import me.snoty.extension.data.NodeInput
+import me.snoty.extension.data.eachWithSettings
+import me.snoty.extension.schema.FieldCensored
+import me.snoty.extension.schema.FieldDescription
+import me.snoty.extension.schema.FieldName
+import me.snoty.node.*
+import me.snoty.node.metadata.NodeStereotype
 import org.koin.core.annotation.Single
 
 @Serializable

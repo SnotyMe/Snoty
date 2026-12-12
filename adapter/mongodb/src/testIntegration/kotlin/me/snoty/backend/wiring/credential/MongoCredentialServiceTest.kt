@@ -7,7 +7,7 @@ import org.bson.types.ObjectId
 class MongoCredentialServiceTest : CredentialServiceSpec({ ObjectId().toHexString() }) {
 	private val mongoDB = MongoTest.getMongoDatabase {}
 
-	override val service: CredentialService = MongoCredentialService(
+	override val service = MongoCredentialService(
 		mongoDB,
 		registry = credentialRegistry,
 		authenticationProvider = authenticationProvider,

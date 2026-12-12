@@ -9,25 +9,29 @@ import me.snoty.backend.authentication.AuthenticationProvider
 import me.snoty.backend.authentication.Role
 import me.snoty.backend.database.sql.flowTransaction
 import me.snoty.backend.database.sql.suspendTransaction
-import me.snoty.backend.utils.NotFoundException
 import me.snoty.backend.utils.hasAnyRole
-import me.snoty.backend.utils.toUuid
 import me.snoty.backend.wiring.credential.dto.*
 import me.snoty.core.user.UserId
+import me.snoty.extension.credential.Credential
+import me.snoty.extension.credential.CredentialDefinition
+import me.snoty.extension.credential.CredentialService
+import me.snoty.extension.credential.ResolvedCredential
+import me.snoty.extension.error.NotFoundException
+import me.snoty.utils.toUuid
 import org.jetbrains.exposed.v1.core.*
 import org.jetbrains.exposed.v1.jdbc.*
 import org.koin.core.annotation.Single
 import kotlin.reflect.KClass
 
-@Single
 @OptIn(InternalSerializationApi::class)
+@Single(binds = [CredentialService::class, CredentialServiceInternal::class])
 class SqlCredentialService(
 	private val db: Database,
 	private val json: Json,
-	private val registry: CredentialDefinitionRegistry,
+	private val registry: CredentialDefinitionRegistryInternal,
 	private val credentialTable: CredentialTable,
 	private val authenticationProvider: AuthenticationProvider,
-) : CredentialService {
+) : CredentialServiceInternal {
 	fun ResultRow.canReadAndWrite(userId: UserId?, userRoles: List<Role>): Boolean {
 		if (this[credentialTable.ownerId] != null && this[credentialTable.ownerId] == userId) return true
 

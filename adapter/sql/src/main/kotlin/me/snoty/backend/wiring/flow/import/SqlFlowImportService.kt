@@ -1,15 +1,15 @@
 package me.snoty.backend.wiring.flow.import
 
 import me.snoty.backend.database.sql.suspendTransaction
-import me.snoty.backend.hooks.HookRegistry
 import me.snoty.backend.wiring.flow.FlowService
 import me.snoty.backend.wiring.flow.ImportFlow
 import me.snoty.backend.wiring.node.NodeConnectionTable
-import me.snoty.backend.wiring.node.NodeCreatedHook
-import me.snoty.backend.wiring.node.NodeService
+import me.snoty.backend.wiring.node.NodeServiceInternal
 import me.snoty.backend.wiring.node.NodeSettingsDeserializationService
 import me.snoty.core.flow.FlowId
 import me.snoty.core.user.UserId
+import me.snoty.extension.hook.HookRegistry
+import me.snoty.node.NodeCreatedHook
 import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.batchInsert
 import org.koin.core.annotation.Named
@@ -21,7 +21,7 @@ class SqlFlowImportService(
 	private val flowService: FlowService,
 	private val nodeConnectionTable: NodeConnectionTable,
 	// the raw adapter service, without NodeServiceInterceptor: hooks are executed after commit, see below
-	@Named("adapter") private val nodeService: NodeService,
+	@Named("adapter") private val nodeService: NodeServiceInternal,
 	private val hookRegistry: HookRegistry,
 	private val nodeSettingsDeserializationService: NodeSettingsDeserializationService,
 ) : FlowImportService {

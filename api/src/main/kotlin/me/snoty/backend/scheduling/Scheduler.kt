@@ -1,5 +1,7 @@
 package me.snoty.backend.scheduling
 
+import me.snoty.extension.scheduling.JobTriggerResult
+
 interface Scheduler {
 	fun start()
 

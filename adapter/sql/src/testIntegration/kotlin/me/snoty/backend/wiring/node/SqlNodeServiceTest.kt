@@ -16,7 +16,7 @@ class SqlNodeServiceTest : NodeServiceSpec() {
 	private val nodeTable = NodeTable(flowTable, json)
 	private val nodeConnectionTable = NodeConnectionTable(nodeTable)
 
-	override val service: NodeService = SqlNodeService(
+	override val service = SqlNodeService(
 		db = db,
 		json = json,
 		nodeRegistry = nodeRegistry,

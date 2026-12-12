@@ -2,18 +2,14 @@ package me.snoty.backend.server.resources.wiring
 
 import io.ktor.server.routing.*
 import io.ktor.server.routing.openapi.*
-import me.snoty.backend.server.resources.wiring.node.nodeConnectionRoutes
-import me.snoty.backend.server.resources.wiring.node.nodeCreate
-import me.snoty.backend.server.resources.wiring.node.nodeDelete
-import me.snoty.backend.server.resources.wiring.node.nodeTrigger
-import me.snoty.backend.server.resources.wiring.node.nodeUpdate
+import me.snoty.backend.server.resources.wiring.node.*
 import me.snoty.backend.wiring.flow.FlowService
-import me.snoty.backend.wiring.node.NodeService
+import me.snoty.backend.wiring.node.NodeServiceInternal
 import org.koin.ktor.ext.get
 
 fun Route.nodeResource() = route("node") {
 	val flowService: FlowService = get()
-	val nodeService: NodeService = get()
+	val nodeService: NodeServiceInternal = get()
 
 	nodeCreate(flowService, nodeService)
 	nodeDelete(nodeService)

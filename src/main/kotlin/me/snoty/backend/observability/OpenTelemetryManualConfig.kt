@@ -17,9 +17,9 @@ import io.opentelemetry.sdk.trace.SdkTracerProvider
 import io.opentelemetry.sdk.trace.export.BatchSpanProcessor
 import io.opentelemetry.sdk.trace.export.SimpleSpanProcessor
 import io.opentelemetry.sdk.trace.samplers.Sampler
-import me.snoty.backend.config.ConfigException
-import me.snoty.backend.config.ConfigLoader
-import me.snoty.backend.config.loadConfig
+import me.snoty.extension.config.ConfigException
+import me.snoty.extension.config.ConfigLoader
+import me.snoty.extension.config.loadConfig
 import org.koin.core.Koin
 import org.koin.core.annotation.Single
 

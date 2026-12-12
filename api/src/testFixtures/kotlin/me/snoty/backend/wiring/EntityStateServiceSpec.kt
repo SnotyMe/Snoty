@@ -4,19 +4,19 @@ import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.runBlocking
 import me.snoty.backend.test.TestIds.USER_ID_1
-import me.snoty.backend.utils.bson.getIdAsString
 import me.snoty.backend.wiring.flow.FlowService
-import me.snoty.backend.wiring.node.EmptyNodeSettings
-import me.snoty.backend.wiring.node.NodePosition
-import me.snoty.backend.wiring.node.NodeService
-import me.snoty.backend.wiring.node.state.Change
-import me.snoty.backend.wiring.node.state.DiffResult
-import me.snoty.backend.wiring.node.state.EntityStateService
-import me.snoty.backend.wiring.node.state.checksum
+import me.snoty.backend.wiring.node.NodeServiceInternal
 import me.snoty.core.flow.WorkflowSettings
-import me.snoty.core.node.Node
 import me.snoty.core.node.NodeId
 import me.snoty.core.node.NodeType
+import me.snoty.extension.state.Change
+import me.snoty.extension.state.DiffResult
+import me.snoty.node.EmptyNodeSettings
+import me.snoty.node.Node
+import me.snoty.node.NodePosition
+import me.snoty.node.persistence.EntityStateService
+import me.snoty.utils.bson.checksum
+import me.snoty.utils.bson.getIdAsString
 import org.bson.Document
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
@@ -28,7 +28,7 @@ import kotlin.time.Instant
 
 abstract class EntityStateServiceSpec(val makeId: () -> NodeId) {
 	abstract val service: EntityStateService
-	abstract val nodeService: NodeService
+	abstract val nodeService: NodeServiceInternal
 	abstract val flowService: FlowService
 
 	protected val nodeType = NodeType(javaClass.simpleName)
