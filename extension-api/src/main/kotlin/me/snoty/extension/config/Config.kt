@@ -1,8 +1,8 @@
 package me.snoty.extension.config
 
 data class Config(
-    val applicationMode: ApplicationMode,
-    val environment: Environment,
+    val applicationMode: ApplicationMode = ApplicationMode.FULLSTACK,
+    val environment: Environment = Environment.PRODUCTION,
     val publicHost: String,
     val frontendUrl: String =
         if (applicationMode.withFrontend) "${publicHost}/"
