@@ -1,0 +1,1598 @@
+public final class me/snoty/ExtensionApiKoinModule {
+	public static final field INSTANCE Lme/snoty/ExtensionApiKoinModule;
+}
+
+public final class me/snoty/MeSnotyExtensionApiKoinModuleModuleKt {
+	public static final fun module (Lme/snoty/ExtensionApiKoinModule;)Lorg/koin/core/module/Module;
+}
+
+public final class me/snoty/core/flow/FlowId {
+	public static final field Companion Lme/snoty/core/flow/FlowId$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lme/snoty/core/flow/FlowId;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class me/snoty/core/flow/FlowId$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/core/flow/StandaloneWorkflow : me/snoty/core/flow/Workflow {
+	public static final field Companion Lme/snoty/core/flow/StandaloneWorkflow$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lme/snoty/core/flow/WorkflowSettings;Lkotlin/time/Instant;Lkotlin/time/Instant;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-L9EeXao ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3-nVF4Fqw ()Ljava/lang/String;
+	public final fun component4 ()Lme/snoty/core/flow/WorkflowSettings;
+	public final fun component5 ()Lkotlin/time/Instant;
+	public final fun component6 ()Lkotlin/time/Instant;
+	public final fun copy-fWo4ZPQ (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lme/snoty/core/flow/WorkflowSettings;Lkotlin/time/Instant;Lkotlin/time/Instant;)Lme/snoty/core/flow/StandaloneWorkflow;
+	public static synthetic fun copy-fWo4ZPQ$default (Lme/snoty/core/flow/StandaloneWorkflow;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lme/snoty/core/flow/WorkflowSettings;Lkotlin/time/Instant;Lkotlin/time/Instant;ILjava/lang/Object;)Lme/snoty/core/flow/StandaloneWorkflow;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getCreatedAt ()Lkotlin/time/Instant;
+	public fun getId-L9EeXao ()Ljava/lang/String;
+	public fun getModifiedAt ()Lkotlin/time/Instant;
+	public fun getName ()Ljava/lang/String;
+	public fun getSettings ()Lme/snoty/core/flow/WorkflowSettings;
+	public fun getUserId-nVF4Fqw ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/core/flow/StandaloneWorkflow$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class me/snoty/core/flow/Workflow {
+	public abstract fun getCreatedAt ()Lkotlin/time/Instant;
+	public abstract fun getId-L9EeXao ()Ljava/lang/String;
+	public abstract fun getModifiedAt ()Lkotlin/time/Instant;
+	public abstract fun getName ()Ljava/lang/String;
+	public abstract fun getSettings ()Lme/snoty/core/flow/WorkflowSettings;
+	public abstract fun getUserId-nVF4Fqw ()Ljava/lang/String;
+}
+
+public final class me/snoty/core/flow/WorkflowSettings {
+	public static final field Companion Lme/snoty/core/flow/WorkflowSettings$Companion;
+	public fun <init> ()V
+	public fun <init> (Lorg/slf4j/event/Level;)V
+	public synthetic fun <init> (Lorg/slf4j/event/Level;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/slf4j/event/Level;
+	public final fun copy (Lorg/slf4j/event/Level;)Lme/snoty/core/flow/WorkflowSettings;
+	public static synthetic fun copy$default (Lme/snoty/core/flow/WorkflowSettings;Lorg/slf4j/event/Level;ILjava/lang/Object;)Lme/snoty/core/flow/WorkflowSettings;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDefaultLogLevel ()Lorg/slf4j/event/Level;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/core/flow/WorkflowSettings$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/core/flow/WorkflowWithNodes : me/snoty/core/flow/Workflow {
+	public static final field Companion Lme/snoty/core/flow/WorkflowWithNodes$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lme/snoty/core/flow/WorkflowSettings;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-L9EeXao ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3-nVF4Fqw ()Ljava/lang/String;
+	public final fun component4 ()Lme/snoty/core/flow/WorkflowSettings;
+	public final fun component5 ()Lkotlin/time/Instant;
+	public final fun component6 ()Lkotlin/time/Instant;
+	public final fun component7 ()Ljava/util/List;
+	public final fun copy-mi3wXXM (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lme/snoty/core/flow/WorkflowSettings;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/util/List;)Lme/snoty/core/flow/WorkflowWithNodes;
+	public static synthetic fun copy-mi3wXXM$default (Lme/snoty/core/flow/WorkflowWithNodes;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lme/snoty/core/flow/WorkflowSettings;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/util/List;ILjava/lang/Object;)Lme/snoty/core/flow/WorkflowWithNodes;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getCreatedAt ()Lkotlin/time/Instant;
+	public fun getId-L9EeXao ()Ljava/lang/String;
+	public fun getModifiedAt ()Lkotlin/time/Instant;
+	public fun getName ()Ljava/lang/String;
+	public final fun getNodes ()Ljava/util/List;
+	public fun getSettings ()Lme/snoty/core/flow/WorkflowSettings;
+	public fun getUserId-nVF4Fqw ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/core/flow/WorkflowWithNodes$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/core/node/NodeId {
+	public static final field Companion Lme/snoty/core/node/NodeId$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lme/snoty/core/node/NodeId;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class me/snoty/core/node/NodeId$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/core/node/NodeType {
+	public static final field Companion Lme/snoty/core/node/NodeType$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lme/snoty/core/node/NodeType;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class me/snoty/core/node/NodeType$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/core/node/NodeTypeKt {
+	public static final fun getScope-d5fXedA (Ljava/lang/String;)Lorg/koin/core/qualifier/StringQualifier;
+}
+
+public final class me/snoty/core/notification/NotificationId {
+	public static final field Companion Lme/snoty/core/notification/NotificationId$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lme/snoty/core/notification/NotificationId;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class me/snoty/core/notification/NotificationId$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/core/user/UserId {
+	public static final field Companion Lme/snoty/core/user/UserId$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lme/snoty/core/user/UserId;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class me/snoty/core/user/UserId$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class me/snoty/extension/ExtensionContributor {
+	public abstract fun getKoinModule ()Lorg/koin/core/module/Module;
+	public abstract fun getKoinScope ()Lorg/koin/core/qualifier/Qualifier;
+}
+
+public final class me/snoty/extension/config/ApplicationMode : java/lang/Enum {
+	public static final field BACKEND Lme/snoty/extension/config/ApplicationMode;
+	public static final field FULLSTACK Lme/snoty/extension/config/ApplicationMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getWithFrontend ()Z
+	public static fun valueOf (Ljava/lang/String;)Lme/snoty/extension/config/ApplicationMode;
+	public static fun values ()[Lme/snoty/extension/config/ApplicationMode;
+}
+
+public final class me/snoty/extension/config/Config {
+	public fun <init> (Lme/snoty/extension/config/ApplicationMode;Lme/snoty/extension/config/Environment;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Lme/snoty/extension/config/ApplicationMode;Lme/snoty/extension/config/Environment;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lme/snoty/extension/config/ApplicationMode;
+	public final fun component2 ()Lme/snoty/extension/config/Environment;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Lme/snoty/extension/config/ApplicationMode;Lme/snoty/extension/config/Environment;Ljava/lang/String;Ljava/lang/String;)Lme/snoty/extension/config/Config;
+	public static synthetic fun copy$default (Lme/snoty/extension/config/Config;Lme/snoty/extension/config/ApplicationMode;Lme/snoty/extension/config/Environment;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lme/snoty/extension/config/Config;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getApplicationMode ()Lme/snoty/extension/config/ApplicationMode;
+	public final fun getEnvironment ()Lme/snoty/extension/config/Environment;
+	public final fun getFrontendUrl ()Ljava/lang/String;
+	public final fun getPublicHost ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/config/ConfigException : java/lang/RuntimeException {
+	public fun <init> (Lcom/sksamuel/hoplite/ConfigFailure;)V
+	public final fun getFail ()Lcom/sksamuel/hoplite/ConfigFailure;
+}
+
+public abstract interface class me/snoty/extension/config/ConfigLoader {
+	public abstract fun build (Lkotlin/jvm/functions/Function1;)Lcom/sksamuel/hoplite/ConfigLoader;
+}
+
+public final class me/snoty/extension/config/ConfigLoaderKt {
+	public static final fun saneDefault (Lcom/sksamuel/hoplite/ConfigLoaderBuilder$Companion;)Lcom/sksamuel/hoplite/ConfigLoaderBuilder;
+}
+
+public abstract interface annotation class me/snoty/extension/config/ConfigWrapper : java/lang/annotation/Annotation {
+}
+
+public final class me/snoty/extension/config/Environment : java/lang/Enum {
+	public static final field DEVELOPMENT Lme/snoty/extension/config/Environment;
+	public static final field PRODUCTION Lme/snoty/extension/config/Environment;
+	public static final field TEST Lme/snoty/extension/config/Environment;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun isDev ()Z
+	public final fun isOpenApi ()Z
+	public final fun isProd ()Z
+	public static fun valueOf (Ljava/lang/String;)Lme/snoty/extension/config/Environment;
+	public static fun values ()[Lme/snoty/extension/config/Environment;
+}
+
+public abstract class me/snoty/extension/credential/Credential {
+	public static final field Companion Lme/snoty/extension/credential/Credential$Companion;
+	public fun <init> ()V
+	public synthetic fun <init> (ILkotlinx/serialization/internal/SerializationConstructorMarker;)V
+	public fun toString ()Ljava/lang/String;
+	public static final synthetic fun write$Self (Lme/snoty/extension/credential/Credential;Lkotlinx/serialization/encoding/CompositeEncoder;Lkotlinx/serialization/descriptors/SerialDescriptor;)V
+}
+
+public final class me/snoty/extension/credential/Credential$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/extension/credential/CredentialDefinition {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Class;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/Class;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Class;Ljava/util/List;)Lme/snoty/extension/credential/CredentialDefinition;
+	public static synthetic fun copy$default (Lme/snoty/extension/credential/CredentialDefinition;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Class;Ljava/util/List;ILjava/lang/Object;)Lme/snoty/extension/credential/CredentialDefinition;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getClazz ()Ljava/lang/Class;
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getSchema ()Ljava/util/List;
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class me/snoty/extension/credential/CredentialDefinitionContributor {
+	public abstract fun getClazz ()Ljava/lang/Class;
+	public abstract fun getDisplayName ()Ljava/lang/String;
+	public abstract fun getSchema ()Ljava/lang/String;
+	public abstract fun getType ()Ljava/lang/String;
+}
+
+public abstract interface class me/snoty/extension/credential/CredentialDefinitionRegistry {
+	public abstract fun lookupByClass (Ljava/lang/Class;)Lme/snoty/extension/credential/CredentialDefinition;
+}
+
+public final class me/snoty/extension/credential/CredentialMissingException : me/snoty/extension/error/NodeFailureException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class me/snoty/extension/credential/CredentialRef {
+	public static final field Companion Lme/snoty/extension/credential/CredentialRef$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lme/snoty/extension/credential/CredentialRef;
+	public static synthetic fun copy$default (Lme/snoty/extension/credential/CredentialRef;Ljava/lang/String;ILjava/lang/Object;)Lme/snoty/extension/credential/CredentialRef;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCredentialId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/credential/CredentialRef$Companion {
+	public final fun serializer (Lkotlinx/serialization/KSerializer;)Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class me/snoty/extension/credential/CredentialService {
+	public abstract fun resolve-Kj1tVJ8 (Ljava/lang/String;Ljava/lang/String;Lkotlin/reflect/KClass;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun resolve-MXlV3RE (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface annotation class me/snoty/extension/credential/RegisterCredential : java/lang/annotation/Annotation {
+	public abstract fun displayName ()Ljava/lang/String;
+	public abstract fun type ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/credential/ResolvedCredential {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lme/snoty/extension/credential/Credential;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lme/snoty/extension/credential/Credential;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lme/snoty/extension/credential/Credential;)Lme/snoty/extension/credential/ResolvedCredential;
+	public static synthetic fun copy$default (Lme/snoty/extension/credential/ResolvedCredential;Ljava/lang/String;Ljava/lang/String;Lme/snoty/extension/credential/Credential;ILjava/lang/Object;)Lme/snoty/extension/credential/ResolvedCredential;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getData ()Lme/snoty/extension/credential/Credential;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class me/snoty/extension/data/IntermediateData {
+	public abstract fun getValue ()Ljava/lang/Object;
+}
+
+public abstract interface class me/snoty/extension/data/IntermediateDataMapper {
+	public abstract fun deserialize (Lme/snoty/extension/data/IntermediateData;Lkotlin/reflect/KClass;)Ljava/lang/Object;
+	public fun deserializeUnsafe (Lme/snoty/extension/data/IntermediateData;Lkotlin/reflect/KClass;)Ljava/lang/Object;
+	public abstract fun getIntermediateDataClass ()Lkotlin/reflect/KClass;
+	public abstract fun getPriority ()I
+	public abstract fun serialize (Ljava/lang/Object;)Lme/snoty/extension/data/IntermediateData;
+	public abstract fun supports (Lkotlin/reflect/KClass;)Z
+}
+
+public final class me/snoty/extension/data/IntermediateDataMapper$DefaultImpls {
+	public static fun deserializeUnsafe (Lme/snoty/extension/data/IntermediateDataMapper;Lme/snoty/extension/data/IntermediateData;Lkotlin/reflect/KClass;)Ljava/lang/Object;
+}
+
+public abstract interface class me/snoty/extension/data/IntermediateDataMapperRegistry {
+	public abstract fun get (Lkotlin/reflect/KClass;)Lme/snoty/extension/data/IntermediateDataMapper;
+	public abstract fun getAll ()Ljava/util/List;
+	public abstract fun getFirstCompatibleMapper (Lkotlin/reflect/KClass;)Lme/snoty/extension/data/IntermediateDataMapper;
+}
+
+public final class me/snoty/extension/data/NodeOutputKt {
+	public static final fun iterableStructOutput (Lme/snoty/node/NodeHandleContext;Ljava/lang/Iterable;)Ljava/util/Collection;
+	public static final fun polymorphicOutput (Lme/snoty/node/NodeHandleContext;[Ljava/lang/Object;)Ljava/util/List;
+	public static final fun serializeBson (Lme/snoty/node/NodeHandleContext;Ljava/lang/Object;)Lme/snoty/extension/data/impl/BsonIntermediateData;
+	public static final fun serializePolymorphic (Lme/snoty/node/NodeHandleContext;Ljava/lang/Object;)Lme/snoty/extension/data/IntermediateData;
+	public static final fun simpleOutput (Lme/snoty/node/NodeHandleContext;[Ljava/lang/Object;)Ljava/util/Collection;
+	public static final fun structOutput (Lme/snoty/node/NodeHandleContext;[Ljava/lang/Object;)Ljava/util/List;
+}
+
+public final class me/snoty/extension/data/impl/BsonIntermediateData : me/snoty/extension/data/IntermediateData {
+	public fun <init> (Lorg/bson/Document;Lorg/bson/codecs/DocumentCodec;)V
+	public final fun component1 ()Lorg/bson/Document;
+	public final fun component2 ()Lorg/bson/codecs/DocumentCodec;
+	public final fun copy (Lorg/bson/Document;Lorg/bson/codecs/DocumentCodec;)Lme/snoty/extension/data/impl/BsonIntermediateData;
+	public static synthetic fun copy$default (Lme/snoty/extension/data/impl/BsonIntermediateData;Lorg/bson/Document;Lorg/bson/codecs/DocumentCodec;ILjava/lang/Object;)Lme/snoty/extension/data/impl/BsonIntermediateData;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDocumentCodec ()Lorg/bson/codecs/DocumentCodec;
+	public synthetic fun getValue ()Ljava/lang/Object;
+	public fun getValue ()Lorg/bson/Document;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/data/impl/SimpleIntermediateData : me/snoty/extension/data/IntermediateData {
+	public fun <init> (Ljava/lang/Object;Lkotlin/reflect/KClass;)V
+	public synthetic fun <init> (Ljava/lang/Object;Lkotlin/reflect/KClass;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun component2 ()Lkotlin/reflect/KClass;
+	public final fun copy (Ljava/lang/Object;Lkotlin/reflect/KClass;)Lme/snoty/extension/data/impl/SimpleIntermediateData;
+	public static synthetic fun copy$default (Lme/snoty/extension/data/impl/SimpleIntermediateData;Ljava/lang/Object;Lkotlin/reflect/KClass;ILjava/lang/Object;)Lme/snoty/extension/data/impl/SimpleIntermediateData;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getValue ()Ljava/lang/Object;
+	public final fun getValueType ()Lkotlin/reflect/KClass;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/data/impl/SimpleIntermediateDataMapper : me/snoty/extension/data/IntermediateDataMapper {
+	public fun <init> ()V
+	public synthetic fun deserialize (Lme/snoty/extension/data/IntermediateData;Lkotlin/reflect/KClass;)Ljava/lang/Object;
+	public fun deserialize (Lme/snoty/extension/data/impl/SimpleIntermediateData;Lkotlin/reflect/KClass;)Ljava/lang/Object;
+	public fun deserializeUnsafe (Lme/snoty/extension/data/IntermediateData;Lkotlin/reflect/KClass;)Ljava/lang/Object;
+	public fun getIntermediateDataClass ()Lkotlin/reflect/KClass;
+	public fun getPriority ()I
+	public synthetic fun serialize (Ljava/lang/Object;)Lme/snoty/extension/data/IntermediateData;
+	public fun serialize (Ljava/lang/Object;)Lme/snoty/extension/data/impl/SimpleIntermediateData;
+	public fun supports (Lkotlin/reflect/KClass;)Z
+}
+
+public class me/snoty/extension/error/BadRequestException : me/snoty/extension/error/HttpStatusException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public class me/snoty/extension/error/ConflictException : me/snoty/extension/error/HttpStatusException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public class me/snoty/extension/error/ForbiddenException : me/snoty/extension/error/HttpStatusException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class me/snoty/extension/error/HttpStatusCodeSerializer : kotlinx/serialization/KSerializer {
+	public static final field INSTANCE Lme/snoty/extension/error/HttpStatusCodeSerializer;
+	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/ktor/http/HttpStatusCode;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/ktor/http/HttpStatusCode;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public class me/snoty/extension/error/HttpStatusException : java/lang/Exception {
+	public static final field Companion Lme/snoty/extension/error/HttpStatusException$Companion;
+	public synthetic fun <init> (ILio/ktor/http/HttpStatusCode;Ljava/lang/String;Lkotlinx/serialization/internal/SerializationConstructorMarker;)V
+	public fun <init> (Lio/ktor/http/HttpStatusCode;Ljava/lang/String;)V
+	public synthetic fun <init> (Lio/ktor/http/HttpStatusCode;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getCode ()Lio/ktor/http/HttpStatusCode;
+	public fun getMessage ()Ljava/lang/String;
+	public static final synthetic fun write$Self (Lme/snoty/extension/error/HttpStatusException;Lkotlinx/serialization/encoding/CompositeEncoder;Lkotlinx/serialization/descriptors/SerialDescriptor;)V
+}
+
+public final class me/snoty/extension/error/HttpStatusException$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public class me/snoty/extension/error/InternalServerErrorException : me/snoty/extension/error/HttpStatusException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class me/snoty/extension/error/InvalidIdException : me/snoty/extension/error/BadRequestException {
+	public fun <init> (Ljava/lang/Exception;)V
+	public fun getCause ()Ljava/lang/Exception;
+	public synthetic fun getCause ()Ljava/lang/Throwable;
+}
+
+public class me/snoty/extension/error/NodeFailureException : java/lang/RuntimeException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ZLjava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ZLjava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAttributes ()Ljava/util/Map;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getGraceful ()Z
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+}
+
+public class me/snoty/extension/error/NotFoundException : me/snoty/extension/error/HttpStatusException {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public class me/snoty/extension/error/NotImplementedException : me/snoty/extension/error/HttpStatusException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public class me/snoty/extension/error/UnauthorizedException : me/snoty/extension/error/HttpStatusException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public class me/snoty/extension/featureflag/EnumFeatureFlag : me/snoty/extension/featureflag/FeatureFlag {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Enum;Lkotlin/reflect/KClass;)V
+	public fun getGetter ()Lkotlin/jvm/functions/Function2;
+}
+
+public abstract class me/snoty/extension/featureflag/FeatureFlag {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Object;)V
+	public final fun getDefaultValue ()Ljava/lang/Object;
+	public abstract fun getGetter ()Lkotlin/jvm/functions/Function2;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getValue (Ldev/openfeature/sdk/Client;)Ljava/lang/Object;
+}
+
+public final class me/snoty/extension/featureflag/FeatureFlagBoolean : me/snoty/extension/featureflag/FeatureFlag {
+	public fun <init> (Ljava/lang/String;Z)V
+	public fun getGetter ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class me/snoty/extension/featureflag/FeatureFlagLong : me/snoty/extension/featureflag/FeatureFlag {
+	public fun <init> (Ljava/lang/String;J)V
+	public fun getGetter ()Lkotlin/jvm/functions/Function2;
+}
+
+public abstract interface class me/snoty/extension/featureflag/FeatureFlagsContainer {
+	public abstract fun getClient ()Ldev/openfeature/sdk/Client;
+	public fun getValue (Lme/snoty/extension/featureflag/FeatureFlag;)Ljava/lang/Object;
+	public fun getValue (Lme/snoty/extension/featureflag/FeatureFlag;Lme/snoty/extension/featureflag/FeatureFlagsContainer;Ljava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class me/snoty/extension/featureflag/FeatureFlagsContainer$DefaultImpls {
+	public static fun getValue (Lme/snoty/extension/featureflag/FeatureFlagsContainer;Lme/snoty/extension/featureflag/FeatureFlag;)Ljava/lang/Object;
+	public static fun getValue (Lme/snoty/extension/featureflag/FeatureFlagsContainer;Lme/snoty/extension/featureflag/FeatureFlag;Lme/snoty/extension/featureflag/FeatureFlagsContainer;Ljava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class me/snoty/extension/featureflag/FeatureFlagsContainerKt {
+	public static final fun logLevelFlag (Lme/snoty/extension/featureflag/LogFeatureFlagsContainer;Ljava/lang/String;[Ljava/lang/String;Lorg/slf4j/event/Level;Lorg/slf4j/event/Level;)Lme/snoty/extension/featureflag/LogLevelFeatureFlag;
+	public static synthetic fun logLevelFlag$default (Lme/snoty/extension/featureflag/LogFeatureFlagsContainer;Ljava/lang/String;[Ljava/lang/String;Lorg/slf4j/event/Level;Lorg/slf4j/event/Level;ILjava/lang/Object;)Lme/snoty/extension/featureflag/LogLevelFeatureFlag;
+}
+
+public abstract interface class me/snoty/extension/featureflag/LogFeatureFlagsContainer : me/snoty/extension/featureflag/FeatureFlagsContainer {
+	public abstract fun getEnvironment ()Lme/snoty/extension/config/Environment;
+	public abstract fun getLogLevelFeatureFlags ()Ljava/util/List;
+}
+
+public final class me/snoty/extension/featureflag/LogFeatureFlagsContainer$DefaultImpls {
+	public static fun getValue (Lme/snoty/extension/featureflag/LogFeatureFlagsContainer;Lme/snoty/extension/featureflag/FeatureFlag;)Ljava/lang/Object;
+	public static fun getValue (Lme/snoty/extension/featureflag/LogFeatureFlagsContainer;Lme/snoty/extension/featureflag/FeatureFlag;Lme/snoty/extension/featureflag/FeatureFlagsContainer;Ljava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class me/snoty/extension/featureflag/LogLevelFeatureFlag : me/snoty/extension/featureflag/EnumFeatureFlag {
+	public fun <init> (Ljava/lang/String;Lorg/slf4j/event/Level;[Ljava/lang/String;)V
+	public final fun getLoggers ()[Ljava/lang/String;
+}
+
+public abstract interface class me/snoty/extension/hook/HookRegistry {
+	public abstract fun executeHooks (Lkotlin/reflect/KClass;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun registerHook (Lkotlin/reflect/KClass;Lme/snoty/extension/hook/LifecycleHook;)V
+}
+
+public abstract interface class me/snoty/extension/hook/LifecycleHook {
+	public abstract fun invoke (Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class me/snoty/extension/injection/KoinUtilsKt {
+	public static final fun getFromAllScopes (Lorg/koin/core/Koin;Lkotlin/reflect/KClass;)Ljava/util/List;
+}
+
+public final class me/snoty/extension/notification/Notification {
+	public static final field Companion Lme/snoty/extension/notification/Notification$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lkotlin/time/Instant;Lkotlin/time/Instant;ILjava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lkotlin/time/Instant;Lkotlin/time/Instant;ILjava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-MmEUZBw ()Ljava/lang/String;
+	public final fun component2-nVF4Fqw ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun component4 ()Lkotlin/time/Instant;
+	public final fun component5 ()Lkotlin/time/Instant;
+	public final fun component6 ()I
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun copy-q18lYnQ (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lkotlin/time/Instant;Lkotlin/time/Instant;ILjava/lang/String;Ljava/lang/String;)Lme/snoty/extension/notification/Notification;
+	public static synthetic fun copy-q18lYnQ$default (Lme/snoty/extension/notification/Notification;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lkotlin/time/Instant;Lkotlin/time/Instant;ILjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lme/snoty/extension/notification/Notification;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttributes ()Ljava/util/Map;
+	public final fun getCount ()I
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getId-MmEUZBw ()Ljava/lang/String;
+	public final fun getLastSeenAt ()Lkotlin/time/Instant;
+	public final fun getResolvedAt ()Lkotlin/time/Instant;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getUserId-nVF4Fqw ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/notification/Notification$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/extension/notification/NotificationAttribute : java/lang/Enum {
+	public static final field Companion Lme/snoty/extension/notification/NotificationAttribute$Companion;
+	public static final field DEBUG_DETAILS_CONTENT Lme/snoty/extension/notification/NotificationAttribute;
+	public static final field DEBUG_DETAILS_LANGUAGE Lme/snoty/extension/notification/NotificationAttribute;
+	public static final field TYPE Lme/snoty/extension/notification/NotificationAttribute;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getKey ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lme/snoty/extension/notification/NotificationAttribute;
+	public static fun values ()[Lme/snoty/extension/notification/NotificationAttribute;
+}
+
+public final class me/snoty/extension/notification/NotificationAttribute$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/extension/notification/NotificationAttributesKt {
+	public static final fun NotificationAttributes (Ljava/lang/String;[Lkotlin/Pair;)Ljava/util/Map;
+	public static final fun NotificationAttributes ([Lkotlin/Pair;)Ljava/util/Map;
+	public static final fun NotificationAttributes-Y9fSMsU (Ljava/lang/String;Ljava/lang/String;[Lkotlin/Pair;)Ljava/util/Map;
+	public static final fun NotificationAttributes-_o6ClJs (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Lkotlin/Pair;)Ljava/util/Map;
+}
+
+public abstract interface class me/snoty/extension/notification/NotificationSentHook : me/snoty/extension/hook/LifecycleHook {
+}
+
+public final class me/snoty/extension/observability/OpenTelemetrySemconvKt {
+	public static final fun getAPPENDER_LOG_LEVEL ()Lio/opentelemetry/api/common/AttributeKey;
+	public static final fun getDB_SQL_TABLE ()Lio/opentelemetry/api/common/AttributeKey;
+	public static final fun getFLOW_ID ()Lio/opentelemetry/api/common/AttributeKey;
+	public static final fun getJOB_ID ()Lio/opentelemetry/api/common/AttributeKey;
+	public static final fun getNODE_ID ()Lio/opentelemetry/api/common/AttributeKey;
+	public static final fun getNOTIFICATION_ID ()Lio/opentelemetry/api/common/AttributeKey;
+	public static final fun getUSER_ID ()Lio/opentelemetry/api/common/AttributeKey;
+}
+
+public abstract interface class me/snoty/extension/scheduling/JobSchedule {
+	public static final field Companion Lme/snoty/extension/scheduling/JobSchedule$Companion;
+}
+
+public final class me/snoty/extension/scheduling/JobSchedule$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/extension/scheduling/JobSchedule$Cron : me/snoty/extension/scheduling/JobSchedule {
+	public static final field Companion Lme/snoty/extension/scheduling/JobSchedule$Cron$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lme/snoty/extension/scheduling/JobSchedule$Cron;
+	public static synthetic fun copy$default (Lme/snoty/extension/scheduling/JobSchedule$Cron;Ljava/lang/String;ILjava/lang/Object;)Lme/snoty/extension/scheduling/JobSchedule$Cron;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExpression ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/scheduling/JobSchedule$Cron$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/extension/scheduling/JobSchedule$Never : me/snoty/extension/scheduling/JobSchedule {
+	public static final field INSTANCE Lme/snoty/extension/scheduling/JobSchedule$Never;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/extension/scheduling/JobSchedule$Recurring : me/snoty/extension/scheduling/JobSchedule {
+	public static final field Companion Lme/snoty/extension/scheduling/JobSchedule$Recurring$Companion;
+	public synthetic fun <init> (JLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-UwyO8pc ()J
+	public final fun copy-LRDsOJo (J)Lme/snoty/extension/scheduling/JobSchedule$Recurring;
+	public static synthetic fun copy-LRDsOJo$default (Lme/snoty/extension/scheduling/JobSchedule$Recurring;JILjava/lang/Object;)Lme/snoty/extension/scheduling/JobSchedule$Recurring;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getInterval-UwyO8pc ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/scheduling/JobSchedule$Recurring$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/extension/scheduling/JobTriggerResult {
+	public static final field Companion Lme/snoty/extension/scheduling/JobTriggerResult$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lme/snoty/extension/scheduling/JobTriggerResult;
+	public static synthetic fun copy$default (Lme/snoty/extension/scheduling/JobTriggerResult;Ljava/lang/String;ILjava/lang/Object;)Lme/snoty/extension/scheduling/JobTriggerResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getJobId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/scheduling/JobTriggerResult$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class me/snoty/extension/scheduling/NodeScheduler {
+	public abstract fun schedule (Lme/snoty/node/NodeWithSettings;Lme/snoty/extension/scheduling/JobSchedule;)V
+	public abstract fun trigger (Lme/snoty/node/NodeWithSettings;Lorg/slf4j/event/Level;Ljava/util/Collection;)Lme/snoty/extension/scheduling/JobTriggerResult;
+	public abstract fun unschedule (Lme/snoty/node/NodeWithSettings;)V
+}
+
+public abstract interface annotation class me/snoty/extension/schema/DisplayName : java/lang/annotation/Annotation {
+	public abstract fun value ()Ljava/lang/String;
+}
+
+public abstract interface annotation class me/snoty/extension/schema/DurationLimits : java/lang/annotation/Annotation {
+	public abstract fun max ()Ljava/lang/String;
+	public abstract fun min ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/schema/EmptySchema {
+	public static final field INSTANCE Lme/snoty/extension/schema/EmptySchema;
+}
+
+public abstract interface annotation class me/snoty/extension/schema/FieldCensored : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class me/snoty/extension/schema/FieldDefaultValue : java/lang/annotation/Annotation {
+	public abstract fun value ()Ljava/lang/String;
+}
+
+public abstract interface annotation class me/snoty/extension/schema/FieldDescription : java/lang/annotation/Annotation {
+	public abstract fun value ()Ljava/lang/String;
+}
+
+public abstract interface annotation class me/snoty/extension/schema/FieldHidden : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class me/snoty/extension/schema/FieldName : java/lang/annotation/Annotation {
+	public abstract fun value ()Ljava/lang/String;
+}
+
+public abstract interface annotation class me/snoty/extension/schema/Language : java/lang/annotation/Annotation {
+	public abstract fun value ()Ljava/lang/String;
+}
+
+public abstract interface annotation class me/snoty/extension/schema/Multiline : java/lang/annotation/Annotation {
+	public static final field Companion Lme/snoty/extension/schema/Multiline$Companion;
+	public static final field DEFAULT_LINES I
+	public static final field DEFAULT_MULTILINE_LINES I
+	public abstract fun values ()I
+}
+
+public final class me/snoty/extension/schema/Multiline$Companion {
+	public static final field DEFAULT_LINES I
+	public static final field DEFAULT_MULTILINE_LINES I
+}
+
+public final class me/snoty/extension/schema/NoSchema {
+	public static final field INSTANCE Lme/snoty/extension/schema/NoSchema;
+}
+
+public final class me/snoty/extension/schema/SchemaField {
+	public static final field Companion Lme/snoty/extension/schema/SchemaField$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLme/snoty/extension/schema/SchemaFieldDetails;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Z
+	public final fun component7 ()Z
+	public final fun component8 ()Lme/snoty/extension/schema/SchemaFieldDetails;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLme/snoty/extension/schema/SchemaFieldDetails;)Lme/snoty/extension/schema/SchemaField;
+	public static synthetic fun copy$default (Lme/snoty/extension/schema/SchemaField;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLme/snoty/extension/schema/SchemaFieldDetails;ILjava/lang/Object;)Lme/snoty/extension/schema/SchemaField;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCensored ()Z
+	public final fun getDefaultValue ()Ljava/lang/String;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getDetails ()Lme/snoty/extension/schema/SchemaFieldDetails;
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getHidden ()Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/schema/SchemaField$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract class me/snoty/extension/schema/SchemaFieldDetails {
+	public static final field Companion Lme/snoty/extension/schema/SchemaFieldDetails$Companion;
+	public synthetic fun <init> (ILkotlinx/serialization/internal/SerializationConstructorMarker;)V
+	public static final synthetic fun write$Self (Lme/snoty/extension/schema/SchemaFieldDetails;Lkotlinx/serialization/encoding/CompositeEncoder;Lkotlinx/serialization/descriptors/SerialDescriptor;)V
+}
+
+public final class me/snoty/extension/schema/SchemaFieldDetails$CollectionDetails : me/snoty/extension/schema/SchemaFieldDetails {
+	public static final field Companion Lme/snoty/extension/schema/SchemaFieldDetails$CollectionDetails$Companion;
+	public fun <init> (Lme/snoty/extension/schema/SchemaFieldDetails;)V
+	public final fun component1 ()Lme/snoty/extension/schema/SchemaFieldDetails;
+	public final fun copy (Lme/snoty/extension/schema/SchemaFieldDetails;)Lme/snoty/extension/schema/SchemaFieldDetails$CollectionDetails;
+	public static synthetic fun copy$default (Lme/snoty/extension/schema/SchemaFieldDetails$CollectionDetails;Lme/snoty/extension/schema/SchemaFieldDetails;ILjava/lang/Object;)Lme/snoty/extension/schema/SchemaFieldDetails$CollectionDetails;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getElementDetails ()Lme/snoty/extension/schema/SchemaFieldDetails;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/schema/SchemaFieldDetails$CollectionDetails$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/extension/schema/SchemaFieldDetails$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/extension/schema/SchemaFieldDetails$CredentialDetails : me/snoty/extension/schema/SchemaFieldDetails {
+	public static final field Companion Lme/snoty/extension/schema/SchemaFieldDetails$CredentialDetails$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lme/snoty/extension/schema/SchemaFieldDetails$CredentialDetails;
+	public static synthetic fun copy$default (Lme/snoty/extension/schema/SchemaFieldDetails$CredentialDetails;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lme/snoty/extension/schema/SchemaFieldDetails$CredentialDetails;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCredentialType ()Ljava/lang/String;
+	public final fun getSchema ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/schema/SchemaFieldDetails$CredentialDetails$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/extension/schema/SchemaFieldDetails$DurationDetails : me/snoty/extension/schema/SchemaFieldDetails {
+	public static final field Companion Lme/snoty/extension/schema/SchemaFieldDetails$DurationDetails$Companion;
+	public synthetic fun <init> (Lkotlin/time/Duration;Lkotlin/time/Duration;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-FghU774 ()Lkotlin/time/Duration;
+	public final fun component2-FghU774 ()Lkotlin/time/Duration;
+	public final fun copy-NKUU228 (Lkotlin/time/Duration;Lkotlin/time/Duration;)Lme/snoty/extension/schema/SchemaFieldDetails$DurationDetails;
+	public static synthetic fun copy-NKUU228$default (Lme/snoty/extension/schema/SchemaFieldDetails$DurationDetails;Lkotlin/time/Duration;Lkotlin/time/Duration;ILjava/lang/Object;)Lme/snoty/extension/schema/SchemaFieldDetails$DurationDetails;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMax-FghU774 ()Lkotlin/time/Duration;
+	public final fun getMin-FghU774 ()Lkotlin/time/Duration;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/schema/SchemaFieldDetails$DurationDetails$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/extension/schema/SchemaFieldDetails$EnumDetails : me/snoty/extension/schema/SchemaFieldDetails {
+	public static final field Companion Lme/snoty/extension/schema/SchemaFieldDetails$EnumDetails$Companion;
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lme/snoty/extension/schema/SchemaFieldDetails$EnumDetails;
+	public static synthetic fun copy$default (Lme/snoty/extension/schema/SchemaFieldDetails$EnumDetails;Ljava/util/List;ILjava/lang/Object;)Lme/snoty/extension/schema/SchemaFieldDetails$EnumDetails;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValues ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/schema/SchemaFieldDetails$EnumDetails$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/extension/schema/SchemaFieldDetails$EnumDetails$EnumConstant {
+	public static final field Companion Lme/snoty/extension/schema/SchemaFieldDetails$EnumDetails$EnumConstant$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lme/snoty/extension/schema/SchemaFieldDetails$EnumDetails$EnumConstant;
+	public static synthetic fun copy$default (Lme/snoty/extension/schema/SchemaFieldDetails$EnumDetails$EnumConstant;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lme/snoty/extension/schema/SchemaFieldDetails$EnumDetails$EnumConstant;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/schema/SchemaFieldDetails$EnumDetails$EnumConstant$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/extension/schema/SchemaFieldDetails$GenericDetails : me/snoty/extension/schema/SchemaFieldDetails {
+	public static final field Companion Lme/snoty/extension/schema/SchemaFieldDetails$GenericDetails$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lme/snoty/extension/schema/SchemaFieldDetails$GenericDetails;
+	public static synthetic fun copy$default (Lme/snoty/extension/schema/SchemaFieldDetails$GenericDetails;Ljava/lang/String;ILjava/lang/Object;)Lme/snoty/extension/schema/SchemaFieldDetails$GenericDetails;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGenericType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/schema/SchemaFieldDetails$GenericDetails$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/extension/schema/SchemaFieldDetails$MapDetails : me/snoty/extension/schema/SchemaFieldDetails {
+	public static final field Companion Lme/snoty/extension/schema/SchemaFieldDetails$MapDetails$Companion;
+	public fun <init> (Lme/snoty/extension/schema/SchemaFieldDetails;Lme/snoty/extension/schema/SchemaFieldDetails;)V
+	public final fun component1 ()Lme/snoty/extension/schema/SchemaFieldDetails;
+	public final fun component2 ()Lme/snoty/extension/schema/SchemaFieldDetails;
+	public final fun copy (Lme/snoty/extension/schema/SchemaFieldDetails;Lme/snoty/extension/schema/SchemaFieldDetails;)Lme/snoty/extension/schema/SchemaFieldDetails$MapDetails;
+	public static synthetic fun copy$default (Lme/snoty/extension/schema/SchemaFieldDetails$MapDetails;Lme/snoty/extension/schema/SchemaFieldDetails;Lme/snoty/extension/schema/SchemaFieldDetails;ILjava/lang/Object;)Lme/snoty/extension/schema/SchemaFieldDetails$MapDetails;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKeyDetails ()Lme/snoty/extension/schema/SchemaFieldDetails;
+	public final fun getValueDetails ()Lme/snoty/extension/schema/SchemaFieldDetails;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/schema/SchemaFieldDetails$MapDetails$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/extension/schema/SchemaFieldDetails$ObjectDetails : me/snoty/extension/schema/SchemaFieldDetails {
+	public static final field Companion Lme/snoty/extension/schema/SchemaFieldDetails$ObjectDetails$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lme/snoty/extension/schema/SchemaFieldDetails$ObjectDetails;
+	public static synthetic fun copy$default (Lme/snoty/extension/schema/SchemaFieldDetails$ObjectDetails;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lme/snoty/extension/schema/SchemaFieldDetails$ObjectDetails;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getClassName ()Ljava/lang/String;
+	public final fun getSchema ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/schema/SchemaFieldDetails$ObjectDetails$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/extension/schema/SchemaFieldDetails$PlaintextDetails : me/snoty/extension/schema/SchemaFieldDetails {
+	public static final field Companion Lme/snoty/extension/schema/SchemaFieldDetails$PlaintextDetails$Companion;
+	public fun <init> (I)V
+	public fun <init> (ILjava/lang/String;)V
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (ILjava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/String;Ljava/lang/String;)Lme/snoty/extension/schema/SchemaFieldDetails$PlaintextDetails;
+	public static synthetic fun copy$default (Lme/snoty/extension/schema/SchemaFieldDetails$PlaintextDetails;ILjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lme/snoty/extension/schema/SchemaFieldDetails$PlaintextDetails;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDefaultValue ()Ljava/lang/String;
+	public final fun getLanguage ()Ljava/lang/String;
+	public final fun getLines ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/schema/SchemaFieldDetails$PlaintextDetails$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/extension/state/Change {
+	public fun <init> (Ljava/lang/Object;Ljava/lang/Object;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun component2 ()Ljava/lang/Object;
+	public final fun copy (Ljava/lang/Object;Ljava/lang/Object;)Lme/snoty/extension/state/Change;
+	public static synthetic fun copy$default (Lme/snoty/extension/state/Change;Ljava/lang/Object;Ljava/lang/Object;ILjava/lang/Object;)Lme/snoty/extension/state/Change;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getNew ()Ljava/lang/Object;
+	public final fun getOld ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/state/ChangeKt {
+	public static final fun getNew (Lorg/bson/Document;)Ljava/lang/String;
+	public static final fun getOld (Lorg/bson/Document;)Ljava/lang/String;
+}
+
+public abstract class me/snoty/extension/state/DiffResult {
+}
+
+public final class me/snoty/extension/state/DiffResult$Created : me/snoty/extension/state/DiffResult {
+	public fun <init> (JLorg/bson/Document;)V
+	public final fun component1 ()J
+	public final fun component2 ()Lorg/bson/Document;
+	public final fun copy (JLorg/bson/Document;)Lme/snoty/extension/state/DiffResult$Created;
+	public static synthetic fun copy$default (Lme/snoty/extension/state/DiffResult$Created;JLorg/bson/Document;ILjava/lang/Object;)Lme/snoty/extension/state/DiffResult$Created;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChecksum ()J
+	public final fun getFields ()Lorg/bson/Document;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/state/DiffResult$Deleted : me/snoty/extension/state/DiffResult {
+	public fun <init> (JLorg/bson/Document;)V
+	public final fun component1 ()J
+	public final fun component2 ()Lorg/bson/Document;
+	public final fun copy (JLorg/bson/Document;)Lme/snoty/extension/state/DiffResult$Deleted;
+	public static synthetic fun copy$default (Lme/snoty/extension/state/DiffResult$Deleted;JLorg/bson/Document;ILjava/lang/Object;)Lme/snoty/extension/state/DiffResult$Deleted;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChecksum ()J
+	public final fun getPrevious ()Lorg/bson/Document;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/state/DiffResult$Unchanged : me/snoty/extension/state/DiffResult {
+	public static final field INSTANCE Lme/snoty/extension/state/DiffResult$Unchanged;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/state/DiffResult$Updated : me/snoty/extension/state/DiffResult {
+	public fun <init> (JLjava/util/Map;)V
+	public final fun component1 ()J
+	public final fun component2 ()Ljava/util/Map;
+	public final fun copy (JLjava/util/Map;)Lme/snoty/extension/state/DiffResult$Updated;
+	public static synthetic fun copy$default (Lme/snoty/extension/state/DiffResult$Updated;JLjava/util/Map;ILjava/lang/Object;)Lme/snoty/extension/state/DiffResult$Updated;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChange ()Ljava/util/Map;
+	public final fun getChecksum ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/state/EntityDiffKt {
+	public static final fun diff (Lorg/bson/Document;Lme/snoty/node/persistence/EntityState;)Lme/snoty/extension/state/DiffResult;
+	public static final fun diff (Lorg/bson/Document;Lorg/bson/Document;)Lme/snoty/extension/state/DiffResult;
+}
+
+public final class me/snoty/node/EmptyNodeSettings : me/snoty/node/NodeSettings {
+	public static final field Companion Lme/snoty/node/EmptyNodeSettings$Companion;
+	public fun <init> ()V
+	public fun <init> (Z)V
+	public synthetic fun <init> (ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy (Z)Lme/snoty/node/EmptyNodeSettings;
+	public static synthetic fun copy$default (Lme/snoty/node/EmptyNodeSettings;ZILjava/lang/Object;)Lme/snoty/node/EmptyNodeSettings;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/node/EmptyNodeSettings$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/node/EmptyNodeSettingsCodec : org/bson/codecs/Codec {
+	public static final field INSTANCE Lme/snoty/node/EmptyNodeSettingsCodec;
+	public synthetic fun decode (Lorg/bson/BsonReader;Lorg/bson/codecs/DecoderContext;)Ljava/lang/Object;
+	public fun decode (Lorg/bson/BsonReader;Lorg/bson/codecs/DecoderContext;)Lme/snoty/node/EmptyNodeSettings;
+	public synthetic fun encode (Lorg/bson/BsonWriter;Ljava/lang/Object;Lorg/bson/codecs/EncoderContext;)V
+	public fun encode (Lorg/bson/BsonWriter;Lme/snoty/node/EmptyNodeSettings;Lorg/bson/codecs/EncoderContext;)V
+	public fun getEncoderClass ()Ljava/lang/Class;
+}
+
+public final class me/snoty/node/FlowNode : me/snoty/node/NodeWithSettings {
+	public static final field Companion Lme/snoty/node/FlowNode$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lme/snoty/node/NodePosition;Lme/snoty/node/NodeProperties;Lme/snoty/node/NodeSettings;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lme/snoty/node/NodePosition;Lme/snoty/node/NodeProperties;Lme/snoty/node/NodeSettings;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-cGcz6qw ()Ljava/lang/String;
+	public final fun component10 ()Lkotlin/time/Instant;
+	public final fun component11 ()Ljava/util/List;
+	public final fun component2-L9EeXao ()Ljava/lang/String;
+	public final fun component3-nVF4Fqw ()Ljava/lang/String;
+	public final fun component4-EVnYJLk ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Lme/snoty/node/NodePosition;
+	public final fun component7 ()Lme/snoty/node/NodeProperties;
+	public final fun component8 ()Lme/snoty/node/NodeSettings;
+	public final fun component9 ()Lkotlin/time/Instant;
+	public final fun copy-rqII0oc (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lme/snoty/node/NodePosition;Lme/snoty/node/NodeProperties;Lme/snoty/node/NodeSettings;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/util/List;)Lme/snoty/node/FlowNode;
+	public static synthetic fun copy-rqII0oc$default (Lme/snoty/node/FlowNode;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lme/snoty/node/NodePosition;Lme/snoty/node/NodeProperties;Lme/snoty/node/NodeSettings;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/util/List;ILjava/lang/Object;)Lme/snoty/node/FlowNode;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getCreatedAt ()Lkotlin/time/Instant;
+	public fun getFlowId-L9EeXao ()Ljava/lang/String;
+	public fun getId-cGcz6qw ()Ljava/lang/String;
+	public fun getModifiedAt ()Lkotlin/time/Instant;
+	public fun getName ()Ljava/lang/String;
+	public final fun getNext ()Ljava/util/List;
+	public fun getPosition ()Lme/snoty/node/NodePosition;
+	public fun getProperties ()Lme/snoty/node/NodeProperties;
+	public fun getSettings ()Lme/snoty/node/NodeSettings;
+	public fun getType-EVnYJLk ()Ljava/lang/String;
+	public fun getUserId-nVF4Fqw ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/node/FlowNode$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface annotation class me/snoty/node/Icon : java/lang/annotation/Annotation {
+	public abstract fun color ()Ljava/lang/String;
+	public abstract fun name ()Ljava/lang/String;
+}
+
+public final class me/snoty/node/InvalidNodeSettings : me/snoty/node/NodeSettings {
+	public static final field Companion Lme/snoty/node/InvalidNodeSettings$Companion;
+	public fun <init> ()V
+	public fun <init> (Z)V
+	public synthetic fun <init> (ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy (Z)Lme/snoty/node/InvalidNodeSettings;
+	public static synthetic fun copy$default (Lme/snoty/node/InvalidNodeSettings;ZILjava/lang/Object;)Lme/snoty/node/InvalidNodeSettings;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/node/InvalidNodeSettings$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class me/snoty/node/Node {
+	public abstract fun getCreatedAt ()Lkotlin/time/Instant;
+	public abstract fun getFlowId-L9EeXao ()Ljava/lang/String;
+	public abstract fun getId-cGcz6qw ()Ljava/lang/String;
+	public abstract fun getModifiedAt ()Lkotlin/time/Instant;
+	public abstract fun getName ()Ljava/lang/String;
+	public abstract fun getPosition ()Lme/snoty/node/NodePosition;
+	public abstract fun getProperties ()Lme/snoty/node/NodeProperties;
+	public abstract fun getType-EVnYJLk ()Ljava/lang/String;
+	public abstract fun getUserId-nVF4Fqw ()Ljava/lang/String;
+}
+
+public abstract interface class me/snoty/node/NodeCreatedHook : me/snoty/extension/hook/LifecycleHook {
+}
+
+public abstract interface class me/snoty/node/NodeDeletedHook : me/snoty/extension/hook/LifecycleHook {
+}
+
+public abstract interface class me/snoty/node/NodeHandleContext {
+	public abstract fun getCredentialService ()Lme/snoty/extension/credential/CredentialService;
+	public abstract fun getIntermediateDataMapperRegistry ()Lme/snoty/extension/data/IntermediateDataMapperRegistry;
+	public abstract fun getKoin ()Lorg/koin/core/Koin;
+	public abstract fun getLogger ()Lorg/slf4j/Logger;
+}
+
+public final class me/snoty/node/NodeHandleContextKt {
+	public static final fun getLogger (Lme/snoty/node/NodeHandleContext;)Lorg/slf4j/Logger;
+}
+
+public abstract interface class me/snoty/node/NodeHandler {
+	public abstract fun process (Lme/snoty/node/NodeHandleContext;Lme/snoty/node/NodeWithSettings;Ljava/util/Collection;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class me/snoty/node/NodeHandlerContributor {
+	public abstract fun getKoinModules ()Ljava/util/List;
+	public abstract fun getKoinScope ()Lorg/koin/core/qualifier/Qualifier;
+	public abstract fun getMetadata ()Ljava/lang/String;
+	public abstract fun getNodeHandlerClass ()Lkotlin/reflect/KClass;
+	public fun getSettingsClass ()Lkotlin/reflect/KClass;
+}
+
+public final class me/snoty/node/NodeHandlerContributor$DefaultImpls {
+	public static fun getSettingsClass (Lme/snoty/node/NodeHandlerContributor;)Lkotlin/reflect/KClass;
+}
+
+public final class me/snoty/node/NodeKt {
+	public static final fun toRelational (Lme/snoty/node/StandaloneNode;Ljava/util/List;)Lme/snoty/node/FlowNode;
+}
+
+public final class me/snoty/node/NodePosition {
+	public static final field Companion Lme/snoty/node/NodePosition$Companion;
+	public fun <init> (IIII)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun copy (IIII)Lme/snoty/node/NodePosition;
+	public static synthetic fun copy$default (Lme/snoty/node/NodePosition;IIIIILjava/lang/Object;)Lme/snoty/node/NodePosition;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHeight ()I
+	public final fun getWidth ()I
+	public final fun getX ()I
+	public final fun getY ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/node/NodePosition$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/node/NodeProperties {
+	public static final field Companion Lme/snoty/node/NodeProperties$Companion;
+	public fun <init> ()V
+	public fun <init> (Lorg/slf4j/event/Level;Ljava/lang/Boolean;)V
+	public synthetic fun <init> (Lorg/slf4j/event/Level;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/slf4j/event/Level;
+	public final fun component2 ()Ljava/lang/Boolean;
+	public final fun copy (Lorg/slf4j/event/Level;Ljava/lang/Boolean;)Lme/snoty/node/NodeProperties;
+	public static synthetic fun copy$default (Lme/snoty/node/NodeProperties;Lorg/slf4j/event/Level;Ljava/lang/Boolean;ILjava/lang/Object;)Lme/snoty/node/NodeProperties;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLogLevel ()Lorg/slf4j/event/Level;
+	public final fun getSuspended ()Ljava/lang/Boolean;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/node/NodeProperties$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class me/snoty/node/NodeService {
+	public abstract fun getByType-_VTVDCA (Ljava/lang/String;Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public abstract interface class me/snoty/node/NodeSettings {
+}
+
+public abstract interface class me/snoty/node/NodeUpdatedHook : me/snoty/extension/hook/LifecycleHook {
+}
+
+public abstract interface class me/snoty/node/NodeWithSettings : me/snoty/node/Node {
+	public abstract fun getSettings ()Lme/snoty/node/NodeSettings;
+}
+
+public abstract interface annotation class me/snoty/node/RegisterNode : java/lang/annotation/Annotation {
+	public abstract fun displayName ()Ljava/lang/String;
+	public abstract fun icon ()Lme/snoty/node/Icon;
+	public abstract fun inputType ()Ljava/lang/Class;
+	public abstract fun name ()Ljava/lang/String;
+	public abstract fun outputType ()Ljava/lang/Class;
+	public abstract fun settingsType ()Ljava/lang/Class;
+	public abstract fun stereotype ()Lme/snoty/node/metadata/NodeStereotype;
+}
+
+public abstract interface annotation class me/snoty/node/SkipRegisterIfMissing : java/lang/annotation/Annotation {
+	public abstract fun value ()[Ljava/lang/Class;
+}
+
+public final class me/snoty/node/StandaloneNode : me/snoty/node/NodeWithSettings {
+	public static final field Companion Lme/snoty/node/StandaloneNode$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lme/snoty/node/NodePosition;Lme/snoty/node/NodeProperties;Lkotlin/time/Instant;Lkotlin/time/Instant;Lme/snoty/node/NodeSettings;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-cGcz6qw ()Ljava/lang/String;
+	public final fun component10 ()Lme/snoty/node/NodeSettings;
+	public final fun component2-L9EeXao ()Ljava/lang/String;
+	public final fun component3-nVF4Fqw ()Ljava/lang/String;
+	public final fun component4-EVnYJLk ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Lme/snoty/node/NodePosition;
+	public final fun component7 ()Lme/snoty/node/NodeProperties;
+	public final fun component8 ()Lkotlin/time/Instant;
+	public final fun component9 ()Lkotlin/time/Instant;
+	public final fun copy-3JjxIsU (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lme/snoty/node/NodePosition;Lme/snoty/node/NodeProperties;Lkotlin/time/Instant;Lkotlin/time/Instant;Lme/snoty/node/NodeSettings;)Lme/snoty/node/StandaloneNode;
+	public static synthetic fun copy-3JjxIsU$default (Lme/snoty/node/StandaloneNode;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lme/snoty/node/NodePosition;Lme/snoty/node/NodeProperties;Lkotlin/time/Instant;Lkotlin/time/Instant;Lme/snoty/node/NodeSettings;ILjava/lang/Object;)Lme/snoty/node/StandaloneNode;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getCreatedAt ()Lkotlin/time/Instant;
+	public fun getFlowId-L9EeXao ()Ljava/lang/String;
+	public fun getId-cGcz6qw ()Ljava/lang/String;
+	public fun getModifiedAt ()Lkotlin/time/Instant;
+	public fun getName ()Ljava/lang/String;
+	public fun getPosition ()Lme/snoty/node/NodePosition;
+	public fun getProperties ()Lme/snoty/node/NodeProperties;
+	public fun getSettings ()Lme/snoty/node/NodeSettings;
+	public fun getType-EVnYJLk ()Ljava/lang/String;
+	public fun getUserId-nVF4Fqw ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/node/StandaloneNode$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/node/metadata/Icon {
+	public static final field Companion Lme/snoty/node/metadata/Icon$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lme/snoty/node/metadata/Icon;
+	public static synthetic fun copy$default (Lme/snoty/node/metadata/Icon;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lme/snoty/node/metadata/Icon;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColor ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/node/metadata/Icon$Companion {
+	public final fun of (Lme/snoty/node/Icon;)Lme/snoty/node/metadata/Icon;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/node/metadata/NodeMetadata {
+	public static final field Companion Lme/snoty/node/metadata/NodeMetadata$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lme/snoty/node/metadata/Icon;Ljava/lang/String;Lme/snoty/node/metadata/NodeStereotype;Ljava/util/List;Lkotlin/reflect/KClass;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lme/snoty/node/metadata/Icon;Ljava/lang/String;Lme/snoty/node/metadata/NodeStereotype;Ljava/util/List;Lkotlin/reflect/KClass;Ljava/util/List;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lme/snoty/node/metadata/Icon;
+	public final fun component3-EVnYJLk ()Ljava/lang/String;
+	public final fun component4 ()Lme/snoty/node/metadata/NodeStereotype;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Lkotlin/reflect/KClass;
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()Ljava/util/List;
+	public final fun copy-ir2lBTA (Ljava/lang/String;Lme/snoty/node/metadata/Icon;Ljava/lang/String;Lme/snoty/node/metadata/NodeStereotype;Ljava/util/List;Lkotlin/reflect/KClass;Ljava/util/List;Ljava/util/List;)Lme/snoty/node/metadata/NodeMetadata;
+	public static synthetic fun copy-ir2lBTA$default (Lme/snoty/node/metadata/NodeMetadata;Ljava/lang/String;Lme/snoty/node/metadata/Icon;Ljava/lang/String;Lme/snoty/node/metadata/NodeStereotype;Ljava/util/List;Lkotlin/reflect/KClass;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lme/snoty/node/metadata/NodeMetadata;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getIcon ()Lme/snoty/node/metadata/Icon;
+	public final fun getInput ()Ljava/util/List;
+	public final fun getOutput ()Ljava/util/List;
+	public final fun getSettings ()Ljava/util/List;
+	public final fun getSettingsClass ()Lkotlin/reflect/KClass;
+	public final fun getStereotype ()Lme/snoty/node/metadata/NodeStereotype;
+	public final fun getType-EVnYJLk ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/node/metadata/NodeMetadata$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/node/metadata/NodeMetadataUtilsKt {
+	public static final fun getMetadataJson ()Lkotlinx/serialization/json/Json;
+	public static final fun getMetadataSerializersModule ()Lkotlinx/serialization/modules/SerializersModule;
+}
+
+public final class me/snoty/node/metadata/NodeStereotype : java/lang/Enum {
+	public static final field END Lme/snoty/node/metadata/NodeStereotype;
+	public static final field MIDDLE Lme/snoty/node/metadata/NodeStereotype;
+	public static final field START Lme/snoty/node/metadata/NodeStereotype;
+	public static final field TRIGGER Lme/snoty/node/metadata/NodeStereotype;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getLogOutput ()Z
+	public static fun valueOf (Ljava/lang/String;)Lme/snoty/node/metadata/NodeStereotype;
+	public static fun values ()[Lme/snoty/node/metadata/NodeStereotype;
+}
+
+public final class me/snoty/node/persistence/EntityState {
+	public fun <init> (Ljava/lang/String;Lorg/bson/Document;)V
+	public fun <init> (Ljava/lang/String;Lorg/bson/Document;J)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lorg/bson/Document;
+	public final fun component3 ()J
+	public final fun copy (Ljava/lang/String;Lorg/bson/Document;J)Lme/snoty/node/persistence/EntityState;
+	public static synthetic fun copy$default (Lme/snoty/node/persistence/EntityState;Ljava/lang/String;Lorg/bson/Document;JILjava/lang/Object;)Lme/snoty/node/persistence/EntityState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChecksum ()J
+	public final fun getId ()Ljava/lang/String;
+	public final fun getState ()Lorg/bson/Document;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class me/snoty/node/persistence/EntityStateService : me/snoty/node/persistence/NodeScopedPersistenceService {
+	public abstract fun getLastState (Lme/snoty/node/Node;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getLastStates (Lme/snoty/node/Node;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun updateState (Lme/snoty/node/Node;Lorg/bson/Document;Lme/snoty/extension/state/DiffResult;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun updateStates (Lme/snoty/node/Node;Ljava/util/Collection;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class me/snoty/node/persistence/EntityStateService$EntityStateUpdate {
+	public fun <init> (Lme/snoty/node/persistence/EntityState;Lme/snoty/extension/state/DiffResult;)V
+	public final fun component1 ()Lme/snoty/node/persistence/EntityState;
+	public final fun component2 ()Lme/snoty/extension/state/DiffResult;
+	public final fun copy (Lme/snoty/node/persistence/EntityState;Lme/snoty/extension/state/DiffResult;)Lme/snoty/node/persistence/EntityStateService$EntityStateUpdate;
+	public static synthetic fun copy$default (Lme/snoty/node/persistence/EntityStateService$EntityStateUpdate;Lme/snoty/node/persistence/EntityState;Lme/snoty/extension/state/DiffResult;ILjava/lang/Object;)Lme/snoty/node/persistence/EntityStateService$EntityStateUpdate;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDiffResult ()Lme/snoty/extension/state/DiffResult;
+	public final fun getState ()Lme/snoty/node/persistence/EntityState;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class me/snoty/node/persistence/NodePersistenceFactory {
+	public abstract fun create (Ljava/lang/String;Lkotlin/reflect/KClass;)Lme/snoty/node/persistence/NodePersistenceService;
+}
+
+public abstract interface class me/snoty/node/persistence/NodePersistenceService : me/snoty/node/persistence/NodeScopedPersistenceService {
+	public abstract fun deleteEntity (Lme/snoty/node/Node;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getEntities (Lme/snoty/node/Node;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun persistEntity (Lme/snoty/node/Node;Ljava/lang/String;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun setEntities (Lme/snoty/node/Node;Ljava/util/List;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class me/snoty/node/persistence/NodeScopedPersistenceService {
+	public abstract fun delete (Lme/snoty/node/Node;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class me/snoty/node/registry/NodeRegistry {
+	public fun getMetadata (Lkotlin/reflect/KClass;)Lme/snoty/node/metadata/NodeMetadata;
+	public fun getMetadata-d5fXedA (Ljava/lang/String;)Lme/snoty/node/metadata/NodeMetadata;
+	public abstract fun getMetadataOrNull (Lkotlin/reflect/KClass;)Lme/snoty/node/metadata/NodeMetadata;
+	public abstract fun getMetadataOrNull-d5fXedA (Ljava/lang/String;)Lme/snoty/node/metadata/NodeMetadata;
+}
+
+public final class me/snoty/node/registry/NodeRegistry$DefaultImpls {
+	public static fun getMetadata (Lme/snoty/node/registry/NodeRegistry;Lkotlin/reflect/KClass;)Lme/snoty/node/metadata/NodeMetadata;
+	public static fun getMetadata-d5fXedA (Lme/snoty/node/registry/NodeRegistry;Ljava/lang/String;)Lme/snoty/node/metadata/NodeMetadata;
+}
+
+public abstract interface class me/snoty/node/routing/NodeHandlerRouteFactory {
+	public abstract fun invoke (Ljava/lang/String;Lio/ktor/http/HttpMethod;ZLkotlin/jvm/functions/Function2;)V
+	public static synthetic fun invoke$default (Lme/snoty/node/routing/NodeHandlerRouteFactory;Ljava/lang/String;Lio/ktor/http/HttpMethod;ZLkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+}
+
+public final class me/snoty/node/routing/NodeHandlerRouteFactory$DefaultImpls {
+	public static synthetic fun invoke$default (Lme/snoty/node/routing/NodeHandlerRouteFactory;Ljava/lang/String;Lio/ktor/http/HttpMethod;ZLkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+}
+
+public final class me/snoty/node/routing/NodeHandlerRouteKt {
+	public static final fun buildHandlerNodeApiUrl-bAk4oQI (Lme/snoty/extension/config/Config;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public abstract interface class me/snoty/node/routing/NodeRouteFactory {
+	public abstract fun invoke (Ljava/lang/String;Lio/ktor/http/HttpMethod;ZLkotlin/jvm/functions/Function3;)V
+	public static synthetic fun invoke$default (Lme/snoty/node/routing/NodeRouteFactory;Ljava/lang/String;Lio/ktor/http/HttpMethod;ZLkotlin/jvm/functions/Function3;ILjava/lang/Object;)V
+}
+
+public final class me/snoty/node/routing/NodeRouteFactory$DefaultImpls {
+	public static synthetic fun invoke$default (Lme/snoty/node/routing/NodeRouteFactory;Ljava/lang/String;Lio/ktor/http/HttpMethod;ZLkotlin/jvm/functions/Function3;ILjava/lang/Object;)V
+}
+
+public abstract interface class me/snoty/node/template/NodeMetadataFeatureFlags {
+	public abstract fun getCacheNodeMetadata ()Z
+	public abstract fun getCacheNodeTemplates ()Z
+}
+
+public final class me/snoty/node/template/NodeTemplate {
+	public static final field Companion Lme/snoty/node/template/NodeTemplate$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-EVnYJLk ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy-ReG42h4 (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lme/snoty/node/template/NodeTemplate;
+	public static synthetic fun copy-ReG42h4$default (Lme/snoty/node/template/NodeTemplate;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lme/snoty/node/template/NodeTemplate;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getNode-EVnYJLk ()Ljava/lang/String;
+	public final fun getTemplate ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/node/template/NodeTemplate$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/node/template/NodeTemplateUtils {
+	public static final field INSTANCE Lme/snoty/node/template/NodeTemplateUtils;
+	public final fun nodeTemplatesModule-d5fXedA (Ljava/lang/String;)Lorg/koin/core/module/Module;
+}
+
+public final class me/snoty/utils/CollectionUtilsKt {
+	public static final fun filterIf (Ljava/util/Collection;ZLkotlin/jvm/functions/Function1;)Ljava/util/Collection;
+	public static final fun filterIfNot (Ljava/util/Collection;ZLkotlin/jvm/functions/Function1;)Ljava/util/Collection;
+	public static final fun filterNot (Ljava/util/Collection;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Ljava/util/List;
+	public static final fun skip (Ljava/util/Collection;I)Ljava/util/Collection;
+}
+
+public final class me/snoty/utils/DateTimeParseException : me/snoty/extension/error/NodeFailureException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+}
+
+public final class me/snoty/utils/DateTimeUtils {
+	public static final field INSTANCE Lme/snoty/utils/DateTimeUtils;
+	public final fun parseIsoDateTime (Ljava/lang/String;)Ljava/time/LocalDateTime;
+}
+
+public final class me/snoty/utils/DateUtils {
+	public static final field INSTANCE Lme/snoty/utils/DateUtils;
+	public final fun parseIsoDate (Ljava/lang/String;)Ljava/time/LocalDate;
+}
+
+public final class me/snoty/utils/DurationSerializer : kotlinx/serialization/KSerializer {
+	public static final field INSTANCE Lme/snoty/utils/DurationSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public fun deserialize-5sfh64U (Lkotlinx/serialization/encoding/Decoder;)J
+	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun serialize-HG0u8IE (Lkotlinx/serialization/encoding/Encoder;J)V
+}
+
+public final class me/snoty/utils/DurationUtilsKt {
+	public static final fun toProperIsoString-LRDsOJo (J)Ljava/lang/String;
+}
+
+public final class me/snoty/utils/KotlinUtilsKt {
+	public static final fun flowOfEach (Lkotlin/jvm/functions/Function1;)Lkotlinx/coroutines/flow/Flow;
+	public static final fun letOrNull (Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+}
+
+public final class me/snoty/utils/ParseFormat : java/lang/Enum {
+	public static final field JSON Lme/snoty/utils/ParseFormat;
+	public static final field TEXT Lme/snoty/utils/ParseFormat;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lme/snoty/utils/ParseFormat;
+	public static fun values ()[Lme/snoty/utils/ParseFormat;
+}
+
+public final class me/snoty/utils/StringUtilsKt {
+	public static final fun orNull (Ljava/lang/String;)Ljava/lang/String;
+	public static final fun quoted (Ljava/lang/String;)Ljava/lang/String;
+	public static final fun toTitleCase (Ljava/lang/String;)Ljava/lang/String;
+	public static final fun unquoted (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class me/snoty/utils/TextParser {
+	public fun <init> (Lorg/bson/codecs/configuration/CodecRegistry;Lorg/bson/codecs/BsonTypeClassMap;)V
+	public final fun parse (Lme/snoty/utils/ParseFormat;Ljava/lang/String;)Ljava/lang/Object;
+}
+
+public final class me/snoty/utils/UuidUtilsKt {
+	public static final fun toUuid (Ljava/lang/String;)Lkotlin/uuid/Uuid;
+}
+
+public final class me/snoty/utils/bson/BsonUtilsKt {
+	public static final fun decode (Lorg/bson/codecs/configuration/CodecRegistry;Lkotlin/reflect/KClass;Lorg/bson/Document;)Ljava/lang/Object;
+	public static final fun encode (Lorg/bson/codecs/configuration/CodecRegistry;Ljava/lang/Object;)Lorg/bson/Document;
+	public static final fun getIdAsString (Lorg/bson/Document;)Ljava/lang/String;
+	public static final fun getOrPut (Lorg/bson/Document;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;
+	public static final fun parseArray (Ljava/lang/String;Lorg/bson/codecs/configuration/CodecRegistry;Lorg/bson/codecs/BsonTypeClassMap;)Ljava/util/List;
+	public static final fun parseJson (Ljava/lang/String;Lorg/bson/codecs/configuration/CodecRegistry;Lorg/bson/codecs/BsonTypeClassMap;)Ljava/lang/Object;
+}
+
+public final class me/snoty/utils/bson/DocumentGetSetConstantsKt {
+	public static final fun getARRAY_INDEX_REGEX ()Lkotlin/text/Regex;
+	public static final fun getESCAPE_REGEX ()Lkotlin/text/Regex;
+	public static final fun getUNESCAPED_DOT_REGEX ()Lkotlin/text/Regex;
+}
+
+public final class me/snoty/utils/bson/DocumentGetUtilsKt {
+	public static final fun getByPath (Lorg/bson/Document;Ljava/lang/String;)Ljava/lang/Object;
+}
+
+public final class me/snoty/utils/bson/DocumentSetUtilsKt {
+	public static final fun setByPath (Lorg/bson/Document;Ljava/lang/String;Ljava/lang/Object;)V
+}
+
+public final class me/snoty/utils/bson/DocumentUtilsKt {
+	public static final fun checksum (Lorg/bson/Document;)J
+	public static final fun encodeObjects (Lorg/bson/Document;Lorg/bson/codecs/configuration/CodecRegistry;)Lorg/bson/Document;
+}
+
+public final class me/snoty/utils/config/ConfigUtilsKt {
+	public static final fun addProperties (Lcom/sksamuel/hoplite/ConfigLoaderBuilder;Ljava/util/Map;)Lcom/sksamuel/hoplite/ConfigLoaderBuilder;
+	public static final fun addProperties (Lcom/sksamuel/hoplite/ConfigLoaderBuilder;[Lkotlin/Pair;)Lcom/sksamuel/hoplite/ConfigLoaderBuilder;
+	public static final fun toProperties (Ljava/util/Map;)Ljava/util/Properties;
+}
+
+public final class me/snoty/utils/http/HttpProxyUtilsKt {
+	public static final fun configureProxy (Lio/ktor/client/HttpClientConfig;Lme/snoty/utils/http/ProxyConfig;)V
+}
+
+public final class me/snoty/utils/http/KtorUtilsKt {
+	public static final fun clone (Lio/ktor/client/HttpClient;Lkotlin/jvm/functions/Function1;)Lio/ktor/client/HttpClient;
+	public static synthetic fun clone$default (Lio/ktor/client/HttpClient;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/ktor/client/HttpClient;
+	public static final fun isRedirect (Lio/ktor/http/HttpStatusCode;)Z
+	public static final fun respondStatus (Lio/ktor/server/application/ApplicationCall;Lme/snoty/extension/error/HttpStatusException;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class me/snoty/utils/http/NodeHttpErrorHandlingConfig {
+	public field displayName Ljava/lang/String;
+	public field failureDomain Ljava/lang/String;
+	public fun <init> ()V
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getExposeResponseContent ()Z
+	public final fun getFailureDomain ()Ljava/lang/String;
+	public final fun setDisplayName (Ljava/lang/String;)V
+	public final fun setExposeResponseContent (Z)V
+	public final fun setFailureDomain (Ljava/lang/String;)V
+}
+
+public final class me/snoty/utils/http/NodeHttpErrorHandlingKt {
+	public static final fun getNodeHttpErrorHandling ()Lio/ktor/client/plugins/api/ClientPlugin;
+	public static final fun getPermittedStatusCodes (Lio/ktor/client/request/HttpRequestBuilder;)Ljava/util/List;
+	public static final fun setPermittedStatusCodes (Lio/ktor/client/request/HttpRequestBuilder;Ljava/util/List;)V
+}
+
+public final class me/snoty/utils/http/ProxyConfig {
+	public fun <init> (Lme/snoty/utils/http/ProxyType;Ljava/lang/String;I)V
+	public final fun component1 ()Lme/snoty/utils/http/ProxyType;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()I
+	public final fun copy (Lme/snoty/utils/http/ProxyType;Ljava/lang/String;I)Lme/snoty/utils/http/ProxyConfig;
+	public static synthetic fun copy$default (Lme/snoty/utils/http/ProxyConfig;Lme/snoty/utils/http/ProxyType;Ljava/lang/String;IILjava/lang/Object;)Lme/snoty/utils/http/ProxyConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHost ()Ljava/lang/String;
+	public final fun getPort ()I
+	public final fun getType ()Lme/snoty/utils/http/ProxyType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/utils/http/ProxyType : java/lang/Enum {
+	public static final field HTTP Lme/snoty/utils/http/ProxyType;
+	public static final field SOCKS Lme/snoty/utils/http/ProxyType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lme/snoty/utils/http/ProxyType;
+	public static fun values ()[Lme/snoty/utils/http/ProxyType;
+}
+
+public final class me/snoty/utils/http/jsonrpc/JsonRpcKt {
+	public static final fun getJsonRpc (Lio/ktor/http/ContentType$Application;)Lio/ktor/http/ContentType;
+	public static final fun getRPC_REQUEST_ATTRIBUTE ()Lio/ktor/util/AttributeKey;
+	public static final fun rpcConfig (Lio/ktor/client/HttpClient;Lkotlin/jvm/functions/Function1;)Lio/ktor/client/HttpClient;
+	public static final fun setRPCAttributes (Lio/opentelemetry/api/common/AttributesBuilder;Lme/snoty/utils/http/jsonrpc/JsonRpcRequest;)V
+	public static final fun setRpcBody (Lio/ktor/client/request/HttpRequestBuilder;Lme/snoty/utils/http/jsonrpc/JsonRpcRequest;)V
+}
+
+public abstract interface class me/snoty/utils/http/jsonrpc/JsonRpcRequest {
+	public abstract fun getMethod ()Ljava/lang/String;
+	public abstract fun getVersion ()Ljava/lang/String;
+}
+
+public final class me/snoty/utils/http/jsonrpc/JsonRpcResponse {
+	public static final field Companion Lme/snoty/utils/http/jsonrpc/JsonRpcResponse$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/Object;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)Lme/snoty/utils/http/jsonrpc/JsonRpcResponse;
+	public static synthetic fun copy$default (Lme/snoty/utils/http/jsonrpc/JsonRpcResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;ILjava/lang/Object;)Lme/snoty/utils/http/jsonrpc/JsonRpcResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getJsonRpc ()Ljava/lang/String;
+	public final fun getResult ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/utils/http/jsonrpc/JsonRpcResponse$Companion {
+	public final fun serializer (Lkotlinx/serialization/KSerializer;)Lkotlinx/serialization/KSerializer;
+}
+

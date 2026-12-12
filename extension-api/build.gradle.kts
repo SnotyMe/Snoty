@@ -1,6 +1,11 @@
 plugins {
 	alias(libs.plugins.kotlin.serialization)
+	id("snoty.publish-conventions")
+	id("snoty.publish-repo-conventions")
+	id("snoty.binary-compatibility-conventions")
 }
+
+group = "me.snoty.extension"
 
 dependencies { with(libs) {
 	api(libraries.kotlinx.serialization)
