@@ -1,13 +1,13 @@
 package me.snoty.backend.authentication.local
 
-import com.sksamuel.hoplite.ConfigLoaderBuilder
 import io.ktor.openapi.*
+import me.snoty.backend.adapter.Adapter
 import me.snoty.backend.authentication.AuthenticationAdapter
 import me.snoty.backend.authentication.local.provider.LoginProviderRegistry
-import me.snoty.extension.config.ConfigLoader
-import me.snoty.utils.config.addProperties
-import me.snoty.extension.config.load
 import me.snoty.backend.server.routing.Resource
+import me.snoty.extension.config.ConfigLoader
+import me.snoty.extension.config.load
+import me.snoty.utils.config.addProperties
 import org.koin.core.Koin
 import org.koin.core.annotation.ComponentScan
 import org.koin.core.annotation.Module
@@ -26,8 +26,8 @@ class LocalAuthAdapter : AuthenticationAdapter {
 
 	override val koinModule = LocalAuthKoinModule.module()
 
-	override fun autoconfigure(configLoader: ConfigLoaderBuilder) {
-		configLoader.addProperties(
+	override fun autoconfigure(event: Adapter.OnAutoconfigure) {
+		event.configLoaderBuilder.addProperties(
 			"${AuthenticationAdapter.CONFIG_GROUP}.adapter" to supportedTypes.first()
 		)
 	}

@@ -1,6 +1,7 @@
 package me.snoty.backend.wiring.flow.execution
 
-import com.sksamuel.hoplite.ConfigLoaderBuilder
+import me.snoty.backend.IN_MEMORY_ADAPTER_TYPE
+import me.snoty.backend.adapter.Adapter
 import me.snoty.extension.injection.DiModule
 import me.snoty.utils.config.addProperties
 import org.koin.core.annotation.ComponentScan
@@ -13,11 +14,11 @@ object InMemoryKoinModule
 
 @Single
 class InMemoryExecutionEventAdapter : ExecutionEventAdapter {
-    override val supportedTypes: List<String> = listOf("in-memory")
+    override val supportedTypes: List<String> = listOf(IN_MEMORY_ADAPTER_TYPE)
     override val koinModule: DiModule = InMemoryKoinModule.module()
 
-    override fun autoconfigure(configLoader: ConfigLoaderBuilder) {
-        configLoader.addProperties(
+    override fun autoconfigure(event: Adapter.OnAutoconfigure) {
+        event.configLoaderBuilder.addProperties(
             "${ExecutionEventAdapter.CONFIG_GROUP}.adapter" to supportedTypes.first()
         )
     }

@@ -1,30 +1,17 @@
 package me.snoty.backend.database.sql
 
-import com.p6spy.engine.spy.P6DataSource
-import com.sksamuel.hoplite.ConfigAlias
-import com.sksamuel.hoplite.ConfigLoaderBuilder
-import com.sksamuel.hoplite.Masked
-import com.sksamuel.hoplite.Undefined
 import com.zaxxer.hikari.HikariDataSource
-import io.opentelemetry.api.OpenTelemetry
-import io.opentelemetry.instrumentation.jdbc.datasource.JdbcTelemetry
+import me.snoty.backend.adapter.Adapter
 import me.snoty.backend.config.*
 import me.snoty.backend.database.DatabaseAdapter
-import me.snoty.extension.config.ConfigLoader
-import me.snoty.extension.config.Environment
-import me.snoty.extension.config.load
 import me.snoty.extension.injection.DiModule
 import me.snoty.utils.config.addProperties
-import me.snoty.utils.config.loadContainerConfig
 import org.koin.core.annotation.ComponentScan
 import org.koin.core.annotation.Module
 import org.koin.core.annotation.Single
-import org.sqlite.SQLiteConfig
-import javax.sql.DataSource
-import com.sksamuel.hoplite.ConfigLoader as HopliteConfigLoader
 
 const val SQL_ADAPTER_TYPE = "sql"
-private const val CONFIG_KEY = "${DatabaseAdapter.CONFIG_GROUP}.${SQL_ADAPTER_TYPE}"
+const val CONFIG_KEY = "${DatabaseAdapter.CONFIG_GROUP}.${SQL_ADAPTER_TYPE}"
 
 @Module
 @ComponentScan("me.snoty.backend")
@@ -36,6 +23,8 @@ class SqlAdapter : DatabaseAdapter {
 	override val koinModule: DiModule = SqlKoinModule.module()
 
 	override fun autoconfigure(configLoader: ConfigLoaderBuilder) = configLoader.autoconfigForSql(configLoader.build())
+	override fun autoconfigure(event: Adapter.OnAutoconfigure) {
+	}
 }
 
 /**

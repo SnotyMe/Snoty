@@ -28,7 +28,10 @@ class SpiAdapterSelector(
 
 		val adapterConfig = configLoader.loadConfig<AdapterConfig>(configKey) {
 			providers.forEach {
+				@Suppress("DEPRECATION_ERROR")
 				it.autoconfigure(this)
+				val event = Adapter.OnAutoconfigure(this, koin)
+				it.autoconfigure(event)
 				it.registerAlwaysOn(
                     Adapter.OnRegisterAlwaysOn(
 					koin = koin,

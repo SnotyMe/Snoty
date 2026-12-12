@@ -3,12 +3,13 @@ package me.snoty.backend.database.mongo
 import com.sksamuel.hoplite.ConfigAlias
 import com.sksamuel.hoplite.ConfigLoaderBuilder
 import com.sksamuel.hoplite.Masked
-import me.snoty.extension.config.ConfigLoader
-import me.snoty.utils.config.addProperties
-import me.snoty.extension.config.load
-import me.snoty.utils.config.loadContainerConfig
+import me.snoty.backend.adapter.Adapter
 import me.snoty.backend.database.DatabaseAdapter
+import me.snoty.extension.config.ConfigLoader
+import me.snoty.extension.config.load
 import me.snoty.extension.injection.DiModule
+import me.snoty.utils.config.addProperties
+import me.snoty.utils.config.loadContainerConfig
 import org.koin.core.annotation.ComponentScan
 import org.koin.core.annotation.Module
 import org.koin.core.annotation.Single
@@ -25,7 +26,9 @@ class MongoAdapter : DatabaseAdapter {
 	override val supportedTypes = listOf(MONGODB_ADAPTER_TYPE)
 	override val koinModule: DiModule = MongoKoinModule.module()
 
-	override fun autoconfigure(configLoader: ConfigLoaderBuilder) = configLoader.autoconfigForMongo()
+	override fun autoconfigure(event: Adapter.OnAutoconfigure) {
+		event.configLoaderBuilder.autoconfigForMongo()
+	}
 }
 
 data class MongoConfig(val connection: MongoConnectionConfig, val authentication: MongoAuthenticationConfig? = null)

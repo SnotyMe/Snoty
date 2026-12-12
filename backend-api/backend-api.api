@@ -8,6 +8,7 @@ public final class me/snoty/backend/MeSnotyBackendBackendApiKoinModuleModuleKt {
 
 public abstract interface class me/snoty/backend/adapter/Adapter {
 	public fun autoconfigure (Lcom/sksamuel/hoplite/ConfigLoaderBuilder;)V
+	public fun autoconfigure (Lme/snoty/backend/adapter/Adapter$OnAutoconfigure;)V
 	public abstract fun getKoinModule ()Lorg/koin/core/module/Module;
 	public abstract fun getSupportedTypes ()Ljava/util/List;
 	public fun onLoad (Lme/snoty/backend/adapter/Adapter$OnLoad;)V
@@ -16,8 +17,22 @@ public abstract interface class me/snoty/backend/adapter/Adapter {
 
 public final class me/snoty/backend/adapter/Adapter$DefaultImpls {
 	public static fun autoconfigure (Lme/snoty/backend/adapter/Adapter;Lcom/sksamuel/hoplite/ConfigLoaderBuilder;)V
+	public static fun autoconfigure (Lme/snoty/backend/adapter/Adapter;Lme/snoty/backend/adapter/Adapter$OnAutoconfigure;)V
 	public static fun onLoad (Lme/snoty/backend/adapter/Adapter;Lme/snoty/backend/adapter/Adapter$OnLoad;)V
 	public static fun registerAlwaysOn (Lme/snoty/backend/adapter/Adapter;Lme/snoty/backend/adapter/Adapter$OnRegisterAlwaysOn;)V
+}
+
+public final class me/snoty/backend/adapter/Adapter$OnAutoconfigure {
+	public fun <init> (Lcom/sksamuel/hoplite/ConfigLoaderBuilder;Lorg/koin/core/Koin;)V
+	public final fun component1 ()Lcom/sksamuel/hoplite/ConfigLoaderBuilder;
+	public final fun component2 ()Lorg/koin/core/Koin;
+	public final fun copy (Lcom/sksamuel/hoplite/ConfigLoaderBuilder;Lorg/koin/core/Koin;)Lme/snoty/backend/adapter/Adapter$OnAutoconfigure;
+	public static synthetic fun copy$default (Lme/snoty/backend/adapter/Adapter$OnAutoconfigure;Lcom/sksamuel/hoplite/ConfigLoaderBuilder;Lorg/koin/core/Koin;ILjava/lang/Object;)Lme/snoty/backend/adapter/Adapter$OnAutoconfigure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConfigLoaderBuilder ()Lcom/sksamuel/hoplite/ConfigLoaderBuilder;
+	public final fun getKoin ()Lorg/koin/core/Koin;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 
 public final class me/snoty/backend/adapter/Adapter$OnLoad {
@@ -80,6 +95,7 @@ public final class me/snoty/backend/authentication/AuthenticationAdapter$Compani
 
 public final class me/snoty/backend/authentication/AuthenticationAdapter$DefaultImpls {
 	public static fun autoconfigure (Lme/snoty/backend/authentication/AuthenticationAdapter;Lcom/sksamuel/hoplite/ConfigLoaderBuilder;)V
+	public static fun autoconfigure (Lme/snoty/backend/authentication/AuthenticationAdapter;Lme/snoty/backend/adapter/Adapter$OnAutoconfigure;)V
 	public static fun onLoad (Lme/snoty/backend/authentication/AuthenticationAdapter;Lme/snoty/backend/adapter/Adapter$OnLoad;)V
 	public static fun registerAlwaysOn (Lme/snoty/backend/authentication/AuthenticationAdapter;Lme/snoty/backend/adapter/Adapter$OnRegisterAlwaysOn;)V
 }
@@ -247,6 +263,7 @@ public final class me/snoty/backend/database/DatabaseAdapter$Companion {
 
 public final class me/snoty/backend/database/DatabaseAdapter$DefaultImpls {
 	public static fun autoconfigure (Lme/snoty/backend/database/DatabaseAdapter;Lcom/sksamuel/hoplite/ConfigLoaderBuilder;)V
+	public static fun autoconfigure (Lme/snoty/backend/database/DatabaseAdapter;Lme/snoty/backend/adapter/Adapter$OnAutoconfigure;)V
 	public static fun onLoad (Lme/snoty/backend/database/DatabaseAdapter;Lme/snoty/backend/adapter/Adapter$OnLoad;)V
 	public static fun registerAlwaysOn (Lme/snoty/backend/database/DatabaseAdapter;Lme/snoty/backend/adapter/Adapter$OnRegisterAlwaysOn;)V
 }
@@ -283,6 +300,7 @@ public final class me/snoty/backend/featureflag/FeatureFlagsAdapter$Companion {
 
 public final class me/snoty/backend/featureflag/FeatureFlagsAdapter$DefaultImpls {
 	public static fun autoconfigure (Lme/snoty/backend/featureflag/FeatureFlagsAdapter;Lcom/sksamuel/hoplite/ConfigLoaderBuilder;)V
+	public static fun autoconfigure (Lme/snoty/backend/featureflag/FeatureFlagsAdapter;Lme/snoty/backend/adapter/Adapter$OnAutoconfigure;)V
 	public static fun onLoad (Lme/snoty/backend/featureflag/FeatureFlagsAdapter;Lme/snoty/backend/adapter/Adapter$OnLoad;)V
 	public static fun registerAlwaysOn (Lme/snoty/backend/featureflag/FeatureFlagsAdapter;Lme/snoty/backend/adapter/Adapter$OnRegisterAlwaysOn;)V
 }
@@ -315,6 +333,7 @@ public final class me/snoty/backend/mail/MailAdapter$Companion {
 
 public final class me/snoty/backend/mail/MailAdapter$DefaultImpls {
 	public static fun autoconfigure (Lme/snoty/backend/mail/MailAdapter;Lcom/sksamuel/hoplite/ConfigLoaderBuilder;)V
+	public static fun autoconfigure (Lme/snoty/backend/mail/MailAdapter;Lme/snoty/backend/adapter/Adapter$OnAutoconfigure;)V
 	public static fun onLoad (Lme/snoty/backend/mail/MailAdapter;Lme/snoty/backend/adapter/Adapter$OnLoad;)V
 	public static fun registerAlwaysOn (Lme/snoty/backend/mail/MailAdapter;Lme/snoty/backend/adapter/Adapter$OnRegisterAlwaysOn;)V
 }
@@ -1147,6 +1166,7 @@ public final class me/snoty/backend/wiring/flow/execution/ExecutionEventAdapter$
 
 public final class me/snoty/backend/wiring/flow/execution/ExecutionEventAdapter$DefaultImpls {
 	public static fun autoconfigure (Lme/snoty/backend/wiring/flow/execution/ExecutionEventAdapter;Lcom/sksamuel/hoplite/ConfigLoaderBuilder;)V
+	public static fun autoconfigure (Lme/snoty/backend/wiring/flow/execution/ExecutionEventAdapter;Lme/snoty/backend/adapter/Adapter$OnAutoconfigure;)V
 	public static fun onLoad (Lme/snoty/backend/wiring/flow/execution/ExecutionEventAdapter;Lme/snoty/backend/adapter/Adapter$OnLoad;)V
 	public static fun registerAlwaysOn (Lme/snoty/backend/wiring/flow/execution/ExecutionEventAdapter;Lme/snoty/backend/adapter/Adapter$OnRegisterAlwaysOn;)V
 }

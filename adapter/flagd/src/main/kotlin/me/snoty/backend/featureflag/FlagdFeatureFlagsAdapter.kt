@@ -2,6 +2,7 @@ package me.snoty.backend.featureflag
 
 import com.sksamuel.hoplite.ConfigAlias
 import com.sksamuel.hoplite.ConfigLoaderBuilder
+import me.snoty.backend.adapter.Adapter
 import me.snoty.extension.config.ConfigLoader
 import me.snoty.extension.config.load
 import me.snoty.extension.injection.DiModule
@@ -23,8 +24,8 @@ class FlagdFeatureFlagsAdapter : FeatureFlagsAdapter {
 	override val supportedTypes: List<String> = listOf(FLAGD_ADAPTER_TYPE)
 	override val koinModule: DiModule = FlagdKoinModule.module()
 
-	override fun autoconfigure(configLoader: ConfigLoaderBuilder) {
-		autoconfigForFlagd(configLoader)
+	override fun autoconfigure(event: Adapter.OnAutoconfigure) {
+		autoconfigForFlagd(event.configLoaderBuilder)
 	}
 }
 
