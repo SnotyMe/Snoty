@@ -3,5 +3,5 @@ plugins {
 }
 
 dependencies {
-	api(projects.api)
+	api(projects.backendApi)
 }

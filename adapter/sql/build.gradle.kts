@@ -4,7 +4,7 @@ plugins {
 }
 
 dependencies { with (libs) {
-	compileOnly(projects.api)
+	compileOnly(projects.adapter.adapterApi)
 	compileOnly(projects.adapter.localauth.localauthApi)
 
 	implementation(database.exposed.core)

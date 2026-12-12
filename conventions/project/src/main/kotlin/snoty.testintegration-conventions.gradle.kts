@@ -33,7 +33,7 @@ testing {
 		withType<JvmTestSuite> {
 			useJUnitJupiter()
 			dependencies {
-				implementation(testFixtures(project(":api")))
+				implementation(testFixtures(project(":backend-api")))
 			}
 		}
 	}
