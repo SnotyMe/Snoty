@@ -919,6 +919,45 @@ public final class me/snoty/backend/wiring/execution/FlowExecutionStatus : java/
 	public static fun values ()[Lme/snoty/backend/wiring/execution/FlowExecutionStatus;
 }
 
+public final class me/snoty/backend/wiring/execution/NodeDataEntry {
+	public synthetic fun <init> (Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Ljava/util/Collection;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lkotlin/time/Instant;
+	public final fun component2-cGcz6qw ()Ljava/lang/String;
+	public final fun component3-BNEWlyw ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/Collection;
+	public final fun copy-JXyhkRY (Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Ljava/util/Collection;)Lme/snoty/backend/wiring/execution/NodeDataEntry;
+	public static synthetic fun copy-JXyhkRY$default (Lme/snoty/backend/wiring/execution/NodeDataEntry;Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Ljava/util/Collection;ILjava/lang/Object;)Lme/snoty/backend/wiring/execution/NodeDataEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getData ()Ljava/util/Collection;
+	public final fun getNode-cGcz6qw ()Ljava/lang/String;
+	public final fun getPreviousNode-BNEWlyw ()Ljava/lang/String;
+	public final fun getTimestamp ()Lkotlin/time/Instant;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/backend/wiring/execution/NodeDataEntryDto {
+	public static final field Companion Lme/snoty/backend/wiring/execution/NodeDataEntryDto$Companion;
+	public synthetic fun <init> (Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Ljava/util/Collection;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lkotlin/time/Instant;
+	public final fun component2-cGcz6qw ()Ljava/lang/String;
+	public final fun component3-BNEWlyw ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/Collection;
+	public final fun copy-JXyhkRY (Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Ljava/util/Collection;)Lme/snoty/backend/wiring/execution/NodeDataEntryDto;
+	public static synthetic fun copy-JXyhkRY$default (Lme/snoty/backend/wiring/execution/NodeDataEntryDto;Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Ljava/util/Collection;ILjava/lang/Object;)Lme/snoty/backend/wiring/execution/NodeDataEntryDto;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getData ()Ljava/util/Collection;
+	public final fun getNode-cGcz6qw ()Ljava/lang/String;
+	public final fun getPreviousNode-BNEWlyw ()Ljava/lang/String;
+	public final fun getTimestamp ()Lkotlin/time/Instant;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/backend/wiring/execution/NodeDataEntryDto$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class me/snoty/backend/wiring/execution/NodeLogEntry {
 	public static final field Companion Lme/snoty/backend/wiring/execution/NodeLogEntry$Companion;
 	public synthetic fun <init> (Lkotlin/time/Instant;Lorg/slf4j/event/Level;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -1267,6 +1306,7 @@ public abstract interface class me/snoty/backend/wiring/flow/execution/FlowExecu
 	public abstract fun query (Lme/snoty/core/flow/Workflow;Ljava/lang/String;I)Lkotlinx/coroutines/flow/Flow;
 	public static synthetic fun query$default (Lme/snoty/backend/wiring/flow/execution/FlowExecutionService;Lme/snoty/core/flow/Workflow;Ljava/lang/String;IILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
 	public abstract fun query-nxKDBKo (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun record (Ljava/lang/String;Lme/snoty/backend/wiring/execution/NodeDataEntry;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun record (Ljava/lang/String;Lme/snoty/backend/wiring/execution/NodeLogEntry;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun setExecutionStatus (Ljava/lang/String;Lme/snoty/backend/wiring/execution/FlowExecutionStatus;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }

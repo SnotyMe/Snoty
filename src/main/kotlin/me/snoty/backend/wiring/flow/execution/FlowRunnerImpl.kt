@@ -38,6 +38,7 @@ class FlowRunnerImpl(
 	private val credentialService: CredentialServiceInternal,
 	private val intermediateDataMapperRegistry: IntermediateDataMapperRegistry,
 	private val flowTracing: FlowTracing,
+	private val flowDataService: FlowDataService,
 	private val flowExecutionService: FlowExecutionService,
 	private val flowExecutionEventService: FlowExecutionEventService,
 	private val flowErrorHandling: FlowErrorHandling,
@@ -110,7 +111,7 @@ class FlowRunnerImpl(
 			setNodeAttributes(node, input)
 		}
 
-		executeImpl(subspan, node, input, visited = emptyList(), depth = 0)
+		executeImpl(subspan, node = node, previousNode = null, input, visited = emptyList(), depth = 0)
 			.flowOn(subspan.asContextElement() + MDCContext())
 			.catch { nodeException ->
 				val flowException = FlowExecutionException(nodeException)
@@ -129,6 +130,7 @@ class FlowRunnerImpl(
 	private fun FlowExecutionContext.executeImpl(
 		span: Span,
 		node: FlowNode,
+		previousNode: Node?,
 		input: NodeInput,
 		visited: List<NodeId>,
 		depth: Int,
@@ -162,7 +164,7 @@ class FlowRunnerImpl(
 				val subspan = span.subspan(flowTracing, traceName(nextNode)) {
 					setNodeAttributes(nextNode, input)
 				}
-				executeImpl(subspan, nextNode, input, visited + node.id, depth + 1)
+				executeImpl(subspan, node = nextNode, previousNode = node, input, visited + node.id, depth + 1)
 			}
 
 		val context = NodeHandleContextImpl(
@@ -182,6 +184,7 @@ class FlowRunnerImpl(
 			if (metadata.stereotype.logOutput && node.next.isEmpty()) {
 				logger.debug { "Node \"${node.name}\" (${node.id.value}) has no output nodes, would have emitted $data" }
 			}
+			flowDataService.record(node, previousNode, data)
 
 			emit(data)
 		}
