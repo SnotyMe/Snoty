@@ -1306,6 +1306,7 @@ public abstract interface class me/snoty/backend/wiring/flow/execution/FlowExecu
 	public abstract fun query (Lme/snoty/core/flow/Workflow;Ljava/lang/String;I)Lkotlinx/coroutines/flow/Flow;
 	public static synthetic fun query$default (Lme/snoty/backend/wiring/flow/execution/FlowExecutionService;Lme/snoty/core/flow/Workflow;Ljava/lang/String;IILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
 	public abstract fun query-nxKDBKo (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun queryData (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
 	public abstract fun record (Ljava/lang/String;Lme/snoty/backend/wiring/execution/NodeDataEntry;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun record (Ljava/lang/String;Lme/snoty/backend/wiring/execution/NodeLogEntry;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun setExecutionStatus (Ljava/lang/String;Lme/snoty/backend/wiring/execution/FlowExecutionStatus;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

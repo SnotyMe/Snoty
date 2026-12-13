@@ -29,12 +29,18 @@ class TestFlowExecutionService : FlowExecutionService {
 		return nodeLogEntryDto
 	}
 
+	override suspend fun record(jobId: String, entry: NodeDataEntry) {
+		// NOOP
+	}
+
 	override suspend fun setExecutionStatus(jobId: String, status: FlowExecutionStatus) {
 		// NOOP
 	}
 
 	override fun query(userId: UserId): Flow<EnumeratedFlowExecution> = throw NotImplementedError()
 	override fun query(flow: Workflow, startFrom: String?, limit: Int): Flow<FlowExecution> = throw NotImplementedError()
+
+	override fun queryData(jobId: String): Flow<NodeDataEntryDto> = throw NotImplementedError()
 
 	override suspend fun deleteAll(flow: Workflow) = throw NotImplementedError()
 }

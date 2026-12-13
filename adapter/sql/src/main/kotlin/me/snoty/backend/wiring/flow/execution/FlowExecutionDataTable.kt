@@ -1,6 +1,7 @@
 package me.snoty.backend.wiring.flow.execution
 
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.serializer
 import me.snoty.backend.database.sql.utils.UuidTable
 import me.snoty.backend.database.sql.utils.nodeId
 import me.snoty.backend.database.sql.utils.utcTimestamp
@@ -20,5 +21,9 @@ class FlowExecutionDataTable(
 	val node = nodeId("node")
 	val previousNode = nodeId("previous_node").nullable()
 
-	val data = json<List<Document>>("data", json)
+	val data = json<List<Document>>(
+		name = "data",
+		jsonConfig = json,
+		kSerializer = json.serializersModule.serializer<List<Document>>(),
+	)
 }

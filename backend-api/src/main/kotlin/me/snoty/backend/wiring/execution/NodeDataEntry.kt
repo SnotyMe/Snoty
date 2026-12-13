@@ -1,5 +1,6 @@
 package me.snoty.backend.wiring.execution
 
+import kotlinx.serialization.Contextual
 import kotlinx.serialization.Serializable
 import me.snoty.core.node.NodeId
 import me.snoty.extension.data.NodeOutput
@@ -23,5 +24,6 @@ data class NodeDataEntryDto(
 	val timestamp: Instant,
 	val node: NodeId,
 	val previousNode: NodeId?,
+	@Contextual
 	val data: NodeOutput,
 )

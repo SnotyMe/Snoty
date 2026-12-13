@@ -47,6 +47,7 @@ class SqlFlowExecutionService(
 	override suspend fun record(jobId: String, entry: NodeDataEntry): Unit = db.suspendTransaction {
 		flowExecutionDataTable.insert {
 			it[executionId] = jobId
+			it[timestamp] = entry.timestamp
 			it[node] = entry.node
 			it[previousNode] = entry.previousNode
 			it[data] = entry.data.map(intermediateDataMapper::mapToDb)
@@ -113,6 +114,19 @@ class SqlFlowExecutionService(
 				} ?: emptyList()
 			)
 		}
+	}
+
+	override fun queryData(jobId: String): Flow<NodeDataEntryDto> = db.flowTransaction {
+		flowExecutionDataTable.selectAll()
+			.where { flowExecutionDataTable.executionId eq jobId }
+			.map {
+				NodeDataEntryDto(
+					timestamp = it[flowExecutionDataTable.timestamp],
+					node = it[flowExecutionDataTable.node],
+					previousNode = it[flowExecutionDataTable.previousNode],
+					data = it[flowExecutionDataTable.data].map(intermediateDataMapper::mapFromDb),
+				)
+			}
 	}
 
 	override suspend fun deleteAll(flow: Workflow) = db.suspendTransaction<Unit> {

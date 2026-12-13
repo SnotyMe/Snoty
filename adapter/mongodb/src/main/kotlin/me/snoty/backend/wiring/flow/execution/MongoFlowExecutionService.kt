@@ -8,10 +8,7 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.collect
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.retryWhen
+import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import me.snoty.backend.data.MongoIntermediateDataMapper
 import me.snoty.backend.database.mongo.*
@@ -191,6 +188,19 @@ class MongoFlowExecutionService(
 						timestamp = creationDate,
 						status = status,
 						logs = logs,
+					)
+				}
+			}
+
+	override fun queryData(jobId: String): Flow<NodeDataEntryDto> =
+		dataCollection.find(Filters.eq(MongoExecutionLogs::_id.name, jobId))
+			.flatMapConcat { execution ->
+				execution.outputs.asFlow().map {
+					NodeDataEntryDto(
+						timestamp = it.timestamp,
+						node = it.node,
+						previousNode = it.previousNode,
+						data = it.data.map(intermediateDataMapper::mapFromDb),
 					)
 				}
 			}
