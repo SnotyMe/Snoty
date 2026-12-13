@@ -1,5 +1,9 @@
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.powerassert.gradle.PowerAssertCompilationFilter
+
 plugins {
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.kotlin.powerAssert)
     id("snoty.publish-conventions")
     id("snoty.publish-repo-conventions")
     id("snoty.binary-compatibility-conventions")
@@ -43,4 +47,12 @@ dependencies { with(libs) {
 
 tasks.test {
     useJUnitPlatform()
+}
+
+@OptIn(ExperimentalKotlinGradlePluginApi::class)
+powerAssert {
+    functions = listOf("kotlin.assert", "kotlin.test.assertEquals", "kotlin.test.assertNull")
+    compilationFilter = PowerAssertCompilationFilter {
+        it.name in listOf("test", "testFixtures")
+    }
 }
