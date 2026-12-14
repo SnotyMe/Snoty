@@ -1,12 +1,16 @@
 package me.snoty.backend.database.mongo
 
 import com.mongodb.client.model.Aggregates
+import com.mongodb.client.model.IndexModel
 import com.mongodb.client.model.Projections
 import com.mongodb.client.model.UpdateOptions
 import com.mongodb.kotlin.client.coroutine.AggregateFlow
 import com.mongodb.kotlin.client.coroutine.MongoCollection
 import com.mongodb.kotlin.client.model.Filters
 import com.mongodb.kotlin.client.model.Projections.projection
+import io.github.oshai.kotlinlogging.KotlinLogging
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.retryWhen
 import me.snoty.backend.wiring.node.MongoNode
 import me.snoty.backend.wiring.node.NodeSettingsDeserializationService
 import me.snoty.core.flow.FlowId
@@ -65,3 +69,13 @@ fun NodeSettingsDeserializationService.deserializeOrInvalid(node: MongoNode) =
 @Suppress("UnusedReceiverParameter") // namespacing - on purpose
 val Filters.EMPTY: Bson
 	get() = JavaFilters.empty()
+
+suspend fun createIndexes(collection: MongoCollection<*>, vararg models: IndexModel) =
+	collection.createIndexes(models.asList()).retryWhen { cause, attempt ->
+		val logger = KotlinLogging.logger {}
+
+		val retry = attempt < 3
+		logger.error(cause) { "Failed to create indexes on ${collection.namespace.fullName}. attempt=$attempt retry=$retry" }
+
+		retry
+	}.collect()

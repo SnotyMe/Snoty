@@ -39,6 +39,7 @@ export default defineNuxtConfig({
 
 	css: [
 		"~/assets/css/main.css",
+		"~/assets/css/jsoneditor.css",
 	],
 
 	vue: {

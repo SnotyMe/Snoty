@@ -8,6 +8,7 @@ import { useNodeMetadataStore } from "~/stores/nodeMetadata.ts"
 import { useFlowEdges } from "~/composables/edge/useFlowEdges.ts"
 import { vueFlowDefaults } from "~/utils/vueFlow.ts"
 import type { SnotyVueFlowNode } from "~/types/node.ts"
+import ExecutionDataSidebar from "~/components/flow/execution/ExecutionDataSidebar.vue"
 
 const props = defineProps<{
 	flowState: UseAsyncStateReturn<WorkflowWithNodes | null, [], false>
@@ -86,4 +87,6 @@ onMounted(async () => {
 			:size="2"
 		/>
 	</VueFlow>
+
+	<ExecutionDataSidebar/>
 </template>

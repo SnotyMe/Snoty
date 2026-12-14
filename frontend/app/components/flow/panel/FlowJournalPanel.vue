@@ -1,19 +1,15 @@
 <script setup lang="ts">
 import { useInfiniteScroll } from "@vueuse/core"
 import type {
-	EnumeratedFlowExecutionStatusEnum,
 	FlowExecutionEventFlowEndedEvent,
 	FlowExecutionEventFlowLogEvent,
 	FlowExecutionEventFlowStartedEvent,
-	NodeLogEntryDto,
 } from "~/api/backend/generated"
 import LogLevelSelect from "~/components/primitives/LogLevelSelect.vue"
 import { useFlowExecutions } from "~/composables/flow/useFlowExecutions.ts"
-import DateTimeFormat from "~/components/primitives/DateTimeFormat.vue"
-import LogTable from "~/components/logs/LogTable.vue"
-import FlowExecutionStatus from "~/components/flow/FlowExecutionStatus.vue"
 import FlowMenuPanel from "~/components/flow/panel/FlowMenuPanel.vue"
 import { type LogLevel, LogLevels } from "~/types/node"
+import { useFlowDebugState } from "~/composables/flow/useFlowDebugState.ts"
 
 const props = defineProps<{
 	flowId: string
@@ -26,6 +22,7 @@ const filterLogLevel = ref<LogLevel[]>(Object.values(LogLevels))
 const isLoadingMore = ref(false)
 const hasMore = ref(true)
 
+const { debuggedExecution } = useFlowDebugState()
 const { getFlowExecutions, connect, disconnect } = useFlowExecutions(props.flowId)
 
 const { data: executions, status } = useAsyncData(
@@ -39,6 +36,12 @@ const { data: executions, status } = useAsyncData(
 	},
 	{ deep: true },
 )
+const filteredExecutions = computed(() => {
+	const debuggedExecutionId = debuggedExecution.value?.jobId
+	if (!debuggedExecutionId) return executions.value
+
+	return executions.value?.filter(it => it.jobId == debuggedExecutionId)
+})
 
 const loadMore = async () => {
 	if (isLoadingMore.value || !hasMore.value || status.value === "pending") return
@@ -77,7 +80,7 @@ useInfiniteScroll(
 	loadMore,
 	{
 		distance: 50,
-		canLoadMore: () => hasMore.value && !isLoadingMore.value && status.value !== "pending",
+		canLoadMore: () => debuggedExecution.value == undefined && hasMore.value && !isLoadingMore.value && status.value !== "pending",
 	},
 )
 
@@ -127,23 +130,9 @@ onUnmounted(() => {
 			<LogLevelSelect v-model="filterLogLevel" multiple class="w-52"/>
 		</template>
 
-		<div ref="scrollContainer" class="overflow-auto shrink">
-			<div v-for="execution in executions ?? []" :key="execution.jobId" class="mb-4">
-				<div class="flex items-center gap-2">
-					<FlowExecutionStatus :value="execution.status as EnumeratedFlowExecutionStatusEnum" size="xs" variant="link"/>
-					<span>
-						{{ execution.triggeredBy }}
-						<span class="text-muted">
-							•
-						</span>
-						<DateTimeFormat :date="execution.timestamp"/>
-					</span>
-				</div>
-
-				<LogTable
-					v-if="execution.logs"
-					:logs="execution.logs.filter((log: NodeLogEntryDto) => filterLogLevel.includes(log.level))"
-				/>
+		<div ref="scrollContainer" class="overflow-auto shrink pr-2">
+			<div v-for="execution in filteredExecutions ?? []" :key="execution.jobId" class="mb-4">
+				<FlowJournalExecution :execution="execution" :filter-log-level="filterLogLevel"/>
 			</div>
 
 			<div v-if="isLoadingMore" class="flex justify-center items-center py-2 text-muted">

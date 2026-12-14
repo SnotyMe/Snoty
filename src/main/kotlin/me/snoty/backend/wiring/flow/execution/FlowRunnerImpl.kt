@@ -38,6 +38,7 @@ class FlowRunnerImpl(
 	private val credentialService: CredentialServiceInternal,
 	private val intermediateDataMapperRegistry: IntermediateDataMapperRegistry,
 	private val flowTracing: FlowTracing,
+	private val flowDataService: FlowDataService,
 	private val flowExecutionService: FlowExecutionService,
 	private val flowExecutionEventService: FlowExecutionEventService,
 	private val flowErrorHandling: FlowErrorHandling,
@@ -182,6 +183,7 @@ class FlowRunnerImpl(
 			if (metadata.stereotype.logOutput && node.next.isEmpty()) {
 				logger.debug { "Node \"${node.name}\" (${node.id.value}) has no output nodes, would have emitted $data" }
 			}
+			flowDataService.record(node, data)
 
 			emit(data)
 		}

@@ -78,6 +78,7 @@ class FlowRunnerImplTest {
 		TestCredentialService,
 		IntermediateDataMapperRegistry,
 		tracing,
+		mockk(relaxed = true),
 		testFlowExecutionService,
 		testFlowExecutionEventService,
 		mockk(relaxed = true),

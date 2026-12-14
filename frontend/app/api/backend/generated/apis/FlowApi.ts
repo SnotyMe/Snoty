@@ -23,6 +23,7 @@ import type {
   FlowExecutionEvent,
   FlowImportResponse,
   ImportFlow,
+  NodeDataEntryDto,
   StandaloneWorkflow,
   WorkflowSettings,
   WorkflowWithNodes,
@@ -44,6 +45,8 @@ import {
     FlowImportResponseToJSON,
     ImportFlowFromJSON,
     ImportFlowToJSON,
+    NodeDataEntryDtoFromJSON,
+    NodeDataEntryDtoToJSON,
     StandaloneWorkflowFromJSON,
     StandaloneWorkflowToJSON,
     WorkflowSettingsFromJSON,
@@ -54,6 +57,11 @@ import {
 
 export interface WiringFlowIdDeleteRequest {
     id: string;
+}
+
+export interface WiringFlowIdExecutionsExecutionIdDataGetRequest {
+    id: string;
+    executionId: string;
 }
 
 export interface WiringFlowIdExecutionsGetRequest {
@@ -181,6 +189,59 @@ export class FlowApi extends runtime.BaseAPI {
      */
     async wiringFlowIdDelete(requestParameters: WiringFlowIdDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.wiringFlowIdDeleteRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for wiringFlowIdExecutionsExecutionIdDataGet without sending the request
+     */
+    async wiringFlowIdExecutionsExecutionIdDataGetRequestOpts(requestParameters: WiringFlowIdExecutionsExecutionIdDataGetRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling wiringFlowIdExecutionsExecutionIdDataGet().'
+            );
+        }
+
+        if (requestParameters['executionId'] == null) {
+            throw new runtime.RequiredError(
+                'executionId',
+                'Required parameter "executionId" was null or undefined when calling wiringFlowIdExecutionsExecutionIdDataGet().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/wiring/flow/{id}/executions/{executionId}/data`;
+        urlPath = urlPath.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id'])));
+        urlPath = urlPath.replace(`{${"executionId"}}`, encodeURIComponent(String(requestParameters['executionId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * 
+     */
+    async wiringFlowIdExecutionsExecutionIdDataGetRaw(requestParameters: WiringFlowIdExecutionsExecutionIdDataGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<NodeDataEntryDto>>> {
+        const requestOptions = await this.wiringFlowIdExecutionsExecutionIdDataGetRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(NodeDataEntryDtoFromJSON));
+    }
+
+    /**
+     * 
+     */
+    async wiringFlowIdExecutionsExecutionIdDataGet(requestParameters: WiringFlowIdExecutionsExecutionIdDataGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<NodeDataEntryDto>> {
+        const response = await this.wiringFlowIdExecutionsExecutionIdDataGetRaw(requestParameters, initOverrides);
+        return await response.value();
     }
 
     /**

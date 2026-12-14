@@ -13,14 +13,6 @@
  */
 
 import { mapValues } from '../runtime';
-import type { JobSchedule } from './JobSchedule';
-import {
-    JobScheduleFromJSON,
-    JobScheduleFromJSONTyped,
-    JobScheduleToJSON,
-    JobScheduleToJSONTyped,
-} from './JobSchedule';
-
 /**
  * 
  * @export
@@ -29,11 +21,25 @@ import {
 export interface WorkflowSettings {
     /**
      * 
-     * @type {JobSchedule}
+     * @type {WorkflowSettingsDefaultLogLevelEnum}
      * @memberof WorkflowSettings
      */
-    schedule?: JobSchedule;
+    defaultLogLevel?: WorkflowSettingsDefaultLogLevelEnum;
 }
+
+
+/**
+ * @export
+ */
+export const WorkflowSettingsDefaultLogLevelEnum = {
+    Error: 'ERROR',
+    Warn: 'WARN',
+    Info: 'INFO',
+    Debug: 'DEBUG',
+    Trace: 'TRACE'
+} as const;
+export type WorkflowSettingsDefaultLogLevelEnum = typeof WorkflowSettingsDefaultLogLevelEnum[keyof typeof WorkflowSettingsDefaultLogLevelEnum];
+
 
 /**
  * Check if a given object implements the WorkflowSettings interface.
@@ -52,7 +58,7 @@ export function WorkflowSettingsFromJSONTyped(json: any, ignoreDiscriminator: bo
     }
     return {
         
-        'schedule': json['schedule'] == null ? undefined : JobScheduleFromJSON(json['schedule']),
+        'defaultLogLevel': json['defaultLogLevel'] == null ? undefined : json['defaultLogLevel'],
     };
 }
 
@@ -67,7 +73,7 @@ export function WorkflowSettingsToJSONTyped(value?: WorkflowSettings | null, ign
 
     return {
         
-        'schedule': JobScheduleToJSON(value['schedule']),
+        'defaultLogLevel': value['defaultLogLevel'],
     };
 }
 

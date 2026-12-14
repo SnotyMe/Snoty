@@ -1,6 +1,7 @@
 package me.snoty.backend.wiring.flow.execution
 
 import kotlinx.coroutines.flow.Flow
+import me.snoty.backend.data.SqlIntermediateDataMapper
 import me.snoty.backend.database.sql.flowTransaction
 import me.snoty.backend.database.sql.suspendTransaction
 import me.snoty.backend.scheduling.FlowTriggerReason
@@ -16,9 +17,11 @@ import kotlin.time.Clock
 @Single
 class SqlFlowExecutionService(
 	private val db: Database,
+	private val intermediateDataMapper: SqlIntermediateDataMapper,
 	private val flowTable: FlowTable,
 	private val flowExecutionTable: FlowExecutionTable,
 	private val flowExecutionLogTable: FlowExecutionLogTable,
+	private val flowExecutionDataTable: FlowExecutionDataTable,
 ) : FlowExecutionService {
 	override suspend fun create(jobId: String, flow: Workflow, triggeredBy: FlowTriggerReason) = db.suspendTransaction<Unit> {
 		flowExecutionTable.upsert {
@@ -41,12 +44,20 @@ class SqlFlowExecutionService(
 			.toLogEntryDto(flowExecutionLogTable)
 	}
 
+	override suspend fun record(jobId: String, entry: NodeDataEntry): Unit = db.suspendTransaction {
+		flowExecutionDataTable.insert {
+			it[executionId] = jobId
+			it[timestamp] = entry.timestamp
+			it[node] = entry.node
+			it[data] = entry.data.map(intermediateDataMapper::mapToDb)
+		}
+	}
+
 	override suspend fun setExecutionStatus(jobId: String, status: FlowExecutionStatus) = db.suspendTransaction<Unit> {
 		flowExecutionTable.update(where = { flowExecutionTable.id eq jobId }) {
 			it[this.status] = status
 		}
 	}
-
 
 	override fun query(userId: UserId): Flow<EnumeratedFlowExecution> = db.flowTransaction {
 		val lastFlowId = flowExecutionTable.flowId.alias("last_flow_id")
@@ -102,6 +113,20 @@ class SqlFlowExecutionService(
 				} ?: emptyList()
 			)
 		}
+	}
+
+	override fun queryData(flow: Workflow, jobId: String): Flow<NodeDataEntryDto> = db.flowTransaction {
+		flowExecutionDataTable
+			.join(flowExecutionTable, JoinType.INNER)
+			.select(flowExecutionDataTable.columns)
+			.where { (flowExecutionTable.flowId eq flow.id) and (flowExecutionDataTable.executionId eq jobId) }
+			.map {
+				NodeDataEntryDto(
+					timestamp = it[flowExecutionDataTable.timestamp],
+					node = it[flowExecutionDataTable.node],
+					data = it[flowExecutionDataTable.data],
+				)
+			}
 	}
 
 	override suspend fun deleteAll(flow: Workflow) = db.suspendTransaction<Unit> {

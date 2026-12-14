@@ -11,21 +11,22 @@ import kotlinx.coroutines.flow.filter
 import kotlinx.serialization.json.Json
 import me.snoty.backend.utils.getUser
 import me.snoty.backend.utils.hackyEncodeToString
-import me.snoty.utils.orNull
 import me.snoty.backend.wiring.execution.FlowExecution
+import me.snoty.backend.wiring.execution.NodeDataEntryDto
 import me.snoty.backend.wiring.flow.execution.FlowExecutionEvent
 import me.snoty.backend.wiring.flow.execution.FlowExecutionEventService
 import me.snoty.backend.wiring.flow.execution.FlowExecutionService
-import org.koin.ktor.ext.get
+import me.snoty.utils.orNull
 import kotlin.time.Duration.Companion.seconds
+import org.koin.ktor.ext.get as getDependency
 
 fun Route.flowExecutionResource() = route("flow") {
-	val flowExecutionService: FlowExecutionService = get()
-	val flowExecutionEventService: FlowExecutionEventService = get()
-	val json: Json = get()
+	val flowExecutionService: FlowExecutionService = getDependency()
+	val flowExecutionEventService: FlowExecutionEventService = getDependency()
+	val json: Json = getDependency()
 
-	route("{id}") {
-		get("executions") {
+	route("{id}/executions") {
+		get {
 			val startFrom = call.queryParameters["startFrom"]?.orNull()
 			val limit = call.queryParameters["limit"]?.toIntOrNull() ?: 10
 			val flow = getPersonalFlowOrNull() ?: return@get
@@ -40,7 +41,7 @@ fun Route.flowExecutionResource() = route("flow") {
 			}
 		}
 
-		sse("executions/sse") {
+		sse("sse") {
 			val flow = getPersonalFlowOrNull() ?: return@sse
 
 			heartbeat {
@@ -67,6 +68,21 @@ fun Route.flowExecutionResource() = route("flow") {
 			responses {
 				HttpStatusCode.OK {
 					schema = jsonSchema<List<FlowExecutionEvent>>()
+				}
+			}
+		}
+
+		route("{executionId}") {
+			get("data") {
+				val flow = getPersonalFlowOrNull() ?: return@get
+				val executionId = call.parameters["executionId"]!!
+
+				call.respond(flowExecutionService.queryData(flow, executionId))
+			}.describe {
+				responses {
+					HttpStatusCode.OK {
+						schema = jsonSchema<List<NodeDataEntryDto>>()
+					}
 				}
 			}
 		}

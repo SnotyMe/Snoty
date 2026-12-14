@@ -9,10 +9,13 @@ import me.snoty.core.user.UserId
 interface FlowExecutionService {
 	suspend fun create(jobId: String, flow: Workflow, triggeredBy: FlowTriggerReason)
 	suspend fun record(jobId: String, entry: NodeLogEntry): NodeLogEntryDto
+	suspend fun record(jobId: String, entry: NodeDataEntry)
 	suspend fun setExecutionStatus(jobId: String, status: FlowExecutionStatus)
 
 	fun query(userId: UserId): Flow<EnumeratedFlowExecution>
 	fun query(flow: Workflow, startFrom: String?, limit: Int = 15): Flow<FlowExecution>
+
+	fun queryData(flow: Workflow, jobId: String): Flow<NodeDataEntryDto>
 
 	suspend fun deleteAll(flow: Workflow)
 }

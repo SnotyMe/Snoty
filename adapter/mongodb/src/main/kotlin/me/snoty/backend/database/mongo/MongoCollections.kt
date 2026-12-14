@@ -2,4 +2,5 @@ package me.snoty.backend.database.mongo
 
 const val FLOW_COLLECTION_NAME = "flows"
 const val FLOW_EXECUTION_COLLECTION_NAME = "$FLOW_COLLECTION_NAME.execution"
+const val FLOW_EXECUTION_DATA_COLLECTION_NAME = "$FLOW_EXECUTION_COLLECTION_NAME.data"
 const val NODE_COLLECTION_NAME = "nodes"

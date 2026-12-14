@@ -24,12 +24,7 @@ const { t } = useI18n({ useScope: "local" })
 
 const form = ref<FlowCreateRequest>({
 	name: "",
-	settings: {
-		schedule: {
-			type: "recurring",
-			interval: "PT15M",
-		},
-	},
+	settings: {},
 })
 
 const schema = z.object({

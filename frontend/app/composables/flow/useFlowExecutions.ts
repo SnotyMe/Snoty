@@ -33,8 +33,12 @@ export const useFlowExecutions = (flowId: FlowId) => {
 		eventSource.value = null
 	}
 
+	const getFlowExecutionData = (executionId: string) =>
+		flowApi.wiringFlowIdExecutionsExecutionIdDataGet({ id: flowId, executionId })
+
 	return {
 		getFlowExecutions,
+		getFlowExecutionData,
 		connect,
 		disconnect,
 	}

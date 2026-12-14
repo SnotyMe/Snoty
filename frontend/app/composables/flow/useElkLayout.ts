@@ -5,7 +5,7 @@ import { NODE_SPACING } from "~/utils/flow.ts"
 
 const options: LayoutOptions = {
 	"elk.algorithm": "layered",
-	"elk.layered.spacing.nodeNodeBetweenLayers": "100",
+	"elk.layered.spacing.nodeNodeBetweenLayers": "150",
 	// fixes overlapping nodes
 	"elk.spacing.edgeNode": `${NODE_SPACING}`,
 	"elk.edgeRouting": "SPLINES",

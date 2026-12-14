@@ -1,0 +1,239 @@
+/*
+ * vanilla-jsoneditor / json-editor-vue theme backed by Nuxt UI design tokens.
+ *
+ * Made mostly by Claude, this is quite a tedious but otherwise easy task, so consider using an LLM to assist.
+ *
+ * Variable reference: https://github.com/josdejong/svelte-jsoneditor/blob/main/src/lib/themes/defaults.scss
+ */
+
+.jse-main {
+	--jse-theme: light;
+
+	/* fonts and sizes */
+	--jse-font-family: var(--font-sans);
+	--jse-font-family-mono: var(--font-mono);
+	--jse-font-size: var(--text-sm);
+	--jse-font-size-main-menu: var(--text-sm);
+	--jse-font-size-mono: 13px;
+	--jse-line-height: calc(1em + 8px);
+	--jse-menu-button-size: calc(var(--spacing) * 8);
+
+	/* overall colors */
+	--jse-theme-color: var(--ui-bg-muted); /* main menu background */
+	--jse-theme-color-highlight: var(--ui-bg-accented); /* main menu button hover */
+	--jse-menu-color: var(--ui-text);
+	--jse-background-color: var(--ui-bg);
+	--jse-text-color: var(--ui-text);
+	--jse-text-readonly: var(--ui-text-dimmed);
+	--jse-text-color-inverse: var(--ui-text-inverted);
+	--jse-error-color: var(--ui-error);
+	--jse-warning-color: var(--ui-warning);
+	--jse-info-color: var(--ui-info);
+
+	/* main, menu, modal */
+	--jse-main-border: none;
+	--jse-modal-background: var(--ui-bg);
+	--jse-overlay-background: color-mix(in oklab, var(--ui-bg-elevated) 75%, transparent);
+	--jse-modal-code-background: var(--ui-bg-muted);
+	--jse-modal-editor-theme-color: var(--ui-bg-elevated);
+	--jse-modal-editor-theme-color-highlight: var(--ui-bg-accented);
+
+	/* tooltip in text mode */
+	--jse-tooltip-color: var(--ui-text-highlighted);
+	--jse-tooltip-background: var(--ui-bg);
+	--jse-tooltip-border: 1px solid var(--ui-border);
+	--jse-tooltip-action-button-color: var(--ui-text-inverted);
+	--jse-tooltip-action-button-background: var(--ui-primary);
+
+	/* panels: navigation bar, gutter, search box */
+	--jse-panel-background: var(--ui-bg-muted);
+	--jse-panel-color: var(--ui-text-muted);
+	--jse-panel-color-readonly: var(--ui-text-dimmed);
+	--jse-panel-border: 1px solid var(--ui-border);
+	--jse-panel-button-color: var(--ui-text-muted);
+	--jse-panel-button-background: transparent;
+	--jse-panel-button-color-highlight: var(--ui-text-highlighted);
+	--jse-panel-button-background-highlight: var(--ui-bg-elevated);
+
+	/* navigation bar */
+	--jse-navigation-bar-background: var(--ui-bg);
+	--jse-navigation-bar-background-highlight: var(--ui-bg-elevated);
+	--jse-navigation-bar-dropdown-color: var(--ui-text-muted);
+
+	/* context menu (styled like UDropdownMenu) */
+	--jse-context-menu-background: var(--ui-bg);
+	--jse-context-menu-background-highlight: var(--ui-bg-elevated);
+	--jse-context-menu-color: var(--ui-text);
+	--jse-context-menu-color-disabled: var(--ui-text-dimmed);
+	--jse-context-menu-separator-color: var(--ui-border);
+	--jse-context-menu-pointer-background: var(--ui-bg-elevated);
+	--jse-context-menu-pointer-background-highlight: var(--ui-bg-accented);
+	--jse-context-menu-pointer-hover-background: var(--ui-bg-accented);
+	--jse-context-menu-pointer-color: var(--ui-text);
+	--jse-context-menu-tip-background: var(--ui-bg-muted);
+	--jse-context-menu-tip-color: var(--ui-text-muted);
+
+	/* contents: keys and values */
+	--jse-key-color: var(--ui-text-highlighted);
+	--jse-value-color: var(--ui-text);
+	--jse-value-color-string: var(--ui-success);
+	--jse-value-color-number: var(--ui-info);
+	--jse-value-color-boolean: var(--ui-warning);
+	--jse-value-color-null: var(--ui-text-dimmed);
+	--jse-value-color-url: var(--ui-primary);
+	--jse-delimiter-color: var(--ui-text-dimmed);
+	--jse-edit-outline: 2px solid var(--ui-primary);
+
+	/* contents: selected or hovered */
+	--jse-selection-background-color: color-mix(in oklab, var(--ui-primary) 20%, transparent);
+	--jse-selection-background-inactive-color: var(--ui-bg-elevated);
+	--jse-hover-background-color: color-mix(in oklab, var(--ui-bg-elevated) 50%, transparent);
+	--jse-active-line-background-color: color-mix(in oklab, var(--ui-bg-elevated) 50%, transparent);
+	--jse-search-match-background-color: color-mix(in oklab, var(--ui-primary) 10%, transparent);
+
+	/* contents: section of collapsed items in an array */
+	--jse-collapsed-items-background-color: var(--ui-bg-muted);
+	--jse-collapsed-items-selected-background-color: var(--ui-bg-accented);
+	--jse-collapsed-items-link-color: var(--ui-text-muted);
+	--jse-collapsed-items-link-color-highlight: var(--ui-primary);
+
+	/* contents: search matches */
+	--jse-search-match-color: color-mix(in oklab, var(--ui-warning) 30%, transparent);
+	--jse-search-match-outline: 1px solid color-mix(in oklab, var(--ui-warning) 60%, transparent);
+	--jse-search-match-active-color: color-mix(in oklab, var(--ui-warning) 60%, transparent);
+	--jse-search-match-active-outline: 2px solid var(--ui-warning);
+
+	/* contents: inline tags (e.g. item counts of collapsed nodes) */
+	--jse-tag-background: color-mix(in oklab, var(--ui-text) 10%, transparent);
+	--jse-tag-color: var(--ui-text-muted);
+
+	/* contents: table mode */
+	--jse-table-header-background: var(--ui-bg-muted);
+	--jse-table-header-background-highlight: var(--ui-bg-elevated);
+	--jse-table-row-odd-background: color-mix(in oklab, var(--ui-bg-muted) 50%, transparent);
+
+	/* controls in modals: inputs, buttons, links */
+	--jse-controls-box-shadow: 0 0 0 1px var(--ui-border), 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+	--jse-input-background: var(--ui-bg);
+	--jse-input-background-readonly: var(--ui-bg-muted);
+	--jse-input-color: var(--ui-text-highlighted);
+	--jse-input-border: 1px solid var(--ui-border-accented);
+	--jse-input-border-focus: 1px solid var(--ui-primary);
+	--jse-input-radius: calc(var(--ui-radius) * 1.5);
+	--jse-button-background: var(--ui-bg-elevated);
+	--jse-button-background-highlight: var(--ui-bg-accented);
+	--jse-button-color: var(--ui-text);
+	--jse-button-primary-background: var(--ui-primary);
+	--jse-button-primary-background-highlight: color-mix(in oklab, var(--ui-primary) 75%, transparent);
+	--jse-button-primary-background-disabled: var(--ui-bg-accented);
+	--jse-button-primary-color: var(--ui-text-inverted);
+	--jse-button-secondary-background: var(--ui-bg-elevated);
+	--jse-button-secondary-background-highlight: var(--ui-bg-accented);
+	--jse-button-secondary-background-disabled: var(--ui-bg-muted);
+	--jse-button-secondary-color: var(--ui-text);
+	--jse-a-color: var(--ui-primary);
+	--jse-a-color-highlight: color-mix(in oklab, var(--ui-primary) 75%, transparent);
+
+	/* messages (like solid UAlert) */
+	--jse-message-error-background: var(--ui-error);
+	--jse-message-error-color: var(--ui-text-inverted);
+	--jse-message-warning-background: var(--ui-warning);
+	--jse-message-warning-color: var(--ui-text-inverted);
+	--jse-message-success-background: var(--ui-success);
+	--jse-message-success-color: var(--ui-text-inverted);
+	--jse-message-info-background: var(--ui-info);
+	--jse-message-info-color: var(--ui-text-inverted);
+
+	/* svelte-select (dropdowns inside the sort/transform modals) */
+	--jse-item-is-active-bg: var(--ui-primary);
+	--jse-svelte-select-border: 1px solid var(--ui-border-accented);
+	--jse-svelte-select-border-radius: calc(var(--ui-radius) * 1.5);
+	--jse-svelte-select-background: var(--ui-bg);
+	--list-background: var(--ui-bg);
+	--item-hover-bg: var(--ui-bg-elevated);
+	--multi-item-bg: var(--ui-bg-elevated);
+	--input-color: var(--ui-text);
+	--multi-clear-bg: var(--ui-bg-accented);
+	--multi-item-clear-icon-color: var(--ui-text);
+	--multi-item-outline: 1px solid var(--ui-border);
+	--list-shadow: var(--jse-controls-box-shadow);
+
+	/* color picker */
+	--jse-color-picker-background: var(--ui-bg-elevated);
+	--jse-color-picker-border-box-shadow: var(--ui-border) 0 0 0 1px;
+}
+
+.dark .jse-main,
+.jse-main.dark {
+	--jse-theme: dark;
+}
+
+/*
+ * Rule overrides. The editor injects its own <style> at runtime (after this file), so selectors
+ * repeat `.jse-main` to win on specificity instead of relying on source order.
+ */
+
+/* rounded outer frame like other Nuxt UI surfaces */
+.jse-main.jse-main .jse-main {
+	border-radius: calc(var(--ui-radius) * 2);
+	overflow: hidden;
+}
+
+/* menu bar: bottom border, rounded buttons */
+.jse-main.jse-main .jse-menu {
+	border-bottom: 1px solid var(--ui-border);
+	padding: 0 calc(var(--spacing) * 1);
+}
+
+.jse-main.jse-main .jse-menu .jse-button {
+	border-radius: calc(var(--ui-radius) * 1.5);
+	color: var(--ui-text-muted);
+}
+
+.jse-main.jse-main .jse-menu .jse-button:hover,
+.jse-main.jse-main .jse-menu .jse-button:focus-visible {
+	background: color-mix(in oklab, var(--ui-bg-accented) 50%, transparent);
+	color: var(--ui-text-highlighted);
+}
+
+.jse-main.jse-main .jse-menu .jse-separator {
+	background: var(--ui-border-accented);
+	opacity: 1;
+	margin: calc(var(--spacing) * 2) calc(var(--spacing) * 1);
+}
+
+/* text / tree / table switch rendered like UTabs (pill variant) */
+.jse-main.jse-main .jse-menu .jse-button.jse-group-button {
+	border: none;
+	padding: 0 calc(var(--spacing) * 2.5);
+	margin: calc(var(--spacing) * 1.5) 1px;
+	font-weight: 500;
+}
+
+.jse-main.jse-main .jse-menu .jse-button.jse-group-button.jse-selected {
+	background: var(--ui-bg);
+	color: var(--ui-text-highlighted);
+	box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+/* accents that read --jse-theme-color (the neutral menu background here) */
+.jse-main.jse-main .jse-shortcuts .jse-shortcut .jse-key {
+	color: var(--ui-primary);
+}
+
+.jse-main.jse-main .jse-fold-progress .jse-fold-progress-fill {
+	background: var(--ui-primary);
+}
+
+.jse-main.jse-main .jse-value.jse-empty {
+	background: var(--ui-bg-muted);
+	/* padding is added onto the ::after content, therefore adding incorrect empty space */
+	padding: 0;
+	margin-top: 1px;
+	line-height: calc(var(--jse-line-height) - 4px);
+
+	&::after {
+		color: var(--ui-text-muted);
+		content: "empty";
+	}
+}
