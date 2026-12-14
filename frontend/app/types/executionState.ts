@@ -1,4 +1,4 @@
-import type {FlowExecution, NodeDataEntryDto} from "~/api/backend/generated"
+import type { FlowExecution, NodeDataEntryDto } from "~/api/backend/generated"
 
 export interface ExecutionState {
 	execution: FlowExecution

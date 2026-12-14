@@ -1,7 +1,7 @@
-import type {ElkNode, LayoutOptions} from "elkjs/lib/elk-api"
-import type {Edge} from "@xyflow/vue"
-import {Position, useVueFlow} from "@xyflow/vue"
-import {NODE_SPACING} from "~/utils/flow.ts"
+import type { ElkNode, LayoutOptions } from "elkjs/lib/elk-api"
+import type { Edge } from "@xyflow/vue"
+import { Position, useVueFlow } from "@xyflow/vue"
+import { NODE_SPACING } from "~/utils/flow.ts"
 
 const options: LayoutOptions = {
 	"elk.algorithm": "layered",

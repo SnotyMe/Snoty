@@ -1,6 +1,6 @@
-import type {FlowExecution, NodeDataEntryDto} from "~/api/backend/generated"
-import {useFlowExecutions} from "~/composables/flow/useFlowExecutions.ts"
-import {useFlowState} from "~/composables/flow/useFlowState.ts"
+import type { FlowExecution, NodeDataEntryDto } from "~/api/backend/generated"
+import { useFlowExecutions } from "~/composables/flow/useFlowExecutions.ts"
+import { useFlowState } from "~/composables/flow/useFlowState.ts"
 
 export const createFlowDebugState = () => {
 	const debuggedExecution = ref<FlowExecution>()
