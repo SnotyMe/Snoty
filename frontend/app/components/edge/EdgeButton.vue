@@ -42,7 +42,7 @@ const executionDataItemNumber = computed(() =>
 			}"
 			class="nodrag nopan"
 		>
-			<div v-if="executionData">
+			<div v-if="(executionData?.length ?? -1) > 0">
 				<UButton
 					leading-icon="i-lucide-menu"
 					:color="isInspecting ? 'primary' : 'neutral'"
@@ -56,7 +56,7 @@ const executionDataItemNumber = computed(() =>
 				</UButton>
 			</div>
 			<UButton
-				v-else
+				v-else-if="executionData === undefined"
 				variant="subtle"
 				color="neutral"
 				class="rounded-full leading-0 p-1 bg-default hover:bg-muted"

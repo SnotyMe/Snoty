@@ -1175,6 +1175,52 @@
                 ]
             }
         },
+        "/wiring/flow/{id}/executions/{executionId}/data": {
+            "get": {
+                "tags": [
+                    "flow"
+                ],
+                "summary": "",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "executionId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/NodeDataEntryDto"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "jwt-auth": []
+                    }
+                ]
+            }
+        },
         "/wiring/flow/{id}/export": {
             "post": {
                 "tags": [
@@ -1324,52 +1370,6 @@
                 "responses": {
                     "204": {
                         "description": ""
-                    }
-                },
-                "security": [
-                    {
-                        "jwt-auth": []
-                    }
-                ]
-            }
-        },
-        "/wiring/flow/{id}/{executionId}/data": {
-            "get": {
-                "tags": [
-                    "flow"
-                ],
-                "summary": "",
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "name": "executionId",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "array",
-                                    "items": {
-                                        "$ref": "#/components/schemas/NodeDataEntryDto"
-                                    }
-                                }
-                            }
-                        }
                     }
                 },
                 "security": [
@@ -3534,14 +3534,11 @@
                     "node": {
                         "type": "string"
                     },
-                    "previousNode": {
-                        "type": [
-                            "string",
-                            "null"
-                        ]
-                    },
                     "data": {
-                        "type": "array"
+                        "type": "array",
+                        "items": {
+                            "type": "object"
+                        }
                     }
                 }
             },

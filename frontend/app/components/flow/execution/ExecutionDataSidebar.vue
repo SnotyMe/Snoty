@@ -20,8 +20,8 @@ const options = {
 		<JsonEditorVue
 			v-for="nodeData of inspectedNodeData"
 			v-bind="options"
-			:key="`${nodeData.node}-${nodeData.timestamp}`"
-			v-model="nodeData.data"
+			:key="`${nodeData.node}-${nodeData.timestamp.getTime()}`"
+			:model-value="nodeData.data"
 		/>
 	</Sidebar>
 </template>

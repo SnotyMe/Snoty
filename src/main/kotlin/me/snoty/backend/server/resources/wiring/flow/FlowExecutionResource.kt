@@ -17,16 +17,16 @@ import me.snoty.backend.wiring.flow.execution.FlowExecutionEvent
 import me.snoty.backend.wiring.flow.execution.FlowExecutionEventService
 import me.snoty.backend.wiring.flow.execution.FlowExecutionService
 import me.snoty.utils.orNull
-import org.koin.ktor.ext.get
 import kotlin.time.Duration.Companion.seconds
+import org.koin.ktor.ext.get as getDependency
 
 fun Route.flowExecutionResource() = route("flow") {
-	val flowExecutionService: FlowExecutionService = get()
-	val flowExecutionEventService: FlowExecutionEventService = get()
-	val json: Json = get()
+	val flowExecutionService: FlowExecutionService = getDependency()
+	val flowExecutionEventService: FlowExecutionEventService = getDependency()
+	val json: Json = getDependency()
 
-	route("{id}") {
-		get("executions") {
+	route("{id}/executions") {
+		get {
 			val startFrom = call.queryParameters["startFrom"]?.orNull()
 			val limit = call.queryParameters["limit"]?.toIntOrNull() ?: 10
 			val flow = getPersonalFlowOrNull() ?: return@get
@@ -41,7 +41,7 @@ fun Route.flowExecutionResource() = route("flow") {
 			}
 		}
 
-		sse("executions/sse") {
+		sse("sse") {
 			val flow = getPersonalFlowOrNull() ?: return@sse
 
 			heartbeat {

@@ -14,7 +14,7 @@ const emit = defineEmits<{
 	<UDashboardSidebar
 		collapsible
 		resizable
-		unit="vh"
+		unit="vw"
 		:min-size="20"
 		:default-size="50"
 		:max-size="80"

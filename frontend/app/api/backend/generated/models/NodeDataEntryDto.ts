@@ -33,16 +33,10 @@ export interface NodeDataEntryDto {
     node: string;
     /**
      * 
-     * @type {string}
+     * @type {Array<object>}
      * @memberof NodeDataEntryDto
      */
-    previousNode?: string | null;
-    /**
-     * 
-     * @type {Array<any>}
-     * @memberof NodeDataEntryDto
-     */
-    data: Array<any>;
+    data: Array<object>;
 }
 
 /**
@@ -67,7 +61,6 @@ export function NodeDataEntryDtoFromJSONTyped(json: any, ignoreDiscriminator: bo
         
         'timestamp': (new Date(json['timestamp'])),
         'node': json['node'],
-        'previousNode': json['previousNode'] == null ? undefined : json['previousNode'],
         'data': json['data'],
     };
 }
@@ -85,7 +78,6 @@ export function NodeDataEntryDtoToJSONTyped(value?: NodeDataEntryDto | null, ign
         
         'timestamp': value['timestamp'].toISOString(),
         'node': value['node'],
-        'previousNode': value['previousNode'],
         'data': value['data'],
     };
 }

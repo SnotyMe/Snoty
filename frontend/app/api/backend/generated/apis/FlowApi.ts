@@ -59,7 +59,7 @@ export interface WiringFlowIdDeleteRequest {
     id: string;
 }
 
-export interface WiringFlowIdExecutionIdDataGetRequest {
+export interface WiringFlowIdExecutionsExecutionIdDataGetRequest {
     id: string;
     executionId: string;
 }
@@ -192,20 +192,20 @@ export class FlowApi extends runtime.BaseAPI {
     }
 
     /**
-     * Creates request options for wiringFlowIdExecutionIdDataGet without sending the request
+     * Creates request options for wiringFlowIdExecutionsExecutionIdDataGet without sending the request
      */
-    async wiringFlowIdExecutionIdDataGetRequestOpts(requestParameters: WiringFlowIdExecutionIdDataGetRequest): Promise<runtime.RequestOpts> {
+    async wiringFlowIdExecutionsExecutionIdDataGetRequestOpts(requestParameters: WiringFlowIdExecutionsExecutionIdDataGetRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
-                'Required parameter "id" was null or undefined when calling wiringFlowIdExecutionIdDataGet().'
+                'Required parameter "id" was null or undefined when calling wiringFlowIdExecutionsExecutionIdDataGet().'
             );
         }
 
         if (requestParameters['executionId'] == null) {
             throw new runtime.RequiredError(
                 'executionId',
-                'Required parameter "executionId" was null or undefined when calling wiringFlowIdExecutionIdDataGet().'
+                'Required parameter "executionId" was null or undefined when calling wiringFlowIdExecutionsExecutionIdDataGet().'
             );
         }
 
@@ -214,7 +214,7 @@ export class FlowApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
 
-        let urlPath = `/wiring/flow/{id}/{executionId}/data`;
+        let urlPath = `/wiring/flow/{id}/executions/{executionId}/data`;
         urlPath = urlPath.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id'])));
         urlPath = urlPath.replace(`{${"executionId"}}`, encodeURIComponent(String(requestParameters['executionId'])));
 
@@ -229,8 +229,8 @@ export class FlowApi extends runtime.BaseAPI {
     /**
      * 
      */
-    async wiringFlowIdExecutionIdDataGetRaw(requestParameters: WiringFlowIdExecutionIdDataGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<NodeDataEntryDto>>> {
-        const requestOptions = await this.wiringFlowIdExecutionIdDataGetRequestOpts(requestParameters);
+    async wiringFlowIdExecutionsExecutionIdDataGetRaw(requestParameters: WiringFlowIdExecutionsExecutionIdDataGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<NodeDataEntryDto>>> {
+        const requestOptions = await this.wiringFlowIdExecutionsExecutionIdDataGetRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(NodeDataEntryDtoFromJSON));
@@ -239,8 +239,8 @@ export class FlowApi extends runtime.BaseAPI {
     /**
      * 
      */
-    async wiringFlowIdExecutionIdDataGet(requestParameters: WiringFlowIdExecutionIdDataGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<NodeDataEntryDto>> {
-        const response = await this.wiringFlowIdExecutionIdDataGetRaw(requestParameters, initOverrides);
+    async wiringFlowIdExecutionsExecutionIdDataGet(requestParameters: WiringFlowIdExecutionsExecutionIdDataGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<NodeDataEntryDto>> {
+        const response = await this.wiringFlowIdExecutionsExecutionIdDataGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

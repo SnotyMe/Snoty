@@ -23,9 +23,6 @@ class FlowExecutionDataTable(
 	val timestamp = utcTimestamp("timestamp")
 	val node = nodeId("node")
 		.references(nodeTable.id, onDelete = ReferenceOption.CASCADE)
-	val previousNode = nodeId("previous_node")
-		.references(nodeTable.id, onDelete = ReferenceOption.CASCADE)
-		.nullable()
 
 	val data = json<List<Document>>(
 		name = "data",

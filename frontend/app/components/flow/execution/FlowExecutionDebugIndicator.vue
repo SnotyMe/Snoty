@@ -5,7 +5,7 @@ import { useFlowDebugState } from "~/composables/flow/useFlowDebugState.ts"
 const { debuggedExecution, stopDebugging } = useFlowDebugState()
 </script>
 
-<template v-if="debuggedExecution">
+<template>
 	<UBadge
 		v-if="debuggedExecution"
 		icon="i-lucide-bug"

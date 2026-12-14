@@ -6,7 +6,5 @@ CREATE TABLE "flowexecutiondata"
     "timestamp"     TIMESTAMPTZ NOT NULL,
     "node"          uuid        NOT NULL
         CONSTRAINT "fk_flowexecutiondata_node__id" REFERENCES "node" ("id") ON DELETE CASCADE ON UPDATE RESTRICT,
-    "previous_node" uuid
-        CONSTRAINT "fk_flowexecutiondata_previous_node__id" REFERENCES "node" ("id") ON DELETE CASCADE ON UPDATE RESTRICT,
     "data"          JSON        NOT NULL
 );

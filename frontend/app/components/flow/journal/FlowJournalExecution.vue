@@ -17,11 +17,6 @@ const debugState = useFlowDebugState()
 const isBeingDebugged = computed(() => debugState.debuggedExecution.value?.jobId == props.execution.jobId)
 
 const debug = () => {
-	if (isBeingDebugged.value) {
-		debugState.stopDebugging()
-		return
-	}
-
 	debugState.toggleDebugging(props.execution)
 	close()
 }

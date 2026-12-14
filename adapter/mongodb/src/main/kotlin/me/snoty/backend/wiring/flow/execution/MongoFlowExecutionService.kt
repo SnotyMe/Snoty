@@ -3,11 +3,13 @@ package me.snoty.backend.wiring.flow.execution
 import com.mongodb.client.model.*
 import com.mongodb.kotlin.client.coroutine.MongoDatabase
 import com.mongodb.kotlin.client.model.Projections.projection
-import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.asFlow
+import kotlinx.coroutines.flow.flatMapConcat
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import me.snoty.backend.data.MongoIntermediateDataMapper
 import me.snoty.backend.database.mongo.*
@@ -30,37 +32,33 @@ class MongoFlowExecutionService(
 	db: MongoDatabase,
 	featureFlags: FlowFeatureFlags,
 ) : FlowExecutionService {
-	private val logger = KotlinLogging.logger {}
 	private val collection = db.getCollection<MongoExecutionLogs>(FLOW_EXECUTION_COLLECTION_NAME)
 	private val dataCollection = db.getCollection<MongoExecutionData>(FLOW_EXECUTION_DATA_COLLECTION_NAME)
 
 	init {
 		@OptIn(DelicateCoroutinesApi::class) // the indexes are non-critical and should just *eventually* be created
 		GlobalScope.launch(Dispatchers.IO) {
-			val expirationIndex = MongoExecutionLogs::creationDate.name
-
-			collection.createIndexes(
-				listOf(
-					IndexModel(Indexes.descending(MongoExecutionLogs::flowId.name)),
-					IndexModel(
-						Indexes.descending(MongoExecutionLogs::creationDate.name),
-						IndexOptions()
-							.name(expirationIndex)
-							.expireAfter(featureFlags.expirationSeconds, TimeUnit.SECONDS)
-					),
-					IndexModel(Indexes.descending(MongoExecutionLogs::flowId.name, MongoExecutionLogs::creationDate.name)),
+			createIndexes(
+				collection,
+				IndexModel(Indexes.descending(MongoExecutionLogs::flowId.name)),
+				IndexModel(
+					Indexes.descending(MongoExecutionLogs::creationDate.name),
+					IndexOptions()
+						.name(MongoExecutionLogs::creationDate.name)
+						.expireAfter(featureFlags.expirationSeconds, TimeUnit.SECONDS)
 				),
-			).retryWhen { cause, attempt ->
-				if (attempt > 3) {
-					logger.error(cause) { "Failed to create indexes on ${collection.namespace.fullName}" }
-					return@retryWhen false
-				}
+				IndexModel(Indexes.descending(MongoExecutionLogs::flowId.name, MongoExecutionLogs::creationDate.name)),
+			)
 
-				logger.debug { "Dropping index $expirationIndex on ${collection.namespace.fullName} because the expiration likely changed" }
-				collection.dropIndex(expirationIndex)
-
-				true
-			}.collect()
+			createIndexes(
+				dataCollection,
+				IndexModel(
+					Indexes.descending(MongoExecutionData::creationDate.name),
+					IndexOptions()
+						.name(MongoExecutionData::creationDate.name)
+						.expireAfter(featureFlags.expirationSeconds, TimeUnit.SECONDS)
+				)
+			)
 		}
 	}
 
@@ -79,6 +77,7 @@ class MongoFlowExecutionService(
 			MongoExecutionData(
 				_id = jobId,
 				flowId = flow.objectId,
+				creationDate = Clock.System.now(),
 				entries = emptyList(),
 			)
 		)

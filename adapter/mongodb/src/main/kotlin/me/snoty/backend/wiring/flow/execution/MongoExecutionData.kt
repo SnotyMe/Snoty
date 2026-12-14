@@ -11,6 +11,7 @@ data class MongoExecutionData(
 	 */
 	val _id: String,
 	val flowId: ObjectId,
+	val creationDate: Instant,
 	val entries: List<MongoNodeDataEntry>,
 )
 
