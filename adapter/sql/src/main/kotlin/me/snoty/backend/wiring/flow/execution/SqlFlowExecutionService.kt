@@ -49,7 +49,6 @@ class SqlFlowExecutionService(
 			it[executionId] = jobId
 			it[timestamp] = entry.timestamp
 			it[node] = entry.node
-			it[previousNode] = entry.previousNode
 			it[data] = entry.data.map(intermediateDataMapper::mapToDb)
 		}
 	}
@@ -125,7 +124,6 @@ class SqlFlowExecutionService(
 				NodeDataEntryDto(
 					timestamp = it[flowExecutionDataTable.timestamp],
 					node = it[flowExecutionDataTable.node],
-					previousNode = it[flowExecutionDataTable.previousNode],
 					data = it[flowExecutionDataTable.data],
 				)
 			}

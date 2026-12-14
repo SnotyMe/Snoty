@@ -11,12 +11,11 @@ data class MongoExecutionData(
 	 */
 	val _id: String,
 	val flowId: ObjectId,
-	val outputs: List<MongoNodeDataEntry>,
+	val entries: List<MongoNodeDataEntry>,
 )
 
 data class MongoNodeDataEntry(
 	val timestamp: Instant,
 	val node: NodeId,
-	val previousNode: NodeId?,
 	val data: List<Document>,
 )

@@ -23,7 +23,6 @@ import kotlin.time.Instant
 private fun NodeDataEntry.toDto(data: List<Document>) = NodeDataEntryDto(
     timestamp = timestamp,
     node = node,
-    previousNode = previousNode,
     data = data,
 )
 
@@ -69,7 +68,6 @@ abstract class FlowExecutionServiceSpec(private val makeId: () -> String) {
         val entry = NodeDataEntry(
             timestamp = baseTimestamp,
             node = emitNode.id,
-            previousNode = null,
             data = originalData.map(bsonMapper::serialize)
         )
         service.record(executionId, entry)
@@ -80,7 +78,6 @@ abstract class FlowExecutionServiceSpec(private val makeId: () -> String) {
         val entry2 = NodeDataEntry(
             timestamp = baseTimestamp + 10.seconds,
             node = processorNode.id,
-            previousNode = emitNode.id,
             data = mappedData.map(bsonMapper::serialize)
         )
         service.record(executionId, entry2)
