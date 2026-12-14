@@ -73,6 +73,9 @@ const { executeImmediate: layoutGraph } = useAsyncState(doLayoutGraph, null, { i
 		:show-interactive="false"
 	>
 		<div class="flex vue-flow__controls-horizontal">
+			<div class="inline-block mr-2">
+				<FlowExecutionDebugIndicator/>
+			</div>
 			<FlowTriggerButton/>
 			<div>
 				<PanelButton :panel="FlowPanel.Journal" icon="i-lucide-scroll" open-icon="i-lucide-scroll-text"/>

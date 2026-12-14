@@ -15,7 +15,7 @@ interface FlowExecutionService {
 	fun query(userId: UserId): Flow<EnumeratedFlowExecution>
 	fun query(flow: Workflow, startFrom: String?, limit: Int = 15): Flow<FlowExecution>
 
-	fun queryData(jobId: String): Flow<NodeDataEntryDto>
+	fun queryData(flow: Workflow, jobId: String): Flow<NodeDataEntryDto>
 
 	suspend fun deleteAll(flow: Workflow)
 }

@@ -11,11 +11,12 @@ import kotlinx.coroutines.flow.filter
 import kotlinx.serialization.json.Json
 import me.snoty.backend.utils.getUser
 import me.snoty.backend.utils.hackyEncodeToString
-import me.snoty.utils.orNull
 import me.snoty.backend.wiring.execution.FlowExecution
+import me.snoty.backend.wiring.execution.NodeDataEntryDto
 import me.snoty.backend.wiring.flow.execution.FlowExecutionEvent
 import me.snoty.backend.wiring.flow.execution.FlowExecutionEventService
 import me.snoty.backend.wiring.flow.execution.FlowExecutionService
+import me.snoty.utils.orNull
 import org.koin.ktor.ext.get
 import kotlin.time.Duration.Companion.seconds
 
@@ -67,6 +68,21 @@ fun Route.flowExecutionResource() = route("flow") {
 			responses {
 				HttpStatusCode.OK {
 					schema = jsonSchema<List<FlowExecutionEvent>>()
+				}
+			}
+		}
+
+		route("{executionId}") {
+			get("data") {
+				val flow = getPersonalFlowOrNull() ?: return@get
+				val executionId = call.parameters["executionId"]!!
+
+				call.respond(flowExecutionService.queryData(flow, executionId))
+			}.describe {
+				responses {
+					HttpStatusCode.OK {
+						schema = jsonSchema<List<NodeDataEntryDto>>()
+					}
 				}
 			}
 		}

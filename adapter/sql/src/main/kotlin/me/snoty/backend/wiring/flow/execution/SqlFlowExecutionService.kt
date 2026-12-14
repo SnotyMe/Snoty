@@ -116,15 +116,17 @@ class SqlFlowExecutionService(
 		}
 	}
 
-	override fun queryData(jobId: String): Flow<NodeDataEntryDto> = db.flowTransaction {
-		flowExecutionDataTable.selectAll()
-			.where { flowExecutionDataTable.executionId eq jobId }
+	override fun queryData(flow: Workflow, jobId: String): Flow<NodeDataEntryDto> = db.flowTransaction {
+		flowExecutionDataTable
+			.join(flowExecutionTable, JoinType.INNER)
+			.select(flowExecutionDataTable.columns)
+			.where { (flowExecutionTable.flowId eq flow.id) and (flowExecutionDataTable.executionId eq jobId) }
 			.map {
 				NodeDataEntryDto(
 					timestamp = it[flowExecutionDataTable.timestamp],
 					node = it[flowExecutionDataTable.node],
 					previousNode = it[flowExecutionDataTable.previousNode],
-					data = it[flowExecutionDataTable.data].map(intermediateDataMapper::mapFromDb),
+					data = it[flowExecutionDataTable.data],
 				)
 			}
 	}

@@ -78,26 +78,3 @@ const emit = defineEmits<{
 		<FlowOverviewRowActions :flow="flow" @refresh="emit('refresh')"/>
 	</a>
 </template>
-
-<style>
-.separated {
-	flex-direction: column;
-}
-
-@media(min-width: 40em) {
-	.separated {
-		flex-direction: row;
-	}
-
-	.separated > *:not(:first-child)::before {
-		content: '';
-		display: inline-block;
-		vertical-align: middle;
-		width: 0.25rem;
-		height: 0.25rem;
-		margin: 0 0.5rem;
-		border-radius: 100%;
-		background: var(--ui-bg-accented);
-	}
-}
-</style>

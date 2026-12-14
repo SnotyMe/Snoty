@@ -192,15 +192,20 @@ class MongoFlowExecutionService(
 				}
 			}
 
-	override fun queryData(jobId: String): Flow<NodeDataEntryDto> =
-		dataCollection.find(Filters.eq(MongoExecutionLogs::_id.name, jobId))
+	override fun queryData(flow: Workflow, jobId: String): Flow<NodeDataEntryDto> =
+		dataCollection.find(
+			Filters.and(
+				Filters.eq(MongoExecutionLogs::flowId.name, flow.id.objectId),
+				Filters.eq(MongoExecutionLogs::_id.name, jobId),
+			)
+		)
 			.flatMapConcat { execution ->
 				execution.outputs.asFlow().map {
 					NodeDataEntryDto(
 						timestamp = it.timestamp,
 						node = it.node,
 						previousNode = it.previousNode,
-						data = it.data.map(intermediateDataMapper::mapFromDb),
+						data = it.data,
 					)
 				}
 			}

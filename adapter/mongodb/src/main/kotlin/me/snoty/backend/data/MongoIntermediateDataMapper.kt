@@ -17,10 +17,4 @@ class MongoIntermediateDataMapper(
 
 		return mapper.deserialize(data, Document::class)
 	}
-
-	fun mapFromDb(data: Document): IntermediateData {
-		val mapper = intermediateDataMapperRegistry.getFirstCompatibleMapper(Document::class)
-
-		return mapper.serialize(data)
-	}
 }

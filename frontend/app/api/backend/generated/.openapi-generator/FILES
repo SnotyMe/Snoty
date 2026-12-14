@@ -38,10 +38,6 @@ models/Icon.ts
 models/ImportFlow.ts
 models/ImportNode.ts
 models/ImportNodeDescriptor.ts
-models/JobSchedule.ts
-models/JobScheduleCron.ts
-models/JobScheduleNever.ts
-models/JobScheduleRecurring.ts
 models/JobTriggerResult.ts
 models/KeycloakAuthenticationMetadata.ts
 models/KeycloakIdentityProvider.ts
@@ -56,6 +52,7 @@ models/LocalBasicMetadata.ts
 models/LocalLoginProviderMetadata.ts
 models/LocalSelfRegistrationMetadata.ts
 models/NodeCreateRequest.ts
+models/NodeDataEntryDto.ts
 models/NodeDescription.ts
 models/NodeLogEntryDto.ts
 models/NodeMetadata.ts

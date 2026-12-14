@@ -29,9 +29,16 @@ onUnmounted(async () => {
 </script>
 
 <template>
-	<VueFlowProvider>
-		<Flow v-model="state" :flow-state="flowState"/>
-	</VueFlowProvider>
-	<FlowExecutionToast/>
-	<NodeHelpSidebar/>
+	<UDashboardGroup
+		storage-key="flow"
+		:persistent="false"
+		unit="%"
+		:ui="{ base: 'relative inset-auto flex-1 min-w-0' }"
+	>
+		<VueFlowProvider>
+			<Flow v-model="state" :flow-state="flowState"/>
+		</VueFlowProvider>
+		<FlowExecutionToast/>
+		<NodeHelpSidebar/>
+	</UDashboardGroup>
 </template>

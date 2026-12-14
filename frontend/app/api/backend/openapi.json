@@ -2,7 +2,7 @@
     "openapi": "3.1.1",
     "info": {
         "title": "snoty-backend",
-        "version": "0.9.0"
+        "version": "0.11.0-SNAPSHOT"
     },
     "servers": [
         {
@@ -1333,6 +1333,52 @@
                 ]
             }
         },
+        "/wiring/flow/{id}/{executionId}/data": {
+            "get": {
+                "tags": [
+                    "flow"
+                ],
+                "summary": "",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "executionId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/NodeDataEntryDto"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "jwt-auth": []
+                    }
+                ]
+            }
+        },
         "/wiring/node/connect": {
             "put": {
                 "tags": [
@@ -1826,15 +1872,6 @@
     },
     "components": {
         "schemas": {
-            "NotificationAttribute": {
-                "type": "string",
-                "title": "NotificationAttribute",
-                "enum": [
-                    "notificationType",
-                    "debugDetails.content",
-                    "debugDetails.language"
-                ]
-            },
             "KeycloakAuthenticationMetadata": {
                 "type": "object",
                 "title": "KeycloakAuthenticationMetadata",
@@ -1883,6 +1920,15 @@
                 "discriminator": {
                     "propertyName": "AuthenticationMetadata"
                 }
+            },
+            "NotificationAttribute": {
+                "type": "string",
+                "title": "NotificationAttribute",
+                "enum": [
+                    "notificationType",
+                    "debugDetails.content",
+                    "debugDetails.language"
+                ]
             },
             "LocalAuthenticationMetadata": {
                 "type": "object",
@@ -1991,6 +2037,61 @@
                             "string",
                             "null"
                         ]
+                    }
+                }
+            },
+            "BuildInfo": {
+                "type": "object",
+                "title": "BuildInfo",
+                "required": [
+                    "gitBranch",
+                    "gitCommit",
+                    "gitCommitDate",
+                    "buildDate",
+                    "version",
+                    "application"
+                ],
+                "properties": {
+                    "gitBranch": {
+                        "type": "string"
+                    },
+                    "gitCommit": {
+                        "type": "string"
+                    },
+                    "gitCommitDate": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "buildDate": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "version": {
+                        "type": "string"
+                    },
+                    "application": {
+                        "type": "string"
+                    }
+                }
+            },
+            "AboutResponse": {
+                "type": "object",
+                "title": "AboutResponse",
+                "required": [
+                    "serverTime",
+                    "hostname",
+                    "buildInfo"
+                ],
+                "properties": {
+                    "serverTime": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "hostname": {
+                        "type": "string"
+                    },
+                    "buildInfo": {
+                        "$ref": "#/components/schemas/BuildInfo"
                     }
                 }
             },
@@ -2256,61 +2357,6 @@
                     },
                     "redirectUrl": {
                         "type": "string"
-                    }
-                }
-            },
-            "BuildInfo": {
-                "type": "object",
-                "title": "BuildInfo",
-                "required": [
-                    "gitBranch",
-                    "gitCommit",
-                    "gitCommitDate",
-                    "buildDate",
-                    "version",
-                    "application"
-                ],
-                "properties": {
-                    "gitBranch": {
-                        "type": "string"
-                    },
-                    "gitCommit": {
-                        "type": "string"
-                    },
-                    "gitCommitDate": {
-                        "type": "string",
-                        "format": "date-time"
-                    },
-                    "buildDate": {
-                        "type": "string",
-                        "format": "date-time"
-                    },
-                    "version": {
-                        "type": "string"
-                    },
-                    "application": {
-                        "type": "string"
-                    }
-                }
-            },
-            "AboutResponse": {
-                "type": "object",
-                "title": "AboutResponse",
-                "required": [
-                    "serverTime",
-                    "hostname",
-                    "buildInfo"
-                ],
-                "properties": {
-                    "serverTime": {
-                        "type": "string",
-                        "format": "date-time"
-                    },
-                    "hostname": {
-                        "type": "string"
-                    },
-                    "buildInfo": {
-                        "$ref": "#/components/schemas/BuildInfo"
                     }
                 }
             },
@@ -2943,89 +2989,19 @@
                     }
                 }
             },
-            "JobSchedule.Cron": {
-                "type": "object",
-                "title": "JobSchedule.Cron",
-                "required": [
-                    "type",
-                    "expression"
-                ],
-                "properties": {
-                    "type": {
-                        "type": "string",
-                        "enum": [
-                            "cron"
-                        ]
-                    },
-                    "expression": {
-                        "type": "string"
-                    }
-                }
-            },
-            "JobSchedule.Never": {
-                "type": "object",
-                "title": "JobSchedule.Never",
-                "required": [
-                    "type"
-                ],
-                "properties": {
-                    "type": {
-                        "type": "string",
-                        "enum": [
-                            "never"
-                        ]
-                    }
-                }
-            },
-            "JobSchedule.Recurring": {
-                "type": "object",
-                "title": "JobSchedule.Recurring",
-                "required": [
-                    "type",
-                    "interval"
-                ],
-                "properties": {
-                    "type": {
-                        "type": "string",
-                        "enum": [
-                            "recurring"
-                        ]
-                    },
-                    "interval": {
-                        "type": "string",
-                        "format": "duration"
-                    }
-                }
-            },
-            "JobSchedule": {
-                "type": "object",
-                "title": "JobSchedule",
-                "oneOf": [
-                    {
-                        "$ref": "#/components/schemas/JobSchedule.Cron"
-                    },
-                    {
-                        "$ref": "#/components/schemas/JobSchedule.Never"
-                    },
-                    {
-                        "$ref": "#/components/schemas/JobSchedule.Recurring"
-                    }
-                ],
-                "discriminator": {
-                    "propertyName": "type",
-                    "mapping": {
-                        "cron": "#/components/schemas/JobSchedule.Cron",
-                        "never": "#/components/schemas/JobSchedule.Never",
-                        "recurring": "#/components/schemas/JobSchedule.Recurring"
-                    }
-                }
-            },
             "WorkflowSettings": {
                 "type": "object",
                 "title": "WorkflowSettings",
                 "properties": {
-                    "schedule": {
-                        "$ref": "#/components/schemas/JobSchedule"
+                    "defaultLogLevel": {
+                        "type": "string",
+                        "enum": [
+                            "ERROR",
+                            "WARN",
+                            "INFO",
+                            "DEBUG",
+                            "TRACE"
+                        ]
                     }
                 }
             },
@@ -3539,6 +3515,33 @@
                         "FlowEndedEvent": "#/components/schemas/FlowExecutionEvent.FlowEndedEvent",
                         "FlowLogEvent": "#/components/schemas/FlowExecutionEvent.FlowLogEvent",
                         "FlowStartedEvent": "#/components/schemas/FlowExecutionEvent.FlowStartedEvent"
+                    }
+                }
+            },
+            "NodeDataEntryDto": {
+                "type": "object",
+                "title": "NodeDataEntryDto",
+                "required": [
+                    "timestamp",
+                    "node",
+                    "data"
+                ],
+                "properties": {
+                    "timestamp": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "node": {
+                        "type": "string"
+                    },
+                    "previousNode": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "data": {
+                        "type": "array"
                     }
                 }
             },
