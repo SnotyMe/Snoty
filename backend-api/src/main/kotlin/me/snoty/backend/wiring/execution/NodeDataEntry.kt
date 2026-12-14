@@ -1,6 +1,5 @@
 package me.snoty.backend.wiring.execution
 
-import io.ktor.openapi.*
 import kotlinx.serialization.Contextual
 import kotlinx.serialization.Serializable
 import me.snoty.core.node.NodeId
@@ -18,6 +17,5 @@ data class NodeDataEntry(
 data class NodeDataEntryDto(
 	val timestamp: Instant,
 	val node: NodeId,
-	@JsonSchema.Type(JsonType.ARRAY)
 	val data: List<@Contextual Document>,
 )
