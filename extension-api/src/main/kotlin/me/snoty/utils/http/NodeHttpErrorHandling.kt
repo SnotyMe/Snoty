@@ -10,6 +10,7 @@ import io.ktor.util.*
 import me.snoty.extension.error.NodeFailureException
 import me.snoty.extension.notification.NotificationAttribute
 import me.snoty.extension.notification.NotificationAttributes
+import me.snoty.utils.orNull
 import java.net.ConnectException
 import java.net.UnknownHostException
 
@@ -52,10 +53,14 @@ val NodeHttpErrorHandling = createClientPlugin("NodeHttpErrorHandling", ::NodeHt
 			) return@on call
 
 			val bodyText = response.bodyAsText()
+			val status = response.status.copy(
+				// if the remote server does not send the status description explicitly, fall back to the default description
+				description = response.status.description.orNull() ?: HttpStatusCode.fromValue(response.status.value).description
+			)
 			throw NodeFailureException(
 				type = "$failureDomain.status",
 				title = "$displayName failed",
-				description = "A request returned an unexpected status code: ${response.status}",
+				description = "A request returned an unexpected status code: $status",
 				attributes = when {
 					pluginConfig.exposeResponseContent -> NotificationAttributes(
 						NotificationAttribute.DEBUG_DETAILS_CONTENT to bodyText,
