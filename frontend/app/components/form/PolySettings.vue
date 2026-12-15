@@ -6,6 +6,7 @@ import DynamicForm from "~/components/form/DynamicForm.vue"
 import CollectionSettings from "~/components/form/CollectionSettings.vue"
 import MapSettings from "~/components/form/MapSettings.vue"
 import PrimitiveSettingField from "~/components/form/PrimitiveSettingField.vue"
+import ReshapeFieldsTreeSettings from "~/components/form/reshape/ReshapeFieldsTreeSettings.vue"
 import type { DynamicFormValues } from "~/types/node"
 
 defineProps<{
@@ -26,11 +27,17 @@ const modelValue = defineModel({ required: true })
 		v-model="modelValue as DynamicFormValues"
 		:metadata="metadata as SchemaField & { details: SchemaFieldDetailsMapDetails }"
 	/>
-	<DynamicForm
-		v-else-if="metadata.type === 'Object'"
-		v-model="modelValue as DynamicFormValues"
-		:fields="(metadata.details as SchemaFieldDetailsObjectDetails)?.schema"
-	/>
+	<template v-else-if="metadata.type === 'Object'">
+		<ReshapeFieldsTreeSettings
+			v-if="(metadata.details as SchemaFieldDetailsObjectDetails)?.className?.endsWith('ReshapeField.Object')"
+			v-model="modelValue as ReshapeFieldObject"
+		/>
+		<DynamicForm
+			v-else
+			v-model="modelValue as DynamicFormValues"
+			:fields="(metadata.details as SchemaFieldDetailsObjectDetails)?.schema"
+		/>
+	</template>
 	<PrimitiveSettingField
 		v-else
 		v-model="modelValue"

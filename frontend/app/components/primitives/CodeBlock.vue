@@ -1,16 +1,22 @@
 <script setup lang="ts">
+import { twMerge } from "tailwind-merge"
 import { type BundledLanguage, codeToTokens } from "shiki"
+import { hash } from "ohash"
 
-const props = defineProps<{ value: string, lang?: string }>()
+const props = defineProps<{ value: string, lang?: string, class?: string }>()
 
-const { data } = await useAsyncData(useId(), () => codeToTokens(props.value, {
-	lang: (props.lang ?? "text") as BundledLanguage,
-	themes: { light: "github-light", dark: "dracula" },
-}))
+const { data } = await useAsyncData(
+	() => `code:${hash([props.lang,
+		props.value])}`,
+	() => codeToTokens(props.value, {
+		lang: (props.lang ?? "text") as BundledLanguage,
+		themes: { light: "github-light", dark: "dracula" },
+	}),
+)
 </script>
 
 <template>
-	<pre class="code-block bg-muted border border-muted rounded-md p-4 text-sm font-mono overflow-x-auto"><code><template
+	<pre :class="twMerge('code-block bg-muted border border-muted rounded-md p-4 text-sm font-mono overflow-x-auto', props.class)"><code><template
 		v-for="(line, i) in data?.tokens"
 		:key="i"
 	><span

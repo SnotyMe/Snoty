@@ -1,18 +1,28 @@
 package me.snoty.node.mapper
 
-import io.mockk.mockk
+import me.snoty.utils.template.liquid.LiquidTemplateParserBuilder
 import org.bson.Document
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import org.koin.core.Koin
+import org.koin.core.component.KoinComponent
+import org.koin.dsl.module
 import org.slf4j.LoggerFactory
 
 abstract class MapperEngineTest(val engine: MapperEngine) {
 	val logger = LoggerFactory.getLogger(MapperEngineTest::class.java)!!
 
+	val koin = Koin().also { koin ->
+		koin.loadModules(listOf(module {
+			single { LiquidTemplateParserBuilder(koin) }
+		}))
+	}
 	protected fun settings(vararg keys: Pair<String, String>) = MapperSettings(engine = engine, fields = keys.toMap())
 	protected fun MapperEngine.template(settings: MapperSettings, data: Document) =
-		this.template(logger, mockk(relaxed = true), settings, data)
+		this.template(logger, object : KoinComponent {
+			override fun getKoin() = koin
+		}, settings, data)
 
 	abstract fun simple()
 	abstract fun dotToMap()

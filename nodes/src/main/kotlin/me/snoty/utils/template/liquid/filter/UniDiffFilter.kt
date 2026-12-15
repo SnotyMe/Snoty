@@ -1,4 +1,4 @@
-package me.snoty.node.mapper.filter
+package me.snoty.utils.template.liquid.filter
 
 import com.github.difflib.DiffUtils
 import com.github.difflib.UnifiedDiffUtils
@@ -6,7 +6,6 @@ import liqp.TemplateContext
 import liqp.filters.Filter
 import me.snoty.extension.state.getNew
 import me.snoty.extension.state.getOld
-import me.snoty.node.mapper.FilterFactory
 import me.snoty.utils.orNull
 import me.snoty.utils.skip
 import org.bson.Document

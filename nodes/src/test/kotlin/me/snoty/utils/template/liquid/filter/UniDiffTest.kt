@@ -1,4 +1,4 @@
-package me.snoty.node.mapper.filter
+package me.snoty.utils.template.liquid.filter
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test

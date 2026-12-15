@@ -1,10 +1,10 @@
 package me.snoty.node.mapper
 
-import liqp.TemplateParser
-import me.snoty.extension.injection.getFromAllScopes
 import me.snoty.utils.bson.setByPath
+import me.snoty.utils.template.liquid.LiquidTemplateParserBuilder
 import org.bson.Document
 import org.koin.core.component.KoinComponent
+import org.koin.core.component.get
 import org.slf4j.Logger
 
 enum class MapperEngine(private val templater: Templater) {
@@ -24,15 +24,7 @@ enum class MapperEngine(private val templater: Templater) {
 
 	LIQUID({ logger, settings, data ->
 		val mappedData = Document()
-		val templateParser = TemplateParser.Builder()
-			.apply {
-				getKoin()
-					.getFromAllScopes<FilterFactory>()
-					.forEach {
-						withFilter(it.createFilter(logger))
-					}
-			}
-			.build()
+		val templateParser = get<LiquidTemplateParserBuilder>().buildLiquidTemplateParser()
 
 		settings.fields.forEach { (key, value) ->
 			val template = templateParser.parse(value)

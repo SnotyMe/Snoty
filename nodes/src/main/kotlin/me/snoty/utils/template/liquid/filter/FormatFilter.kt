@@ -1,8 +1,7 @@
-package me.snoty.node.mapper.filter
+package me.snoty.utils.template.liquid.filter
 
 import liqp.TemplateContext
 import liqp.filters.Filter
-import me.snoty.node.mapper.FilterFactory
 import org.koin.core.annotation.Single
 import org.slf4j.Logger
 

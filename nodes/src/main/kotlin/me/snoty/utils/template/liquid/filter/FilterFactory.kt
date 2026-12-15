@@ -1,4 +1,4 @@
-package me.snoty.node.mapper
+package me.snoty.utils.template.liquid.filter
 
 import liqp.filters.Filter
 import org.koin.core.component.KoinComponent

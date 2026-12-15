@@ -15,8 +15,10 @@ class BackendApiOptInTest {
 			.assertArchitecture {
 				val nodes = Layer("Nodes", "me.snoty.node..")
 				val backendApi = Layer("BackendApi", "me.snoty.backend..")
+				val utils = Layer("Utils", "me.snoty.utils..")
 
 				nodes.doesNotDependOn(backendApi)
+				nodes.dependsOn(utils)
 			}
 	}
 }
