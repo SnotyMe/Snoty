@@ -1,5 +1,6 @@
 plugins {
 	id("snoty.extension-conventions")
+	id("snoty.openapi-conventions")
 }
 
 dependencies {
@@ -14,4 +15,17 @@ dependencies {
 
 	testImplementation(testFixtures(projects.backendApi))
 	testImplementation(libs.tests.konsist)
+}
+
+openApi {
+	client(
+		name = "vikunja",
+		file = projectDir.resolve("openapi/vikunja.json"),
+		packageName = "io.vikunja.client",
+	) {
+		openapiNormalizer.set(mapOf("FILTER" to "tag:tasks|labels"))
+		modelNamePrefix.set("Vikunja")
+		// incorrectly resolves to java.io.File before above prefix is added
+		modelNameMappings.set(mapOf("File" to "VikunjaFile"))
+	}
 }
