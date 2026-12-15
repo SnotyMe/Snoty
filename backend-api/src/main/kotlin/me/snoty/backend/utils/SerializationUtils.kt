@@ -7,11 +7,13 @@ import kotlinx.serialization.modules.plus
 import kotlinx.serialization.modules.polymorphic
 import kotlinx.serialization.modules.subclass
 import kotlinx.serialization.serializer
+import me.snoty.backend.utils.serialization.UriSerializer
 import me.snoty.node.EmptyNodeSettings
 import me.snoty.node.InvalidNodeSettings
 import me.snoty.node.NodeSettings
 import me.snoty.node.metadata.metadataSerializersModule
 import org.koin.core.annotation.Single
+import java.net.URI
 import kotlin.reflect.KClass
 
 /**
@@ -27,6 +29,7 @@ val kotlinxSerializersModule = SerializersModule {
 		subclass(EmptyNodeSettings::class)
 		subclass(InvalidNodeSettings::class)
 	}
+	contextual(URI::class, UriSerializer)
 }
 
 @Single
