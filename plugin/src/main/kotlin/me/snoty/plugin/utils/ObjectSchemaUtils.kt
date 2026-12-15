@@ -27,7 +27,7 @@ fun generateObjectSchema(resolver: Resolver, clazz: KSClassDeclaration, visited:
 		EmptySchema::class.asClassName() -> return emptyList()
 	}
 
-	return clazz.getDeclaredProperties().filterNot { it.hasAnnotation<Transient>() }.map { prop ->
+	return clazz.getDeclaredProperties().filterNot { it.hasAnnotation<Transient>() || !it.hasBackingField }.map { prop ->
 		val name = prop.simpleName
 		val hidden = prop.hasAnnotation<FieldHidden>()
 		val censored = prop.hasAnnotation<FieldCensored>()
