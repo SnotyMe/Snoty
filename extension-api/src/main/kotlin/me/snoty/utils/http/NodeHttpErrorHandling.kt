@@ -108,7 +108,11 @@ val NodeHttpErrorHandling = createClientPlugin("NodeHttpErrorHandling", ::NodeHt
 
 private val CONTENT_TYPE_MARKDOWN_MAP = mapOf(
 	ContentType.Application.Json to "json",
+	ContentType.Application.ProblemJson to "json",
+
 	ContentType.Text.Xml to "xml",
+	ContentType.Application.Xml to "xml",
+	ContentType.Application.ProblemXml to "xml",
 )
 private fun isTimeoutException(e: Throwable): Boolean =
 	e is HttpRequestTimeoutException ||
