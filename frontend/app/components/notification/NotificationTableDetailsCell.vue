@@ -11,12 +11,21 @@ const expanded = ref(false)
 const descriptionElement = useTemplateRef("description")
 
 const debugDetails = computed(() => {
-	const content = props.notification.attributes[NotificationAttribute.DebugDetailsContent]
+	let content = props.notification.attributes[NotificationAttribute.DebugDetailsContent]
 	if (!content) return undefined
+
+	const lang = props.notification.attributes[NotificationAttribute.DebugDetailsLanguage]
+	if (lang === "json") {
+		try {
+			content = JSON.stringify(JSON.parse(content), null, 2)
+		} catch (e) {
+			console.error("Couldn't re-format debug details JSON", e)
+		}
+	}
 
 	return {
 		content,
-		lang: props.notification.attributes[NotificationAttribute.DebugDetailsLanguage],
+		lang,
 	}
 })
 
@@ -56,6 +65,7 @@ const canExpand = computed(() => {
 		<CodeBlock
 			:value="debugDetails.content"
 			:lang="debugDetails.lang"
+			class="p-2!"
 		/>
 	</ClientOnly>
 </template>
