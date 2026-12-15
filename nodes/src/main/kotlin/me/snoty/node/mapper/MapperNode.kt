@@ -32,7 +32,7 @@ data class MapperSettings(
 @RegisterNode(
 	name = "mapper",
 	displayName = "Mapper",
-	icon = Icon(name = "lucide-shuffle"),
+	icon = Icon(name = "lucide-table-dictionary"),
 	stereotype = NodeStereotype.MIDDLE,
 	settingsType = MapperSettings::class,
 	inputType = EmptySchema::class,

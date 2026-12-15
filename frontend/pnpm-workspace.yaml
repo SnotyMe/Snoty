@@ -8,3 +8,7 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
    - '@iconify-json/lucide@1.2.167'
+
+publicHoistPattern:
+   - ohash
+   - tailwind-merge
