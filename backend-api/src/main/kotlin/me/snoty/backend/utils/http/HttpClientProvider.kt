@@ -19,7 +19,48 @@ import me.snoty.node.metadata.NodeMetadata
 import me.snoty.utils.http.NodeHttpErrorHandling
 import me.snoty.utils.http.configureProxy
 import org.koin.core.annotation.Factory
-import org.koin.core.annotation.Provided
+
+@Factory
+class NodeHttpClientConfigurer(
+	private val openTelemetry: OpenTelemetry,
+	private val defaultProxyWrapper: DefaultProxyWrapper,
+	private val buildInfo: BuildInfo,
+	private val config: AntiAbuseConfigWrapper,
+	private val metadata: NodeMetadata
+) {
+	fun configure(client: HttpClientConfig<*>) = client.apply {
+		configureBase(openTelemetry)
+
+		defaultProxyWrapper.defaultProxy?.let {
+			configureProxy(it)
+		}
+
+		install(NodeHttpErrorHandling) {
+			failureDomain = metadata.type.value
+			displayName = metadata.displayName
+		}
+
+		install(UserAgent) {
+			agent = "Snoty/${buildInfo.version}"
+		}
+
+		install(DefaultRequest) {
+			val nodeId = KMDC.get(NODE_ID)
+			nodeId?.let { header(HttpHeaders.XSnotyNodeId, it) }
+
+			val contactEmail = config.antiAbuse?.contactEmail
+			contactEmail?.let {
+				val mail = when {
+					nodeId != null -> it.replace("@", "+${nodeId}@")
+					else -> it
+				}
+				header(HttpHeaders.From, mail)
+			}
+
+			header(HttpHeaders.XSnoty, true)
+		}
+	}
+}
 
 /**
  * Provides an opinionated Ktor [HttpClient] for Node Handlers.
@@ -29,43 +70,8 @@ import org.koin.core.annotation.Provided
  * Prefer to utilize this function if you need http client functionality as this will guarantee the best compatibility and observability.
  */
 @Factory
-fun httpClient(
-	@Provided openTelemetry: OpenTelemetry,
-	@Provided defaultProxyWrapper: DefaultProxyWrapper,
-	buildInfo: BuildInfo,
-	config: AntiAbuseConfigWrapper,
-	metadata: NodeMetadata,
-) = HttpClient(OkHttp) {
-	configureBase(openTelemetry)
-
-	defaultProxyWrapper.defaultProxy?.let {
-		configureProxy(it)
-	}
-
-	install(NodeHttpErrorHandling) {
-		failureDomain = metadata.type.value
-		displayName = metadata.displayName
-	}
-
-	install(UserAgent) {
-		agent = "Snoty/${buildInfo.version}"
-	}
-
-	install(DefaultRequest) {
-		val nodeId = KMDC.get(NODE_ID)
-		nodeId?.let { header(HttpHeaders.XSnotyNodeId, it) }
-
-		val contactEmail = config.antiAbuse?.contactEmail
-		contactEmail?.let {
-			val mail = when {
-                nodeId != null -> it.replace("@", "+${nodeId}@")
-                else -> it
-            }
-			header(HttpHeaders.From, mail)
-		}
-
-		header(HttpHeaders.XSnoty, true)
-	}
+fun provideHttpClient(configurer: NodeHttpClientConfigurer) = HttpClient(OkHttp) {
+	configurer.configure(this)
 }
 
 fun HttpClientConfig<*>.configureBase(openTelemetry: OpenTelemetry) {

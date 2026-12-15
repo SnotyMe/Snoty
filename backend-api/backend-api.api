@@ -715,7 +715,7 @@ public final class me/snoty/backend/utils/http/FlowErrorsKt {
 
 public final class me/snoty/backend/utils/http/HttpClientProviderKt {
 	public static final fun configureBase (Lio/ktor/client/HttpClientConfig;Lio/opentelemetry/api/OpenTelemetry;)V
-	public static final fun httpClient (Lio/opentelemetry/api/OpenTelemetry;Lme/snoty/backend/utils/http/DefaultProxyWrapper;Lme/snoty/backend/build/BuildInfo;Lme/snoty/backend/config/AntiAbuseConfigWrapper;Lme/snoty/node/metadata/NodeMetadata;)Lio/ktor/client/HttpClient;
+	public static final fun provideHttpClient (Lme/snoty/backend/utils/http/NodeHttpClientConfigurer;)Lio/ktor/client/HttpClient;
 }
 
 public final class me/snoty/backend/utils/http/HttpHeaderUtilsKt {
@@ -726,6 +726,11 @@ public final class me/snoty/backend/utils/http/HttpHeaderUtilsKt {
 public final class me/snoty/backend/utils/http/NodeErrorsKt {
 	public static final fun invalidNodeId (Lio/ktor/server/application/ApplicationCall;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static final fun nodeNotFound-GLa--o0 (Lio/ktor/server/application/ApplicationCall;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class me/snoty/backend/utils/http/NodeHttpClientConfigurer {
+	public fun <init> (Lio/opentelemetry/api/OpenTelemetry;Lme/snoty/backend/utils/http/DefaultProxyWrapper;Lme/snoty/backend/build/BuildInfo;Lme/snoty/backend/config/AntiAbuseConfigWrapper;Lme/snoty/node/metadata/NodeMetadata;)V
+	public final fun configure (Lio/ktor/client/HttpClientConfig;)Lio/ktor/client/HttpClientConfig;
 }
 
 public final class me/snoty/backend/utils/serialization/UriSerializer : kotlinx/serialization/KSerializer {
