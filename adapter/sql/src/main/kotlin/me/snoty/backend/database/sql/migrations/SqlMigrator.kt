@@ -23,11 +23,13 @@ class SqlMigrator(
 	private val buildInfo: BuildInfo,
 	private val koin: Koin,
 	private val sqlTableRegistry: SqlTableRegistry,
+	private val dynamicTableManager: DynamicTableManager,
 ) {
 	private val logger = KotlinLogging.logger {}
 
 	suspend fun migrate() {
 		logger.info { "Migrating database using Flyway..." }
+
 		val sanitizedVersion = buildInfo.version.replace("(\\d+\\.\\d+.\\d+).*".toRegex()) { it.groupValues[1] }
 		val flyway = Flyway.configure()
 			.loggers("slf4j")
@@ -40,8 +42,10 @@ class SqlMigrator(
 			.load()
 
 		val migrationResult = flyway.migrate()
-		logger.info { "Database migration complete. ${migrationResult.migrationsExecuted} Migrations applied. Verifying schema..." }
+		logger.debug { "Database migration complete. ${migrationResult.migrationsExecuted} Migrations applied. Managing dynamic tables..." }
+		dynamicTableManager.manageTables()
 
+		logger.debug { "Dynamic tables managed. Verifying schema..." }
 		database.suspendTransaction {
 			val tables: List<Table> = sqlTableRegistry.getTables()
 			val required = MigrationUtils.statementsRequiredForDatabaseMigration(*tables.toTypedArray())

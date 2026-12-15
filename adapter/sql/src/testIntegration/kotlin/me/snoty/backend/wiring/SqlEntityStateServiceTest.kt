@@ -1,8 +1,7 @@
 package me.snoty.backend.wiring
 
 import io.mockk.mockk
-import me.snoty.backend.database.sql.TestSqlTableRegistry
-import me.snoty.backend.database.sql.migrations.impl.`V0_2_0_1772393750__entity-state`
+import me.snoty.backend.database.sql.migrations.createMissingTables
 import me.snoty.backend.database.sql.testDatabaseProvider
 import me.snoty.backend.database.utils.EntityStateTable
 import me.snoty.backend.database.utils.SqlEntityStateService
@@ -25,11 +24,9 @@ class SqlEntityStateServiceTest : EntityStateServiceSpec({ NodeId(Uuid.random().
 	private val nodeTable = NodeTable(flowTable, json)
 	private val entityStateTable = EntityStateTable(nodeType, nodeTable)
 
-	private val db = testDatabaseProvider.getDatabase(
-		extraMigrations = listOf(
-			`V0_2_0_1772393750__entity-state`(TestSqlTableRegistry(entityStateTable))
-		)
-	) {}
+	private val db = testDatabaseProvider.getDatabase {
+		createMissingTables(listOf(entityStateTable))
+	}
 
 	val bsonTypeClassMap = bsonTypeClassMap()
 	private val codecRegistry = provideCodecRegistry(CodecRegistryProvider(provideStateCodecRegistry(bsonTypeClassMap, provideApiCodec(bsonTypeClassMap).registry)))
