@@ -12,6 +12,9 @@ dependencies {
 	libs.plugins.koin.compiler.get().apply {
 		implementation("io.insert-koin.compiler.plugin:io.insert-koin.compiler.plugin.gradle.plugin:$version")
 	}
+	libs.versions.openapi.generator.get().let { version ->
+		implementation("org.openapi.generator:org.openapi.generator.gradle.plugin:$version")
+	}
 }
 
 publishing {
