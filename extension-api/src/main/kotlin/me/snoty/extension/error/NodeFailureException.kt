@@ -15,3 +15,18 @@ open class NodeFailureException(
 	val graceful: Boolean = true,
 	cause: Throwable? = null,
 ) : RuntimeException(description?.let { "$title: $it" } ?: title, cause)
+
+@Throws(NodeFailureException::class)
+fun fail(
+	title: String,
+	description: String? = null,
+	type: String? = null,
+	attributes: NotificationAttributes? = null,
+	graceful: Boolean = true,
+): Nothing = throw NodeFailureException(
+	type = type,
+	title = title,
+	description = description,
+	attributes = attributes,
+	graceful = graceful,
+)

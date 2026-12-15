@@ -458,6 +458,11 @@ public class me/snoty/extension/error/NodeFailureException : java/lang/RuntimeEx
 	public final fun getType ()Ljava/lang/String;
 }
 
+public final class me/snoty/extension/error/NodeFailureExceptionKt {
+	public static final fun fail (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Z)Ljava/lang/Void;
+	public static synthetic fun fail$default (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ZILjava/lang/Object;)Ljava/lang/Void;
+}
+
 public class me/snoty/extension/error/NotFoundException : me/snoty/extension/error/HttpStatusException {
 	public fun <init> ()V
 	public fun <init> (Ljava/lang/String;)V
