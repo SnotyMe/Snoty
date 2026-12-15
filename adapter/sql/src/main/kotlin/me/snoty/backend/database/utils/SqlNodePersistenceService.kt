@@ -32,7 +32,7 @@ class SqlNodePersistenceService<T : Any>(
 ) : NodePersistenceService<T>, KoinComponent {
 	private val nodePersistenceTable = NodePersistenceTable<T>(nodeType, name, nodeTable)
 
-	override suspend fun persistEntity(node: Node, entityId: String, entity: T) {
+	override suspend fun persistEntity(node: Node, entityId: String, entity: T): Unit = db.suspendTransaction {
 		nodePersistenceTable.upsert {
 			it[this.nodeId] = node.id
 			it[this.entityId] = entityId
