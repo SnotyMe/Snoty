@@ -112,9 +112,14 @@ watch(settings, debouncedSettingsUpdate, { deep: true })
 					v-model="name"
 					variant="ghost"
 					color="primary"
-					class="w-full nodrag"
+					:ui="{ base: 'ps-8' }"
+					class="w-full nodrag ps-1"
 					@change="updateName(name)"
-				/>
+				>
+					<template #leading>
+						<NodeIcon :icon="metadata.icon"/>
+					</template>
+				</UInput>
 
 				<NodePauseButton
 					v-if="metadata.stereotype === NodeMetadataStereotypeEnum.Trigger"

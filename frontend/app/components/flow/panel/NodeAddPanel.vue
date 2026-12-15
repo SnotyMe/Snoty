@@ -127,12 +127,7 @@ async function addNode(metadata: NodeMetadata) {
 			class="flex-1 overflow-y-auto"
 		>
 			<template #leading="{ item }">
-				<UIcon
-					v-if="item.icon"
-					:name="`i-${item.icon.name}`"
-					:style="item.icon.color ? `color: ${item.icon.color}` : ''"
-					class="size-5"
-				/>
+				<NodeIcon :icon="item.icon"/>
 			</template>
 			<template #body="{ item }">
 				<div class="grid grid-cols-[auto_1fr] gap-x-4 grow items-center">
