@@ -44,7 +44,7 @@
 		"zod": "^4.4.3"
 	},
 	"devDependencies": {
-		"@iconify-json/lucide": "^1.2.125",
+		"@iconify-json/lucide": "^1.2.167",
 		"@iconify-json/simple-icons": "^1.2.87",
 		"@nuxt/eslint": "^1.16.0",
 		"@nuxt/icon": "^2.2.4",
