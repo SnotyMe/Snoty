@@ -27,7 +27,7 @@ fun generateObjectSchema(resolver: Resolver, clazz: KSClassDeclaration, visited:
 		EmptySchema::class.asClassName() -> return emptyList()
 	}
 
-	return clazz.getDeclaredProperties().filterNot { it.hasAnnotation<Transient>() || !it.hasBackingField }.map { prop ->
+	val objectSchema = clazz.getDeclaredProperties().filterNot { it.hasAnnotation<Transient>() || !it.hasBackingField }.map { prop ->
 		val name = prop.simpleName
 		val hidden = prop.hasAnnotation<FieldHidden>()
 		val censored = prop.hasAnnotation<FieldCensored>()
@@ -49,7 +49,35 @@ fun generateObjectSchema(resolver: Resolver, clazz: KSClassDeclaration, visited:
 			censored = censored,
 			details = details
 		)
-	}.toList()
+	}.toMutableList()
+
+	when (clazz.superTypes.count { it.resolve().declaration.modifiers.contains(Modifier.SEALED) }) {
+		0 -> {}
+		1 -> {
+			val constant = clazz.getAnnotation<SerialName>()?.value ?: clazz.simpleName.asString()
+			objectSchema += SchemaField(
+				name = "type",
+				type = "Enum",
+				displayName = "Type",
+				defaultValue = constant,
+				description = "The discriminator type of the object",
+				details = SchemaFieldDetails.EnumDetails(
+					values = listOf(
+						SchemaFieldDetails.EnumDetails.EnumConstant(
+							displayName = constant,
+							value = constant
+						)
+					)
+				),
+				hidden = true,
+				censored = false,
+			)
+		}
+
+		else -> error("Cannot generate schema for class with more than one sealed supertype")
+	}
+
+	return objectSchema
 }
 
 @OptIn(KspExperimental::class)
