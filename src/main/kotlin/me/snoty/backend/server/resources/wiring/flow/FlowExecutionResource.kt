@@ -2,12 +2,15 @@ package me.snoty.backend.server.resources.wiring.flow
 
 import io.ktor.http.*
 import io.ktor.openapi.*
+import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import io.ktor.server.routing.openapi.*
 import io.ktor.server.sse.*
 import io.ktor.sse.*
 import kotlinx.coroutines.flow.filter
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import me.snoty.backend.utils.getUser
 import me.snoty.backend.utils.hackyEncodeToString
@@ -16,8 +19,12 @@ import me.snoty.backend.wiring.execution.NodeDataEntryDto
 import me.snoty.backend.wiring.flow.execution.FlowExecutionEvent
 import me.snoty.backend.wiring.flow.execution.FlowExecutionEventService
 import me.snoty.backend.wiring.flow.execution.FlowExecutionService
+import me.snoty.core.node.NodeId
+import me.snoty.extension.error.NotFoundException
+import me.snoty.utils.http.respondStatus
 import me.snoty.utils.orNull
 import kotlin.time.Duration.Companion.seconds
+import kotlin.time.Instant
 import org.koin.ktor.ext.get as getDependency
 
 fun Route.flowExecutionResource() = route("flow") {
@@ -85,6 +92,23 @@ fun Route.flowExecutionResource() = route("flow") {
 					}
 				}
 			}
+		}
+
+		post("query-data") {
+			@Serializable
+			@SerialName("FlowExecutionsQueryDataRequest")
+			data class QueryDataRequest(val nodeIds: Set<String>, val before: Instant? = null)
+
+			val flow = getPersonalFlowOrNull() ?: return@post
+			val request: QueryDataRequest = call.receive()
+
+			val response = flowExecutionService.queryData(
+				flow = flow,
+				nodeIds = request.nodeIds.map(::NodeId).toSet(),
+				before = request.before,
+			) ?: return@post call.respondStatus(NotFoundException("No data found for this criteria"))
+
+			call.respond(response)
 		}
 	}
 

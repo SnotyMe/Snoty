@@ -2,7 +2,7 @@ import { EventSource } from "eventsource"
 import { injectAuth } from "~/utils/fetch"
 import type { FlowId } from "~/types/flow"
 import { getBaseUrl, useApi } from "~/api/backend/api-clients.ts"
-import { FlowApi } from "~/api/backend/generated"
+import { FlowApi, type FlowExecutionsQueryDataRequest } from "~/api/backend/generated"
 
 export const useFlowExecutions = (flowId: FlowId) => {
 	const flowApi = useApi(FlowApi)
@@ -36,9 +36,13 @@ export const useFlowExecutions = (flowId: FlowId) => {
 	const getFlowExecutionData = (executionId: string) =>
 		flowApi.wiringFlowIdExecutionsExecutionIdDataGet({ id: flowId, executionId })
 
+	const getNodeData = (request: FlowExecutionsQueryDataRequest) =>
+		flowApi.wiringFlowIdExecutionsQueryDataPost({ id: flowId, flowExecutionsQueryDataRequest: request })
+
 	return {
 		getFlowExecutions,
 		getFlowExecutionData,
+		getNodeData,
 		connect,
 		disconnect,
 	}

@@ -20,6 +20,7 @@ export * from './FlowExecutionEvent';
 export * from './FlowExecutionEventFlowEndedEvent';
 export * from './FlowExecutionEventFlowLogEvent';
 export * from './FlowExecutionEventFlowStartedEvent';
+export * from './FlowExecutionsQueryDataRequest';
 export * from './FlowImportResponse';
 export * from './FlowNode';
 export * from './Icon';

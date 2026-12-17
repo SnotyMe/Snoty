@@ -8,11 +8,13 @@ import me.snoty.backend.scheduling.FlowTriggerReason
 import me.snoty.backend.wiring.execution.*
 import me.snoty.backend.wiring.flow.FlowTable
 import me.snoty.core.flow.Workflow
+import me.snoty.core.node.NodeId
 import me.snoty.core.user.UserId
 import org.jetbrains.exposed.v1.core.*
 import org.jetbrains.exposed.v1.jdbc.*
 import org.koin.core.annotation.Single
 import kotlin.time.Clock
+import kotlin.time.Instant
 
 @Single
 class SqlFlowExecutionService(
@@ -121,12 +123,21 @@ class SqlFlowExecutionService(
 			.select(flowExecutionDataTable.columns)
 			.where { (flowExecutionTable.flowId eq flow.id) and (flowExecutionDataTable.executionId eq jobId) }
 			.map {
-				NodeDataEntryDto(
-					timestamp = it[flowExecutionDataTable.timestamp],
-					node = it[flowExecutionDataTable.node],
-					data = it[flowExecutionDataTable.data],
-				)
+				it.toNodeDataEntryDto(flowExecutionDataTable)
 			}
+	}
+
+	override suspend fun queryData(flow: Workflow, nodeIds: Set<NodeId>, before: Instant?): NodeDataEntryDto? = db.suspendTransaction {
+		flowExecutionDataTable
+			.join(flowExecutionTable, JoinType.INNER)
+			.select(flowExecutionDataTable.columns)
+			.orderBy(flowExecutionDataTable.timestamp, SortOrder.DESC)
+			.where {
+				(flowExecutionTable.flowId eq flow.id) and (flowExecutionDataTable.node inList nodeIds) andIfNotNull before?.let { flowExecutionDataTable.timestamp less it }
+			}
+			.limit(1)
+			.map { it.toNodeDataEntryDto(flowExecutionDataTable) }
+			.firstOrNull()
 	}
 
 	override suspend fun deleteAll(flow: Workflow) = db.suspendTransaction<Unit> {

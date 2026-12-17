@@ -6,10 +6,7 @@ import com.mongodb.kotlin.client.model.Projections.projection
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.asFlow
-import kotlinx.coroutines.flow.flatMapConcat
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import me.snoty.backend.data.MongoIntermediateDataMapper
 import me.snoty.backend.database.mongo.*
@@ -18,6 +15,7 @@ import me.snoty.backend.wiring.execution.*
 import me.snoty.backend.wiring.flow.FlowFeatureFlags
 import me.snoty.backend.wiring.flow.MongoWorkflow
 import me.snoty.core.flow.Workflow
+import me.snoty.core.node.NodeId
 import me.snoty.core.user.UserId
 import org.bson.codecs.pojo.annotations.BsonId
 import org.bson.types.ObjectId
@@ -52,6 +50,10 @@ class MongoFlowExecutionService(
 
 			createIndexes(
 				dataCollection,
+				IndexModel(
+					// used by the queryData aggregation - it filters by Flow and Node
+					Indexes.descending(MongoExecutionData::flowId.name, "${MongoExecutionData::entries.name}.${MongoNodeDataEntry::node.name}"),
+				),
 				IndexModel(
 					Indexes.descending(MongoExecutionData::creationDate.name),
 					IndexOptions()
@@ -190,14 +192,34 @@ class MongoFlowExecutionService(
 			)
 		)
 			.flatMapConcat { execution ->
-				execution.entries.asFlow().map {
-					NodeDataEntryDto(
-						timestamp = it.timestamp,
-						node = it.node,
-						data = it.data,
-					)
-				}
+				execution.entries.asFlow().map(MongoNodeDataEntry::toDto)
 			}
+
+	override suspend fun queryData(flow: Workflow, nodeIds: Set<NodeId>, before: Instant?): NodeDataEntryDto? {
+		val entries = MongoExecutionData::entries.name
+		val entryNode = "$entries.${MongoNodeDataEntry::node.name}"
+		val entryTimestamp = "$entries.${MongoNodeDataEntry::timestamp.name}"
+		val nodeIdValues = nodeIds.map { it.value }
+
+		return dataCollection.aggregate<MongoNodeDataEntry>(
+			Aggregates.match(
+				Filters.and(
+					Filters.eq(MongoExecutionData::flowId.name, flow.id.objectId),
+					Filters.`in`(entryNode, nodeIdValues),
+				)
+			),
+			Aggregates.unwind(MongoExecutionData::entries.projection),
+			Aggregates.match(
+				Filters.and(
+					Filters.`in`(entryNode, nodeIdValues),
+					if (before != null) Filters.lt(entryTimestamp, before) else Filters.empty(),
+				)
+			),
+			Aggregates.sort(Sorts.descending(entryTimestamp)),
+			Aggregates.limit(1),
+			Aggregates.replaceRoot(MongoExecutionData::entries.projection),
+		).firstOrNull()?.toDto()
+	}
 
 	override suspend fun deleteAll(flow: Workflow) {
 		collection.deleteMany(Filters.eq(MongoExecutionLogs::flowId.name, flow.id.objectId))

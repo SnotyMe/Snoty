@@ -32,6 +32,7 @@ models/FlowExecutionEvent.ts
 models/FlowExecutionEventFlowEndedEvent.ts
 models/FlowExecutionEventFlowLogEvent.ts
 models/FlowExecutionEventFlowStartedEvent.ts
+models/FlowExecutionsQueryDataRequest.ts
 models/FlowImportResponse.ts
 models/FlowNode.ts
 models/Icon.ts

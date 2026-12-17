@@ -21,6 +21,7 @@ import type {
   FlowCreateRequest,
   FlowExecution,
   FlowExecutionEvent,
+  FlowExecutionsQueryDataRequest,
   FlowImportResponse,
   ImportFlow,
   NodeDataEntryDto,
@@ -41,6 +42,8 @@ import {
     FlowExecutionToJSON,
     FlowExecutionEventFromJSON,
     FlowExecutionEventToJSON,
+    FlowExecutionsQueryDataRequestFromJSON,
+    FlowExecutionsQueryDataRequestToJSON,
     FlowImportResponseFromJSON,
     FlowImportResponseToJSON,
     ImportFlowFromJSON,
@@ -68,6 +71,11 @@ export interface WiringFlowIdExecutionsGetRequest {
     id: string;
     startFrom?: string;
     limit?: string;
+}
+
+export interface WiringFlowIdExecutionsQueryDataPostRequest {
+    id: string;
+    flowExecutionsQueryDataRequest?: FlowExecutionsQueryDataRequest;
 }
 
 export interface WiringFlowIdExecutionsSseGetRequest {
@@ -294,6 +302,54 @@ export class FlowApi extends runtime.BaseAPI {
      */
     async wiringFlowIdExecutionsGet(requestParameters: WiringFlowIdExecutionsGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<FlowExecution>> {
         const response = await this.wiringFlowIdExecutionsGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for wiringFlowIdExecutionsQueryDataPost without sending the request
+     */
+    async wiringFlowIdExecutionsQueryDataPostRequestOpts(requestParameters: WiringFlowIdExecutionsQueryDataPostRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling wiringFlowIdExecutionsQueryDataPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/wiring/flow/{id}/executions/query-data`;
+        urlPath = urlPath.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: FlowExecutionsQueryDataRequestToJSON(requestParameters['flowExecutionsQueryDataRequest']),
+        };
+    }
+
+    /**
+     * 
+     */
+    async wiringFlowIdExecutionsQueryDataPostRaw(requestParameters: WiringFlowIdExecutionsQueryDataPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<NodeDataEntryDto>> {
+        const requestOptions = await this.wiringFlowIdExecutionsQueryDataPostRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => NodeDataEntryDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * 
+     */
+    async wiringFlowIdExecutionsQueryDataPost(requestParameters: WiringFlowIdExecutionsQueryDataPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<NodeDataEntryDto> {
+        const response = await this.wiringFlowIdExecutionsQueryDataPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

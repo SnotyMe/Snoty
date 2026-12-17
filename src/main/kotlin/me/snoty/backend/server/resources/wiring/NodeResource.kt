@@ -18,7 +18,7 @@ fun Route.nodeResource() = route("node") {
 
 	nodeUpdate(nodeService)
 
-	nodeTrigger(get())
+	nodeTrigger(get(), get())
 }.describe {
 	tag("node")
 }

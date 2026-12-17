@@ -23,18 +23,21 @@ const emit = defineEmits<{
 		:ui="mergeUi(ui ?? {}, { root: 'border-s border-s-default', body: 'px-1 py-0' })"
 		@update:collapsed="emit('close')"
 	>
-		<template #default="{ collapse }">
-			<div class="absolute h-full flex -ml-5 items-center">
+		<template
+			v-for="(_, slot) of $slots"
+			#[slot]="scope"
+		>
+			<div v-if="slot === 'default'" :key="`sidebar-${slot}`" class="absolute h-full flex -ml-5 items-center">
 				<UButton
 					icon="i-lucide-x"
 					variant="subtle"
 					class="z-5 rounded-full"
 					size="sm"
-					@click="collapse(true)"
+					@click="scope.collapse(true)"
 				/>
 			</div>
 
-			<slot/>
+			<slot :name="slot" v-bind="scope"/>
 		</template>
 	</UDashboardSidebar>
 </template>

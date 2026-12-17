@@ -6,7 +6,9 @@ import me.snoty.backend.wiring.execution.*
 import me.snoty.backend.wiring.flow.execution.FlowExecutionService
 import me.snoty.core.flow.FlowId
 import me.snoty.core.flow.Workflow
+import me.snoty.core.node.NodeId
 import me.snoty.core.user.UserId
+import kotlin.time.Instant
 
 class TestFlowExecutionService : FlowExecutionService {
 	data class FlowEntry(val flowId: FlowId, val logs: MutableList<NodeLogEntryDto>)
@@ -41,6 +43,7 @@ class TestFlowExecutionService : FlowExecutionService {
 	override fun query(flow: Workflow, startFrom: String?, limit: Int): Flow<FlowExecution> = throw NotImplementedError()
 
 	override fun queryData(flow: Workflow, jobId: String): Flow<NodeDataEntryDto> = throw NotImplementedError()
+	override suspend fun queryData(flow: Workflow, nodeIds: Set<NodeId>, before: Instant?) = throw NotImplementedError()
 
 	override suspend fun deleteAll(flow: Workflow) = throw NotImplementedError()
 }

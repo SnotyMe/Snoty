@@ -4,6 +4,7 @@ import type { StandaloneNode } from "~/api/backend/generated"
 import { NODE_SPACING } from "~/utils/flow.ts"
 import type { SnotyVueFlowNode } from "~/types/node.ts"
 import { createFlowDebugState } from "~/composables/flow/useFlowDebugState.ts"
+import { createFlowTriggerState } from "~/composables/flow/useFlowTriggerState.ts"
 
 export type FlowState = ReturnType<typeof createFlowState>
 
@@ -18,6 +19,7 @@ const createFlowState = () => {
 	const nodes = shallowRef<SnotyVueFlowNode[]>([])
 	const edges = shallowRef<VueEdge[]>([])
 	const debugState = createFlowDebugState()
+	const triggerState = createFlowTriggerState(edges)
 
 	const createNode = async (created: StandaloneNode) => {
 		removeSelectedNodes(getSelectedNodes.value as never)
@@ -61,6 +63,7 @@ const createFlowState = () => {
 		nodes,
 		edges,
 		debugState,
+		triggerState,
 		createNode,
 		deleteNode,
 		findNewNodePosition,

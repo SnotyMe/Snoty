@@ -9,6 +9,7 @@ import { useFlowEdges } from "~/composables/edge/useFlowEdges.ts"
 import { vueFlowDefaults } from "~/utils/vueFlow.ts"
 import type { SnotyVueFlowNode } from "~/types/node.ts"
 import ExecutionDataSidebar from "~/components/flow/execution/ExecutionDataSidebar.vue"
+import ExecutionTriggerSidebar from "~/components/flow/execution/ExecutionTriggerSidebar.vue"
 
 const props = defineProps<{
 	flowState: UseAsyncStateReturn<WorkflowWithNodes | null, [], false>
@@ -89,4 +90,5 @@ onMounted(async () => {
 	</VueFlow>
 
 	<ExecutionDataSidebar/>
+	<ExecutionTriggerSidebar/>
 </template>

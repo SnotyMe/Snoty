@@ -1,5 +1,6 @@
 package me.snoty.backend.wiring.flow.execution
 
+import me.snoty.backend.wiring.execution.NodeDataEntryDto
 import me.snoty.core.node.NodeId
 import org.bson.Document
 import org.bson.types.ObjectId
@@ -19,4 +20,10 @@ data class MongoNodeDataEntry(
 	val timestamp: Instant,
 	val node: NodeId,
 	val data: List<Document>,
-)
+) {
+	fun toDto(): NodeDataEntryDto = NodeDataEntryDto(
+		timestamp = timestamp,
+		node = node,
+		data = data,
+	)
+}

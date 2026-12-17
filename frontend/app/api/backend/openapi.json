@@ -1127,6 +1127,50 @@
                 ]
             }
         },
+        "/wiring/flow/{id}/executions/query-data": {
+            "post": {
+                "tags": [
+                    "flow"
+                ],
+                "summary": "",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/FlowExecutionsQueryDataRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NodeDataEntryDto"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "jwt-auth": []
+                    }
+                ]
+            }
+        },
         "/wiring/flow/{id}/executions/sse": {
             "get": {
                 "tags": [
@@ -3539,6 +3583,28 @@
                         "items": {
                             "type": "object"
                         }
+                    }
+                }
+            },
+            "FlowExecutionsQueryDataRequest": {
+                "type": "object",
+                "title": "FlowExecutionsQueryDataRequest",
+                "required": [
+                    "nodeIds"
+                ],
+                "properties": {
+                    "nodeIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "before": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
                     }
                 }
             },
