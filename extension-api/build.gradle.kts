@@ -13,6 +13,7 @@ dependencies { with(libs) {
 
 	api(configuration.hoplite.core)
 
+	api(libraries.bson)
 	api(libraries.bson.kotlin)
 	api(libraries.bson.kotlinx)
 
