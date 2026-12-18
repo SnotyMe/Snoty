@@ -50,7 +50,7 @@ class KtorServer(
 	private fun Application.installModules() {
 		setKoin(koin)
 		configureMonitoring(koin, serverConfig, openTelemetry, metricsRegistry)
-		configureHTTP(config.environment, serverConfig)
+		configureHTTP(config.environment, config, serverConfig)
 		authenticationProvider.configureKtor(this)
 		configureSerialization(json)
 		configureRouting(config)
