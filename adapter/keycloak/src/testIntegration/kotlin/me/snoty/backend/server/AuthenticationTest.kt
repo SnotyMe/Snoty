@@ -35,7 +35,7 @@ import kotlin.uuid.Uuid
 class AuthenticationTest {
 	companion object {
 		@Container
-		val keycloakContainer = KeycloakContainer("quay.io/keycloak/keycloak:26.7.4")
+		val keycloakContainer = KeycloakContainer("quay.io/keycloak/keycloak:26.8.3")
 		lateinit var keycloakConfig: KeycloakConfig
 		val oidcConfig by lazy {
 			keycloakConfig.toOidcConfig(keycloakConfig.internalBaseUrl)

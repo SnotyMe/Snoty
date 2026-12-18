@@ -158,7 +158,12 @@ class KeycloakConfigurer(private var realmsResource: RealmsResource, private var
 			// we have to fetch the client manually because Keycloak doesn't return the created client
 			clientsResource.findByClientId("snoty").single()
 		})
-		val serviceAccountUser = clientsResource.get(client.id).serviceAccountUser
+		val clientResource = clientsResource.get(client.id)
+
+		val kcAdminApiClientScope = realmResource.clientScopes().findAll().single { it.name == "kc-admin-api" }
+		clientResource.addDefaultClientScope(kcAdminApiClientScope.id)
+
+		val serviceAccountUser = clientResource.serviceAccountUser
 
 		val realmManagementId = clientsResource
 			.findByClientId("realm-management")
