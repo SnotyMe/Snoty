@@ -136,7 +136,7 @@ class SqlFlowExecutionService(
 			.where {
 				(flowExecutionTable.flowId eq flow.id) and
 					(flowExecutionDataTable.node inList nodeIds) and
-					(flowExecutionDataTable.data.jsonArrayLength() greater 1L) andIfNotNull
+					(flowExecutionDataTable.data.jsonArrayLength() greater 0L) andIfNotNull
 					before?.let { flowExecutionDataTable.timestamp less it }
 			}
 			.limit(1)
