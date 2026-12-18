@@ -96,11 +96,13 @@ async function addNode(metadata: NodeMetadata) {
 		height="min(50em, 100%)"
 		inner-class="flex flex-col gap-2"
 	>
-		<template #header>
+		<template #header="{ isOpen }">
 			<UInput
+				v-if="isOpen"
 				v-model="query"
 				icon="i-lucide-search"
 				variant="subtle"
+				autofocus
 				:placeholder="t('query.placeholder')"
 				:ui="{ trailing: 'pe-0' }"
 				class="w-full"

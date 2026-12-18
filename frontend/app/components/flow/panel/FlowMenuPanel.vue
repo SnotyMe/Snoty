@@ -46,7 +46,7 @@ const isOpen = computed(() => isSpecifiedPanelOpen(props.panel))
 						icon="i-lucide-x"
 						@click="close"
 					/>
-					<slot name="header"/>
+					<slot name="header" :is-open="isOpen"/>
 				</div>
 				<div class="flex items-center gap-1">
 					<slot name="actions"/>
