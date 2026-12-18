@@ -5,6 +5,7 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.serializer
 import org.jetbrains.exposed.v1.core.Column
 import org.jetbrains.exposed.v1.core.ColumnType
+import org.jetbrains.exposed.v1.core.CustomLongFunction
 import org.jetbrains.exposed.v1.core.Table
 import org.jetbrains.exposed.v1.core.vendors.H2Dialect
 import org.jetbrains.exposed.v1.core.vendors.PostgreSQLDialect
@@ -70,3 +71,5 @@ inline fun <reified T : Any> Table.jsonMaybeB(
 		deserialize = { jsonConfig.decodeFromString(kSerializer, it) },
 	),
 )
+
+fun <T : List<*>> Column<T>.jsonArrayLength() = CustomLongFunction("json_array_length", this)

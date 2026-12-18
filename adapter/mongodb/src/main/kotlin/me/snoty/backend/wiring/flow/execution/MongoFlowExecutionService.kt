@@ -213,6 +213,7 @@ class MongoFlowExecutionService(
 				Filters.and(
 					Filters.`in`(entryNode, nodeIdValues),
 					if (before != null) Filters.lt(entryTimestamp, before) else Filters.empty(),
+					Filters.exists("$entries.${MongoNodeDataEntry::data.name}.0")
 				)
 			),
 			Aggregates.sort(Sorts.descending(entryTimestamp)),

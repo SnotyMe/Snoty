@@ -4,6 +4,7 @@ import kotlinx.coroutines.flow.Flow
 import me.snoty.backend.data.SqlIntermediateDataMapper
 import me.snoty.backend.database.sql.flowTransaction
 import me.snoty.backend.database.sql.suspendTransaction
+import me.snoty.backend.database.sql.utils.jsonArrayLength
 import me.snoty.backend.scheduling.FlowTriggerReason
 import me.snoty.backend.wiring.execution.*
 import me.snoty.backend.wiring.flow.FlowTable
@@ -133,7 +134,10 @@ class SqlFlowExecutionService(
 			.select(flowExecutionDataTable.columns)
 			.orderBy(flowExecutionDataTable.timestamp, SortOrder.DESC)
 			.where {
-				(flowExecutionTable.flowId eq flow.id) and (flowExecutionDataTable.node inList nodeIds) andIfNotNull before?.let { flowExecutionDataTable.timestamp less it }
+				(flowExecutionTable.flowId eq flow.id) and
+					(flowExecutionDataTable.node inList nodeIds) and
+					(flowExecutionDataTable.data.jsonArrayLength() greater 1L) andIfNotNull
+					before?.let { flowExecutionDataTable.timestamp less it }
 			}
 			.limit(1)
 			.map { it.toNodeDataEntryDto(flowExecutionDataTable) }
