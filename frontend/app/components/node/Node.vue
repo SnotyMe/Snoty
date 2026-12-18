@@ -112,11 +112,11 @@ watch(settings, debouncedSettingsUpdate, { deep: true })
 					v-model="name"
 					variant="ghost"
 					color="primary"
-					:ui="{ base: 'ps-8' }"
+					:ui="{ base: metadata.icon && 'ps-8' }"
 					class="w-full nodrag ps-1"
 					@change="updateName(name)"
 				>
-					<template #leading>
+					<template v-if="metadata.icon" #leading>
 						<NodeIcon :icon="metadata.icon"/>
 					</template>
 				</UInput>
