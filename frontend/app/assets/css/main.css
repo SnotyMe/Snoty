@@ -129,6 +129,10 @@
 	fill-opacity: 0.4;
 }
 
+.vue-flow {
+	overflow: clip;
+}
+
 .shadow-lg-center {
 	box-shadow: 0 0 25px -3px var(--tw-shadow-color, oklab(from rgb(0 0 0 / 0.1) l a b / 70%)), 0 4px 6px -4px var(--tw-shadow-color, oklab(from rgb(0 0 0 / 0.1) l a b / 70%))
 }
