@@ -66,6 +66,8 @@ export * from './SchemaFieldDetailsGenericDetails';
 export * from './SchemaFieldDetailsMapDetails';
 export * from './SchemaFieldDetailsObjectDetails';
 export * from './SchemaFieldDetailsPlaintextDetails';
+export * from './SchemaFieldDetailsSealedObjectDetails';
+export * from './SchemaFieldDetailsSealedObjectDetailsSealedSubtypeDetails';
 export * from './StandaloneNode';
 export * from './StandaloneWorkflow';
 export * from './Task';

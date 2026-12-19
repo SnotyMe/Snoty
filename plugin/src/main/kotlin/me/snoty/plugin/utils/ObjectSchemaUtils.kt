@@ -153,14 +153,38 @@ fun Resolver.getDetails(
 		valueClassProperty != null -> getDetails(prop, visited, valueClassProperty.type.resolve(), annotated)
 
 		Any::class.isAssignableFrom(type, this) && !className.packageName.startsWith("java") && !className.packageName.startsWith("kotlin") -> {
-			if (visited.contains(className)) {
-				throw IllegalStateException("Circular reference detected: $visited")
-			}
+			val classDeclaration = type.declaration as KSClassDeclaration
+			val isSealed = classDeclaration.modifiers.contains(Modifier.SEALED)
 
-			SchemaFieldDetails.ObjectDetails(
-				className = className.canonicalName,
-				schema = generateObjectSchema(resolver = this, clazz = getKotlinClassByName(className.canonicalName)!!, visited = visited + className)!!
-			)
+			when {
+				visited.contains(className) ->
+					// probably a recursive reference of a sealed class in a subclass of that sealed class (see ReshapeField)
+					if (isSealed || getKotlinClassByName(visited.last().canonicalName)?.modifiers?.contains(Modifier.SEALED) == true) null
+					else throw IllegalStateException("Circular reference detected: $visited")
+
+				isSealed -> SchemaFieldDetails.SealedObjectDetails(
+					className = className.canonicalName,
+					schemas = classDeclaration.getSealedSubclasses()
+						.map {
+							val serialName = it.getAnnotation<SerialName>()?.value ?: it.simpleName.asString()
+							SchemaFieldDetails.SealedObjectDetails.SealedSubtypeDetails(
+								serialName = serialName,
+								displayName = it.getAnnotation<FieldName>()?.value ?: serialName,
+								schema = generateObjectSchema(resolver = this, clazz = it, visited = visited + className)!!
+							)
+						}
+						.toList()
+				)
+
+				else -> SchemaFieldDetails.ObjectDetails(
+					className = className.canonicalName,
+					schema = generateObjectSchema(
+						resolver = this,
+						clazz = getKotlinClassByName(className.canonicalName)!!,
+						visited = visited + className
+					)!!
+				)
+			}
 		}
 
 		else -> null

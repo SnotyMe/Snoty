@@ -929,6 +929,44 @@ public final class me/snoty/extension/schema/SchemaFieldDetails$PlaintextDetails
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class me/snoty/extension/schema/SchemaFieldDetails$SealedObjectDetails : me/snoty/extension/schema/SchemaFieldDetails {
+	public static final field Companion Lme/snoty/extension/schema/SchemaFieldDetails$SealedObjectDetails$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lme/snoty/extension/schema/SchemaFieldDetails$SealedObjectDetails;
+	public static synthetic fun copy$default (Lme/snoty/extension/schema/SchemaFieldDetails$SealedObjectDetails;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lme/snoty/extension/schema/SchemaFieldDetails$SealedObjectDetails;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getClassName ()Ljava/lang/String;
+	public final fun getSchemas ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/schema/SchemaFieldDetails$SealedObjectDetails$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/extension/schema/SchemaFieldDetails$SealedObjectDetails$SealedSubtypeDetails {
+	public static final field Companion Lme/snoty/extension/schema/SchemaFieldDetails$SealedObjectDetails$SealedSubtypeDetails$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lme/snoty/extension/schema/SchemaFieldDetails$SealedObjectDetails$SealedSubtypeDetails;
+	public static synthetic fun copy$default (Lme/snoty/extension/schema/SchemaFieldDetails$SealedObjectDetails$SealedSubtypeDetails;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lme/snoty/extension/schema/SchemaFieldDetails$SealedObjectDetails$SealedSubtypeDetails;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getSchema ()Ljava/util/List;
+	public final fun getSerialName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/schema/SchemaFieldDetails$SealedObjectDetails$SealedSubtypeDetails$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class me/snoty/extension/state/Change {
 	public fun <init> (Ljava/lang/Object;Ljava/lang/Object;)V
 	public final fun component1 ()Ljava/lang/Object;

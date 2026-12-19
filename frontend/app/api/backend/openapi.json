@@ -2,7 +2,7 @@
     "openapi": "3.1.1",
     "info": {
         "title": "snoty-backend",
-        "version": "0.11.0-SNAPSHOT"
+        "version": "0.11.0"
     },
     "servers": [
         {
@@ -1916,6 +1916,15 @@
     },
     "components": {
         "schemas": {
+            "NotificationAttribute": {
+                "type": "string",
+                "title": "NotificationAttribute",
+                "enum": [
+                    "notificationType",
+                    "debugDetails.content",
+                    "debugDetails.language"
+                ]
+            },
             "KeycloakAuthenticationMetadata": {
                 "type": "object",
                 "title": "KeycloakAuthenticationMetadata",
@@ -1964,15 +1973,6 @@
                 "discriminator": {
                     "propertyName": "AuthenticationMetadata"
                 }
-            },
-            "NotificationAttribute": {
-                "type": "string",
-                "title": "NotificationAttribute",
-                "enum": [
-                    "notificationType",
-                    "debugDetails.content",
-                    "debugDetails.language"
-                ]
             },
             "LocalAuthenticationMetadata": {
                 "type": "object",
@@ -2084,61 +2084,6 @@
                     }
                 }
             },
-            "BuildInfo": {
-                "type": "object",
-                "title": "BuildInfo",
-                "required": [
-                    "gitBranch",
-                    "gitCommit",
-                    "gitCommitDate",
-                    "buildDate",
-                    "version",
-                    "application"
-                ],
-                "properties": {
-                    "gitBranch": {
-                        "type": "string"
-                    },
-                    "gitCommit": {
-                        "type": "string"
-                    },
-                    "gitCommitDate": {
-                        "type": "string",
-                        "format": "date-time"
-                    },
-                    "buildDate": {
-                        "type": "string",
-                        "format": "date-time"
-                    },
-                    "version": {
-                        "type": "string"
-                    },
-                    "application": {
-                        "type": "string"
-                    }
-                }
-            },
-            "AboutResponse": {
-                "type": "object",
-                "title": "AboutResponse",
-                "required": [
-                    "serverTime",
-                    "hostname",
-                    "buildInfo"
-                ],
-                "properties": {
-                    "serverTime": {
-                        "type": "string",
-                        "format": "date-time"
-                    },
-                    "hostname": {
-                        "type": "string"
-                    },
-                    "buildInfo": {
-                        "$ref": "#/components/schemas/BuildInfo"
-                    }
-                }
-            },
             "KeycloakRegisterRequest": {
                 "type": "object",
                 "title": "KeycloakRegisterRequest",
@@ -2152,6 +2097,38 @@
                     },
                     "displayName": {
                         "type": "string"
+                    }
+                }
+            },
+            "OAuth2TokenResponse": {
+                "type": "object",
+                "title": "OAuth2TokenResponse",
+                "required": [
+                    "access_token",
+                    "token_type",
+                    "expires_in"
+                ],
+                "properties": {
+                    "access_token": {
+                        "type": "string"
+                    },
+                    "token_type": {
+                        "type": "string"
+                    },
+                    "expires_in": {
+                        "type": "integer"
+                    },
+                    "refresh_token": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "id_token": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
                     }
                 }
             },
@@ -2292,38 +2269,6 @@
                     }
                 }
             },
-            "OAuth2TokenResponse": {
-                "type": "object",
-                "title": "OAuth2TokenResponse",
-                "required": [
-                    "access_token",
-                    "token_type",
-                    "expires_in"
-                ],
-                "properties": {
-                    "access_token": {
-                        "type": "string"
-                    },
-                    "token_type": {
-                        "type": "string"
-                    },
-                    "expires_in": {
-                        "type": "integer"
-                    },
-                    "refresh_token": {
-                        "type": [
-                            "string",
-                            "null"
-                        ]
-                    },
-                    "id_token": {
-                        "type": [
-                            "string",
-                            "null"
-                        ]
-                    }
-                }
-            },
             "LocalAuthRegisterRequest": {
                 "type": "object",
                 "title": "LocalAuthRegisterRequest",
@@ -2417,6 +2362,61 @@
                     },
                     "name": {
                         "type": "string"
+                    }
+                }
+            },
+            "BuildInfo": {
+                "type": "object",
+                "title": "BuildInfo",
+                "required": [
+                    "gitBranch",
+                    "gitCommit",
+                    "gitCommitDate",
+                    "buildDate",
+                    "version",
+                    "application"
+                ],
+                "properties": {
+                    "gitBranch": {
+                        "type": "string"
+                    },
+                    "gitCommit": {
+                        "type": "string"
+                    },
+                    "gitCommitDate": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "buildDate": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "version": {
+                        "type": "string"
+                    },
+                    "application": {
+                        "type": "string"
+                    }
+                }
+            },
+            "AboutResponse": {
+                "type": "object",
+                "title": "AboutResponse",
+                "required": [
+                    "serverTime",
+                    "hostname",
+                    "buildInfo"
+                ],
+                "properties": {
+                    "serverTime": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "hostname": {
+                        "type": "string"
+                    },
+                    "buildInfo": {
+                        "$ref": "#/components/schemas/BuildInfo"
                     }
                 }
             },
@@ -2661,6 +2661,55 @@
                     }
                 }
             },
+            "SchemaFieldDetails.SealedObjectDetails.SealedSubtypeDetails": {
+                "type": "object",
+                "title": "SchemaFieldDetails.SealedObjectDetails.SealedSubtypeDetails",
+                "required": [
+                    "serialName",
+                    "displayName",
+                    "schema"
+                ],
+                "properties": {
+                    "serialName": {
+                        "type": "string"
+                    },
+                    "displayName": {
+                        "type": "string"
+                    },
+                    "schema": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/SchemaField"
+                        }
+                    }
+                }
+            },
+            "SchemaFieldDetails.SealedObjectDetails": {
+                "type": "object",
+                "title": "SchemaFieldDetails.SealedObjectDetails",
+                "required": [
+                    "type",
+                    "className",
+                    "schemas"
+                ],
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "SealedObject"
+                        ]
+                    },
+                    "className": {
+                        "type": "string"
+                    },
+                    "schemas": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/SchemaFieldDetails.SealedObjectDetails.SealedSubtypeDetails"
+                        }
+                    }
+                }
+            },
             "SchemaFieldDetails": {
                 "type": [
                     "object",
@@ -2691,6 +2740,9 @@
                     },
                     {
                         "$ref": "#/components/schemas/SchemaFieldDetails.PlaintextDetails"
+                    },
+                    {
+                        "$ref": "#/components/schemas/SchemaFieldDetails.SealedObjectDetails"
                     }
                 ],
                 "discriminator": {
@@ -2703,7 +2755,8 @@
                         "Generic": "#/components/schemas/SchemaFieldDetails.GenericDetails",
                         "Map": "#/components/schemas/SchemaFieldDetails.MapDetails",
                         "Object": "#/components/schemas/SchemaFieldDetails.ObjectDetails",
-                        "Plaintext": "#/components/schemas/SchemaFieldDetails.PlaintextDetails"
+                        "Plaintext": "#/components/schemas/SchemaFieldDetails.PlaintextDetails",
+                        "SealedObject": "#/components/schemas/SchemaFieldDetails.SealedObjectDetails"
                     }
                 }
             },

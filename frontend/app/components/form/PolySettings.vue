@@ -1,13 +1,18 @@
 <script setup lang="ts">
 import type {
-	SchemaField, SchemaFieldDetailsCollectionDetails, SchemaFieldDetailsMapDetails, SchemaFieldDetailsObjectDetails,
+	SchemaField,
+	SchemaFieldDetailsCollectionDetails,
+	SchemaFieldDetailsMapDetails,
+	SchemaFieldDetailsObjectDetails,
+	SchemaFieldDetailsSealedObjectDetails,
 } from "~/api/backend/generated"
+import type { DynamicFormValues } from "~/types/node"
 import DynamicForm from "~/components/form/DynamicForm.vue"
 import CollectionSettings from "~/components/form/CollectionSettings.vue"
 import MapSettings from "~/components/form/MapSettings.vue"
 import PrimitiveSettingField from "~/components/form/PrimitiveSettingField.vue"
 import ReshapeFieldsTreeSettings from "~/components/form/reshape/ReshapeFieldsTreeSettings.vue"
-import type { DynamicFormValues } from "~/types/node"
+import SealedObjectSettingField from "~/components/form/SealedObjectSettingField.vue"
 
 defineProps<{
 	metadata: SchemaField
@@ -38,6 +43,11 @@ const modelValue = defineModel({ required: true })
 			:fields="(metadata.details as SchemaFieldDetailsObjectDetails)?.schema"
 		/>
 	</template>
+	<SealedObjectSettingField
+		v-else-if="metadata.type === 'SealedObject'"
+		v-model="modelValue as DynamicFormValues"
+		:metadata="metadata as SchemaField & { details: SchemaFieldDetailsSealedObjectDetails }"
+	/>
 	<PrimitiveSettingField
 		v-else
 		v-model="modelValue"

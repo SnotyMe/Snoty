@@ -78,6 +78,8 @@ models/SchemaFieldDetailsGenericDetails.ts
 models/SchemaFieldDetailsMapDetails.ts
 models/SchemaFieldDetailsObjectDetails.ts
 models/SchemaFieldDetailsPlaintextDetails.ts
+models/SchemaFieldDetailsSealedObjectDetails.ts
+models/SchemaFieldDetailsSealedObjectDetailsSealedSubtypeDetails.ts
 models/StandaloneNode.ts
 models/StandaloneWorkflow.ts
 models/Task.ts

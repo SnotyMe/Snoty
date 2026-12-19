@@ -45,6 +45,20 @@ sealed class SchemaFieldDetails {
 	) : SchemaFieldDetails()
 
 	@Serializable
+	@SerialName("SealedObject")
+	data class SealedObjectDetails(
+		val className: String,
+		val schemas: List<SealedSubtypeDetails>
+	) : SchemaFieldDetails() {
+		@Serializable
+		data class SealedSubtypeDetails(
+			val serialName: String,
+			val displayName: String,
+			val schema: ObjectSchema,
+		)
+	}
+
+	@Serializable
 	@SerialName("Collection")
 	data class CollectionDetails(
 		val elementDetails: SchemaFieldDetails?,

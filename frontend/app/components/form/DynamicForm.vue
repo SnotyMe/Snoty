@@ -14,6 +14,7 @@ const hasChildren = (type: string) => {
 		"Collection",
 		"Map",
 		"Object",
+		"SealedObject",
 	].includes(type)
 }
 </script>
@@ -22,7 +23,7 @@ const hasChildren = (type: string) => {
 	<table class="border-collapse w-full">
 		<tbody>
 			<tr v-for="field in fields" :key="field.name" class="not-last:border-b not-last:border-accented *:p-2">
-				<th :colspan="hasChildren(field.type) ? 2 : 1" class="w-min align-middle">
+				<th :colspan="hasChildren(field.type) ? 2 : 1" class="relative w-min align-middle">
 					<p class="text-sm font-light text-highlighted whitespace-nowrap w-min" :title="field.description ?? undefined">{{ field.displayName }}</p>
 
 					<PolySettings v-if="hasChildren(field.type)" v-model="modelValue[field.name]" :metadata="field"/>
