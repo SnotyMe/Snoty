@@ -2,6 +2,7 @@ package me.snoty.node.reshape
 
 import kotlinx.serialization.Serializable
 import me.snoty.extension.data.NodeInput
+import me.snoty.extension.data.NodeOutput
 import me.snoty.extension.data.mapInputWithSettings
 import me.snoty.extension.data.structOutput
 import me.snoty.extension.schema.EmptySchema
@@ -53,43 +54,45 @@ class ReshapeNodeHandler(
 	override suspend fun process(
 		node: NodeWithSettings,
 		input: NodeInput,
-	) = mapInputWithSettings<Document, ReshapeSettings>(input, node) { data, settings ->
-		val renderContext = Document(data.mapValues { (_, value) ->
-			val packageName = value?.javaClass?.packageName ?: return@mapValues null
-			if (packageName.startsWith("kotlin") || packageName.startsWith("java") || value::class == Document::class) value
-			else codecRegistry.encode(value)
-		})
-
+	): NodeOutput {
 		val templateParser = templateParserProvider.buildLiquidTemplateParser()
 
-		fun renderTemplate(template: String) =
-			templateParser.parse(template)
-				.render(renderContext)
-				.let {
-					if (settings.trim) it.trim()
-					else it
-				}
+		return mapInputWithSettings<Document, ReshapeSettings>(input, node) { data, settings ->
+			val renderContext = Document(data.mapValues { (_, value) ->
+				val packageName = value?.javaClass?.packageName ?: return@mapValues null
+				if (packageName.startsWith("kotlin") || packageName.startsWith("java") || value::class == Document::class) value
+				else codecRegistry.encode(value)
+			})
 
-		fun ReshapeField.render(): Any = when (this) {
-			is ReshapeField.Value  -> renderTemplate(template)
-			is ReshapeField.Array  -> fields.map { it.field.render() }
-			is ReshapeField.Object -> Document(fields.associate { it.name to it.field.render() })
-		}
+			fun renderTemplate(template: String) =
+				templateParser.parse(template)
+					.render(renderContext)
+					.let {
+						if (settings.trim) it.trim()
+						else it
+					}
 
-		val result = settings.fields.render() as Document
-
-		if (settings.preserveId) {
-			if (result["id"] == null) result["id"] = data["id"]?.toString()
-		}
-
-		settings.preserveFields.forEach {
-			if (data.containsKey(it)) {
-				result[it] = data[it]
-			} else {
-				logger.warn("Configured to preserve field '$it', but input does not contain this field")
+			fun ReshapeField.render(): Any = when (this) {
+				is ReshapeField.Value -> renderTemplate(template)
+				is ReshapeField.Array -> fields.map { it.field.render() }
+				is ReshapeField.Object -> Document(fields.associate { it.name to it.field.render() })
 			}
-		}
 
-		structOutput(result)
+			val result = settings.fields.render() as Document
+
+			if (settings.preserveId) {
+				if (result["id"] == null) result["id"] = data["id"]?.toString()
+			}
+
+			settings.preserveFields.forEach {
+				if (data.containsKey(it)) {
+					result[it] = data[it]
+				} else {
+					logger.warn("Configured to preserve field '$it', but input does not contain this field")
+				}
+			}
+
+			structOutput(result)
+		}
 	}
 }
