@@ -3,7 +3,7 @@ import type {
 	CredentialDto, SchemaFieldDetailsCredentialDetails,
 	PotentiallyAccessibleCredentialDto,
 } from "~/api/backend/generated"
-import DynamicForm from "~/components/form/DynamicForm.vue"
+import Settings from "~/components/form/Settings.vue"
 import type { DynamicFormValues } from "~/types/node"
 import { useOnChanged } from "~/composables/utils/useOnChanged.ts"
 
@@ -50,7 +50,7 @@ const accessible = computed(() => credential.value.data != null)
 			<slot name="action"/>
 		</div>
 		<div v-if="accessible" class="p-3">
-			<DynamicForm
+			<Settings
 				v-if="credentialDefinition"
 				v-model="credential.data as DynamicFormValues"
 				:fields="credentialDefinition?.schema ?? []"
