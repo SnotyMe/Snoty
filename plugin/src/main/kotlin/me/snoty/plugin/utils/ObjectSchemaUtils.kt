@@ -232,7 +232,7 @@ private fun getEnumDetails(type: KSType): SchemaFieldDetails.EnumDetails {
 		.filterIsInstance<KSClassDeclaration>()
 		.filter { !it.isCompanionObject }
 		.map {
-			val value = it.simpleName.asString()
+			val value = it.getAnnotation<SerialName>()?.value ?: it.simpleName.asString()
 			val displayName = it.getAnnotation<DisplayName>()?.value
 			SchemaFieldDetails.EnumDetails.EnumConstant(value, displayName ?: value.toTitleCase())
 		}
