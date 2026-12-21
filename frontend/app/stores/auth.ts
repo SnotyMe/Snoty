@@ -67,6 +67,12 @@ export const useAuth = defineStore("auth", () => {
 		return roles.some(r => r.name === role)
 	}
 
+	const { data: isAdmin } = useAsyncData(
+		"role-admin",
+		() => hasRole(ROLE_ADMIN),
+		{ watch: [accessTokenCookie] },
+	)
+
 	return {
 		authMetadata,
 		authProvider,
@@ -77,6 +83,7 @@ export const useAuth = defineStore("auth", () => {
 		logout,
 		user,
 		hasRole,
+		isAdmin,
 		safeNavigateTo,
 		accessToken: accessTokenCookie,
 		refreshToken: refreshTokenCookie,

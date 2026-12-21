@@ -1,27 +1,29 @@
 <script setup lang="ts">
-import type { Notification } from "~/api/backend/generated"
 import type { TableColumn } from "@nuxt/ui"
 import DateTimeFormat from "~/components/primitives/DateTimeFormat.vue"
-import { useNotifications } from "~/composables/notification/useNotifications.ts"
-import { useNotificationStore } from "~/stores/notifications.ts"
 import NotificationTableDetailsCell from "~/components/notification/NotificationTableDetailsCell.vue"
+import type { NotificationLike } from "~/types/notification.ts"
 
-const notificationStore = useNotificationStore()
-const { resolve } = useNotifications()
-
-const notifications = defineModel<Notification[] | undefined>({ required: true })
-
-defineProps<{
-	loading: boolean
+const emit = defineEmits<{
+	(e: "refreshCount"): Promise<void>
 }>()
 
-const columns = computed<TableColumn<Notification>[]>(() => [
+const notifications = defineModel<NotificationLike[] | undefined>({ required: true })
+
+const props = defineProps<{
+	loading: boolean
+
+	onResolveNotification: (notificationId: NotificationLike["id"]) => Promise<unknown>
+	onDeleteNotification: (notificationId: NotificationLike["id"]) => Promise<unknown>
+}>()
+
+const columns = computed<TableColumn<NotificationLike>[]>(() => [
 	{
 		id: "actions",
 		header: "Actions",
 		meta: {
 			class: {
-				td: "w-px pr-0 align-middle",
+				td: "w-px pr-0",
 			},
 		},
 	},
@@ -45,12 +47,18 @@ const columns = computed<TableColumn<Notification>[]>(() => [
 	},
 ])
 
-const resolveNotification = async (notification: Notification) => {
-	await resolve(notification.id)
+const advanceNotification = async (notification: NotificationLike) => {
+	if (notification.resolvedAt != null) {
+		await props.onDeleteNotification(notification.id)
+
+		return
+	}
+
+	await props.onResolveNotification(notification.id)
 
 	notification.resolvedAt = new Date()
 
-	void notificationStore.refreshCount()
+	void emit("refreshCount")
 }
 </script>
 
@@ -62,13 +70,11 @@ const resolveNotification = async (notification: Notification) => {
 	>
 		<template #actions-cell="{ row: { original: notification } }">
 			<UButton
-				:icon="notification.resolvedAt != null ? 'i-lucide-bell' : 'i-lucide-bell-dot'"
-				:color="notification.resolvedAt != null ? 'neutral' : 'primary'"
-				:variant="notification.resolvedAt != null ? 'link' : 'subtle'"
-				:disabled="notification.resolvedAt != null"
-				class="place-self-center"
+				:icon="notification.resolvedAt != null ? 'i-lucide-trash-2' : 'i-lucide-bell-dot'"
+				:color="notification.resolvedAt != null ? 'error' : 'primary'"
+				variant="subtle"
 				loading-auto
-				@click="resolveNotification(notification)"
+				@click="advanceNotification(notification)"
 			/>
 		</template>
 		<template #details-cell="{ row }">

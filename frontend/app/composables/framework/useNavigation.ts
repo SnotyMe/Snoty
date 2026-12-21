@@ -1,17 +1,25 @@
 import type { NavigationMenuItem } from "@nuxt/ui"
-import { useAuth } from "~/stores/auth"
 import { devBadge } from "~/utils/dev.ts"
 import { useNotificationStore } from "~/stores/notifications.ts"
+import type { BadgeProps } from "#ui/components/Badge.vue"
 
 export const useNavigation = () => {
 	const { t } = useI18n({ useScope: "global" })
 	const route = useRoute()
 
-	const { hasRole } = useAuth()
-	const { data: isAdmin } = useAsyncData("role-admin", () => hasRole(ROLE_ADMIN))
+	const { isAdmin } = storeToRefs(useAuth())
 
 	const notificationStore = useNotificationStore()
-	const { count: notificationCount } = storeToRefs(notificationStore)
+	const { count: notificationCount, adminCount: adminNotificationCount } = storeToRefs(notificationStore)
+
+	const getNotificationBadge = (count: number | null): BadgeProps | undefined =>
+		count
+			? ({
+					color: "error",
+					variant: "solid",
+					label: `${count}`,
+				})
+			: undefined
 
 	const links = computed<[NavigationMenuItem[], NavigationMenuItem[]]>(() => [
 		[
@@ -30,13 +38,7 @@ export const useNavigation = () => {
 				label: t("navigation.page.notifications"),
 				icon: "i-lucide-bell",
 				to: "/notifications",
-				badge: notificationCount.value
-					? ({
-							color: "error",
-							variant: "solid",
-							label: notificationCount.value,
-						})
-					: undefined,
+				badge: getNotificationBadge(notificationCount.value),
 			},
 			...((isAdmin.value || import.meta.dev)
 				? [
@@ -49,6 +51,16 @@ export const useNavigation = () => {
 							icon: "i-lucide-webhook",
 							to: "/admin/api-docs",
 							badge: isAdmin.value ? undefined : devBadge,
+						},
+					]
+				: []),
+			...(isAdmin.value
+				? [
+						{
+							label: t("navigation.page.admin.notifications"),
+							icon: "i-lucide-mailbox",
+							to: "/admin/notifications",
+							badge: getNotificationBadge(adminNotificationCount.value),
 						},
 					]
 				: []),

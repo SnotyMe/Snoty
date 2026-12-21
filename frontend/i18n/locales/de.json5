@@ -15,6 +15,7 @@
       "admin": {
         "_": "Administration",
         "apiDocs": "API Dokumentation",
+        "notifications": "Benachrichtigungen",
       },
     },
   },

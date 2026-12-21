@@ -1,8 +1,6 @@
 <script setup lang="ts">
-import type { Notification } from "~/api/backend/generated"
-
 defineProps<{
-	notification: Notification
+	notification: NotificationLike
 }>()
 </script>
 

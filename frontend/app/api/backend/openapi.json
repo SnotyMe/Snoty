@@ -2,7 +2,7 @@
     "openapi": "3.1.1",
     "info": {
         "title": "snoty-backend",
-        "version": "0.11.0"
+        "version": "0.12.0-SNAPSHOT"
     },
     "servers": [
         {
@@ -10,6 +10,138 @@
         }
     ],
     "paths": {
+        "/admin-notifications/count": {
+            "get": {
+                "tags": [
+                    "admin-notifications"
+                ],
+                "summary": "",
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "jwt-auth": []
+                    }
+                ]
+            }
+        },
+        "/admin-notifications/list": {
+            "get": {
+                "tags": [
+                    "admin-notifications"
+                ],
+                "summary": "",
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/AdminNotification"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "jwt-auth": []
+                    }
+                ]
+            }
+        },
+        "/admin-notifications/{id}": {
+            "delete": {
+                "tags": [
+                    "admin-notifications"
+                ],
+                "summary": "",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "400": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "204": {
+                        "description": ""
+                    },
+                    "404": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "jwt-auth": []
+                    }
+                ]
+            }
+        },
+        "/admin-notifications/{id}/resolve": {
+            "put": {
+                "tags": [
+                    "admin-notifications"
+                ],
+                "summary": "",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "400": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "jwt-auth": []
+                    }
+                ]
+            }
+        },
         "/auth/callback": {
             "get": {
                 "tags": [
@@ -2084,18 +2216,127 @@
                     }
                 }
             },
-            "KeycloakRegisterRequest": {
+            "AdminNotification": {
                 "type": "object",
-                "title": "KeycloakRegisterRequest",
+                "title": "AdminNotification",
+                "required": [
+                    "id",
+                    "attributes",
+                    "lastSeenAt",
+                    "count",
+                    "title"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "attributes": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        }
+                    },
+                    "resolvedAt": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    },
+                    "lastSeenAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "count": {
+                        "type": "integer"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "LocalAuthRegisterRequest": {
+                "type": "object",
+                "title": "LocalAuthRegisterRequest",
+                "required": [
+                    "displayName",
+                    "email",
+                    "password"
+                ],
+                "properties": {
+                    "displayName": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "password": {
+                        "type": "string"
+                    }
+                }
+            },
+            "LocalAuthLoginResponse": {
+                "type": "object",
+                "title": "LocalAuthLoginResponse",
+                "required": [
+                    "accessToken",
+                    "refreshToken"
+                ],
+                "properties": {
+                    "accessToken": {
+                        "type": "string"
+                    },
+                    "refreshToken": {
+                        "type": "string"
+                    }
+                }
+            },
+            "LocalAuthLoginRequest": {
+                "type": "object",
+                "title": "LocalAuthLoginRequest",
                 "required": [
                     "email",
-                    "displayName"
+                    "password"
                 ],
                 "properties": {
                     "email": {
                         "type": "string"
                     },
-                    "displayName": {
+                    "password": {
+                        "type": "string"
+                    }
+                }
+            },
+            "LocalAuthRefreshRequest": {
+                "type": "object",
+                "title": "LocalAuthRefreshRequest",
+                "required": [
+                    "refreshToken"
+                ],
+                "properties": {
+                    "refreshToken": {
+                        "type": "string"
+                    }
+                }
+            },
+            "LocalAuthProviderCallbackRequest": {
+                "type": "object",
+                "title": "LocalAuthProviderCallbackRequest",
+                "required": [
+                    "code",
+                    "redirectUrl"
+                ],
+                "properties": {
+                    "code": {
+                        "type": "string"
+                    },
+                    "redirectUrl": {
                         "type": "string"
                     }
                 }
@@ -2269,82 +2510,18 @@
                     }
                 }
             },
-            "LocalAuthRegisterRequest": {
+            "KeycloakRegisterRequest": {
                 "type": "object",
-                "title": "LocalAuthRegisterRequest",
+                "title": "KeycloakRegisterRequest",
                 "required": [
-                    "displayName",
                     "email",
-                    "password"
+                    "displayName"
                 ],
                 "properties": {
+                    "email": {
+                        "type": "string"
+                    },
                     "displayName": {
-                        "type": "string"
-                    },
-                    "email": {
-                        "type": "string"
-                    },
-                    "password": {
-                        "type": "string"
-                    }
-                }
-            },
-            "LocalAuthLoginResponse": {
-                "type": "object",
-                "title": "LocalAuthLoginResponse",
-                "required": [
-                    "accessToken",
-                    "refreshToken"
-                ],
-                "properties": {
-                    "accessToken": {
-                        "type": "string"
-                    },
-                    "refreshToken": {
-                        "type": "string"
-                    }
-                }
-            },
-            "LocalAuthLoginRequest": {
-                "type": "object",
-                "title": "LocalAuthLoginRequest",
-                "required": [
-                    "email",
-                    "password"
-                ],
-                "properties": {
-                    "email": {
-                        "type": "string"
-                    },
-                    "password": {
-                        "type": "string"
-                    }
-                }
-            },
-            "LocalAuthRefreshRequest": {
-                "type": "object",
-                "title": "LocalAuthRefreshRequest",
-                "required": [
-                    "refreshToken"
-                ],
-                "properties": {
-                    "refreshToken": {
-                        "type": "string"
-                    }
-                }
-            },
-            "LocalAuthProviderCallbackRequest": {
-                "type": "object",
-                "title": "LocalAuthProviderCallbackRequest",
-                "required": [
-                    "code",
-                    "redirectUrl"
-                ],
-                "properties": {
-                    "code": {
-                        "type": "string"
-                    },
-                    "redirectUrl": {
                         "type": "string"
                     }
                 }

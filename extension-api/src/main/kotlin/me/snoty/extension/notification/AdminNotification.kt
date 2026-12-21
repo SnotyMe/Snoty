@@ -1,0 +1,17 @@
+package me.snoty.extension.notification
+
+import kotlinx.serialization.Serializable
+import me.snoty.core.notification.NotificationId
+import kotlin.time.Instant
+
+@Serializable
+data class AdminNotification(
+	val id: NotificationId,
+	val attributes: NotificationAttributes,
+	val resolvedAt: Instant? = null,
+	val lastSeenAt: Instant,
+	val count: Int,
+
+	val title: String,
+	val description: String? = null,
+)

@@ -2,6 +2,7 @@
 /* tslint:disable */
 /* eslint-disable */
 export * from './AboutResponse';
+export * from './AdminNotification';
 export * from './AuthenticationMetadata';
 export * from './BuildInfo';
 export * from './ConnectionRequest';

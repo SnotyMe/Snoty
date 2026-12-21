@@ -3,7 +3,8 @@ import { useNotifications } from "~/composables/notification/useNotifications.ts
 import type { TabsItem } from "@nuxt/ui"
 import LoadingTexts from "~/components/ui/LoadingTexts.vue"
 
-const { getList } = useNotifications()
+const { getList, resolveNotification, deleteNotification } = useNotifications()
+const { refreshCount } = useNotificationStore()
 const { data: notifications, pending: loading } = useAsyncData(getList, { deep: true, lazy: true })
 
 const tabs = computed<TabsItem[]>(() => [
@@ -26,6 +27,11 @@ const filteredNotifications = computed(() => {
 		readFilter.value == "all" || it.resolvedAt == null,
 	)
 })
+
+const onDeleteNotification = async (id: NotificationLike["id"]) => {
+	await deleteNotification(id)
+	notifications.value = notifications.value?.filter(it => it.id !== id)
+}
 </script>
 
 <template>
@@ -48,7 +54,14 @@ const filteredNotifications = computed(() => {
 				<UProgress size="xs"/>
 				<LoadingTexts class="text-center"/>
 			</template>
-			<NotificationTable v-else v-model="filteredNotifications" :loading="loading"/>
+			<NotificationTable
+				v-else
+				v-model="filteredNotifications"
+				:loading="loading"
+				@resolve-notification="resolveNotification"
+				@delete-notification="onDeleteNotification"
+				@refresh-count="refreshCount"
+			/>
 		</template>
 	</UDashboardPanel>
 </template>

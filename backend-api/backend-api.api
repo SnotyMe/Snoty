@@ -395,6 +395,23 @@ public final class me/snoty/backend/mail/impl/smtp/SmtpMailService : me/snoty/ba
 	public fun send (Ljava/util/Collection;Ljava/lang/String;Ljava/lang/String;)V
 }
 
+public final class me/snoty/backend/notification/AdminNotificationServiceInterceptor : me/snoty/backend/notification/AdminNotificationServiceInternal {
+	public fun <init> (Lme/snoty/backend/notification/AdminNotificationServiceInternal;)V
+	public fun countUnresolved (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun delete-rYLIpJk (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun findAll ()Lkotlinx/coroutines/flow/Flow;
+	public fun resolve (Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun resolve-rYLIpJk (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun send (Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class me/snoty/backend/notification/AdminNotificationServiceInternal : me/snoty/extension/notification/AdminNotificationService {
+	public abstract fun countUnresolved (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun delete-rYLIpJk (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun findAll ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun resolve-rYLIpJk (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
 public abstract interface class me/snoty/backend/notification/NotificationService {
 	public abstract fun delete-66ICvKk (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun findByUser-nxKDBKo (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;

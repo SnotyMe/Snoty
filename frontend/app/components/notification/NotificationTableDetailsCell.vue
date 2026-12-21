@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { type Notification, NotificationAttribute } from "~/api/backend/generated"
+import { NotificationAttribute } from "~/api/backend/generated"
 import CodeBlock from "~/components/primitives/CodeBlock.vue"
 
 const props = defineProps<{
-	notification: Notification
+	notification: NotificationLike
 }>()
 
 const expanded = ref(false)

@@ -544,6 +544,45 @@ public final class me/snoty/extension/injection/KoinUtilsKt {
 	public static final fun getFromAllScopes (Lorg/koin/core/Koin;Lkotlin/reflect/KClass;)Ljava/util/List;
 }
 
+public final class me/snoty/extension/notification/AdminNotification {
+	public static final field Companion Lme/snoty/extension/notification/AdminNotification$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/Map;Lkotlin/time/Instant;Lkotlin/time/Instant;ILjava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/Map;Lkotlin/time/Instant;Lkotlin/time/Instant;ILjava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-MmEUZBw ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun component3 ()Lkotlin/time/Instant;
+	public final fun component4 ()Lkotlin/time/Instant;
+	public final fun component5 ()I
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun copy-qithSik (Ljava/lang/String;Ljava/util/Map;Lkotlin/time/Instant;Lkotlin/time/Instant;ILjava/lang/String;Ljava/lang/String;)Lme/snoty/extension/notification/AdminNotification;
+	public static synthetic fun copy-qithSik$default (Lme/snoty/extension/notification/AdminNotification;Ljava/lang/String;Ljava/util/Map;Lkotlin/time/Instant;Lkotlin/time/Instant;ILjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lme/snoty/extension/notification/AdminNotification;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttributes ()Ljava/util/Map;
+	public final fun getCount ()I
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getId-MmEUZBw ()Ljava/lang/String;
+	public final fun getLastSeenAt ()Lkotlin/time/Instant;
+	public final fun getResolvedAt ()Lkotlin/time/Instant;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/notification/AdminNotification$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class me/snoty/extension/notification/AdminNotificationService {
+	public abstract fun resolve (Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun send (Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun send$default (Lme/snoty/extension/notification/AdminNotificationService;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class me/snoty/extension/notification/AdminNotificationService$DefaultImpls {
+	public static synthetic fun send$default (Lme/snoty/extension/notification/AdminNotificationService;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
 public final class me/snoty/extension/notification/Notification {
 	public static final field Companion Lme/snoty/extension/notification/Notification$Companion;
 	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lkotlin/time/Instant;Lkotlin/time/Instant;ILjava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
