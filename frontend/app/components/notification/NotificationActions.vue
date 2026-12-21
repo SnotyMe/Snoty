@@ -7,7 +7,7 @@ defineProps<{
 </script>
 
 <template>
-	<div class="flex gap-1">
+	<div class="flex gap-1 empty:hidden">
 		<UButton
 			v-if="notification.attributes['node.id']"
 			label="Node"
