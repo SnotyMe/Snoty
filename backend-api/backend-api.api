@@ -417,13 +417,13 @@ public abstract interface class me/snoty/backend/notification/NotificationServic
 	public abstract fun findByUser-nxKDBKo (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
 	public abstract fun resolve-66ICvKk (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun resolve-MXlV3RE (Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public abstract fun send-TNKfxuw (Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public static synthetic fun send-TNKfxuw$default (Lme/snoty/backend/notification/NotificationService;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun send-iQfQHkw (Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun send-iQfQHkw$default (Lme/snoty/backend/notification/NotificationService;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public abstract fun unresolvedByUser-M1MOLx8 (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public final class me/snoty/backend/notification/NotificationService$DefaultImpls {
-	public static synthetic fun send-TNKfxuw$default (Lme/snoty/backend/notification/NotificationService;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun send-iQfQHkw$default (Lme/snoty/backend/notification/NotificationService;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 }
 
 public final class me/snoty/backend/notification/NotificationServiceInterceptor : me/snoty/backend/notification/NotificationService {
@@ -432,7 +432,7 @@ public final class me/snoty/backend/notification/NotificationServiceInterceptor 
 	public fun findByUser-nxKDBKo (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
 	public fun resolve-66ICvKk (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun resolve-MXlV3RE (Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public fun send-TNKfxuw (Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun send-iQfQHkw (Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun unresolvedByUser-M1MOLx8 (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 

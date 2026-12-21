@@ -63,7 +63,8 @@ class FlowErrorHandling(
 		try {
 			notification = notificationService.send(
 				userId = flow.userId,
-				attributes = matchAttributes + extraAttributes.orEmpty(),
+				matchAttributes = matchAttributes,
+				extraAttributes = extraAttributes.orEmpty(),
 				title = failureException?.title ?: "Flow ${flow.name} failed",
 				description = when (failureException) {
 					null -> "Something went wrong during the execution of this Flow!"

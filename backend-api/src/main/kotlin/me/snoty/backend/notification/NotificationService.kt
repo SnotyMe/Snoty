@@ -7,9 +7,15 @@ import me.snoty.extension.notification.Notification
 import me.snoty.extension.notification.NotificationAttributes
 
 interface NotificationService {
-	suspend fun send(userId: UserId, attributes: NotificationAttributes, title: String, description: String? = null): Notification
+	suspend fun send(
+		userId: UserId,
+		matchAttributes: NotificationAttributes,
+		title: String,
+		description: String? = null,
+		extraAttributes: NotificationAttributes,
+	): Notification
 
-	suspend fun resolve(userId: UserId, attributes: NotificationAttributes)
+	suspend fun resolve(userId: UserId, matchAttributes: NotificationAttributes)
 	suspend fun resolve(userId: UserId, id: NotificationId)
 
 	fun findByUser(userId: UserId): Flow<Notification>

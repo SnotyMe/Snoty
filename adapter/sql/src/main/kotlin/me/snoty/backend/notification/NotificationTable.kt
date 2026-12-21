@@ -19,7 +19,14 @@ class NotificationTable(json: Json) : IdTable<NotificationId>("notification") {
 		NotificationId(Uuid.generateV7().toString())
 	}.entityId()
 	val userId = userId("user_id")
+
+	/**
+	 * Identifies the Notification. Used to deduplicate and resolve it.
+	 * Always written with sorted keys: SQLite compares JSON as plain text, so key order matters there.
+	 */
 	val attributes = jsonMaybeB<NotificationAttributes>("attributes", json)
+	val extraAttributes = jsonMaybeB<NotificationAttributes>("extra_attributes", json)
+
 	/**
 	 * Set to null when the notification is resolved. Due to the fact that null != null (lol), it'll allow multiple resolved notifications.
 	 */
@@ -46,7 +53,7 @@ class NotificationTable(json: Json) : IdTable<NotificationId>("notification") {
 fun ResultRow.toNotification(notificationTable: NotificationTable) = Notification(
 	id = this[notificationTable.id].value,
 	userId = this[notificationTable.userId],
-	attributes = this[notificationTable.attributes],
+	attributes = this[notificationTable.attributes] + this[notificationTable.extraAttributes],
 	resolvedAt = this[notificationTable.resolvedAt],
 	lastSeenAt = this[notificationTable.lastSeenAt],
 	count = this[notificationTable.count],

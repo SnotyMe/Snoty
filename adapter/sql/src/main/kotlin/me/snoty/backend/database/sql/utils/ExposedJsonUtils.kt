@@ -3,10 +3,7 @@ package me.snoty.backend.database.sql.utils
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.serializer
-import org.jetbrains.exposed.v1.core.Column
-import org.jetbrains.exposed.v1.core.ColumnType
-import org.jetbrains.exposed.v1.core.CustomLongFunction
-import org.jetbrains.exposed.v1.core.Table
+import org.jetbrains.exposed.v1.core.*
 import org.jetbrains.exposed.v1.core.vendors.H2Dialect
 import org.jetbrains.exposed.v1.core.vendors.PostgreSQLDialect
 import org.jetbrains.exposed.v1.core.vendors.SQLiteDialect
@@ -73,3 +70,21 @@ inline fun <reified T : Any> Table.jsonMaybeB(
 )
 
 fun <T : List<*>> Column<T>.jsonArrayLength() = CustomLongFunction("json_array_length", this)
+
+class JsonText(private val column: Expression<*>, private val key: String) : ExpressionWithColumnType<String>() {
+	override val columnType = TextColumnType()
+
+	override fun toQueryBuilder(queryBuilder: QueryBuilder) = queryBuilder {
+		append(column)
+		append(" ->> CAST(")
+		registerArgument(TextColumnType(), key)
+		// keeps Postgres from confusing `->> text` with `->> int`
+		append(" AS TEXT)")
+	}
+}
+
+fun Column<Map<String, String>>.containsAll(attributes: Map<String, String>): Op<Boolean> =
+	when {
+		attributes.isEmpty() -> Op.TRUE
+		else -> attributes.map { (key, value) -> JsonText(this, key) eq value }.compoundAnd()
+	}

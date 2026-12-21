@@ -22,7 +22,7 @@ class SqlNotificationServiceTest : NotificationServiceSpec() {
 	@Test
 	fun inconsistentResolvedState() = test {
 		val attributes = attributes("key" to "value")
-		notificationService.send(attributes)
+		notificationService.send(attributes, extraAttributes)
 
 		assertThrows<IllegalStateException> {
 			notificationTable.update(where = {
@@ -46,7 +46,7 @@ class SqlNotificationServiceTest : NotificationServiceSpec() {
 	@Test
 	fun openFalseIsIllegal() = test {
 		val attributes = attributes("key" to "value")
-		notificationService.send(attributes)
+		notificationService.send(attributes, extraAttributes)
 
 		assertThrows<IllegalStateException> {
 			notificationTable.update(where = {
