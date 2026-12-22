@@ -2,12 +2,12 @@ package me.snoty.plugin.utils
 
 import com.google.devtools.ksp.processing.Resolver
 import com.google.devtools.ksp.symbol.KSClassDeclaration
-import me.snoty.node.metadata.Icon
+import me.snoty.core.node.NodeType
 import me.snoty.node.NodeSettings
 import me.snoty.node.RegisterNode
+import me.snoty.node.metadata.Icon
 import me.snoty.node.metadata.NodeMetadata
 import me.snoty.node.metadata.metadataJson
-import me.snoty.core.node.NodeType
 
 fun generateMetadata(resolver: Resolver, clazz: KSClassDeclaration, node: RegisterNode): String {
 	val settingsClass = resolver.resolveClassFromAnnotation(clazz, RegisterNode::settingsType)

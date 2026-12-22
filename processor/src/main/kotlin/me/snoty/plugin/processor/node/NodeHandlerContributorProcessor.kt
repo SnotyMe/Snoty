@@ -8,9 +8,9 @@ import com.squareup.kotlinpoet.*
 import com.squareup.kotlinpoet.ksp.toClassName
 import com.squareup.kotlinpoet.ksp.writeTo
 import com.squareup.kotlinpoet.metadata.specs.toTypeSpec
+import me.snoty.core.node.NodeType
 import me.snoty.node.NodeHandlerContributor
 import me.snoty.node.RegisterNode
-import me.snoty.core.node.NodeType
 import me.snoty.node.template.NodeTemplateUtils
 import me.snoty.plugin.utils.*
 import me.snoty.plugin.utils.koin.writeKoinScope
