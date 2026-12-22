@@ -3,7 +3,7 @@ package me.snoty.extension.data
 import me.snoty.node.NodeHandleContext
 import me.snoty.node.NodeSettings
 import me.snoty.node.NodeWithSettings
-import me.snoty.node.getConfig
+import me.snoty.node.getSettings
 
 context(ctx: NodeHandleContext)
 inline fun <reified T : Any> each(input: NodeInput, block: (T) -> Unit): NodeOutput = input
@@ -20,7 +20,7 @@ inline fun <reified T : Any, reified Settings : NodeSettings> eachWithSettings(
 ): NodeOutput {
 	if (input.isEmpty()) return emptyList()
 
-	val settings = node.getConfig<Settings>()
+	val settings = node.getSettings<Settings>()
 
 	for (element in input) {
 		val data = element.get<T>()
@@ -44,7 +44,7 @@ inline fun <reified T : Any, reified Settings : NodeSettings> mapInputWithSettin
 ): NodeOutput {
 	if (input.isEmpty()) return emptyList()
 
-	val settings = node.getConfig<Settings>()
+	val settings = node.getSettings<Settings>()
 
 	return input.flatMap {
 		val data = it.get<T>()

@@ -24,7 +24,7 @@ import org.koin.core.annotation.Single
 class MailNodeHandler(private val mailService: MailNodeService) : NodeHandler {
 	context(_: NodeHandleContext)
 	override suspend fun process(node: NodeWithSettings, input: NodeInput): NodeOutput {
-		val settings: MailSettings = node.getConfig()
+		val settings: MailSettings = node.getSettings()
 
 		val mails: List<MailSendRequest> = input.map {
 			it.get()

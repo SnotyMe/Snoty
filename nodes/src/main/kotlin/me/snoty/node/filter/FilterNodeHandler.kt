@@ -36,7 +36,7 @@ class FilterNodeHandler(
 ) : NodeHandler {
 	context(_: NodeHandleContext)
 	override suspend fun process(node: NodeWithSettings, input: NodeInput): NodeOutput {
-		val settings: FilterSettings = node.getConfig()
+		val settings: FilterSettings = node.getSettings()
 		val template = TemplateParser.DEFAULT.parse(settings.expression)
 		
 		// no modifications happen to the original data
