@@ -11,8 +11,8 @@ import com.google.devtools.ksp.symbol.KSAnnotated
 import com.google.devtools.ksp.symbol.KSClassDeclaration
 import com.google.devtools.ksp.symbol.KSType
 import com.squareup.kotlinpoet.ksp.toClassName
-import me.snoty.node.RegisterNode
 import me.snoty.core.node.NodeType
+import me.snoty.node.RegisterNode
 import kotlin.reflect.KClass
 import kotlin.reflect.KProperty1
 

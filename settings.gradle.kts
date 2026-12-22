@@ -15,7 +15,7 @@ fun listRootDirsIn(dir: String) =
 include("extension-api")
 include("node-api")
 include("backend-api")
-include("plugin")
+include("processor")
 include("nodes")
 
 listRootDirsIn("adapter")
