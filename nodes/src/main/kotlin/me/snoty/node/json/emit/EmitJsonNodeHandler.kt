@@ -29,7 +29,7 @@ class EmitJsonNodeHandler : NodeHandler {
 	context(_: NodeHandleContext)
 	override suspend fun process(node: NodeWithSettings, input: NodeInput): NodeOutput =
 		iterableStructOutput(
-			node.getConfig<EmitJsonSettings>()
+			node.getSettings<EmitJsonSettings>()
 			.data
 			.map(Document::parse)
 		)

@@ -35,7 +35,7 @@ class UnchangedFilterNodeHandler(
 ) : DiffNodeHandler(entityStateService, nodeRouteFactory, codecRegistry) {
 	context(_: NodeHandleContext)
 	override suspend fun process(node: NodeWithSettings, input: NodeInput): NodeOutput {
-		val settings = node.getConfig<UnchangedFilterSettings>()
+		val settings = node.getSettings<UnchangedFilterSettings>()
 
 		val (newData, newStates) = handleStatesAndDiff(logger, node, input, settings.excludeFields)
 		val items = newData

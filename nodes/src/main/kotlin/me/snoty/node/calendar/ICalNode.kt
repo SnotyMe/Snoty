@@ -45,7 +45,7 @@ class ICalNodeHandler(
 
 	init {
 		nodeRouteFactory("calendar.ics", HttpMethod.Get, verifyUser = false) { node ->
-			val settings = node.getConfig<ICalSettings>()
+			val settings = node.getSettings<ICalSettings>()
 			val secret = settings.secret
 			if (!secret.isNullOrEmpty() && secret != call.queryParameters["secret"]) {
 				call.respondStatus(ForbiddenException("Invalid calendar secret"))

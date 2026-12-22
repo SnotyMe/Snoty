@@ -1,22 +1,16 @@
 package me.snoty.node.diff.injector
 
 import kotlinx.serialization.Serializable
-import me.snoty.node.persistence.EntityStateService
 import me.snoty.extension.data.NodeInput
 import me.snoty.extension.data.NodeOutput
 import me.snoty.extension.data.iterableStructOutput
-import me.snoty.node.metadata.NodeStereotype
 import me.snoty.extension.schema.EmptySchema
 import me.snoty.extension.schema.FieldDefaultValue
 import me.snoty.extension.state.DiffResult
-import me.snoty.node.NodeWithSettings
-import me.snoty.node.getConfig
-import me.snoty.node.Icon
-import me.snoty.node.NodeHandleContext
-import me.snoty.node.NodeSettings
-import me.snoty.node.RegisterNode
+import me.snoty.node.*
 import me.snoty.node.diff.DiffNodeHandler
-import me.snoty.node.logger
+import me.snoty.node.metadata.NodeStereotype
+import me.snoty.node.persistence.EntityStateService
 import me.snoty.node.routing.NodeRouteFactory
 import org.bson.Document
 import org.bson.codecs.configuration.CodecRegistry
@@ -57,7 +51,7 @@ class DiffInjectorNodeHandler(
 ) : DiffNodeHandler(entityStateService, nodeRouteFactory, codecRegistry) {
 	context(_: NodeHandleContext)
 	override suspend fun process(node: NodeWithSettings, input: NodeInput): NodeOutput {
-		val settings = node.getConfig<DiffInjectorSettings>()
+		val settings = node.getSettings<DiffInjectorSettings>()
 
 		val (newData, allStates) = handleStatesAndDiff(logger, node, input, settings.excludeFields)
 		val items = newData

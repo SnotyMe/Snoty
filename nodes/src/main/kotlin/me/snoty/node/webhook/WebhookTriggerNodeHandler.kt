@@ -50,7 +50,7 @@ class WebhookTriggerNodeHandler(
 ): NodeHandler {
 	init {
 		nodeRouteFactory("webhook", HttpMethod.Post, verifyUser = false) { node ->
-			val settings = node.getConfig<WebhookTriggerNodeSettings>()
+			val settings = node.getSettings<WebhookTriggerNodeSettings>()
 			val secret = settings.secret
 			if (!secret.isNullOrEmpty() && secret != call.queryParameters["secret"]) {
 				call.respondStatus(ForbiddenException("Invalid webhook secret"))

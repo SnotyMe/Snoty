@@ -92,6 +92,6 @@ fun StandaloneNode.toRelational(next: List<NodeId>?) = FlowNode(
 	next = next ?: emptyList(),
 )
 
-inline fun <reified T : NodeSettings> NodeWithSettings.getConfig(): T {
+inline fun <reified T : NodeSettings> NodeWithSettings.getSettings(): T {
 	return settings as T
 }

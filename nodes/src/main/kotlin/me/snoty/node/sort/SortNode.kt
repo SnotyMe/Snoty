@@ -55,7 +55,7 @@ class SortNodeHandler(
 ) : NodeHandler {
 	context(_: NodeHandleContext)
 	override suspend fun process(node: NodeWithSettings, input: NodeInput): NodeOutput {
-		val settings: SortSettings = node.getConfig()
+		val settings: SortSettings = node.getSettings()
 
 		val documents = input.map { it to it.get<Document>() }
 
