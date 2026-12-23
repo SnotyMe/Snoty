@@ -9,15 +9,13 @@ dependencies {
 	libs.plugins.kotlin.jvm.get().apply {
 		implementation("org.jetbrains.kotlin:kotlin-gradle-plugin:$version")
 	}
+	implementation("me.snoty.extension:plugin")
 	implementation(libs.libraries.kotlinx.serialization.json)
 	libs.plugins.kotlin.kover.get().apply {
 		implementation("org.jetbrains.kotlinx:kover-gradle-plugin:$version")
 	}
 	libs.plugins.jib.get().apply {
 		implementation("com.google.cloud.tools:jib-gradle-plugin:$version")
-	}
-	libs.plugins.ksp.get().apply {
-		implementation("com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin:$version")
 	}
 	implementation("org.eclipse.jgit:org.eclipse.jgit:7.5.0.202512021534-r")
 	libs.plugins.idea.get().apply {

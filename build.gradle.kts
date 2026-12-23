@@ -5,15 +5,14 @@ apply(from = "version.gradle.kts")
 
 plugins {
     application
-    alias(libs.plugins.kotlin.serialization)
     alias(ktorLibs.plugins.ktor)
+    id("me.snoty.api-plugin")
     id("snoty.buildinfo-conventions")
     id("snoty.doctor-conventions")
     id("snoty.kotlin-conventions")
     id("snoty.idea-conventions")
     id("snoty.testintegration-conventions")
     id("snoty.publish-repo-conventions")
-    id("snoty.koin-conventions")
     id("snoty.frontend-conventions")
 }
 // plugins applied after version.gradle.kts
@@ -22,13 +21,12 @@ apply(plugin = "snoty.jib-conventions")
 
 val isDevelopment: Boolean = project.findProperty("me.snoty.development")?.toString().toBoolean()
 
+val nonJvmProjects = setOf(":backend-bom")
 subprojects {
-    apply(plugin = "snoty.kotlin-conventions")
     apply(from = "$rootDir/version.gradle.kts")
-}
-
-allprojects {
-    apply(plugin = "snoty.koin-conventions")
+    if (path in nonJvmProjects) return@subprojects
+    apply(plugin = "snoty.kotlin-conventions")
+    apply(plugin = "me.snoty.api-plugin")
 }
 
 val devSourceSet = sourceSets.create("dev") {

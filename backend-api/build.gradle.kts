@@ -2,9 +2,8 @@ import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.powerassert.gradle.PowerAssertCompilationFilter
 
 plugins {
-    alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.kotlin.powerAssert)
-    id("snoty.publish-conventions")
+    id("snoty.publish-publication-conventions")
     id("snoty.publish-repo-conventions")
     id("snoty.binary-compatibility-conventions")
     `java-test-fixtures`

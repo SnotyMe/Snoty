@@ -5,17 +5,26 @@ plugins {
 
 catalog {
 	versionCatalog {
-		versionCatalogs.forEach { catalog ->
-			catalog.versionAliases.forEach { alias ->
-				version(alias, catalog.findVersion(alias).get().displayName)
-			}
-			version("snoty", rootProject.version.toString())
+		val snotyVersion = version("snoty", rootProject.version.toString())
 
+		library("nodeApi", "me.snoty.extension", "node-api").versionRef(snotyVersion)
+		library("extensionApi", "me.snoty.extension", "extension-api").versionRef(snotyVersion)
+		library("backendApi", "me.snoty.backend", "backend-api").versionRef(snotyVersion)
+
+		library("plugin", "me.snoty.extension", "plugin").versionRef(snotyVersion)
+		plugin("snoty", "me.snoty.plugin").versionRef(snotyVersion)
+
+		versionCatalogs.forEach { catalog ->
 			// map of version - alias | needed to guess the aliases used
 			val versions = catalog.versionAliases.associate { alias ->
 				val version = catalog.findVersion(alias)
 				version.get().displayName to alias.replace(".", "-")
 			}
+
+			catalog.versionAliases.forEach { alias ->
+				version(alias, catalog.findVersion(alias).get().displayName)
+			}
+
 			catalog.libraryAliases.forEach { alias ->
 				val lib = catalog.findLibrary(alias).get().get()
 				val fullAlias = when {

@@ -1,7 +1,6 @@
 plugins {
-	alias(libs.plugins.kotlin.serialization)
 	id("snoty.extension-conventions")
-	id("snoty.publish-conventions")
+	id("snoty.publish-publication-conventions")
 	id("snoty.publish-repo-conventions")
 }
 
