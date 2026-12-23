@@ -3,6 +3,10 @@ import { useNotifications } from "~/composables/notification/useNotifications.ts
 import type { TabsItem } from "@nuxt/ui"
 import LoadingTexts from "~/components/ui/LoadingTexts.vue"
 
+useHead({
+	title: () => $t("navigation.page.notifications"),
+})
+
 const { getList, resolveNotification, deleteNotification } = useNotifications()
 const { refreshCount } = useNotificationStore()
 const { data: notifications, pending: loading } = useAsyncData(getList, { deep: true, lazy: true })
