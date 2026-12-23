@@ -1,11 +1,11 @@
 [versions]
-kotlin = "2.4.20"
+kotlin = "2.5.0"
 ksp = "2.3.12"
 kotlinx-serialization = "1.10.0"
 coroutines = "1.10.2"
 
 koin = "4.2.1"
-koin-plugin = "1.2.1"
+koin-plugin = "1.3.0-Beta1"
 hoplite = "2.9.0"
 cohort = "2.9.10"
 
