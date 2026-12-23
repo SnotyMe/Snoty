@@ -71,7 +71,7 @@ jobs:
           else
             repository="Snapshots"
           fi
-          ./gradlew {:conventions-extension:,}publishAllPublicationsToSnoty"${repository}"Repository
+          ./gradlew {:plugin:,}publishAllPublicationsToSnoty"${repository}"Repository
 
       - name: Push docker image
         run: docker push --all-tags ghcr.io/snotyme/snoty

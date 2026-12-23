@@ -15,7 +15,7 @@ buildscript {
 	}
 }
 
-val libsToml = generateSequence<File>(File(".")) { it.parentFile }
+val libsToml = generateSequence(settingsDir) { it.parentFile }
 	.map { it.resolve("gradle/libs.versions.toml") }
 	.first { it.isFile }
 val toml = Toml.parse(libsToml.toPath())

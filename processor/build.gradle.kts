@@ -1,7 +1,9 @@
 plugins {
-	id("snoty.publish-conventions")
+	id("snoty.publish-publication-conventions")
 	id("snoty.publish-repo-conventions")
 }
+
+group = "me.snoty.extension"
 
 kotlin {
 	compilerOptions {
