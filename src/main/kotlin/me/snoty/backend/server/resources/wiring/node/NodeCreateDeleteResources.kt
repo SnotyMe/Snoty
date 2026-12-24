@@ -27,9 +27,9 @@ private data class NodeCreateRequest(
 fun Route.nodeCreate(flowService: FlowService, nodeService: NodeServiceInternal) = post("create") {
 	val user = call.getUser()
 
-	val (requestedFlowId, type, name, position, settingsJson) = call.receive<NodeCreateRequest>()
-	val flow = flowService.getStandalone(user.id, requestedFlowId) ?: return@post call.flowNotFound(requestedFlowId)
-	val settingsObj = deserializeSettings(type, settingsJson) ?: return@post
+	val (flowId, type, name, position, settings) = call.receive<NodeCreateRequest>()
+	val flow = flowService.getStandalone(user.id, flowId) ?: return@post call.flowNotFound(flowId)
+	val settingsObj = deserializeSettings(type, settings) ?: return@post
 	val createdNode = nodeService.create(user.id, flow, type, name, position, settingsObj)
 
 	call.respond(status = HttpStatusCode.Created, message = createdNode)

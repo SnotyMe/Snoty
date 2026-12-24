@@ -58,7 +58,7 @@ class ReshapeNodeHandler(
 		val templateParser = templateParserProvider.buildLiquidTemplateParser()
 
 		return mapInputWithSettings<Document, ReshapeSettings> { data, settings ->
-			val renderContext = Document(data.mapValues { (_, value) ->
+			val renderContext = Document(data.mapValues { [_, value] ->
 				val packageName = value?.javaClass?.packageName ?: return@mapValues null
 				if (packageName.startsWith("kotlin") || packageName.startsWith("java") || value::class == Document::class) value
 				else codecRegistry.encode(value)

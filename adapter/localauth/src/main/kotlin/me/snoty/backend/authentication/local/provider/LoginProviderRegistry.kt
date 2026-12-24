@@ -20,7 +20,7 @@ class LoginProviderRegistry(
 	private val providers: Map<String, RegisteredLoginProvider> = run {
 		val types = koin.getAll<LoginProviderType<*>>().associateBy { it.type }
 
-		localAuthConfig.providers.mapValues { (instanceId, common) ->
+		localAuthConfig.providers.mapValues { [instanceId, common] ->
 			val typeId = common.type ?: instanceId
 			val type = types[typeId]
 				?: error("Login provider '$instanceId' has unknown type '$typeId', available: ${types.keys}")

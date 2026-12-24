@@ -81,7 +81,7 @@ class MoodleAssignmentsNodeHandlerTest {
 		baseSettings.copy(emitDoneAssignments = false, emitClosedAssignments = true, emitPastAssignments = false) to listOf(1, 2, 11),
 		baseSettings.copy(emitDoneAssignments = false, emitClosedAssignments = false, emitPastAssignments = true) to listOf(1, 2, 12),
 		baseSettings.copy(emitDoneAssignments = true, emitClosedAssignments = true, emitPastAssignments = true) to listOf(1, 2, 10, 11, 12),
-	).map { (settings, shouldPass) ->
+	).map { [settings, shouldPass] ->
 		val submitAction = MoodleAction(name = "submit", url = "", actionable = true)
 
 		val dueEvent = assignment(1, Clock.System.now().plus(1.hours), overdue = false, action = submitAction)

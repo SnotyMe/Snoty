@@ -23,7 +23,7 @@ fun Document.diff(old: Document): DiffResult {
 
 	// keys that previously existed
 	val deleted = old.entries
-		.filter { (key, _) -> !containsKey(key) }
+		.filter { [key, _] -> !containsKey(key) }
 		.associate { (key, value) ->
 			key to Change(old = value, new = null)
 		}

@@ -37,9 +37,9 @@ class UnchangedFilterNodeHandler(
 	override suspend fun process(node: NodeWithSettings, input: NodeInput): NodeOutput {
 		val settings = node.getSettings<UnchangedFilterSettings>()
 
-		val (newData, newStates) = handleStatesAndDiff(logger, node, input, settings.excludeFields)
+		val [newData, newStates] = handleStatesAndDiff(logger, node, input, settings.excludeFields)
 		val items = newData
-			.filterNot { (id, _) ->
+			.filterNot { [id, _] ->
 				newStates[id]?.diffResult == DiffResult.Unchanged
 			}.map { it.value }
 

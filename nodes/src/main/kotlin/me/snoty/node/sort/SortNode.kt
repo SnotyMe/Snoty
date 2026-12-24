@@ -65,7 +65,7 @@ class SortNodeHandler(
 
 		return when (val sort = settings.sort) {
 			is Sort.Field -> {
-				val selector: (Pair<IntermediateData, Document>) -> Comparable<*> = { (_, doc) ->
+				val selector: (Pair<IntermediateData, Document>) -> Comparable<*> = { [_, doc] ->
 					val comparable = (doc.getByPath(sort.field) as? Comparable<*>)
 						?: fail("Cannot sort by non-comparable value")
 					when (comparable) {
@@ -98,7 +98,7 @@ class SortNodeHandler(
 
 			is Sort.Comparator -> {
 				val parsed = templateParser.parse(sort.expression)
-				documents.sortedWith { (_, a), (_, b) ->
+				documents.sortedWith { [_, a], [_, b] ->
 					val data = mapOf(
 						"a" to a,
 						"b" to b,

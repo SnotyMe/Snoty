@@ -47,12 +47,12 @@ object TestCredentialService : CredentialServiceInternal {
 		credentialType: String
 	): Flow<EnumeratedCredentialDto> = credentials
 		.filterValues { it.userId == userId && it.type == credentialType }
-		.map { (id, value) -> EnumeratedCredentialDto(CredentialScope.USER, id = id.toString(), name = value.name) }
+		.map { [id, value] -> EnumeratedCredentialDto(CredentialScope.USER, id = id.toString(), name = value.name) }
 		.asFlow()
 
 	override suspend fun listCredentials(userId: UserId, credentialType: String?): Flow<PotentiallyAccessibleCredentialDto> = credentials
 		.filterValues { it.userId == userId && (credentialType == null || it.type == credentialType) }
-		.map { (id, value) ->
+		.map { [id, value] ->
 			PotentiallyAccessibleCredentialDto(
 				id = id.toString(),
 				type = value.type,

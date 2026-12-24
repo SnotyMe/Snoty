@@ -46,7 +46,7 @@ class NodeRegistryImpl : NodeRegistryInternal {
 	}
 
 	override fun lookupTypesByStereotype(stereotype: NodeStereotype): List<NodeType> {
-		return metadatas.mapNotNull { (nodeType, metadata) ->
+		return metadatas.mapNotNull { [nodeType, metadata] ->
 			if (metadata.stereotype == stereotype) {
 				nodeType
 			} else {

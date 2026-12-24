@@ -21,9 +21,9 @@ fun Route.connectionRoute(
 ) = put(name) {
 	val user = call.getUser()
 
-	val (requestedFrom, requestedTo) = call.receive<ConnectionRequest>()
-	val fromNode = nodeService.get(user.id, requestedFrom) ?: return@put call.nodeNotFound(requestedFrom)
-	val toNode = nodeService.get(user.id, requestedTo) ?: return@put call.nodeNotFound(requestedTo)
+	val (from, to) = call.receive<ConnectionRequest>()
+	val fromNode = nodeService.get(user.id, from) ?: return@put call.nodeNotFound(from)
+	val toNode = nodeService.get(user.id, to) ?: return@put call.nodeNotFound(to)
 
 	val result = action(fromNode, toNode)
 

@@ -7,7 +7,7 @@ import org.koin.core.annotation.Single
 
 @Single
 fun memoryFeatureProvider(config: MemoryFeatureFlagsConfig): FeatureProvider {
-	val flags = config.flags.mapValues { (_, value) ->
+	val flags = config.flags.mapValues { [_, value] ->
 		Flag.builder<Any>()
 			.variant(value, value)
 			.defaultVariant(value)

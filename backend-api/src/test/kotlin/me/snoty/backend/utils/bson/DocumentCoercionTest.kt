@@ -92,10 +92,10 @@ class DocumentCoercionTest {
 			),
 		)
 
-		allPrimitives.flatMap { (key, values) ->
+		allPrimitives.flatMap { [key, values] ->
 			values.map { key to it }
-		}.forEach { (key, values) ->
-			val (inputValue, outputValue) = values
+		}.forEach { [key, values] ->
+			val [inputValue, outputValue] = values
 			val input = Document(key, inputValue)
 			val expectedOutput = Document(key, outputValue)
 			assertEquals(expectedOutput, input.coerceTo(serializer<AllTypes>().descriptor))

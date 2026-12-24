@@ -47,7 +47,7 @@ class MapperNodeHandler(
 		node: NodeWithSettings,
 		input: NodeInput,
 	) = mapInputWithSettings<Document, MapperSettings> { data, settings ->
-		val mappedData = Document(data.mapValues { (_, value) ->
+		val mappedData = Document(data.mapValues { [_, value] ->
 			val packageName = value?.javaClass?.packageName ?: return@mapValues null
 			if (packageName.startsWith("kotlin") || packageName.startsWith("java") || value::class == Document::class) value
 			else codecRegistry.encode(value)

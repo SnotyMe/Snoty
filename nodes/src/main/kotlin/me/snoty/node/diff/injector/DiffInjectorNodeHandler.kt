@@ -53,9 +53,9 @@ class DiffInjectorNodeHandler(
 	override suspend fun process(node: NodeWithSettings, input: NodeInput): NodeOutput {
 		val settings = node.getSettings<DiffInjectorSettings>()
 
-		val (newData, allStates) = handleStatesAndDiff(logger, node, input, settings.excludeFields)
+		val [newData, allStates] = handleStatesAndDiff(logger, node, input, settings.excludeFields)
 		val items = newData
-			.filter { (id, _) ->
+			.filter { [id, _] ->
 				when (allStates[id]?.diffResult) {
 					is DiffResult.Created -> settings.emitCreated
 					is DiffResult.Updated -> settings.emitUpdated
@@ -67,7 +67,7 @@ class DiffInjectorNodeHandler(
 					}
 				}
 			}
-			.map { (id, ogDoc) ->
+			.map { [id, ogDoc] ->
 				// clone to avoid referencing self
 				Document(ogDoc)
 					.append(HasDiff::diff.name, allStates[id]?.diffResult)

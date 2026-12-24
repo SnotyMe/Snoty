@@ -79,7 +79,7 @@ abstract class DiffNodeHandler(
 				acc
 			}
 		
-		val (oldStates, changes) = processStates(rawOldStates, Data(newData), excludedFields)
+		val [oldStates, changes] = processStates(rawOldStates, Data(newData), excludedFields)
 
 		entityStateService.updateStates(node, changes.values)
 		val allData = newData + oldStates
@@ -116,7 +116,7 @@ internal fun processStates(
 	val fullOldStates = oldStates
 	val oldStates = oldStates
 		// remove excluded fields to not consider them in the diff
-		.mapValues { (_, it) ->
+		.mapValues { [_, it] ->
 			val newState = Document(it.state)
 			newState.removeAll(excludedFields)
 			it.copy(
@@ -126,7 +126,7 @@ internal fun processStates(
 		}
 
 	val createAndUpdate = newData
-		.mapValues { (id, newState) ->
+		.mapValues { [id, newState] ->
 			val oldState = oldStates[id]
 			val newDocumentCleaned = Document(newState)
 			// remove excluded fields to not consider them in the diff
@@ -138,7 +138,7 @@ internal fun processStates(
 	val delete = fullOldStates
 		// we only care about deleted entities
 		.filterKeys { it !in newData }
-		.mapValues { (_, oldState) ->
+		.mapValues { [_, oldState] ->
 			// `null.diff` results in `DiffResult.Deleted`
 			EntityStateService.EntityStateUpdate(oldState, null.diff(oldState))
 		}

@@ -19,7 +19,7 @@ class UniDiffFilterFactory : FilterFactory {
 
 class UniDiffFilter : Filter("unidiff") {
 	override fun apply(value: Any?, context: TemplateContext, vararg params: Any): String {
-		val (old, new) = when (value) {
+		val [old, new] = when (value) {
 			is Document -> {
 				val old = value.getOld() ?: throw IllegalArgumentException("Diff must contain 'old' value")
 				val new = value.getNew() ?: throw IllegalArgumentException("Diff must contain 'new' value")

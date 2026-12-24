@@ -18,11 +18,11 @@ fun NotionPage.toPageCreateDTO(parent: NotionParent) = NotionPageCreateDTO(
 		pageId = parent.pageId?.ifBlank { null },
 		databaseId = parent.databaseId?.ifBlank { null },
 	),
-	properties = properties.mapValues { (_, value) -> value.map() },
+	properties = properties.mapValues { [_, value] -> value.map() },
 )
 
 fun NotionPage.toPageUpdateDTO() = NotionPageUpdateDTO(
-	properties = properties.mapValues { (_, value) -> value.map() },
+	properties = properties.mapValues { [_, value] -> value.map() },
 )
 
 @Serializable

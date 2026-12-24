@@ -53,7 +53,7 @@ fun NotificationAttributes(
 	vararg keys: Pair<NotificationAttribute, String?>
 ): NotificationAttributes =
 	keys
-		.mapNotNull { (attribute, value) ->
+		.mapNotNull { [attribute, value] ->
 			value?.let { attribute.key to it }
 		}
 		.toMap()

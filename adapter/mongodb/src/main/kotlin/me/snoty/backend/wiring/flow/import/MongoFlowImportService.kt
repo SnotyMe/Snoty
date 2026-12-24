@@ -46,7 +46,7 @@ class MongoFlowImportService(
 			.toMap()
 
 		nodeCollection.bulkWrite(
-			createdNodes.map { (imported, mongoId) ->
+			createdNodes.map { [imported, mongoId] ->
 				UpdateOneModel(
 					Filters.eq(MongoNode::_id.name, mongoId),
 					Updates.set(

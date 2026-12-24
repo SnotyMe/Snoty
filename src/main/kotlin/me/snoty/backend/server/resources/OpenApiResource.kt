@@ -65,7 +65,7 @@ private fun Route.openApiRoute(koin: Koin, apiRoot: Route) {
 			servers = listOf(Server(url = API_BASE_PATH)),
 			components = components,
 		) + apiRoot.descendants()
-		val paths = doc.paths.mapKeys { (key, _) ->
+		val paths = doc.paths.mapKeys { [key, _] ->
 			key.substringAfter(API_BASE_PATH)
 		}.toSortedMap()
 		doc = doc.copy(paths = paths)

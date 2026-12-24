@@ -43,7 +43,7 @@ fun coerceValue(value: Any?, descriptor: SerialDescriptor): Any? {
 		}
 		StructureKind.CLASS, StructureKind.OBJECT -> when (value) {
 			is Map<*, *> -> Document().also { result ->
-				value.forEach { (key, v) ->
+				value.forEach { [key, v] ->
 					val index = descriptor.getElementIndex(key.toString())
 					result[key.toString()] =
 						if (index == CompositeDecoder.UNKNOWN_NAME) v
@@ -59,7 +59,7 @@ fun coerceValue(value: Any?, descriptor: SerialDescriptor): Any? {
 		StructureKind.MAP -> when (value) {
 			is Map<*, *> -> Document().also { result ->
 				val valueDescriptor = descriptor.getElementDescriptor(1)
-				value.forEach { (key, v) ->
+				value.forEach { [key, v] ->
 					result[key.toString()] = coerceValue(v, valueDescriptor)
 				}
 			}

@@ -22,9 +22,9 @@ class DiffNodeHandlerTest {
 
 	@Test
 	fun `test processStates exclusion no change`() {
-		val (old, new) = getDocs()
+		val [old, new] = getDocs()
 
-		val (_, newStates) = processStates(
+		val [_, newStates] = processStates(
 			oldStates = mapOf(id to EntityState(id, old)),
 			newData = DiffNodeHandler.Data(mapOf(id to new)),
 			excludedFields = listOf(excluded),
@@ -36,13 +36,13 @@ class DiffNodeHandlerTest {
 
 	@Test
 	fun `test processStates exclusion new field`() {
-		val (old, new) = getDocs()
+		val [old, new] = getDocs()
 
 		val key = "mykey"
 		val value = "someValue"
 		new[key] = value
 
-		val (_, newStates) = processStates(
+		val [_, newStates] = processStates(
 			oldStates = mapOf(id to EntityState(id, old)),
 			newData = DiffNodeHandler.Data(mapOf(id to new)),
 			excludedFields = listOf(excluded),

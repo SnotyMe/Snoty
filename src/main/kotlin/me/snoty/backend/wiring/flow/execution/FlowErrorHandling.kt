@@ -43,7 +43,7 @@ class FlowErrorHandling(
 
 		val node = nodeException?.node
 
-		val (matchAttributes: NotificationAttributes, extraAttributes: NotificationAttributes?) = when (node) {
+		val [matchAttributes: NotificationAttributes, extraAttributes: NotificationAttributes?] = when (node) {
 			// success - clear all errors for this Flow
 			null -> mapOf(FLOW_ID.key to flow.id.value) to null
 			else -> {
