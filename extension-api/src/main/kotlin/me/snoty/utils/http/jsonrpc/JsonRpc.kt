@@ -6,7 +6,8 @@ import io.ktor.http.*
 import io.ktor.util.*
 import io.opentelemetry.api.common.AttributesBuilder
 import io.opentelemetry.instrumentation.ktor.v3_0.KtorClientTelemetry
-import io.opentelemetry.semconv.incubating.RpcIncubatingAttributes
+import io.opentelemetry.semconv.RpcAttributes
+import io.opentelemetry.semconv.incubating.JsonrpcIncubatingAttributes
 
 @Suppress("UnusedReceiverParameter") // used for namespacing
 val ContentType.Application.JsonRpc: ContentType
@@ -18,9 +19,9 @@ interface JsonRpcRequest {
 }
 
 fun AttributesBuilder.setRPCAttributes(request: JsonRpcRequest) {
-	put(RpcIncubatingAttributes.RPC_SYSTEM, "jsonrpc")
-	put(RpcIncubatingAttributes.RPC_JSONRPC_VERSION, request.version)
-	put(RpcIncubatingAttributes.RPC_METHOD, request.method)
+	put(RpcAttributes.RPC_SYSTEM_NAME, "jsonrpc")
+	put(JsonrpcIncubatingAttributes.JSONRPC_PROTOCOL_VERSION, request.version)
+	put(RpcAttributes.RPC_METHOD, request.method)
 }
 
 val RPC_REQUEST_ATTRIBUTE = AttributeKey<JsonRpcRequest>("rpcRequest")

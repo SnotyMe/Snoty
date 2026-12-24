@@ -9,10 +9,11 @@ import io.opentelemetry.api.trace.Tracer
 import io.opentelemetry.context.Context
 import me.snoty.core.node.NodeType
 import kotlin.reflect.KClass
+import kotlin.reflect.jvm.jvmName
 import kotlin.uuid.Uuid
 
 fun OpenTelemetry.getTracer(clazz: KClass<*>): Tracer
-	= getTracer(clazz.java.`package`.specificationTitle)
+	= getTracer(clazz.qualifiedName ?: clazz.jvmName)
 
 fun Span.subspan(tracer: Tracer, name: String, builder: SpanBuilder.() -> Unit): Span
 	= tracer.spanBuilder(name)
