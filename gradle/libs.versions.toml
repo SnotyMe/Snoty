@@ -13,11 +13,13 @@ mongodb = "5.13.0"
 exposed = "1.6.2"
 flyway = "13.13.0"
 
-opentelemetry = "1.48.0"
-opentelemetry-semconv = "1.30.0"
-# https://github.com/open-telemetry/semantic-conventions-java/pull/53
-opentelemetry-semconv-incubating = "1.30.0-alpha"
-opentelemetry-instrumentation = "2.11.0-alpha"
+# keep in sync with the SDK version targeted by opentelemetry-instrumentation (see its release notes)
+opentelemetry = "1.68.0"
+# ahead of the SDK on purpose: 1.64.0 - 1.68.x are affected by GHSA-rhhp-9w3f-775x
+opentelemetry-api = "1.69.1"
+opentelemetry-semconv = "1.45.0"
+opentelemetry-semconv-incubating = "1.45.0-alpha"
+opentelemetry-instrumentation = "2.34.0-alpha"
 micrometer = "1.14.2"
 junit = "5.12.2"
 testcontainers = "2.0.5"
@@ -115,8 +117,8 @@ log-logback = { group = "ch.qos.logback", name = "logback-classic", version = "1
 monitoring-ktor-opentelemetry = { group = "io.opentelemetry.instrumentation", name = "opentelemetry-ktor-3.0", version.ref = "opentelemetry-instrumentation" }
 monitoring-micrometer = { group = "io.micrometer", name = "micrometer-core", version.ref = "micrometer" }
 monitoring-micrometer-prometheus = { group = "io.micrometer", name = "micrometer-registry-prometheus", version.ref = "micrometer" }
-monitoring-opentelemetry-api = { group = "io.opentelemetry", name = "opentelemetry-api", version.ref = "opentelemetry" }
-monitoring-opentelemetry-context = { group = "io.opentelemetry", name = "opentelemetry-context", version.ref = "opentelemetry" }
+monitoring-opentelemetry-api = { group = "io.opentelemetry", name = "opentelemetry-api", version.ref = "opentelemetry-api" }
+monitoring-opentelemetry-context = { group = "io.opentelemetry", name = "opentelemetry-context", version.ref = "opentelemetry-api" }
 monitoring-opentelemetry-exporter-otlp = { group = "io.opentelemetry", name = "opentelemetry-exporter-otlp", version.ref = "opentelemetry" }
 monitoring-opentelemetry-kotlin = { group = "io.opentelemetry", name = "opentelemetry-extension-kotlin", version.ref = "opentelemetry" }
 monitoring-opentelemetry-logback = { group = "io.opentelemetry.instrumentation", name = "opentelemetry-logback-appender-1.0", version.ref = "opentelemetry-instrumentation" }

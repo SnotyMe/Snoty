@@ -46,7 +46,8 @@ fun provideOpenTelemetry(koin: Koin, config: OtelConfig, buildInfo: BuildInfo): 
 
 private fun OpenTelemetry.orNull() = takeIf { it != OpenTelemetry.noop() }
 
-private fun getGlobalOpenTelemetry() = GlobalOpenTelemetry.get().orNull()
+private fun getGlobalOpenTelemetry() =
+	if (GlobalOpenTelemetry.isSet()) GlobalOpenTelemetry.get() else null
 
 private fun getAutoConfiguredOpenTelemetry(koin: Koin, metadata: Resource) = AutoConfiguredOpenTelemetrySdk.builder()
 	.addPropertiesSupplier {

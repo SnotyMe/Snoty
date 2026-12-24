@@ -146,6 +146,9 @@ ktor {
 application {
     mainClass.set("me.snoty.backend.MainKt")
 
+    // https://github.com/open-telemetry/opentelemetry-java-instrumentation/issues/20496
+    applicationDefaultJvmArgs += "-Dio.ktor.internal.disable.sfg=true"
+
     if (isDevelopment) {
         applicationDefaultJvmArgs += "-Dio.ktor.development=$isDevelopment"
     }

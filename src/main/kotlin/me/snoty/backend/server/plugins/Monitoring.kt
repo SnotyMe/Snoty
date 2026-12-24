@@ -16,7 +16,7 @@ import io.ktor.server.routing.*
 import io.micrometer.core.instrument.MeterRegistry
 import io.micrometer.prometheusmetrics.PrometheusMeterRegistry
 import io.opentelemetry.api.OpenTelemetry
-import io.opentelemetry.instrumentation.ktor.v3_0.server.KtorServerTracing
+import io.opentelemetry.instrumentation.ktor.v3_0.KtorServerTelemetry
 import me.snoty.backend.server.ServerConfig
 import me.snoty.extension.config.Environment
 import me.snoty.extension.injection.getFromAllScopes
@@ -40,8 +40,9 @@ fun Application.configureMonitoring(koin: Koin, config: ServerConfig, openTeleme
 				call.request.accept() != ContentType.Text.EventStream.toString()
 		}
 	}
-	install(KtorServerTracing) {
+	install(KtorServerTelemetry) {
 		setOpenTelemetry(openTelemetry)
+		knownMethods(HttpMethod.DefaultMethods - HttpMethod.Options)
 	}
 	install(CallId) {
 		header(HttpHeaders.XRequestId)
