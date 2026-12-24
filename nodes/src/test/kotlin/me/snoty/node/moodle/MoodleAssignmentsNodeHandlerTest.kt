@@ -5,6 +5,7 @@ import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.runBlocking
 import me.snoty.backend.test.IntermediateDataMapperRegistry
+import me.snoty.backend.wiring.flow.FlowHandleContextImpl
 import me.snoty.backend.wiring.node.NodeHandleContextImpl
 import me.snoty.extension.credential.CredentialRef
 import me.snoty.extension.credential.CredentialService
@@ -107,16 +108,19 @@ class MoodleAssignmentsNodeHandlerTest {
 
 				val nodeHandler = createNodeHandler(moodleAPI)
 				val ctx = NodeHandleContextImpl(
-					intermediateDataMapperRegistry = IntermediateDataMapperRegistry,
-					logger = mockk(relaxed = true),
-					credentialService = credentialService,
-					koin = Koin(),
+					FlowHandleContextImpl(
+						intermediateDataMapperRegistry = IntermediateDataMapperRegistry,
+						logger = mockk(relaxed = true),
+						credentialService = credentialService,
+						koin = Koin(),
+					),
+					node = mockk<NodeWithSettings>(relaxed = true),
+					input = listOf(mockk())
 				)
 				val output = context(ctx) {
-					val node: NodeWithSettings = mockk(relaxed = true)
-					every { node.settings } returns settings
+					every { ctx.node.settings } returns settings
 
-					nodeHandler.process(node, listOf(mockk()))
+					nodeHandler.process(ctx.node, ctx.input)
 				}
 				assertEquals(shouldPass.sorted(), output.map { (it as BsonIntermediateData).value.getIdAsString()!!.toInt() }.sorted())
 			}

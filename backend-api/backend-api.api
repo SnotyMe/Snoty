@@ -1119,6 +1119,23 @@ public final class me/snoty/backend/wiring/flow/FlowFeatureFlags : me/snoty/exte
 	public fun getValue (Lme/snoty/extension/featureflag/FeatureFlag;Lme/snoty/extension/featureflag/FeatureFlagsContainer;Ljava/lang/Object;)Ljava/lang/Object;
 }
 
+public final class me/snoty/backend/wiring/flow/FlowHandleContextImpl : me/snoty/extension/flow/FlowHandleContext {
+	public fun <init> (Lorg/koin/core/Koin;Lme/snoty/extension/data/IntermediateDataMapperRegistry;Lme/snoty/extension/credential/CredentialService;Lorg/slf4j/Logger;)V
+	public final fun component1 ()Lorg/koin/core/Koin;
+	public final fun component2 ()Lme/snoty/extension/data/IntermediateDataMapperRegistry;
+	public final fun component3 ()Lme/snoty/extension/credential/CredentialService;
+	public final fun component4 ()Lorg/slf4j/Logger;
+	public final fun copy (Lorg/koin/core/Koin;Lme/snoty/extension/data/IntermediateDataMapperRegistry;Lme/snoty/extension/credential/CredentialService;Lorg/slf4j/Logger;)Lme/snoty/backend/wiring/flow/FlowHandleContextImpl;
+	public static synthetic fun copy$default (Lme/snoty/backend/wiring/flow/FlowHandleContextImpl;Lorg/koin/core/Koin;Lme/snoty/extension/data/IntermediateDataMapperRegistry;Lme/snoty/extension/credential/CredentialService;Lorg/slf4j/Logger;ILjava/lang/Object;)Lme/snoty/backend/wiring/flow/FlowHandleContextImpl;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getCredentialService ()Lme/snoty/extension/credential/CredentialService;
+	public fun getIntermediateDataMapperRegistry ()Lme/snoty/extension/data/IntermediateDataMapperRegistry;
+	public fun getKoin ()Lorg/koin/core/Koin;
+	public fun getLogger ()Lorg/slf4j/Logger;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public abstract interface class me/snoty/backend/wiring/flow/FlowManagementService {
 	public abstract fun deleteFlowCascading (Lme/snoty/core/flow/Workflow;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
@@ -1361,19 +1378,19 @@ public abstract interface class me/snoty/backend/wiring/flow/import/FlowImportSe
 	public abstract fun import-e2u1ZQw (Ljava/lang/String;Lme/snoty/backend/wiring/flow/ImportFlow;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
-public final class me/snoty/backend/wiring/node/NodeHandleContextImpl : me/snoty/node/NodeHandleContext {
-	public fun <init> (Lorg/koin/core/Koin;Lme/snoty/extension/data/IntermediateDataMapperRegistry;Lme/snoty/extension/credential/CredentialService;Lorg/slf4j/Logger;)V
-	public final fun component1 ()Lorg/koin/core/Koin;
-	public final fun component2 ()Lme/snoty/extension/data/IntermediateDataMapperRegistry;
-	public final fun component3 ()Lme/snoty/extension/credential/CredentialService;
-	public final fun component4 ()Lorg/slf4j/Logger;
-	public final fun copy (Lorg/koin/core/Koin;Lme/snoty/extension/data/IntermediateDataMapperRegistry;Lme/snoty/extension/credential/CredentialService;Lorg/slf4j/Logger;)Lme/snoty/backend/wiring/node/NodeHandleContextImpl;
-	public static synthetic fun copy$default (Lme/snoty/backend/wiring/node/NodeHandleContextImpl;Lorg/koin/core/Koin;Lme/snoty/extension/data/IntermediateDataMapperRegistry;Lme/snoty/extension/credential/CredentialService;Lorg/slf4j/Logger;ILjava/lang/Object;)Lme/snoty/backend/wiring/node/NodeHandleContextImpl;
+public final class me/snoty/backend/wiring/node/NodeHandleContextImpl : me/snoty/extension/flow/FlowHandleContext, me/snoty/node/NodeHandleContext {
+	public fun <init> (Lme/snoty/extension/flow/FlowHandleContext;Lme/snoty/node/NodeWithSettings;Ljava/util/Collection;)V
+	public final fun component2 ()Lme/snoty/node/NodeWithSettings;
+	public final fun component3 ()Ljava/util/Collection;
+	public final fun copy (Lme/snoty/extension/flow/FlowHandleContext;Lme/snoty/node/NodeWithSettings;Ljava/util/Collection;)Lme/snoty/backend/wiring/node/NodeHandleContextImpl;
+	public static synthetic fun copy$default (Lme/snoty/backend/wiring/node/NodeHandleContextImpl;Lme/snoty/extension/flow/FlowHandleContext;Lme/snoty/node/NodeWithSettings;Ljava/util/Collection;ILjava/lang/Object;)Lme/snoty/backend/wiring/node/NodeHandleContextImpl;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getCredentialService ()Lme/snoty/extension/credential/CredentialService;
+	public fun getInput ()Ljava/util/Collection;
 	public fun getIntermediateDataMapperRegistry ()Lme/snoty/extension/data/IntermediateDataMapperRegistry;
 	public fun getKoin ()Lorg/koin/core/Koin;
 	public fun getLogger ()Lorg/slf4j/Logger;
+	public fun getNode ()Lme/snoty/node/NodeWithSettings;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }

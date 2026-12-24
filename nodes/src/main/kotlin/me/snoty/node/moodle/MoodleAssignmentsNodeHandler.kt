@@ -31,7 +31,7 @@ class MoodleAssignmentsNodeHandler(
 		input: NodeInput,
 	): NodeOutput {
 		val moodleSettings = node.getSettings<MoodleSettings>()
-		val credentials = moodleSettings.credentials.resolve(node.userId)
+		val credentials = moodleSettings.credentials.resolve()
 
 		val assignments = moodleAPI.getCalendarUpcoming(credentials)
 

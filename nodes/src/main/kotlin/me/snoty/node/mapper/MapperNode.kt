@@ -42,11 +42,11 @@ data class MapperSettings(
 class MapperNodeHandler(
 	private val codecRegistry: CodecRegistry,
 ) : NodeHandler, KoinComponent {
-	context(_: NodeHandleContext)
+	context(ctx: NodeHandleContext)
 	override suspend fun process(
 		node: NodeWithSettings,
 		input: NodeInput,
-	) = mapInputWithSettings<Document, MapperSettings>(input, node) { data, settings ->
+	) = mapInputWithSettings<Document, MapperSettings> { data, settings ->
 		val mappedData = Document(data.mapValues { (_, value) ->
 			val packageName = value?.javaClass?.packageName ?: return@mapValues null
 			if (packageName.startsWith("kotlin") || packageName.startsWith("java") || value::class == Document::class) value

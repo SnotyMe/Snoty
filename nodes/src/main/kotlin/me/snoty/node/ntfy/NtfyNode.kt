@@ -6,7 +6,7 @@ import io.ktor.http.*
 import kotlinx.serialization.Serializable
 import me.snoty.extension.data.NodeInput
 import me.snoty.extension.data.NodeOutput
-import me.snoty.extension.data.eachWithSettings
+import me.snoty.extension.data.eachInputWithSettings
 import me.snoty.extension.error.fail
 import me.snoty.extension.schema.FieldDescription
 import me.snoty.extension.schema.NoSchema
@@ -40,7 +40,7 @@ class NtfyNodeHandler(
 	override suspend fun process(
 		node: NodeWithSettings,
 		input: NodeInput,
-	): NodeOutput = eachWithSettings<NtfyInput, NtfySettings>(input, node) { input, settings ->
+	): NodeOutput = eachInputWithSettings<NtfyInput, NtfySettings> { input, settings ->
 		val url = Url(settings.server.orNull() ?: "https://ntfy.sh")
 		val combinedInput = input.copy(
 			topic = input.topic.orNull() ?: settings.defaultTopic.orNull() ?: fail("No Ntfy topic provided")

@@ -7,7 +7,7 @@ import me.snoty.extension.config.ConfigLoader
 import me.snoty.extension.credential.resolve
 import me.snoty.extension.data.NodeInput
 import me.snoty.extension.data.NodeOutput
-import me.snoty.extension.data.eachWithSettings
+import me.snoty.extension.data.eachInputWithSettings
 import me.snoty.extension.error.fail
 import me.snoty.extension.schema.NoSchema
 import me.snoty.node.*
@@ -35,8 +35,8 @@ class AppriseNodeHandler(
 	override suspend fun process(
 		node: NodeWithSettings,
 		input: NodeInput,
-	): NodeOutput = eachWithSettings<AppriseInput, AppriseSettings>(input, node) { input, settings ->
-		val cred = settings.credentials.resolve(node.userId)
+	): NodeOutput = eachInputWithSettings<AppriseInput, AppriseSettings> { input, settings ->
+		val cred = settings.credentials.resolve()
 
 		val userServerUrl = cred.serverUrl.orNull()
 		val useGlobal = userServerUrl == null

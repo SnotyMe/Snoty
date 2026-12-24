@@ -9,6 +9,6 @@ import me.snoty.extension.data.NodeOutput
  * This can be fetching data from an LMS, mapping data, publishing results, etc.
  */
 interface NodeHandler {
-	context(_: NodeHandleContext)
+	context(ctx: NodeHandleContext)
 	suspend fun process(node: NodeWithSettings, input: NodeInput): NodeOutput
 }

@@ -28,7 +28,7 @@ object NoOpNodeHandler : TestNodeHandler() {
  */
 object QuoteHandler : TestNodeHandler() {
 	context(_: NodeHandleContext)
-	override suspend fun process(node: NodeWithSettings, input: NodeInput) = mapInput<Any>(input) {
+	override suspend fun process(node: NodeWithSettings, input: NodeInput) = mapInput<Any> {
 		simpleOutput("'${it}'")
 	}
 }
@@ -51,7 +51,7 @@ open class GlobalMapHandler(
 	fun processImpl(node: NodeWithSettings, input: NodeInput): NodeOutput {
 		map[node.id] = input
 
-		return mapInput<Any>(input) {
+		return mapInput<Any> {
 			simpleOutput(it)
 		}
 	}

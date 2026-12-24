@@ -9,7 +9,7 @@ import me.snoty.extension.credential.CredentialRef
 import me.snoty.extension.credential.RegisterCredential
 import me.snoty.extension.credential.resolve
 import me.snoty.extension.data.NodeInput
-import me.snoty.extension.data.eachWithSettings
+import me.snoty.extension.data.eachInputWithSettings
 import me.snoty.extension.schema.FieldCensored
 import me.snoty.extension.schema.FieldDescription
 import me.snoty.extension.schema.FieldName
@@ -49,19 +49,19 @@ class DiscordNodeHandler(
 	override suspend fun process(
 		node: NodeWithSettings,
 		input: NodeInput,
-	) = eachWithSettings<DiscordWebhook.Message, DiscordSettings>(input, node) { data, config ->
+	) = eachInputWithSettings<DiscordWebhook.Message, DiscordSettings> { data, settings ->
 		if (data.content.isNullOrEmpty() && data.embeds.isEmpty()) {
-			if (config.emptyIsError) {
+			if (settings.emptyIsError) {
 				throw IllegalStateException("Discord message content and fields are empty")
 			} else {
 				logger.warn("Discord message content is empty, aborting...")
-				return@eachWithSettings
+				return@eachInputWithSettings
 			}
 		}
 
 		logger.info("Sending message {} to Discord webhook...", data)
 
-		val credentials = config.credentials.resolve(node.userId)
+		val credentials = settings.credentials.resolve()
 		client.post(credentials.webhookUrl) {
 			contentType(ContentType.Application.Json)
 			setBody(data)

@@ -531,6 +531,13 @@ public final class me/snoty/extension/featureflag/LogLevelFeatureFlag : me/snoty
 	public final fun getLoggers ()[Ljava/lang/String;
 }
 
+public abstract interface class me/snoty/extension/flow/FlowHandleContext {
+	public abstract fun getCredentialService ()Lme/snoty/extension/credential/CredentialService;
+	public abstract fun getIntermediateDataMapperRegistry ()Lme/snoty/extension/data/IntermediateDataMapperRegistry;
+	public abstract fun getKoin ()Lorg/koin/core/Koin;
+	public abstract fun getLogger ()Lorg/slf4j/Logger;
+}
+
 public abstract interface class me/snoty/extension/hook/HookRegistry {
 	public abstract fun executeHooks (Lkotlin/reflect/KClass;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun registerHook (Lkotlin/reflect/KClass;Lme/snoty/extension/hook/LifecycleHook;)V
@@ -1179,11 +1186,9 @@ public abstract interface class me/snoty/node/NodeCreatedHook : me/snoty/extensi
 public abstract interface class me/snoty/node/NodeDeletedHook : me/snoty/extension/hook/LifecycleHook {
 }
 
-public abstract interface class me/snoty/node/NodeHandleContext {
-	public abstract fun getCredentialService ()Lme/snoty/extension/credential/CredentialService;
-	public abstract fun getIntermediateDataMapperRegistry ()Lme/snoty/extension/data/IntermediateDataMapperRegistry;
-	public abstract fun getKoin ()Lorg/koin/core/Koin;
-	public abstract fun getLogger ()Lorg/slf4j/Logger;
+public abstract interface class me/snoty/node/NodeHandleContext : me/snoty/extension/flow/FlowHandleContext {
+	public abstract fun getInput ()Ljava/util/Collection;
+	public abstract fun getNode ()Lme/snoty/node/NodeWithSettings;
 }
 
 public final class me/snoty/node/NodeHandleContextKt {
