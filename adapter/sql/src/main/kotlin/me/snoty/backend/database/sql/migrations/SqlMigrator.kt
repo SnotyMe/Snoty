@@ -39,6 +39,7 @@ class SqlMigrator(
 			.target("${sanitizedVersion}.${"9".repeat(10)}?")
 			.javaMigrations(*koin.getFromAllScopes<BaseJavaMigration>().toTypedArray())
 			.validateMigrationNaming(true)
+			.ignoreMigrationPatterns("*:missing")
 			.load()
 
 		val migrationResult = flyway.migrate()
