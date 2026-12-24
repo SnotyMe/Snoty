@@ -1,6 +1,7 @@
 package me.snoty.utils.template.liquid
 
 import liqp.TemplateParser
+import me.snoty.extension.error.fail
 import me.snoty.extension.injection.getFromAllScopes
 import me.snoty.utils.template.liquid.filter.FilterFactory
 import me.snoty.utils.template.liquid.tag.TagFactory
@@ -24,6 +25,14 @@ class LiquidTemplateParserBuilder(private val koin: Koin) {
 				.forEach {
 					withTag(it.createTag(logger))
 				}
+		}
+		.withNameResolver {
+			fail(
+				type = "template.include",
+				title = "Including files is not supported",
+				description = "Attempted to access '$it'",
+				graceful = false,
+			)
 		}
 		.build()
 }

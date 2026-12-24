@@ -39,7 +39,7 @@ class FlowErrorHandling(
 
 	suspend fun handleFlowCompletion(exception: Throwable?, flow: WorkflowWithNodes) {
 		val nodeException = exception?.unwrapNodeException()
-		val failureException = nodeException?.cause as? NodeFailureException
+		val failureException = nodeException?.unwrap() as? NodeFailureException
 
 		val node = nodeException?.node
 
