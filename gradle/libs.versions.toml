@@ -73,7 +73,7 @@ database-flyway-postgres = { group = "org.flywaydb", name = "flyway-database-pos
 
 authentication-keycloak-adminClient = { group = "org.keycloak", name = "keycloak-admin-client", version = "26.0.7" }
 
-redis-lettuce = { group = "io.lettuce", name = "lettuce-core", version = "7.4.0.RELEASE" }
+redis-lettuce = { group = "io.lettuce", name = "lettuce-core", version = "7.9.0.RELEASE" }
 
 ksp-api = { group = "com.google.devtools.ksp", name = "symbol-processing-api", version.ref = "ksp" }
 
