@@ -6,7 +6,7 @@ import dev.openfeature.sdk.providers.memory.InMemoryProvider
 import org.koin.core.annotation.Single
 
 @Single
-fun inMemoryFeatureProvider(config: InMemoryFeatureFlagsConfig): FeatureProvider {
+fun memoryFeatureProvider(config: MemoryFeatureFlagsConfig): FeatureProvider {
 	val flags = config.flags.mapValues { (_, value) ->
 		Flag.builder<Any>()
 			.variant(value, value)

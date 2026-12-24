@@ -52,7 +52,7 @@ dependencies { with(libs) {
     implementation(projects.backendApi)
 	implementation(projects.adapter.adapterApi)
 
-    implementation(projects.adapter.inMemory)
+    implementation(projects.adapter.memory)
 
 	// feature flag
 	implementation(projects.adapter.flagd)

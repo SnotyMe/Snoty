@@ -8,7 +8,7 @@ import me.snoty.core.user.UserId
 import org.koin.core.annotation.Single
 
 @Single
-class InMemoryFlowExecutionEventService : FlowExecutionEventService {
+class MemoryFlowExecutionEventService : FlowExecutionEventService {
 	// TODO: configurable buffer size
 	val flow = MutableSharedFlow<FlowExecutionEvent>(extraBufferCapacity = 500)
 
