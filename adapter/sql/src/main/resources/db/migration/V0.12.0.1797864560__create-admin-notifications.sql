@@ -15,6 +15,8 @@ CREATE TABLE IF NOT EXISTS "admin_notification"
             ("open" = TRUE AND "resolved_at" IS NULL)
                 OR
             ("open" IS NULL AND "resolved_at" IS NOT NULL)
-            ),
-    CONSTRAINT "admin_notification_attributes_open_unique" UNIQUE ("attributes", "open")
+            )
 );
+
+CREATE UNIQUE INDEX "admin_notification_attributes_open_unique"
+    ON "admin_notification" ("attributes", "open");

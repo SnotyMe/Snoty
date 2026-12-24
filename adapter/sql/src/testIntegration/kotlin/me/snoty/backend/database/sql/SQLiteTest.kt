@@ -11,6 +11,7 @@ object SQLiteTest : TestDatabaseProvider {
 		val config = HikariConfig().apply {
 			val name = getClassNameFromBlock(block)
 			jdbcUrl = "jdbc:sqlite:file:/${name}?vfs=memdb"
+			schema = ""
 		}
 		val dataSource = HikariDataSource(config)
 		val database = Database.connect(dataSource)

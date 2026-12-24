@@ -31,6 +31,7 @@ dependencies { with (libs) {
 	}
 
 	testImplementation(tests.testcontainers.postgres)
+	testImplementation(testFixtures(projects.backendApi))
 }}
 
 tasks.named<Test>("testIntegration") {

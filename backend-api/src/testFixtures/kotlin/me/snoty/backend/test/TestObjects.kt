@@ -1,5 +1,6 @@
 package me.snoty.backend.test
 
+import me.snoty.backend.build.BuildInfo
 import me.snoty.backend.data.impl.BsonIntermediateDataMapper
 import me.snoty.backend.utils.bson.bsonTypeClassMap
 import me.snoty.backend.utils.bson.provideApiCodec
@@ -19,6 +20,7 @@ import org.bson.codecs.DocumentCodec
 import org.bson.codecs.configuration.CodecRegistries
 import org.bson.codecs.configuration.CodecRegistry
 import kotlin.reflect.KClass
+import kotlin.time.Clock
 
 val TestConfig = Config(
 	environment = Environment.TEST,
@@ -78,4 +80,13 @@ fun nodeMetadata(
 	type = NodeType(name),
 	stereotype,
 	settingsClass,
+)
+
+val TestBuildInfo = BuildInfo(
+	gitBranch = "<test>",
+	gitCommit = "<test>",
+	gitCommitDate = Clock.System.now(),
+	buildDate = Clock.System.now(),
+	version = "<test>",
+	application = "snoty-backend"
 )
