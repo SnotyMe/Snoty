@@ -50,7 +50,7 @@ class JobRunrNodeJobHandler(
 				return@runBlocking
 			}
 
-			KMDC.put(USER_ID, flow.userId.toString())
+			KMDC.put(USER_ID, flow.userId.value)
 
 			val startNode = flow.nodes.singleOrNull { it.id == jobRequest.nodeId } ?: let {
 				logger.error("Start Node not found: {} in Flow {}", jobRequest.nodeId, jobRequest.flowId)
