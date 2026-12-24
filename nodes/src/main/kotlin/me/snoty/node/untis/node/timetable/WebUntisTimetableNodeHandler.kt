@@ -25,7 +25,7 @@ import org.koin.core.annotation.Single
 class WebUntisTimetableNodeHandler(
 	private val untisAPI: WebUntisAPI
 ) : NodeHandler {
-	context(_: NodeHandleContext)
+	context(ctx: NodeHandleContext)
 	override suspend fun process(node: NodeWithSettings, input: NodeInput): NodeOutput {
 		val settings: WebUntisTimetableSettings = node.getSettings()
 

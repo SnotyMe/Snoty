@@ -50,7 +50,7 @@ class ReshapeNodeHandler(
 	private val codecRegistry: CodecRegistry,
 	private val templateParserProvider: LiquidTemplateParserBuilder,
 ) : NodeHandler, KoinComponent {
-	context(_: NodeHandleContext)
+	context(ctx: NodeHandleContext)
 	override suspend fun process(
 		node: NodeWithSettings,
 		input: NodeInput,

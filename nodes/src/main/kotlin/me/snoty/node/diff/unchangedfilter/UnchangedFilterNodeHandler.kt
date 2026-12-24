@@ -33,7 +33,7 @@ class UnchangedFilterNodeHandler(
 	nodeRouteFactory: NodeRouteFactory,
 	codecRegistry: CodecRegistry,
 ) : DiffNodeHandler(entityStateService, nodeRouteFactory, codecRegistry) {
-	context(_: NodeHandleContext)
+	context(ctx: NodeHandleContext)
 	override suspend fun process(node: NodeWithSettings, input: NodeInput): NodeOutput {
 		val settings = node.getSettings<UnchangedFilterSettings>()
 

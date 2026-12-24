@@ -22,7 +22,7 @@ import org.koin.core.annotation.Single
 )
 @SkipRegisterIfMissing([MailNodeService::class])
 class MailNodeHandler(private val mailService: MailNodeService) : NodeHandler {
-	context(_: NodeHandleContext)
+	context(ctx: NodeHandleContext)
 	override suspend fun process(node: NodeWithSettings, input: NodeInput): NodeOutput {
 		val settings: MailSettings = node.getSettings()
 

@@ -31,7 +31,7 @@ class AppriseNodeHandler(
 ) : NodeHandler {
 	private val globalConfig = loadAppriseConfig(configLoader)
 
-	context(_: NodeHandleContext)
+	context(ctx: NodeHandleContext)
 	override suspend fun process(
 		node: NodeWithSettings,
 		input: NodeInput,

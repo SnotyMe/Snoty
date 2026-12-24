@@ -44,7 +44,7 @@ enum class SplitBehavior {
 )
 @Single
 class SplitNodeHandler : NodeHandler {
-	context(_: NodeHandleContext)
+	context(ctx: NodeHandleContext)
 	override suspend fun process(
 		node: NodeWithSettings,
 		input: NodeInput

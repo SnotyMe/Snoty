@@ -64,7 +64,7 @@ class ICalNodeHandler(
 		}
 	}
 
-	context(_: NodeHandleContext)
+	context(ctx: NodeHandleContext)
 	override suspend fun process(node: NodeWithSettings, input: NodeInput): NodeOutput {
 		val events = input
 			.map { it.get<CalendarEvent>() }

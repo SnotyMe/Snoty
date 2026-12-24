@@ -35,7 +35,7 @@ object EmitHandler : NodeHandler {
 		NodeStereotype.MIDDLE,
 	)
 
-	context(_: NodeHandleContext)
+	context(ctx: NodeHandleContext)
 	override suspend fun process(node: NodeWithSettings, input: NodeInput) = input
 }
 fun NodeRegistryInternal.registerEmitHandler() {

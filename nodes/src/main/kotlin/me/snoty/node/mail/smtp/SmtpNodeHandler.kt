@@ -23,7 +23,7 @@ import org.koin.core.annotation.Single
 )
 @Single
 class SmtpNodeHandler : NodeHandler {
-	context(_: NodeHandleContext)
+	context(ctx: NodeHandleContext)
 	override suspend fun process(node: NodeWithSettings, input: NodeInput): NodeOutput {
 		val settings = node.settings as SmtpSettings
 		val smtpConfig = settings.toConfiguration()

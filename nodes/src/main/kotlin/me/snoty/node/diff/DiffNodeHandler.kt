@@ -49,7 +49,7 @@ abstract class DiffNodeHandler(
 		}
 	}
 
-	context(_: NodeHandleContext)
+	context(ctx: NodeHandleContext)
 	suspend fun handleStatesAndDiff(slf4jLogger: Logger, node: Node, input: NodeInput, excludedFields: Collection<String>): Pair<Data, Changes> {
 		val logger = KotlinLogging.logger(slf4jLogger)
 

@@ -52,7 +52,7 @@ class VikunjaNodeHandler(
 
 	private val taskService = persistenceFactory<Task>("tasks")
 
-	context(_: NodeHandleContext)
+	context(ctx: NodeHandleContext)
 	override suspend fun process(node: NodeWithSettings, input: NodeInput): NodeOutput {
 		val settings = node.settings as VikunjaSettings
 		val credential = settings.credentials.resolve()

@@ -27,7 +27,7 @@ data class LimitSettings(
 )
 @Single
 class LimitNode : NodeHandler {
-	context(_: NodeHandleContext)
+	context(ctx: NodeHandleContext)
 	override suspend fun process(node: NodeWithSettings, input: NodeInput): NodeOutput {
 		val settings = node.getSettings<LimitSettings>()
 		return input.take(settings.count)

@@ -45,7 +45,7 @@ data class DiscordSettings(
 class DiscordNodeHandler(
 	private val client: HttpClient,
 ) : NodeHandler {
-	context(_: NodeHandleContext)
+	context(ctx: NodeHandleContext)
 	override suspend fun process(
 		node: NodeWithSettings,
 		input: NodeInput,

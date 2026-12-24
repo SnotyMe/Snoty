@@ -29,6 +29,6 @@ data class CronTriggerNodeSettings(
 )
 @Single
 class CronTriggerNodeHandler : NodeHandler {
-	context(_: NodeHandleContext)
+	context(ctx: NodeHandleContext)
 	override suspend fun process(node: NodeWithSettings, input: NodeInput): NodeOutput = emptyList()
 }
