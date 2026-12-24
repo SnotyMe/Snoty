@@ -15,6 +15,7 @@ import me.snoty.backend.wiring.credential.CredentialServiceInternal
 import me.snoty.backend.wiring.execution.FlowExecutionException
 import me.snoty.backend.wiring.execution.FlowExecutionStatus
 import me.snoty.backend.wiring.execution.NodeExecutionException
+import me.snoty.backend.wiring.execution.unwrap
 import me.snoty.backend.wiring.flow.FlowRunner
 import me.snoty.backend.wiring.node.NodeHandleContextImpl
 import me.snoty.backend.wiring.node.registry.NodeRegistryInternal
@@ -191,8 +192,9 @@ class FlowRunnerImpl(
 				// exception has already been handled
 				// we rethrow to handle it again at the root
 				if (it is NodeExecutionException) throw it
-				span.setException(it)
-				throw NodeExecutionException(node, it)
+				val ex = it.unwrap()
+				span.setException(ex)
+				throw NodeExecutionException(node, ex)
 			}
 			.flowOn(span.asContextElement() + MDCContext())
 			.flatMapConcat { output ->
