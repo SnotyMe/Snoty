@@ -286,6 +286,10 @@ public abstract interface class me/snoty/extension/credential/CredentialDefiniti
 	public abstract fun lookupByClass (Ljava/lang/Class;)Lme/snoty/extension/credential/CredentialDefinition;
 }
 
+public final class me/snoty/extension/credential/CredentialInaccessibleException : me/snoty/extension/error/NodeFailureException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
 public final class me/snoty/extension/credential/CredentialMissingException : me/snoty/extension/error/NodeFailureException {
 	public fun <init> (Ljava/lang/String;)V
 }
@@ -309,6 +313,11 @@ public final class me/snoty/extension/credential/CredentialRef$Companion {
 public abstract interface class me/snoty/extension/credential/CredentialService {
 	public abstract fun resolve-Kj1tVJ8 (Ljava/lang/String;Ljava/lang/String;Lkotlin/reflect/KClass;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun resolve-MXlV3RE (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class me/snoty/extension/credential/CredentialUtilsKt {
+	public static final fun getCredentialType (Lme/snoty/node/NodeHandleContext;Lkotlin/reflect/KClass;)Ljava/lang/String;
+	public static final fun resolveCredentialOrNull (Lme/snoty/node/NodeHandleContext;Lme/snoty/extension/credential/CredentialRef;Lkotlin/reflect/KClass;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public abstract interface annotation class me/snoty/extension/credential/RegisterCredential : java/lang/annotation/Annotation {
