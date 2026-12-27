@@ -1122,6 +1122,10 @@ public abstract interface class me/snoty/backend/wiring/flow/FlowCreatedHook : m
 public abstract interface class me/snoty/backend/wiring/flow/FlowDeletedHook : me/snoty/extension/hook/LifecycleHook {
 }
 
+public abstract interface class me/snoty/backend/wiring/flow/FlowDispatcher {
+	public abstract fun execute-gYFuB80 (Ljava/lang/String;Lme/snoty/backend/scheduling/FlowTriggerReason;Lorg/slf4j/Logger;Lorg/slf4j/event/Level;Ljava/lang/String;Ljava/lang/String;Ljava/util/Collection;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
 public final class me/snoty/backend/wiring/flow/FlowExportImportSchema {
 	public static final field INSTANCE Lme/snoty/backend/wiring/flow/FlowExportImportSchema;
 	public static final field VERSION Ljava/lang/String;
@@ -1159,7 +1163,7 @@ public abstract interface class me/snoty/backend/wiring/flow/FlowManagementServi
 }
 
 public abstract interface class me/snoty/backend/wiring/flow/FlowRunner {
-	public abstract fun execute (Ljava/lang/String;Lme/snoty/backend/scheduling/FlowTriggerReason;Lorg/slf4j/Logger;Lorg/slf4j/event/Level;Lme/snoty/core/flow/WorkflowWithNodes;Lme/snoty/node/FlowNode;Ljava/util/Collection;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun execute (Lio/opentelemetry/api/trace/Span;Ljava/lang/String;Lme/snoty/backend/scheduling/FlowTriggerReason;Lorg/slf4j/Logger;Lorg/slf4j/event/Level;Lme/snoty/core/flow/WorkflowWithNodes;Lme/snoty/node/FlowNode;Ljava/util/Collection;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public abstract interface class me/snoty/backend/wiring/flow/FlowService {

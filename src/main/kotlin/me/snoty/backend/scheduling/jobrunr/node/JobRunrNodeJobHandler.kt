@@ -2,16 +2,11 @@ package me.snoty.backend.scheduling.jobrunr.node
 
 import ch.qos.logback.classic.Level
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.slf4j.MDCContext
-import kotlinx.coroutines.withContext
-import me.snoty.backend.logging.KMDC
 import me.snoty.backend.logging.NodeLogAppender
 import me.snoty.backend.scheduling.JobRequestHandler
-import me.snoty.backend.wiring.flow.FlowRunner
-import me.snoty.backend.wiring.flow.FlowService
+import me.snoty.backend.wiring.flow.FlowDispatcher
 import me.snoty.backend.wiring.flow.execution.FlowExecutionEventService
 import me.snoty.backend.wiring.flow.execution.FlowExecutionService
-import me.snoty.extension.observability.*
 import org.jobrunr.jobs.context.JobRunrDashboardLogger
 import org.jobrunr.server.runner.ThreadLocalJobContext
 import org.koin.core.annotation.Single
@@ -20,8 +15,7 @@ import ch.qos.logback.classic.Logger as LogbackLogger
 
 @Single
 class JobRunrNodeJobHandler(
-	private val flowService: FlowService,
-	private val flowRunner: FlowRunner,
+	private val flowDispatcher: FlowDispatcher,
 	flowExecutionService: FlowExecutionService,
 	flowExecutionEventService: FlowExecutionEventService,
 ) : JobRequestHandler<JobRunrNodeJobRequest> {
@@ -39,35 +33,16 @@ class JobRunrNodeJobHandler(
 		val jobContext = ThreadLocalJobContext.getJobContext()
 		val logger = JobRunrDashboardLogger(this.rootLogger)
 
-		KMDC.put(FLOW_ID, jobRequest.flowId.value)
-		KMDC.put(NODE_ID, jobRequest.nodeId.value)
-		KMDC.put(JOB_ID, jobContext.jobId.toString())
-		KMDC.put(APPENDER_LOG_LEVEL, jobRequest.logLevel.name)
-
-		runBlocking(MDCContext()) {
-			val flow = flowService.getWithNodes(userId = null, flowId = jobRequest.flowId) ?: let {
-				logger.error("Flow not found: {}", jobRequest.flowId)
-				return@runBlocking
-			}
-
-			KMDC.put(USER_ID, flow.userId.value)
-
-			val startNode = flow.nodes.singleOrNull { it.id == jobRequest.nodeId } ?: let {
-				logger.error("Start Node not found: {} in Flow {}", jobRequest.nodeId, jobRequest.flowId)
-				return@runBlocking
-			}
-
-			withContext(MDCContext()) {
-				flowRunner.execute(
-					jobId = jobContext.jobId.toString(),
-					triggeredBy = jobRequest.triggeredBy,
-					logger = logger,
-					logLevel = jobRequest.logLevel,
-					startNode = startNode,
-					flow = flow,
-					input = jobRequest.input,
-				)
-			}
+		runBlocking {
+			flowDispatcher.execute(
+				jobId = jobContext.jobId.toString(),
+				triggeredBy = jobRequest.triggeredBy,
+				logger = logger,
+				logLevel = jobRequest.logLevel,
+				flowId = jobRequest.flowId,
+				startNodeId = jobRequest.nodeId,
+				input = jobRequest.input,
+			)
 		}
 	}
 }

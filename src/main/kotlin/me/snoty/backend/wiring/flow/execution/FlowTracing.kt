@@ -20,7 +20,7 @@ import me.snoty.node.NodeWithSettings
 import org.koin.core.annotation.Single
 
 interface FlowTracing : Tracer {
-	fun createRootSpan(jobId: String, flow: Workflow): Span
+	fun createRootSpan(jobId: String, workflow: Workflow): Span
 	fun SpanBuilder.setNodeAttributes(node: NodeWithSettings, input: NodeInput?): SpanBuilder
 	fun traceName(node: Node): String
 }
@@ -31,15 +31,12 @@ class FlowTracingImpl(
 	private val featureFlags: FlowFeatureFlags,
 	openTelemetry: OpenTelemetry,
 ) : FlowTracing, Tracer by openTelemetry.getTracer(FlowRunner::class) {
-	override fun createRootSpan(jobId: String, flow: Workflow): Span {
-		val flowId = flow.id
-
+	override fun createRootSpan(jobId: String, workflow: Workflow): Span {
 		val rootSpan = spanBuilder("Flow")
-			.setAttribute(USER_ID, flow.userId.value)
 			.setAttribute(JOB_ID, jobId)
-			.setAttribute(FLOW_ID, flowId.value)
+			.setAttribute(FLOW_ID, workflow.id.value)
+			.setAttribute(USER_ID, workflow.userId.value)
 			.startSpan()
-		KMDC.put(USER_ID, flow.userId.value)
 
 		return rootSpan
 	}

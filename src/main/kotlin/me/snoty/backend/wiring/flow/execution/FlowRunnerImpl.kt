@@ -46,6 +46,7 @@ class FlowRunnerImpl(
 	private val flowErrorHandling: FlowErrorHandling,
 ) : FlowRunner {
 	override suspend fun execute(
+		rootSpan: Span,
 		jobId: String,
 		triggeredBy: FlowTriggerReason,
 		logger: Logger,
@@ -54,13 +55,8 @@ class FlowRunnerImpl(
 		startNode: FlowNode,
 		input: NodeInput,
 	) {
-		if (startNode.properties.suspended == true) return
-
 		val kLogger = KotlinLogging.logger(logger)
-		val rootSpan = flowTracing.createRootSpan(jobId, flow)
 		flowExecutionService.create(jobId, flow, triggeredBy)
-
-		logger.trace("Processing flow {}", flow)
 
 		flowExecutionEventService.offer(FlowExecutionEvent.FlowStartedEvent(
 			userId = flow.userId,
@@ -86,14 +82,15 @@ class FlowRunnerImpl(
 					logger.info("Flow completed.")
 				}
 
-				rootSpan.end()
 				val status = if (it == null) FlowExecutionStatus.SUCCESS else FlowExecutionStatus.FAILED
-				flowExecutionEventService.offer(FlowExecutionEvent.FlowEndedEvent(
-					userId = flow.userId,
-					flowId = flow.id,
-					jobId = jobId,
-					status = status,
-				))
+				flowExecutionEventService.offer(
+					FlowExecutionEvent.FlowEndedEvent(
+						userId = flow.userId,
+						flowId = flow.id,
+						jobId = jobId,
+						status = status,
+					)
+				)
 				flowExecutionService.setExecutionStatus(
 					jobId,
 					status,

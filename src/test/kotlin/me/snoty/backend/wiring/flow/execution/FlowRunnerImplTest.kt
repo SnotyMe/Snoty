@@ -94,7 +94,12 @@ class FlowRunnerImplTest {
 		KMDC.put(JOB_ID, jobId)
 		KMDC.put(FLOW_ID, flow.id.value)
 		withContext(MDCContext()) {
-			execute(jobId, FlowTriggerReason.Unknown, logger, Level.DEBUG, flow, flow.nodes.first(), input)
+			val rootSpan = tracing.createRootSpan(jobId, flow)
+			try {
+				execute(rootSpan, jobId, FlowTriggerReason.Unknown, logger, Level.DEBUG, flow, flow.nodes.first(), input)
+			} finally {
+				rootSpan.end()
+			}
 		}
 	}
 
