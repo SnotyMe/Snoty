@@ -7,7 +7,6 @@ import io.opentelemetry.api.trace.Tracer
 import kotlinx.serialization.json.Json
 import me.snoty.backend.logging.KMDC
 import me.snoty.backend.observability.getTracer
-import me.snoty.backend.observability.setAttribute
 import me.snoty.backend.wiring.flow.FlowFeatureFlags
 import me.snoty.backend.wiring.flow.FlowRunner
 import me.snoty.core.flow.Workflow
@@ -48,7 +47,7 @@ class FlowTracingImpl(
 	override fun SpanBuilder.setNodeAttributes(node: NodeWithSettings, input: NodeInput?) = apply {
 		setAttribute(NODE_ID, node.id.value)
 		KMDC.put(NODE_ID, node.id.value)
-		setAttribute("node.type", node.type)
+		setAttribute("node.type", node.type.value)
 
 		if (featureFlags.traceConfig) {
 			setAttribute("config", json.encodeToString(node.settings))

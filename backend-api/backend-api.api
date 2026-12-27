@@ -452,7 +452,6 @@ public final class me/snoty/backend/observability/MetricUtilsKt {
 public final class me/snoty/backend/observability/OpenTelemetryUtilsKt {
 	public static final fun getTracer (Lio/opentelemetry/api/OpenTelemetry;Lkotlin/reflect/KClass;)Lio/opentelemetry/api/trace/Tracer;
 	public static final fun setAttribute (Lio/opentelemetry/api/trace/SpanBuilder;Lio/opentelemetry/api/common/AttributeKey;Lkotlin/uuid/Uuid;)Lio/opentelemetry/api/trace/SpanBuilder;
-	public static final fun setAttribute-OtaIjYE (Lio/opentelemetry/api/trace/SpanBuilder;Ljava/lang/String;Ljava/lang/String;)Lio/opentelemetry/api/trace/SpanBuilder;
 	public static final fun setException (Lio/opentelemetry/api/trace/Span;Ljava/lang/Throwable;)V
 	public static final fun subspan (Lio/opentelemetry/api/trace/Span;Lio/opentelemetry/api/trace/Tracer;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lio/opentelemetry/api/trace/Span;
 }
