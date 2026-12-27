@@ -1,7 +1,6 @@
 package me.snoty.backend.observability
 
 import io.github.oshai.kotlinlogging.KotlinLogging
-import io.opentelemetry.api.GlobalOpenTelemetry
 import io.opentelemetry.api.OpenTelemetry
 import io.opentelemetry.api.common.Attributes
 import io.opentelemetry.instrumentation.logback.appender.v1_0.OpenTelemetryAppender
@@ -9,6 +8,7 @@ import io.opentelemetry.sdk.autoconfigure.AutoConfiguredOpenTelemetrySdk
 import io.opentelemetry.sdk.resources.Resource
 import io.opentelemetry.semconv.ServiceAttributes
 import me.snoty.backend.build.BuildInfo
+import me.snoty.extension.injection.getFromAllScopes
 import org.koin.core.Koin
 import org.koin.core.annotation.Single
 
@@ -24,15 +24,11 @@ fun provideOpenTelemetry(koin: Koin, config: OtelConfig, buildInfo: BuildInfo): 
 		)
 	)
 
-	val openTelemetry =
-		getManualOpenTelemetry(koin, config, metadata)
-			?: run {
-				logger.debug { "Manual OpenTelemetry is disabled, using global instance..." }
-				getGlobalOpenTelemetry()
-			} ?: run {
-				logger.debug { "No global OpenTelemetry instance found, auto configuring..." }
-				getAutoConfiguredOpenTelemetry(koin, metadata)
-			}
+	val openTelemetry = getManualOpenTelemetry(koin, config, metadata)
+		?: run {
+			logger.debug { "No manual OpenTelemetry instance set up, auto configuring..." }
+			getAutoConfiguredOpenTelemetry(koin, metadata)
+		}
 
 	OpenTelemetryAppender.install(openTelemetry)
 
@@ -40,9 +36,6 @@ fun provideOpenTelemetry(koin: Koin, config: OtelConfig, buildInfo: BuildInfo): 
 
 	return openTelemetry
 }
-
-private fun getGlobalOpenTelemetry() =
-	if (GlobalOpenTelemetry.isSet()) GlobalOpenTelemetry.get() else null
 
 private fun getAutoConfiguredOpenTelemetry(koin: Koin, metadata: Resource) = AutoConfiguredOpenTelemetrySdk.builder()
 	.addPropertiesSupplier {
@@ -58,8 +51,11 @@ private fun getAutoConfiguredOpenTelemetry(koin: Koin, metadata: Resource) = Aut
 			KotlinLogging.logger {}.debug { "Created resource for OpenTelemetry: $this" }
 		}
 	}
-	.addSamplerCustomizer { og, _ ->
-		OpenTelemetrySampler(og, koin)
+	.addSamplerCustomizer { sampler, _ ->
+		FilteringSampler(sampler, koin.getFromAllScopes())
+	}
+	.addSpanExporterCustomizer { exporter, _ ->
+		FilteringSpanExporter(exporter, koin.getFromAllScopes())
 	}
 	.build()
 	.openTelemetrySdk

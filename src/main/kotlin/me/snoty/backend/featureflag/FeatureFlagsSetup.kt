@@ -66,4 +66,10 @@ class FeatureFlagChangeListener<T>(
 			onChange(new)
 		}
 	}
+
+	fun registerListener() {
+		client.on(ProviderEvent.PROVIDER_CONFIGURATION_CHANGED) {
+			configChanged()
+		}
+	}
 }

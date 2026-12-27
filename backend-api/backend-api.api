@@ -527,6 +527,25 @@ public final class me/snoty/backend/observability/OtelTransport : java/lang/Enum
 	public static fun values ()[Lme/snoty/backend/observability/OtelTransport;
 }
 
+public final class me/snoty/backend/observability/filter/OtelFilterReply : java/lang/Enum {
+	public static final field ACCEPT Lme/snoty/backend/observability/filter/OtelFilterReply;
+	public static final field DENY Lme/snoty/backend/observability/filter/OtelFilterReply;
+	public static final field NEUTRAL Lme/snoty/backend/observability/filter/OtelFilterReply;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lme/snoty/backend/observability/filter/OtelFilterReply;
+	public static fun values ()[Lme/snoty/backend/observability/filter/OtelFilterReply;
+}
+
+public abstract interface class me/snoty/backend/observability/filter/OtelSpanFilter {
+	public fun decide (Lio/opentelemetry/context/Context;Ljava/lang/String;Ljava/lang/String;Lio/opentelemetry/api/trace/SpanKind;Lio/opentelemetry/api/common/Attributes;Ljava/util/List;)Lme/snoty/backend/observability/filter/OtelFilterReply;
+	public fun decide (Lio/opentelemetry/sdk/trace/data/SpanData;)Lme/snoty/backend/observability/filter/OtelFilterReply;
+}
+
+public final class me/snoty/backend/observability/filter/OtelSpanFilter$DefaultImpls {
+	public static fun decide (Lme/snoty/backend/observability/filter/OtelSpanFilter;Lio/opentelemetry/context/Context;Ljava/lang/String;Ljava/lang/String;Lio/opentelemetry/api/trace/SpanKind;Lio/opentelemetry/api/common/Attributes;Ljava/util/List;)Lme/snoty/backend/observability/filter/OtelFilterReply;
+	public static fun decide (Lme/snoty/backend/observability/filter/OtelSpanFilter;Lio/opentelemetry/sdk/trace/data/SpanData;)Lme/snoty/backend/observability/filter/OtelFilterReply;
+}
+
 public final class me/snoty/backend/scheduling/FlowTriggerReason : java/lang/Enum {
 	public static final field Companion Lme/snoty/backend/scheduling/FlowTriggerReason$Companion;
 	public static final field Manual Lme/snoty/backend/scheduling/FlowTriggerReason;

@@ -20,6 +20,7 @@ import io.opentelemetry.sdk.trace.samplers.Sampler
 import me.snoty.extension.config.ConfigException
 import me.snoty.extension.config.ConfigLoader
 import me.snoty.extension.config.loadConfig
+import me.snoty.extension.injection.getFromAllScopes
 import org.koin.core.Koin
 import org.koin.core.annotation.Single
 
@@ -65,6 +66,8 @@ private fun OtelTracingConfig.build(koin: Koin, metadata: Resource): SdkTracerPr
 			.setEndpoint(endpoint)
 			.setHeaders { headers }
 			.build()
+	}.let {
+		FilteringSpanExporter(it, koin.getFromAllScopes())
 	}
 
 	val spanProcessor = when (processor) {
@@ -75,7 +78,7 @@ private fun OtelTracingConfig.build(koin: Koin, metadata: Resource): SdkTracerPr
 	return SdkTracerProvider.builder()
 		.addSpanProcessor(spanProcessor)
 		.addResource(metadata)
-		.setSampler(OpenTelemetrySampler(DEFAULT_SAMPLER, koin))
+		.setSampler(FilteringSampler(DEFAULT_SAMPLER, koin.getFromAllScopes()))
 		.build()
 }
 

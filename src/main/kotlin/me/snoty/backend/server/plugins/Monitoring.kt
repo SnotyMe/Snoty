@@ -6,6 +6,7 @@ import ch.qos.logback.core.spi.FilterReply
 import io.ktor.http.*
 import io.ktor.server.application.*
 import io.ktor.server.engine.*
+import io.ktor.server.http.content.*
 import io.ktor.server.metrics.micrometer.*
 import io.ktor.server.netty.*
 import io.ktor.server.plugins.callid.*
@@ -18,6 +19,7 @@ import io.micrometer.prometheusmetrics.PrometheusMeterRegistry
 import io.opentelemetry.api.OpenTelemetry
 import io.opentelemetry.instrumentation.ktor.v3_0.KtorServerTelemetry
 import me.snoty.backend.server.ServerConfig
+import me.snoty.backend.server.monitoring.ServerSpanFilter
 import me.snoty.extension.config.Environment
 import me.snoty.extension.injection.getFromAllScopes
 import org.koin.core.Koin
@@ -36,13 +38,21 @@ fun Application.configureMonitoring(koin: Koin, config: ServerConfig, openTeleme
 		disableForStaticContent()
 		callIdMdc("call-id")
 		filter { call ->
-			call.request.httpMethod != HttpMethod.Options &&
-				call.request.accept() != ContentType.Text.EventStream.toString()
+			call.request.httpMethod != HttpMethod.Options && !call.request.isEventStream()
 		}
 	}
 	install(KtorServerTelemetry) {
 		setOpenTelemetry(openTelemetry)
-		knownMethods(HttpMethod.DefaultMethods - HttpMethod.Options)
+
+		attributesExtractor {
+			onStart {
+				if (request.isEventStream()) attributes.put(ServerSpanFilter.EVENT_STREAM, true)
+			}
+
+			onEnd {
+				if (request.call.isStaticContent()) attributes.put(ServerSpanFilter.STATIC_CONTENT, true)
+			}
+		}
 	}
 	install(CallId) {
 		header(HttpHeaders.XRequestId)
@@ -84,3 +94,6 @@ class MonitoringServerFilter(environment: Environment) : Filter<ILoggingEvent>()
 		}
 	}
 }
+
+private fun ApplicationRequest.isEventStream(): Boolean =
+	accept() == ContentType.Text.EventStream.toString()

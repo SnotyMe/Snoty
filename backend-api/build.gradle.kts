@@ -33,6 +33,7 @@ dependencies { with(libs) {
     // DO NOT use in anything but bson-related code
     implementation(database.mongodb)
 
+    api(monitoring.opentelemetry.sdk)
     api(monitoring.micrometer)
 
     testFixturesImplementation(tests.json)
