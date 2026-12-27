@@ -5,11 +5,15 @@ import io.ktor.client.engine.okhttp.*
 import io.ktor.client.plugins.*
 import io.ktor.client.plugins.contentnegotiation.*
 import io.ktor.client.request.*
+import io.ktor.client.utils.*
 import io.ktor.http.*
 import io.ktor.serialization.kotlinx.json.*
 import io.opentelemetry.api.OpenTelemetry
+import io.opentelemetry.instrumentation.api.instrumenter.ErrorCauseExtractor
 import io.opentelemetry.instrumentation.api.instrumenter.SpanNameExtractor
+import io.opentelemetry.instrumentation.ktor.common.v2_0.internal.KtorBuilderUtil
 import io.opentelemetry.instrumentation.ktor.v3_0.KtorClientTelemetry
+import io.opentelemetry.instrumentation.ktor.v3_0.KtorClientTelemetryBuilder
 import me.snoty.backend.build.BuildInfo
 import me.snoty.backend.config.AntiAbuseConfigWrapper
 import me.snoty.backend.logging.KMDC
@@ -80,6 +84,7 @@ fun HttpClientConfig<*>.configureBase(openTelemetry: OpenTelemetry) {
 
 	install(KtorClientTelemetry) {
 		setOpenTelemetry(openTelemetry)
+		otelExceptionWrappingWorkaround()
 		spanNameExtractor {
 			SpanNameExtractor {
 				"${it.method.value} ${it.url.hostWithPort}${it.url.encodedPath}"
@@ -89,5 +94,18 @@ fun HttpClientConfig<*>.configureBase(openTelemetry: OpenTelemetry) {
 
 	install(ContentNegotiation) {
 		json(BaseSnotyJson)
+	}
+}
+
+/**
+ * Workaround that replaces Otel's default ErrorCauseExtractor to delegate to the default after unwrapping Coroutine Cancellation Exceptions first
+ *
+ * This is necessary because using `expectSuccess = true` will fail, with Otel using the raw exception rather than the actual, underlying one
+ */
+private fun KtorClientTelemetryBuilder.otelExceptionWrappingWorkaround() {
+	KtorBuilderUtil.clientBuilderExtractor(this).setBuilderCustomizer { builder ->
+		builder.setErrorCauseExtractor { error ->
+			ErrorCauseExtractor.getDefault().extract(error.unwrapCancellationException())
+		}
 	}
 }

@@ -35,6 +35,7 @@ dependencies { with(libs) {
 
     api(monitoring.opentelemetry.sdk)
     api(monitoring.micrometer)
+    implementation(monitoring.opentelemetry.instrumentation.incubator)
 
     testFixturesImplementation(tests.json)
     testFixturesApi(tests.junit)
