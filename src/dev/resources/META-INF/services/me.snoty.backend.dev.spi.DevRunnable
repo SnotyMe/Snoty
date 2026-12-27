@@ -1,3 +1,2 @@
 me.snoty.backend.dev.authentication.KeycloakSetup
-me.snoty.backend.dev.monitoring.OpenTelemetryDevSetup
 me.snoty.backend.dev.http.KtorDevelopmentSetup
