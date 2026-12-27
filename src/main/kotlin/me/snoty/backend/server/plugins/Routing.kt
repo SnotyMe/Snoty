@@ -8,10 +8,12 @@ import io.ktor.server.plugins.statuspages.*
 import me.snoty.backend.utils.ifDev
 import me.snoty.backend.utils.otherwise
 import me.snoty.extension.config.Config
+import me.snoty.extension.error.BadRequestException
 import me.snoty.extension.error.HttpStatusException
 import me.snoty.extension.error.InternalServerErrorException
 import me.snoty.extension.error.NotFoundException
 import me.snoty.utils.http.respondStatus
+import io.ktor.server.plugins.BadRequestException as KtorBadRequestException
 
 fun Application.configureRouting(config: Config) {
 	val logger = KotlinLogging.logger {}
@@ -23,6 +25,9 @@ fun Application.configureRouting(config: Config) {
 			logger.info { "Returning HTTP ${cause.code} with message ${cause.message}" }
 			@Suppress("USELESS_CAST")
 			call.respondStatus(cause as HttpStatusException)
+		}
+		exception<KtorBadRequestException> { call, cause ->
+			call.respondStatus(BadRequestException(cause.message ?: HttpStatusCode.BadRequest.description))
 		}
 		// catch-all for exceptions
 		exception<Throwable> { call, cause ->
