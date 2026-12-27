@@ -2,7 +2,6 @@ package me.snoty.node.calendar
 
 import kotlinx.coroutines.flow.Flow
 import net.fortuna.ical4j.model.Calendar
-import net.fortuna.ical4j.model.Property
 import net.fortuna.ical4j.model.component.VEvent
 import net.fortuna.ical4j.model.property.*
 import net.fortuna.ical4j.model.property.immutable.ImmutableVersion
@@ -11,11 +10,6 @@ import kotlin.time.toJavaInstant
 
 @Single
 class ICalBuilder(private val config: ICalConfig) {
-	private fun VEvent.addIf(condition: Boolean, property: () -> Property): VEvent {
-		if (condition) add<VEvent>(property())
-		return this
-	}
-	
 	suspend fun build(calendarId: String, name: String, events: Flow<CalendarEvent>): Calendar {
 		val calendar = Calendar()
 		calendar.add<Calendar>(ProdId("-//Snoty//Snoty Calendar @ ${config.domain}//EN"))
@@ -25,18 +19,16 @@ class ICalBuilder(private val config: ICalConfig) {
 
 		events.collect { row ->
 			calendar.add<Calendar>(
-				VEvent(
-					(row.startDate ?: row.date)?.toJavaInstant(),
-					(row.endDate ?: row.date)?.toJavaInstant(),
-					row.name,
-				)
-					.add<VEvent>(Uid("${row.id}-${calendarId}@${config.domain}"))
-					.addIf(!row.description.isNullOrEmpty()) {
-						Description(row.description)
-					}
-					.addIf(!row.location.isNullOrEmpty()) { 
-						Location(row.location)
-					}
+				VEvent().apply {
+					add<VEvent>(Uid("${row.id}-${calendarId}@${config.domain}"))
+					add<VEvent>(Summary(row.name))
+
+					(row.startDate ?: row.date)?.toJavaInstant()?.let { add<VEvent>(DtStart(it)) }
+					(row.endDate ?: row.date)?.toJavaInstant()?.let { add<VEvent>(DtEnd(it)) }
+
+					row.description?.takeIf { it.isNotEmpty() }?.let { add<VEvent>(Description(it)) }
+					row.location?.takeIf { it.isNotEmpty() }?.let { add<VEvent>(Location(it)) }
+				}
 			)
 		}
 

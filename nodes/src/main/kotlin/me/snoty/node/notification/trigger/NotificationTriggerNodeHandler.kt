@@ -50,7 +50,7 @@ fun NotificationModel.toDto(): Notification = Notification(
 )
 @Single
 class NotificationTriggerNodeHandler : NodeHandler {
-	context(_: NodeHandleContext)
+	context(ctx: NodeHandleContext)
 	override suspend fun process(
 		node: NodeWithSettings,
 		input: NodeInput

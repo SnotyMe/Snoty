@@ -47,6 +47,6 @@ data class RecurringTriggerNodeSettings(
 )
 @Single
 class RecurringTriggerNodeHandler : NodeHandler {
-	context(_: NodeHandleContext)
+	context(ctx: NodeHandleContext)
 	override suspend fun process(node: NodeWithSettings, input: NodeInput): NodeOutput = emptyList()
 }

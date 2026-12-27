@@ -16,7 +16,6 @@ import org.jetbrains.exposed.v1.core.ResultRow
 import org.jetbrains.exposed.v1.core.Table
 import org.jetbrains.exposed.v1.core.dao.id.IdTable
 import org.koin.core.annotation.Single
-import org.slf4j.event.Level
 import kotlin.uuid.Uuid
 
 @Single(binds = [Table::class])
@@ -29,16 +28,9 @@ class NodeTable(flowTable: FlowTable, json: Json) : IdTable<NodeId>("node") {
 	val flowId = reference("flow_id", flowTable, onDelete = ReferenceOption.CASCADE)
 	val userId = userId("user_id")
 
-	@Deprecated("Use type instead - kept mapped to prevent data loss until the new mapping is verified", level = DeprecationLevel.ERROR)
-	private val descriptor_namespace = text("descriptor_namespace").nullable()
-	@Deprecated("Use type instead - kept mapped to prevent data loss until the new mapping is verified", level = DeprecationLevel.ERROR)
-	private val descriptor_name = text("descriptor_name").nullable()
-
 	val type = nodeType("type")
 	val name = text("name")
 
-	@Deprecated("Use NodeProperties#logLevel instead")
-	val logLevel = enumerationByName("log_level", 10, Level::class).nullable()
 	val positionX = integer("position_x")
 	val positionY = integer("position_y")
 	val width = integer("width")

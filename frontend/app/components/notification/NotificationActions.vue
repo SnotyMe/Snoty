@@ -1,13 +1,11 @@
 <script setup lang="ts">
-import type { Notification } from "~/api/backend/generated"
-
 defineProps<{
-	notification: Notification
+	notification: NotificationLike
 }>()
 </script>
 
 <template>
-	<div class="flex gap-1">
+	<div class="flex gap-1 empty:hidden">
 		<UButton
 			v-if="notification.attributes['node.id']"
 			label="Node"

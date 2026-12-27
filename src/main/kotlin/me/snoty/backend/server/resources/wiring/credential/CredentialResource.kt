@@ -15,6 +15,7 @@ import me.snoty.backend.wiring.credential.CredentialServiceInternal
 import me.snoty.backend.wiring.credential.dto.CredentialScope
 import me.snoty.backend.wiring.credential.dto.EnumeratedCredentialDto
 import me.snoty.extension.error.BadRequestException
+import me.snoty.extension.error.ForbiddenException
 import me.snoty.extension.error.NotFoundException
 import me.snoty.utils.http.respondStatus
 import org.koin.ktor.ext.get as getDependency
@@ -81,6 +82,13 @@ fun Route.credentialResource() = route("credential") {
 				userId = user.id,
 				credentialId = credentialId,
 			) ?: return@delete call.respondStatus(NotFoundException("Credential not found"))
+
+			val accessible = credentialService.get(
+				userId = user.id,
+				credentialId = resolved.id,
+			) ?: return@delete call.respondStatus(NotFoundException("Credential not found"))
+
+			if (accessible.data == null) return@delete call.respondStatus(ForbiddenException("Cannot delete this credential"))
 
 			val deleted = credentialService.delete(resolved)
 

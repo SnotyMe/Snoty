@@ -34,9 +34,9 @@ data class FilterSettings(
 class FilterNodeHandler(
 	private val codecRegistry: CodecRegistry,
 ) : NodeHandler {
-	context(_: NodeHandleContext)
+	context(ctx: NodeHandleContext)
 	override suspend fun process(node: NodeWithSettings, input: NodeInput): NodeOutput {
-		val settings: FilterSettings = node.getConfig()
+		val settings: FilterSettings = node.getSettings()
 		val template = TemplateParser.DEFAULT.parse(settings.expression)
 		
 		// no modifications happen to the original data

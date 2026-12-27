@@ -26,9 +26,9 @@ import org.koin.core.annotation.Single
 class WebUntisExamNodeHandler(
 	private val untisAPI: WebUntisAPI
 ) : NodeHandler {
-	context(_: NodeHandleContext)
+	context(ctx: NodeHandleContext)
 	override suspend fun process(node: NodeWithSettings, input: NodeInput): NodeOutput {
-		val settings: WebUntisExamSettings = node.getConfig()
+		val settings: WebUntisExamSettings = node.getSettings()
 
 		val (userData, masterData) = untisAPI.getUserAndMasterData(settings)
 		val untisExams = untisAPI.getExams(settings, userData)

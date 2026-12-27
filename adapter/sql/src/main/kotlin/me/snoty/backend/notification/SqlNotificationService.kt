@@ -2,6 +2,7 @@ package me.snoty.backend.notification
 
 import me.snoty.backend.database.sql.flowTransaction
 import me.snoty.backend.database.sql.suspendTransaction
+import me.snoty.backend.database.sql.utils.containsAll
 import me.snoty.core.notification.NotificationId
 import me.snoty.core.user.UserId
 import me.snoty.extension.notification.NotificationAttributes
@@ -14,7 +15,13 @@ import kotlin.time.Clock
 @Single
 @Named("adapter")
 class SqlNotificationService(private val db: Database, private val table: NotificationTable) : NotificationService {
-	override suspend fun send(userId: UserId, attributes: NotificationAttributes, title: String, description: String?) = db.suspendTransaction {
+	override suspend fun send(
+		userId: UserId,
+		matchAttributes: NotificationAttributes,
+		title: String,
+		description: String?,
+		extraAttributes: NotificationAttributes
+	) = db.suspendTransaction {
 		table.upsertReturning(
 			table.userId, table.attributes, table.open,
 			onUpdate = {
@@ -23,19 +30,21 @@ class SqlNotificationService(private val db: Database, private val table: Notifi
 
 				it[table.title] = title
 				it[table.description] = description
+				it[table.extraAttributes] = extraAttributes
 			}
 		) {
 			it[table.userId] = userId
-			it[table.attributes] = attributes
 			it[table.open] = true
 
 			it[table.title] = title
 			it[table.description] = description
+			it[table.attributes] = matchAttributes.toSortedMap()
+			it[table.extraAttributes] = extraAttributes
 		}.first().toNotification(table)
 	}
 
-	override suspend fun resolve(userId: UserId, attributes: NotificationAttributes) =
-		resolveImpl(userId) { table.attributes eq attributes }
+	override suspend fun resolve(userId: UserId, matchAttributes: NotificationAttributes) =
+		resolveImpl(userId) { table.attributes.containsAll(matchAttributes) }
 
 	override suspend fun resolve(userId: UserId, id: NotificationId) =
 		resolveImpl(userId) { table.id eq id }

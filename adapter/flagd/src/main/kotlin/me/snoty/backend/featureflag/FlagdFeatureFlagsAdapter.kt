@@ -41,7 +41,7 @@ private fun autoconfigForFlagd(configLoader: ConfigLoaderBuilder) =
 			"adapter" to FLAGD_ADAPTER_TYPE.first(),
 			FlagdFeatureFlagsConfig::host.name to "localhost",
 			FlagdFeatureFlagsConfig::port.name to containerConfig.port.toString(),
-		).mapKeys { (key, _) -> "${CONFIG_KEY}.$key" }
+		).mapKeys { [key, _] -> "${CONFIG_KEY}.$key" }
 
 		configLoader.addProperties(props)
 	}

@@ -12,7 +12,7 @@ interface TestDatabaseProvider {
 
 	fun getConnections(extraMigrations: List<BaseJavaMigration> = emptyList(), block: Database.() -> Unit): Pair<Database, DataSource> {
 		val connections = getConnections(block)
-		val (db, dataSource) = connections
+		val [db, dataSource] = connections
 
 		val flyway = Flyway.configure()
 			.loggers("slf4j")

@@ -66,7 +66,7 @@ class NotionPageNodeHandler(
 		}
 	}
 
-	context(_: NodeHandleContext)
+	context(ctx: NodeHandleContext)
 	override suspend fun process(node: NodeWithSettings, input: NodeInput): NodeOutput {
 		val settings = node.settings as NotionPageSettings
 		val api = apiFactory(settings.token)

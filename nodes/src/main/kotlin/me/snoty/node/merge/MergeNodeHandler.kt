@@ -33,12 +33,12 @@ data class MergeSettings(
 )
 @Single
 class MergeNodeHandler : NodeHandler {
-	context(_: NodeHandleContext)
+	context(ctx: NodeHandleContext)
 	override suspend fun process(
 		node: NodeWithSettings,
 		input: NodeInput
 	): NodeOutput {
-		val settings = node.getConfig<MergeSettings>()
+		val settings = node.getSettings<MergeSettings>()
 
 		val merged = input
 			.chunked(settings.batchSize ?: Int.MAX_VALUE)

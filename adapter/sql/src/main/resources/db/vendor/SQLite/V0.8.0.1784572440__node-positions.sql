@@ -1,4 +1,0 @@
-ALTER TABLE "node" ADD COLUMN "position_x" INT NOT NULL;
-ALTER TABLE "node" ADD COLUMN "position_y" INT NOT NULL;
-ALTER TABLE "node" ADD COLUMN "width"      INT NOT NULL;
-ALTER TABLE "node" ADD COLUMN "height"     INT NOT NULL;

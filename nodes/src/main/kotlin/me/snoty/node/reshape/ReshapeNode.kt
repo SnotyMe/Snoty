@@ -50,15 +50,15 @@ class ReshapeNodeHandler(
 	private val codecRegistry: CodecRegistry,
 	private val templateParserProvider: LiquidTemplateParserBuilder,
 ) : NodeHandler, KoinComponent {
-	context(_: NodeHandleContext)
+	context(ctx: NodeHandleContext)
 	override suspend fun process(
 		node: NodeWithSettings,
 		input: NodeInput,
 	): NodeOutput {
 		val templateParser = templateParserProvider.buildLiquidTemplateParser()
 
-		return mapInputWithSettings<Document, ReshapeSettings>(input, node) { data, settings ->
-			val renderContext = Document(data.mapValues { (_, value) ->
+		return mapInputWithSettings<Document, ReshapeSettings> { data, settings ->
+			val renderContext = Document(data.mapValues { [_, value] ->
 				val packageName = value?.javaClass?.packageName ?: return@mapValues null
 				if (packageName.startsWith("kotlin") || packageName.startsWith("java") || value::class == Document::class) value
 				else codecRegistry.encode(value)

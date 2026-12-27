@@ -35,7 +35,7 @@ private fun Route.metadataEndpoint(featureFlags: NodeMetadataFeatureFlags, json:
 
 	fun computeMetadatas(): JsonElement {
 		logger.debug { "Computing node metadata" }
-		val nodeDescriptions = nodeRegistry.getMetadata().map { (nodeType, metadata) ->
+		val nodeDescriptions = nodeRegistry.getMetadata().map { [nodeType, metadata] ->
 			NodeDescription(nodeType, metadata)
 		}
 		return json.encodeToJsonElement(nodeDescriptions)
@@ -67,7 +67,7 @@ private fun Route.templateEndpoint(featureFlags: NodeMetadataFeatureFlags, json:
 
 	fun computeTemplates(): JsonElement {
 		logger.debug { "Computing node templates" }
-		val nodeTemplates = nodeTemplateRegistry.getAllTemplates().map { (nodeType, templates) ->
+		val nodeTemplates = nodeTemplateRegistry.getAllTemplates().map { [nodeType, templates] ->
 			NodeTemplates(nodeType, templates.associate {
 				it.name to it.template
 			})

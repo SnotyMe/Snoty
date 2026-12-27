@@ -1,6 +1,7 @@
 // @ts-nocheck
 /* tslint:disable */
 /* eslint-disable */
+export * from './AdminNotificationsApi';
 export * from './AuthApi';
 export * from './CredentialApi';
 export * from './DefaultApi';

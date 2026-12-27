@@ -6,17 +6,21 @@ import io.ktor.server.auth.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import io.ktor.server.routing.openapi.*
+import me.snoty.backend.authentication.Role
+import me.snoty.backend.notification.AdminNotificationServiceInternal
 import me.snoty.backend.notification.NotificationService
 import me.snoty.backend.server.routing.Resource
 import me.snoty.backend.utils.getUser
+import me.snoty.backend.utils.requireAnyRole
 import me.snoty.core.notification.NotificationId
+import me.snoty.extension.notification.AdminNotification
 import me.snoty.extension.notification.Notification
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
 
 @Single
 @Named("notification")
-fun notificationResource(notificationService: NotificationService) = Resource {
+fun notificationResource(notificationService: NotificationService, adminNotificationService: AdminNotificationServiceInternal) = Resource {
 	authenticate("jwt-auth") {
 		route("notification") {
 			get("list") {
@@ -62,6 +66,55 @@ fun notificationResource(notificationService: NotificationService) = Resource {
 			}
 		}.describe {
 			tag("notification")
+		}
+
+		route("admin-notifications") {
+			get("list") {
+				call.requireAnyRole(Role.ADMIN)
+
+				val notifications = adminNotificationService.findAll()
+				call.respond(notifications)
+			}.describe {
+				responses {
+					HttpStatusCode.OK {
+						schema = jsonSchema<List<AdminNotification>>()
+					}
+				}
+			}
+
+			get("count") {
+				call.requireAnyRole(Role.ADMIN)
+
+				call.respond(adminNotificationService.countUnresolved())
+			}
+
+			put("{id}/resolve") {
+				call.requireAnyRole(Role.ADMIN)
+
+				val notificationId = call.parameters["id"]?.let(::NotificationId)
+					?: return@put call.respond(HttpStatusCode.BadRequest, "Notification ID is required")
+
+				adminNotificationService.resolve(notificationId)
+
+				call.respond(HttpStatusCode.NoContent)
+			}
+
+			delete("{id}") {
+				call.requireAnyRole(Role.ADMIN)
+
+				val notificationId = call.parameters["id"]?.let(::NotificationId)
+					?: return@delete call.respond(HttpStatusCode.BadRequest, "Notification ID is required")
+
+				val result = adminNotificationService.delete(notificationId)
+
+				if (result) {
+					call.respond(HttpStatusCode.NoContent)
+				} else {
+					call.respond(HttpStatusCode.NotFound)
+				}
+			}
+		}.describe {
+			tag("admin-notifications")
 		}
 	}
 }

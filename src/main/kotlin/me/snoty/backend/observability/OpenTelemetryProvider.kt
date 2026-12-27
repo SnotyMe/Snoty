@@ -32,9 +32,6 @@ fun provideOpenTelemetry(koin: Koin, config: OtelConfig, buildInfo: BuildInfo): 
 			} ?: run {
 				logger.debug { "No global OpenTelemetry instance found, auto configuring..." }
 				getAutoConfiguredOpenTelemetry(koin, metadata)
-			} ?: run {
-				logger.debug { "No OpenTelemetry instance found, using noop instance..." }
-				OpenTelemetry.noop()
 			}
 
 	OpenTelemetryAppender.install(openTelemetry)
@@ -44,9 +41,8 @@ fun provideOpenTelemetry(koin: Koin, config: OtelConfig, buildInfo: BuildInfo): 
 	return openTelemetry
 }
 
-private fun OpenTelemetry.orNull() = takeIf { it != OpenTelemetry.noop() }
-
-private fun getGlobalOpenTelemetry() = GlobalOpenTelemetry.get().orNull()
+private fun getGlobalOpenTelemetry() =
+	if (GlobalOpenTelemetry.isSet()) GlobalOpenTelemetry.get() else null
 
 private fun getAutoConfiguredOpenTelemetry(koin: Koin, metadata: Resource) = AutoConfiguredOpenTelemetrySdk.builder()
 	.addPropertiesSupplier {
@@ -66,6 +62,4 @@ private fun getAutoConfiguredOpenTelemetry(koin: Koin, metadata: Resource) = Aut
 		OpenTelemetrySampler(og, koin)
 	}
 	.build()
-	// will default to NOOP -> non-null
 	.openTelemetrySdk
-	.orNull()

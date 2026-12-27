@@ -33,7 +33,7 @@ class OpenTelemetrySampler(val og: Sampler, koin: Koin) : Sampler by og {
 		attributes: Attributes,
 		parentLinks: List<LinkData?>
 	): SamplingResult? = when {
-		muteJobRunrQueries && attributes[DB_SQL_TABLE]?.startsWith("jobrunr") == true -> SamplingResult.drop()
+		muteJobRunrQueries && attributes[DB_SQL_TABLE]?.contains("jobrunr") == true -> SamplingResult.drop()
 
 		else -> og.shouldSample(parentContext, traceId, name, spanKind, attributes, parentLinks)
 	}

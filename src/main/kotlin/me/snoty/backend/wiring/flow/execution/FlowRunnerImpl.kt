@@ -15,6 +15,8 @@ import me.snoty.backend.wiring.credential.CredentialServiceInternal
 import me.snoty.backend.wiring.execution.FlowExecutionException
 import me.snoty.backend.wiring.execution.FlowExecutionStatus
 import me.snoty.backend.wiring.execution.NodeExecutionException
+import me.snoty.backend.wiring.execution.unwrap
+import me.snoty.backend.wiring.flow.FlowHandleContextImpl
 import me.snoty.backend.wiring.flow.FlowRunner
 import me.snoty.backend.wiring.node.NodeHandleContextImpl
 import me.snoty.backend.wiring.node.registry.NodeRegistryInternal
@@ -166,7 +168,7 @@ class FlowRunnerImpl(
 				executeImpl(subspan, nextNode, input, visited + node.id, depth + 1)
 			}
 
-		val context = NodeHandleContextImpl(
+		val flowContext = FlowHandleContextImpl(
 			koin = koin,
 			intermediateDataMapperRegistry = intermediateDataMapperRegistry,
 			credentialService = credentialService,
@@ -177,8 +179,12 @@ class FlowRunnerImpl(
 
 		return flow {
 			logger.debug { "Processing $nodeLogName with $input" }
-			// pls fix Kotlin
-			val data = context(context) { handler.process(node, input) }
+			val nodeContext = NodeHandleContextImpl(
+                flowContext = flowContext,
+				node = node,
+				input = input,
+			)
+			val data = context(nodeContext) { handler.process(node, input) }
 			logger.debug { "Processed $nodeLogName" }
 			if (metadata.stereotype.logOutput && node.next.isEmpty()) {
 				logger.debug { "Node \"${node.name}\" (${node.id.value}) has no output nodes, would have emitted $data" }
@@ -191,8 +197,9 @@ class FlowRunnerImpl(
 				// exception has already been handled
 				// we rethrow to handle it again at the root
 				if (it is NodeExecutionException) throw it
-				span.setException(it)
-				throw NodeExecutionException(node, it)
+				val ex = it.unwrap()
+				span.setException(ex)
+				throw NodeExecutionException(node, ex)
 			}
 			.flowOn(span.asContextElement() + MDCContext())
 			.flatMapConcat { output ->

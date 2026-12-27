@@ -44,11 +44,11 @@ enum class SplitBehavior {
 )
 @Single
 class SplitNodeHandler : NodeHandler {
-	context(_: NodeHandleContext)
+	context(ctx: NodeHandleContext)
 	override suspend fun process(
 		node: NodeWithSettings,
 		input: NodeInput
-	): NodeOutput = mapInputWithSettings<Document, SplitSettings>(input, node) { data, settings ->
+	): NodeOutput = mapInputWithSettings<Document, SplitSettings> { data, settings ->
 		val key = settings.key
 		val splitData = data.getByPath(key) ?: throw IllegalArgumentException("Key '$key' not found in input data")
 

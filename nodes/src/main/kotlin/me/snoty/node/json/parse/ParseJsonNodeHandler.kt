@@ -35,11 +35,11 @@ class ParseJsonNodeHandler(
 	private val codecRegistry: CodecRegistry,
 	private val bsonTypeClassMap: BsonTypeClassMap,
 ) : NodeHandler {
-	context(_: NodeHandleContext)
+	context(ctx: NodeHandleContext)
 	override suspend fun process(
 		node: NodeWithSettings,
 		input: NodeInput,
-	): NodeOutput = mapInputWithSettings<Document, ParseJsonNodeSettings>(input, node) { document, settings ->
+	): NodeOutput = mapInputWithSettings<Document, ParseJsonNodeSettings> { document, settings ->
 		settings.fields.forEach { key ->
 			when (val fieldData = document.getByPath(key)) {
 				// already parsed

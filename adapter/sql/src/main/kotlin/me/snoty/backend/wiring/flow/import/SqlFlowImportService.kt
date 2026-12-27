@@ -26,7 +26,7 @@ class SqlFlowImportService(
 	private val nodeSettingsDeserializationService: NodeSettingsDeserializationService,
 ) : FlowImportService {
 	override suspend fun import(userId: UserId, flow: ImportFlow): FlowId {
-		val (flowId, createdNodes) = importInTransaction(userId, flow)
+		val [flowId, createdNodes] = importInTransaction(userId, flow)
 
 		// call the necessary hooks after commit because isolation and circular dependencies may interfere
 		createdNodes.forEach { hookRegistry.executeHooks(NodeCreatedHook::class, it) }
@@ -51,7 +51,7 @@ class SqlFlowImportService(
 			.flatMap { node ->
 				node.next.map { nextNode -> node.id to nextNode }
 			}
-		nodeConnectionTable.batchInsert(connections, useMultiRowValues = true) { (from, to) ->
+		nodeConnectionTable.batchInsert(connections, useMultiRowValues = true) { [from, to] ->
 			this[nodeConnectionTable.from] = createdNodes[from]!!.id
 			this[nodeConnectionTable.to] = createdNodes[to]!!.id
 		}

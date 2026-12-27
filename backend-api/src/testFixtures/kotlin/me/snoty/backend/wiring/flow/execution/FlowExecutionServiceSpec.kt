@@ -47,7 +47,7 @@ abstract class FlowExecutionServiceSpec(private val makeId: () -> String) {
 
     @Test
     fun testRoundtrip() = runBlocking {
-        val (flow, executionId) = initializeExecution()
+        val [flow, executionId] = initializeExecution()
 
         val emitNode = nodeService.create(
             flow = flow,

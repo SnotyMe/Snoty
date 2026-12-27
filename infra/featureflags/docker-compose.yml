@@ -1,6 +1,6 @@
 services:
   flagd:
-    image: ghcr.io/open-feature/flagd:v0.13.3
+    image: ghcr.io/open-feature/flagd:v0.19.0
     ports:
       - "${FLAGD_PORT}:8013"
     command:

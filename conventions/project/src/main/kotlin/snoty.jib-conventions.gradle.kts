@@ -22,7 +22,8 @@ jib {
 		}
 	}
 	container {
-		jvmFlags = listOf("-Dio.ktor.development=false")
+		// https://github.com/open-telemetry/opentelemetry-java-instrumentation/issues/20496
+		jvmFlags = listOf("-Dio.ktor.development=false", "-Dio.ktor.internal.disable.sfg=true")
 		extraClasspath = extraClasspath + "/extensions/*"
 		creationTime = "USE_CURRENT_TIMESTAMP"
 		appRoot = "/app"

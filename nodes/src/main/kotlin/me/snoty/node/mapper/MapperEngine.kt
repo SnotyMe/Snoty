@@ -10,7 +10,7 @@ import org.slf4j.Logger
 enum class MapperEngine(private val templater: Templater) {
 	REPLACE({ _, settings, data ->
 		val mappedData = Document()
-		settings.fields.forEach { (key, ogValue) ->
+		settings.fields.forEach { [key, ogValue] ->
 			var result = ogValue
 			for ((key, value) in data) {
 				result = result.replace("%${key}%", value.toString())

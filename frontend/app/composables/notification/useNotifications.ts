@@ -8,12 +8,16 @@ export const useNotifications = () => {
 
 	const getList = () => notificationApi.notificationListGet()
 
-	const resolve = (notificationId: string) =>
+	const resolveNotification = (notificationId: string) =>
 		notificationApi.notificationIdResolvePut({ id: notificationId })
+
+	const deleteNotification = (notificationId: string) =>
+		notificationApi.notificationIdDelete({ id: notificationId })
 
 	return {
 		getCount,
 		getList,
-		resolve,
+		resolveNotification,
+		deleteNotification,
 	}
 }

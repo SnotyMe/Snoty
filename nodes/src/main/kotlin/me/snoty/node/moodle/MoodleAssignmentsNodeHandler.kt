@@ -25,13 +25,13 @@ import org.slf4j.event.Level
 class MoodleAssignmentsNodeHandler(
 	private val moodleAPI: MoodleAPI,
 ) : NodeHandler {
-	context(_: NodeHandleContext)
+	context(ctx: NodeHandleContext)
 	override suspend fun process(
 		node: NodeWithSettings,
 		input: NodeInput,
 	): NodeOutput {
-		val moodleSettings = node.getConfig<MoodleSettings>()
-		val credentials = moodleSettings.credentials.resolve(node.userId)
+		val moodleSettings = node.getSettings<MoodleSettings>()
+		val credentials = moodleSettings.credentials.resolve()
 
 		val assignments = moodleAPI.getCalendarUpcoming(credentials)
 

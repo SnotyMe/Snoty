@@ -8,7 +8,7 @@ import org.koin.core.annotation.Single
 /**
  * External login identities linked to a [AccountTable] account
  */
-@Single
+@Single(binds = [Table::class])
 class IdentityTable(accountTable: AccountTable) : Table("localauth_identity") {
 	val provider = text("provider")
 	val subject = text("subject")

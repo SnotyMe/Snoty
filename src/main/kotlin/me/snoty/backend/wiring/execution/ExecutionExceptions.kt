@@ -1,5 +1,6 @@
 package me.snoty.backend.wiring.execution
 
+import me.snoty.extension.error.NodeFailureException
 import me.snoty.node.Node
 
 /**
@@ -15,6 +16,7 @@ class FlowExecutionException(nodeException: Throwable) : Exception(nodeException
 fun Throwable.unwrap(): Throwable = when (this) {
 	is FlowExecutionException -> cause?.unwrap() ?: this
 	is NodeExecutionException -> cause?.unwrap() ?: this
+	is Exception if cause is NodeFailureException -> cause?.unwrap() ?: this
 	else -> this
 }
 

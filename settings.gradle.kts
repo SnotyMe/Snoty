@@ -15,7 +15,8 @@ fun listRootDirsIn(dir: String) =
 include("extension-api")
 include("node-api")
 include("backend-api")
-include("plugin")
+include("backend-bom")
+include("processor")
 include("nodes")
 
 listRootDirsIn("adapter")
@@ -30,6 +31,7 @@ listRootDirsIn("adapter")
 			}
 	}
 
+includeBuild("plugin")
 listRootDirsIn("conventions")
 	.forEach {
 		includeBuild("conventions/${it.name}") {

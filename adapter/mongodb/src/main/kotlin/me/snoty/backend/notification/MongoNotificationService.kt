@@ -49,23 +49,25 @@ class MongoNotificationService(
 		}
 	}
 
-	private fun buildAttributesFilter(attributes: NotificationAttributes): Bson {
-		val document = Document(attributes)
-		return Filters.eq(MongoNotification::attributes, document)
-	}
-
 	private fun buildUnresolvedFilter(userId: UserId, matcher: Bson) = Filters.and(
 		Filters.eq(MongoNotification::userId, userId),
 		matcher,
 		Filters.eq(MongoNotification::resolvedAt, null),
 	)
 
-	override suspend fun send(userId: UserId, attributes: NotificationAttributes, title: String, description: String?): Notification {
-		val filter = buildUnresolvedFilter(userId, buildAttributesFilter(attributes))
+	override suspend fun send(
+		userId: UserId,
+		matchAttributes: NotificationAttributes,
+		title: String,
+		description: String?,
+		extraAttributes: NotificationAttributes,
+	): Notification {
+		val filter = buildUnresolvedFilter(userId, buildAttributesFilter(matchAttributes))
 		val update = Updates.combine(
 			Updates.setOnInsert(MongoNotification::_id, ObjectId()),
 			Updates.setOnInsert(MongoNotification::userId, userId),
-			Updates.setOnInsert(MongoNotification::attributes, Document(attributes)),
+			Updates.setOnInsert(MongoNotification::attributes, matchAttributes.toDocument()),
+			Updates.set(MongoNotification::extraAttributes, Document(extraAttributes)),
 			Updates.set(MongoNotification::lastSeenAt, Clock.System.now()),
 			Updates.set(MongoNotification::title, title),
 			Updates.set(MongoNotification::description, description),
@@ -83,10 +85,11 @@ class MongoNotificationService(
 		collection.updateOne(filter, update)
 	}
 
-	override suspend fun resolve(userId: UserId, attributes: NotificationAttributes) {
-		val filter = buildUnresolvedFilter(userId, buildAttributesFilter(attributes))
+	override suspend fun resolve(userId: UserId, matchAttributes: NotificationAttributes) {
+		val filter = buildUnresolvedFilter(userId, buildAttributesContainFilter(matchAttributes))
 		val update = Updates.set(MongoNotification::resolvedAt, Clock.System.now())
-		collection.updateOne(filter, update)
+		// several notifications can contain the given attributes, e.g. one per failed node of a flow
+		collection.updateMany(filter, update)
 	}
 
 	override fun findByUser(userId: UserId): Flow<Notification> =

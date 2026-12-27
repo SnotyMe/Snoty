@@ -42,10 +42,10 @@ class HttpNodeHandler(
 		}
 	}
 
-	context(_: NodeHandleContext)
+	context(ctx: NodeHandleContext)
 	override suspend fun process(node: NodeWithSettings, input: NodeInput): NodeOutput {
-		val settings = node.getConfig<HttpNodeSettings>()
-		val proxy = settings.proxy.resolveOrNull(node.userId)
+		val settings = node.getSettings<HttpNodeSettings>()
+		val proxy = settings.proxy.resolveOrNull()
 		val requests = input.mapNotNull { it.getOrNull<HttpNodeInput>() } + settings.requests
 
 		val output = requests.map { request ->

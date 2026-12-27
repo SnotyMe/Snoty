@@ -31,6 +31,8 @@ dependencies { with (libs) {
 	}
 
 	testImplementation(tests.testcontainers.postgres)
+	testImplementation(projects.adapter.localauth.localauthApi)
+	testImplementation(testFixtures(projects.backendApi))
 }}
 
 tasks.named<Test>("testIntegration") {

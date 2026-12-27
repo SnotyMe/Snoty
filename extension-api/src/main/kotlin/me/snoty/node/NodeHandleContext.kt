@@ -1,15 +1,11 @@
 package me.snoty.node
 
-import me.snoty.extension.credential.CredentialService
-import me.snoty.extension.data.IntermediateDataMapperRegistry
-import org.koin.core.Koin
-import org.slf4j.Logger
+import me.snoty.extension.data.NodeInput
+import me.snoty.extension.flow.FlowHandleContext
 
-interface NodeHandleContext {
-	val koin: Koin
-	val intermediateDataMapperRegistry: IntermediateDataMapperRegistry
-	val credentialService: CredentialService
-	val logger: Logger
+interface NodeHandleContext : FlowHandleContext {
+	val node: NodeWithSettings
+	val input: NodeInput
 }
 
 context(ctx: NodeHandleContext)

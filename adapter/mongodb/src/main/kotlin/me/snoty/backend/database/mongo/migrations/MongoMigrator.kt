@@ -101,7 +101,7 @@ class MongoMigrator(
 		logger.info { "Migration ${migration.name} completed" }
 	}
 
-	private suspend fun Map<ObjectId, MongoMigration>.rollback() = forEach { (migrationId, migration) ->
+	private suspend fun Map<ObjectId, MongoMigration>.rollback() = forEach { [migrationId, migration] ->
 		logger.info { "Rolling back Migration ${migration.name}" }
 
 		try {

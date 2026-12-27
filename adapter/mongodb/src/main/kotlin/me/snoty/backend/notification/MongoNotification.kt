@@ -12,18 +12,19 @@ data class MongoNotification(
 	@BsonId
 	val _id: ObjectId,
 	val userId: UserId,
-	val attributes: Document,
+	override val attributes: Document,
+	val extraAttributes: Document = Document(),
 	val resolvedAt: Instant? = null,
 	val lastSeenAt: Instant,
 	val count: Int,
 	val title: String,
 	val description: String? = null,
-)
+) : MongoNotificationBase
 
 fun MongoNotification.toNotification() = Notification(
 	id = _id.toNotificationId(),
 	userId = userId,
-	attributes = attributes.entries.associate { it.key to it.value.toString() },
+	attributes = (attributes + extraAttributes).entries.associate { it.key to it.value.toString() },
 	resolvedAt = resolvedAt,
 	lastSeenAt = lastSeenAt,
 	count = count,
