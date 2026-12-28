@@ -42,10 +42,6 @@ export default defineNuxtConfig({
 		"~/assets/css/jsoneditor.css",
 	],
 
-	vue: {
-		runtimeCompiler: true,
-	},
-
 	site: {
 		indexable: false,
 	},
