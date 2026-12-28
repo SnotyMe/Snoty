@@ -1,11 +1,16 @@
 <script setup lang="ts">
-import * as locales from "@nuxt/ui/locale"
+import { en as ui_en, de as ui_de } from "@nuxt/ui/locale"
 import * as z from "zod"
 import { en as zod_en, de as zod_de } from "zod/locales"
 
 const zodLocales = {
 	en: zod_en,
 	de: zod_de,
+}
+
+const nuxtUiLocales = {
+	de: ui_de,
+	en: ui_en,
 }
 
 useHead({
@@ -24,7 +29,7 @@ watch(locale, async function (newLocale) {
 </script>
 
 <template>
-	<UApp :locale="locales[locale]">
+	<UApp :locale="nuxtUiLocales[locale]">
 		<NuxtLayout>
 			<NuxtPage/>
 		</NuxtLayout>
