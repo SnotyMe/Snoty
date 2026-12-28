@@ -99,6 +99,8 @@ onMounted(async () => {
 		const execution = executions.value?.find(it => it.jobId === jobId)
 		if (!execution) return
 
+		entry.timestamp = new Date(entry.timestamp)
+
 		execution.logs ??= []
 		execution.logs.unshift(entry)
 	})

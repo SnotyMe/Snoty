@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { EnumeratedFlowExecutionStatusEnum, FlowExecution, NodeLogEntryDto } from "~/api/backend/generated"
+import type { EnumeratedFlowExecutionStatusEnum, FlowExecution } from "~/api/backend/generated"
 import DateTimeFormat from "~/components/primitives/DateTimeFormat.vue"
 import LogTable from "~/components/logs/LogTable.vue"
 import { useFlowPanelStore } from "~/stores/flowPanel.ts"
@@ -20,6 +20,13 @@ const debug = () => {
 	debugState.toggleDebugging(props.execution)
 	close()
 }
+
+const logs = computed(() => {
+	if (!props.execution.logs) return undefined
+	return props.execution.logs
+		.filter(log => props.filterLogLevel.includes(log.level))
+		.toSorted((a, b) => b.timestamp.getTime() - a.timestamp.getTime())
+})
 </script>
 
 <template>
@@ -44,8 +51,5 @@ const debug = () => {
 		</div>
 	</div>
 
-	<LogTable
-		v-if="execution.logs"
-		:logs="execution.logs.filter((log: NodeLogEntryDto) => filterLogLevel.includes(log.level))"
-	/>
+	<LogTable v-if="logs" :logs="logs"/>
 </template>
