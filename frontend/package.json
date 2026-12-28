@@ -16,7 +16,7 @@
 	"dependencies": {
 		"@codemirror/lang-json": "^6.0.2",
 		"@codemirror/lang-liquid": "^6.3.2",
-		"@nuxt/ui": "^4.11.0",
+		"@nuxt/ui": "^4.13.3",
 		"@nuxtjs/eslint-module": "4.1.0",
 		"@nuxtjs/i18n": "^10.4.1",
 		"@nuxtjs/robots": "5.7.0",
@@ -49,7 +49,7 @@
 		"@iconify-json/simple-icons": "^1.2.87",
 		"@nuxt/devtools": "^4.3.0",
 		"@nuxt/eslint": "^1.16.0",
-		"@nuxt/icon": "^2.2.4",
+		"@nuxt/icon": "^2.6.5",
 		"@openapitools/openapi-generator-cli": "^2.39.0",
 		"eslint": "^10.5.0",
 		"eslint-plugin-jsonc": "^2.21.1",
