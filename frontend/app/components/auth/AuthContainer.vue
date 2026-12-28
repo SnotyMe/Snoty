@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import DotGrid from "~/components/vue-bits/DotGrid.vue"
 import AppLogo from "#layers/base/app/components/framework/AppLogo.vue"
+import AppGridBackground from "#layers/base/app/components/framework/AppGridBackground.vue"
 
 defineProps<{
 	ui?: {
@@ -27,20 +27,7 @@ defineProps<{
 				<AppLogo class="size-32 bg-default z-1"/>
 			</div>
 
-			<DotGrid
-				:dot-size="5"
-				:gap="50"
-				base-color="#303030"
-				active-color="#FFFFFF"
-				:proximity="120"
-				:speed-trigger="100"
-				:shock-radius="250"
-				:shock-strength="5"
-				:max-speed="5000"
-				:resistance="750"
-				:return-duration="1.5"
-				class="size-full"
-			/>
+			<AppGridBackground/>
 		</template>
 	</UPageCard>
 </template>

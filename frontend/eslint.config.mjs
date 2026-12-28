@@ -61,7 +61,7 @@ export default withNuxt(
 	},
 	{
 		ignores: [
-			"app/components/vue-bits/**", // full of non-conformant code using different formatting opinions
+			"**/app/components/vue-bits/**", // full of non-conformant code using different formatting opinions
 			"app/api/*/generated/**",
 		],
 	},
