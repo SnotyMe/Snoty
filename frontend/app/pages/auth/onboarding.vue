@@ -31,7 +31,8 @@ const authStore = useAuth()
 const { user, authProvider, authMetadata } = storeToRefs(authStore)
 const multiStep = computed(() => onboardingToken && authProvider.value?.onboardingMode == "verify-email")
 
-const { email, displayName } = onboardingToken ?? user.value!
+const email = computed(() => onboardingToken?.email ?? user.value?.email ?? undefined)
+const displayName = computed(() => onboardingToken?.displayName ?? user.value?.displayName ?? undefined)
 
 const { t } = useI18n({ useScope: "local" })
 
@@ -98,7 +99,7 @@ const confirmAuthentication = async (payload: Schema) => {
 		})
 		if (!response.ok) throw Error("Response was not ok")
 
-		await authStore.login({ email, password: payload.password })
+		await authStore.login({ email: email.value!, password: payload.password })
 	} catch {
 		authenticationStatus.value = "error"
 		return
@@ -111,7 +112,7 @@ const confirmAuthentication = async (payload: Schema) => {
 <template>
 	<AuthContainer :ui="{ wrapper: 'space-y-4' }">
 		<div class="text-start flex items-center justify-center gap-3">
-			<UAvatar :alt="displayName ?? undefined" size="xl"/>
+			<UAvatar :alt="displayName" size="xl"/>
 			<div>
 				<p class="font-medium text-highlighted">{{ displayName }}</p>
 				<p class="text-sm text-muted">{{ email }}</p>
