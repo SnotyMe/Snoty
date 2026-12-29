@@ -2,6 +2,7 @@ package me.snoty.node.split
 
 import kotlinx.serialization.Serializable
 import me.snoty.extension.data.*
+import me.snoty.extension.error.fail
 import me.snoty.extension.schema.EmptySchema
 import me.snoty.extension.schema.FieldDefaultValue
 import me.snoty.extension.schema.FieldDescription
@@ -23,6 +24,9 @@ data class SplitSettings(
 	@FieldHidden
 	@FieldDefaultValue("REPLACE_ROOT")
 	val behavior: SplitBehavior = SplitBehavior.REPLACE_ROOT,
+	@FieldHidden
+	@FieldDescription("If true, inputs with the key missing will emit empty output rather than failing.")
+	val ignoreMissingKey: Boolean = false,
 ) : NodeSettings
 
 enum class SplitBehavior {
@@ -50,12 +54,14 @@ class SplitNodeHandler : NodeHandler {
 		input: NodeInput
 	): NodeOutput = mapInputWithSettings<Document, SplitSettings> { data, settings ->
 		val key = settings.key
-		val splitData = data.getByPath(key) ?: throw IllegalArgumentException("Key '$key' not found in input data")
+		val splitData = data.getByPath(key) ?:
+			if (settings.ignoreMissingKey) return@mapInputWithSettings emptyList()
+			else fail("Split key '$key' not found in input data")
 
 		val list = when (splitData) {
 			is List<*> -> splitData.filterNotNull()
 			is Document if settings.loopThroughObjectKeys -> splitData.values
-			else -> throw IllegalArgumentException("Data at key '$key' must be a list or loopThroughObjectKeys must be true")
+			else -> fail("Data at key '$key' must be a list or loopThroughObjectKeys must be true")
 		}
 
 		list.map { item ->
