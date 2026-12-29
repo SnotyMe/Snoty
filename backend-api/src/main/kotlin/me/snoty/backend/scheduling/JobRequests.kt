@@ -16,4 +16,5 @@ data class SnotyJob(
 	val schedule: JobSchedule = DEFAULT_SCHEDULE,
 	val recurringJobId: String? = null,
 	val request: JobRequest,
+	@IntroducedAt("1.1") val labels: List<String> = emptyList(),
 )

@@ -572,17 +572,38 @@ public abstract interface class me/snoty/backend/scheduling/Scheduler {
 	public abstract fun triggerJob (Lme/snoty/backend/scheduling/SnotyJob;)Lme/snoty/extension/scheduling/JobTriggerResult;
 }
 
+public final class me/snoty/backend/scheduling/SchedulingSettings {
+	public fun <init> ()V
+	public synthetic fun <init> (JLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JLjava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-UwyO8pc ()J
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy-VtjQ1oo (JLjava/lang/String;)Lme/snoty/backend/scheduling/SchedulingSettings;
+	public static synthetic fun copy-VtjQ1oo$default (Lme/snoty/backend/scheduling/SchedulingSettings;JLjava/lang/String;ILjava/lang/Object;)Lme/snoty/backend/scheduling/SchedulingSettings;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExecutionCleanupCron ()Ljava/lang/String;
+	public final fun getExecutionTtl-UwyO8pc ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class me/snoty/backend/scheduling/SnotyJob {
 	public fun <init> (Ljava/lang/String;ILme/snoty/extension/scheduling/JobSchedule;Ljava/lang/String;Lorg/jobrunr/jobs/lambdas/JobRequest;)V
 	public synthetic fun <init> (Ljava/lang/String;ILme/snoty/extension/scheduling/JobSchedule;Ljava/lang/String;Lorg/jobrunr/jobs/lambdas/JobRequest;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;ILme/snoty/extension/scheduling/JobSchedule;Ljava/lang/String;Lorg/jobrunr/jobs/lambdas/JobRequest;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;ILme/snoty/extension/scheduling/JobSchedule;Ljava/lang/String;Lorg/jobrunr/jobs/lambdas/JobRequest;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()I
 	public final fun component3 ()Lme/snoty/extension/scheduling/JobSchedule;
 	public final fun component4 ()Ljava/lang/String;
 	public final fun component5 ()Lorg/jobrunr/jobs/lambdas/JobRequest;
+	public final fun component6 ()Ljava/util/List;
 	public final fun copy (Ljava/lang/String;ILme/snoty/extension/scheduling/JobSchedule;Ljava/lang/String;Lorg/jobrunr/jobs/lambdas/JobRequest;)Lme/snoty/backend/scheduling/SnotyJob;
+	public final fun copy (Ljava/lang/String;ILme/snoty/extension/scheduling/JobSchedule;Ljava/lang/String;Lorg/jobrunr/jobs/lambdas/JobRequest;Ljava/util/List;)Lme/snoty/backend/scheduling/SnotyJob;
 	public static synthetic fun copy$default (Lme/snoty/backend/scheduling/SnotyJob;Ljava/lang/String;ILme/snoty/extension/scheduling/JobSchedule;Ljava/lang/String;Lorg/jobrunr/jobs/lambdas/JobRequest;ILjava/lang/Object;)Lme/snoty/backend/scheduling/SnotyJob;
+	public static synthetic fun copy$default (Lme/snoty/backend/scheduling/SnotyJob;Ljava/lang/String;ILme/snoty/extension/scheduling/JobSchedule;Ljava/lang/String;Lorg/jobrunr/jobs/lambdas/JobRequest;Ljava/util/List;ILjava/lang/Object;)Lme/snoty/backend/scheduling/SnotyJob;
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLabels ()Ljava/util/List;
 	public final fun getName ()Ljava/lang/String;
 	public final fun getRecurringJobId ()Ljava/lang/String;
 	public final fun getRequest ()Lorg/jobrunr/jobs/lambdas/JobRequest;
@@ -598,6 +619,50 @@ public abstract interface class me/snoty/backend/scheduling/jobrunr/SnotyJobRunr
 
 public abstract interface class me/snoty/backend/server/routing/Resource {
 	public abstract fun register (Lio/ktor/server/routing/Route;)V
+}
+
+public final class me/snoty/backend/task/AdminTask {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lme/snoty/extension/scheduling/JobSchedule;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lme/snoty/extension/scheduling/JobSchedule;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lme/snoty/extension/scheduling/JobSchedule;
+	public final fun component4 ()Lkotlin/jvm/functions/Function1;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lme/snoty/extension/scheduling/JobSchedule;Lkotlin/jvm/functions/Function1;)Lme/snoty/backend/task/AdminTask;
+	public static synthetic fun copy$default (Lme/snoty/backend/task/AdminTask;Ljava/lang/String;Ljava/lang/String;Lme/snoty/extension/scheduling/JobSchedule;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lme/snoty/backend/task/AdminTask;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAction ()Lkotlin/jvm/functions/Function1;
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getSchedule ()Lme/snoty/extension/scheduling/JobSchedule;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/backend/task/AdminTaskBuilder {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun build ()Lme/snoty/backend/task/AdminTask;
+	public final fun getAction ()Lkotlin/jvm/functions/Function1;
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getSchedule ()Lme/snoty/extension/scheduling/JobSchedule;
+	public final fun setAction (Lkotlin/jvm/functions/Function1;)V
+	public final fun setSchedule (Lme/snoty/extension/scheduling/JobSchedule;)V
+}
+
+public abstract interface class me/snoty/backend/task/AdminTaskContributor {
+	public abstract fun getTasks ()Ljava/util/List;
+}
+
+public final class me/snoty/backend/task/AdminTasksBuilder {
+	public fun <init> ()V
+	public final fun getTasks ()Ljava/util/List;
+	public final fun registerTask (Lme/snoty/backend/task/AdminTask;)Z
+}
+
+public final class me/snoty/backend/task/AdminTasksBuilderKt {
+	public static final fun adminTask (Lme/snoty/backend/task/AdminTasksBuilder;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lme/snoty/backend/task/AdminTask;
+	public static final fun adminTasks (Lkotlin/jvm/functions/Function1;)Ljava/util/List;
 }
 
 public class me/snoty/backend/utils/ClassUtils {
@@ -1134,7 +1199,6 @@ public final class me/snoty/backend/wiring/flow/FlowExportImportSchema {
 public final class me/snoty/backend/wiring/flow/FlowFeatureFlags : me/snoty/extension/featureflag/FeatureFlagsContainer {
 	public fun <init> (Ldev/openfeature/sdk/Client;)V
 	public fun getClient ()Ldev/openfeature/sdk/Client;
-	public final fun getExpirationSeconds ()J
 	public final fun getTraceConfig ()Z
 	public final fun getTraceInput ()Z
 	public fun getValue (Lme/snoty/extension/featureflag/FeatureFlag;)Ljava/lang/Object;

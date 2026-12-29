@@ -7,6 +7,7 @@ import me.snoty.backend.extension.ExtensionContributorLookup
 import me.snoty.backend.hooks.impl.PreBusinessStartupHook
 import me.snoty.backend.scheduling.Scheduler
 import me.snoty.backend.server.KtorServer
+import me.snoty.backend.task.AdminTaskManager
 import me.snoty.backend.wiring.node.NodeHandlerContributorLookup
 import me.snoty.extension.hook.HookRegistry
 import org.koin.core.annotation.ComponentScan
@@ -36,6 +37,9 @@ class Application : KoinComponent {
 
 		// now that the application is initialized, start the scheduler
 		get<Scheduler>().start()
+
+		// schedule all recurring admin tasks
+		get<AdminTaskManager>().scheduleAll()
 
 		// final step: running the ktor server
 		// this is the last step so health checks only pass once everything is up and running

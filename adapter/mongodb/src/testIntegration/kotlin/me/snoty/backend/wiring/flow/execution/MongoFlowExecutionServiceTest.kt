@@ -3,8 +3,8 @@ package me.snoty.backend.wiring.flow.execution
 import io.mockk.mockk
 import me.snoty.backend.data.MongoIntermediateDataMapper
 import me.snoty.backend.database.mongo.MongoTest
+import me.snoty.backend.scheduling.SchedulingSettings
 import me.snoty.backend.test.TestCodecRegistry
-import me.snoty.backend.wiring.flow.FlowFeatureFlags
 import me.snoty.backend.wiring.flow.MongoFlowService
 import me.snoty.backend.wiring.node.MongoNodeService
 import me.snoty.backend.wiring.node.NodeSettingsDeserializationServiceImpl
@@ -25,6 +25,6 @@ class MongoFlowExecutionServiceTest : FlowExecutionServiceSpec({ ObjectId().toSt
 	override val service = MongoFlowExecutionService(
 		intermediateDataMapper = MongoIntermediateDataMapper(),
 		db = mongoDB,
-		featureFlags = FlowFeatureFlags(mockk()),
+		schedulingSettings = SchedulingSettings(),
 	)
 }

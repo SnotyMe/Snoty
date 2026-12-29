@@ -11,8 +11,8 @@ import kotlinx.coroutines.launch
 import me.snoty.backend.data.MongoIntermediateDataMapper
 import me.snoty.backend.database.mongo.*
 import me.snoty.backend.scheduling.FlowTriggerReason
+import me.snoty.backend.scheduling.SchedulingSettings
 import me.snoty.backend.wiring.execution.*
-import me.snoty.backend.wiring.flow.FlowFeatureFlags
 import me.snoty.backend.wiring.flow.MongoWorkflow
 import me.snoty.core.flow.Workflow
 import me.snoty.core.node.NodeId
@@ -28,7 +28,7 @@ import kotlin.time.Instant
 class MongoFlowExecutionService(
 	private val intermediateDataMapper: MongoIntermediateDataMapper,
 	db: MongoDatabase,
-	featureFlags: FlowFeatureFlags,
+	schedulingSettings: SchedulingSettings,
 ) : FlowExecutionService {
 	private val collection = db.getCollection<MongoExecutionLogs>(FLOW_EXECUTION_COLLECTION_NAME)
 	private val dataCollection = db.getCollection<MongoExecutionData>(FLOW_EXECUTION_DATA_COLLECTION_NAME)
@@ -43,7 +43,7 @@ class MongoFlowExecutionService(
 					Indexes.descending(MongoExecutionLogs::creationDate.name),
 					IndexOptions()
 						.name(MongoExecutionLogs::creationDate.name)
-						.expireAfter(featureFlags.expirationSeconds, TimeUnit.SECONDS)
+						.expireAfter(schedulingSettings.executionTtl.inWholeMinutes, TimeUnit.MINUTES)
 				),
 				IndexModel(Indexes.descending(MongoExecutionLogs::flowId.name, MongoExecutionLogs::creationDate.name)),
 			)
@@ -58,7 +58,7 @@ class MongoFlowExecutionService(
 					Indexes.descending(MongoExecutionData::creationDate.name),
 					IndexOptions()
 						.name(MongoExecutionData::creationDate.name)
-						.expireAfter(featureFlags.expirationSeconds, TimeUnit.SECONDS)
+						.expireAfter(schedulingSettings.executionTtl.inWholeMinutes, TimeUnit.MINUTES)
 				)
 			)
 		}

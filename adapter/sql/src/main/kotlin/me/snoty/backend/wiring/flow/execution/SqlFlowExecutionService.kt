@@ -147,4 +147,11 @@ class SqlFlowExecutionService(
 	override suspend fun deleteAll(flow: Workflow) = db.suspendTransaction<Unit> {
 		flowExecutionTable.deleteWhere { flowExecutionTable.flowId eq flow.id }
 	}
+
+	/**
+	 * @return count of deleted records
+	 */
+	suspend fun deleteBefore(before: Instant): Int = db.suspendTransaction {
+		flowExecutionTable.deleteWhere { flowExecutionTable.triggeredAt less before }
+	}
 }
