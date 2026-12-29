@@ -21,6 +21,7 @@ class FlowExecutionDataTable(
 	json: Json,
 ) : UuidTable("flowexecutiondata") {
 	val executionId = reference("execution_id", flowExecutionTable.id, onDelete = ReferenceOption.CASCADE)
+		.index("${tableName}_execution_id")
 
 	val timestamp = utcTimestamp("timestamp")
 	val node = nodeId("node")

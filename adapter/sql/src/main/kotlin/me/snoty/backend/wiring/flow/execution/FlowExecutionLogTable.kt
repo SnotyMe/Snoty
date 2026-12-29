@@ -13,6 +13,7 @@ import org.slf4j.event.Level
 @Single(binds = [Table::class])
 class FlowExecutionLogTable(flowExecutionTable: FlowExecutionTable) : UuidTable("flowexecutionlog") {
 	val executionId = reference("execution_id", flowExecutionTable, onDelete = ReferenceOption.CASCADE)
+		.index("${tableName}_execution_id")
 
 	val timestamp = utcTimestamp("timestamp")
 	val level = enumerationByName("level", 10, Level::class)
