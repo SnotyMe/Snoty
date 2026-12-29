@@ -3,6 +3,7 @@
 /* eslint-disable */
 export * from './AboutResponse';
 export * from './AdminNotification';
+export * from './AdminTaskDto';
 export * from './AuthenticationMetadata';
 export * from './BuildInfo';
 export * from './ConnectionRequest';
@@ -28,6 +29,10 @@ export * from './Icon';
 export * from './ImportFlow';
 export * from './ImportNode';
 export * from './ImportNodeDescriptor';
+export * from './JobSchedule';
+export * from './JobScheduleCron';
+export * from './JobScheduleNever';
+export * from './JobScheduleRecurring';
 export * from './JobTriggerResult';
 export * from './KeycloakAuthenticationMetadata';
 export * from './KeycloakIdentityProvider';
@@ -71,7 +76,6 @@ export * from './SchemaFieldDetailsSealedObjectDetails';
 export * from './SchemaFieldDetailsSealedObjectDetailsSealedSubtypeDetails';
 export * from './StandaloneNode';
 export * from './StandaloneWorkflow';
-export * from './Task';
 export * from './UserDetails';
 export * from './WorkflowSettings';
 export * from './WorkflowWithNodes';

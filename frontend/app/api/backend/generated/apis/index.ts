@@ -2,6 +2,7 @@
 /* tslint:disable */
 /* eslint-disable */
 export * from './AdminNotificationsApi';
+export * from './AdminTasksApi';
 export * from './AuthApi';
 export * from './CredentialApi';
 export * from './DefaultApi';
@@ -14,4 +15,3 @@ export * from './NodeTodoistApi';
 export * from './NodeUnchangedfilterApi';
 export * from './NodeWebhookTriggerApi';
 export * from './NotificationApi';
-export * from './TaskApi';

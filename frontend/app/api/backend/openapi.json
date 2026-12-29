@@ -2,7 +2,7 @@
     "openapi": "3.1.1",
     "info": {
         "title": "snoty-backend",
-        "version": "0.12.0-SNAPSHOT"
+        "version": "1.1.0-SNAPSHOT"
     },
     "servers": [
         {
@@ -132,6 +132,61 @@
                         }
                     },
                     "204": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "jwt-auth": []
+                    }
+                ]
+            }
+        },
+        "/admin/tasks/list": {
+            "get": {
+                "tags": [
+                    "admin-tasks"
+                ],
+                "summary": "",
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/AdminTaskDto"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "jwt-auth": []
+                    }
+                ]
+            }
+        },
+        "/admin/tasks/trigger": {
+            "post": {
+                "tags": [
+                    "admin-tasks"
+                ],
+                "summary": "",
+                "parameters": [
+                    {
+                        "name": "action",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
                         "description": ""
                     }
                 },
@@ -680,61 +735,6 @@
                         }
                     }
                 }
-            }
-        },
-        "/task/list": {
-            "get": {
-                "tags": [
-                    "task"
-                ],
-                "summary": "",
-                "responses": {
-                    "200": {
-                        "description": "",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "array",
-                                    "items": {
-                                        "$ref": "#/components/schemas/Task"
-                                    }
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "jwt-auth": []
-                    }
-                ]
-            }
-        },
-        "/task/trigger": {
-            "post": {
-                "tags": [
-                    "task"
-                ],
-                "summary": "",
-                "parameters": [
-                    {
-                        "name": "action",
-                        "in": "query",
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": ""
-                    }
-                },
-                "security": [
-                    {
-                        "jwt-auth": []
-                    }
-                ]
             }
         },
         "/wiring/credential": {
@@ -2261,86 +2261,6 @@
                     }
                 }
             },
-            "LocalAuthRegisterRequest": {
-                "type": "object",
-                "title": "LocalAuthRegisterRequest",
-                "required": [
-                    "displayName",
-                    "email",
-                    "password"
-                ],
-                "properties": {
-                    "displayName": {
-                        "type": "string"
-                    },
-                    "email": {
-                        "type": "string"
-                    },
-                    "password": {
-                        "type": "string"
-                    }
-                }
-            },
-            "LocalAuthLoginResponse": {
-                "type": "object",
-                "title": "LocalAuthLoginResponse",
-                "required": [
-                    "accessToken",
-                    "refreshToken"
-                ],
-                "properties": {
-                    "accessToken": {
-                        "type": "string"
-                    },
-                    "refreshToken": {
-                        "type": "string"
-                    }
-                }
-            },
-            "LocalAuthLoginRequest": {
-                "type": "object",
-                "title": "LocalAuthLoginRequest",
-                "required": [
-                    "email",
-                    "password"
-                ],
-                "properties": {
-                    "email": {
-                        "type": "string"
-                    },
-                    "password": {
-                        "type": "string"
-                    }
-                }
-            },
-            "LocalAuthRefreshRequest": {
-                "type": "object",
-                "title": "LocalAuthRefreshRequest",
-                "required": [
-                    "refreshToken"
-                ],
-                "properties": {
-                    "refreshToken": {
-                        "type": "string"
-                    }
-                }
-            },
-            "LocalAuthProviderCallbackRequest": {
-                "type": "object",
-                "title": "LocalAuthProviderCallbackRequest",
-                "required": [
-                    "code",
-                    "redirectUrl"
-                ],
-                "properties": {
-                    "code": {
-                        "type": "string"
-                    },
-                    "redirectUrl": {
-                        "type": "string"
-                    }
-                }
-            },
             "OAuth2TokenResponse": {
                 "type": "object",
                 "title": "OAuth2TokenResponse",
@@ -2370,6 +2290,22 @@
                             "string",
                             "null"
                         ]
+                    }
+                }
+            },
+            "KeycloakRegisterRequest": {
+                "type": "object",
+                "title": "KeycloakRegisterRequest",
+                "required": [
+                    "email",
+                    "displayName"
+                ],
+                "properties": {
+                    "email": {
+                        "type": "string"
+                    },
+                    "displayName": {
+                        "type": "string"
                     }
                 }
             },
@@ -2510,35 +2446,180 @@
                     }
                 }
             },
-            "KeycloakRegisterRequest": {
+            "LocalAuthRegisterRequest": {
                 "type": "object",
-                "title": "KeycloakRegisterRequest",
+                "title": "LocalAuthRegisterRequest",
+                "required": [
+                    "displayName",
+                    "email",
+                    "password"
+                ],
+                "properties": {
+                    "displayName": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "password": {
+                        "type": "string"
+                    }
+                }
+            },
+            "LocalAuthLoginResponse": {
+                "type": "object",
+                "title": "LocalAuthLoginResponse",
+                "required": [
+                    "accessToken",
+                    "refreshToken"
+                ],
+                "properties": {
+                    "accessToken": {
+                        "type": "string"
+                    },
+                    "refreshToken": {
+                        "type": "string"
+                    }
+                }
+            },
+            "LocalAuthLoginRequest": {
+                "type": "object",
+                "title": "LocalAuthLoginRequest",
                 "required": [
                     "email",
-                    "displayName"
+                    "password"
                 ],
                 "properties": {
                     "email": {
                         "type": "string"
                     },
-                    "displayName": {
+                    "password": {
                         "type": "string"
                     }
                 }
             },
-            "Task": {
+            "LocalAuthRefreshRequest": {
                 "type": "object",
-                "title": "Task",
+                "title": "LocalAuthRefreshRequest",
                 "required": [
-                    "displayName",
-                    "name"
+                    "refreshToken"
                 ],
                 "properties": {
+                    "refreshToken": {
+                        "type": "string"
+                    }
+                }
+            },
+            "LocalAuthProviderCallbackRequest": {
+                "type": "object",
+                "title": "LocalAuthProviderCallbackRequest",
+                "required": [
+                    "code",
+                    "redirectUrl"
+                ],
+                "properties": {
+                    "code": {
+                        "type": "string"
+                    },
+                    "redirectUrl": {
+                        "type": "string"
+                    }
+                }
+            },
+            "JobSchedule.Cron": {
+                "type": "object",
+                "title": "JobSchedule.Cron",
+                "required": [
+                    "type",
+                    "expression"
+                ],
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "cron"
+                        ]
+                    },
+                    "expression": {
+                        "type": "string"
+                    }
+                }
+            },
+            "JobSchedule.Never": {
+                "type": "object",
+                "title": "JobSchedule.Never",
+                "required": [
+                    "type"
+                ],
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "never"
+                        ]
+                    }
+                }
+            },
+            "JobSchedule.Recurring": {
+                "type": "object",
+                "title": "JobSchedule.Recurring",
+                "required": [
+                    "type",
+                    "interval"
+                ],
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "recurring"
+                        ]
+                    },
+                    "interval": {
+                        "type": "string",
+                        "format": "duration"
+                    }
+                }
+            },
+            "JobSchedule": {
+                "type": "object",
+                "title": "JobSchedule",
+                "oneOf": [
+                    {
+                        "$ref": "#/components/schemas/JobSchedule.Cron"
+                    },
+                    {
+                        "$ref": "#/components/schemas/JobSchedule.Never"
+                    },
+                    {
+                        "$ref": "#/components/schemas/JobSchedule.Recurring"
+                    }
+                ],
+                "discriminator": {
+                    "propertyName": "type",
+                    "mapping": {
+                        "cron": "#/components/schemas/JobSchedule.Cron",
+                        "never": "#/components/schemas/JobSchedule.Never",
+                        "recurring": "#/components/schemas/JobSchedule.Recurring"
+                    }
+                }
+            },
+            "AdminTaskDto": {
+                "type": "object",
+                "title": "AdminTaskDto",
+                "required": [
+                    "name",
+                    "displayName",
+                    "schedule"
+                ],
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
                     "displayName": {
                         "type": "string"
                     },
-                    "name": {
-                        "type": "string"
+                    "schedule": {
+                        "$ref": "#/components/schemas/JobSchedule"
                     }
                 }
             },

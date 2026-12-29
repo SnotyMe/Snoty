@@ -1,4 +1,5 @@
 apis/AdminNotificationsApi.ts
+apis/AdminTasksApi.ts
 apis/AuthApi.ts
 apis/CredentialApi.ts
 apis/DefaultApi.ts
@@ -11,11 +12,11 @@ apis/NodeTodoistApi.ts
 apis/NodeUnchangedfilterApi.ts
 apis/NodeWebhookTriggerApi.ts
 apis/NotificationApi.ts
-apis/TaskApi.ts
 apis/index.ts
 index.ts
 models/AboutResponse.ts
 models/AdminNotification.ts
+models/AdminTaskDto.ts
 models/AuthenticationMetadata.ts
 models/BuildInfo.ts
 models/ConnectionRequest.ts
@@ -41,6 +42,10 @@ models/Icon.ts
 models/ImportFlow.ts
 models/ImportNode.ts
 models/ImportNodeDescriptor.ts
+models/JobSchedule.ts
+models/JobScheduleCron.ts
+models/JobScheduleNever.ts
+models/JobScheduleRecurring.ts
 models/JobTriggerResult.ts
 models/KeycloakAuthenticationMetadata.ts
 models/KeycloakIdentityProvider.ts
@@ -84,7 +89,6 @@ models/SchemaFieldDetailsSealedObjectDetails.ts
 models/SchemaFieldDetailsSealedObjectDetailsSealedSubtypeDetails.ts
 models/StandaloneNode.ts
 models/StandaloneWorkflow.ts
-models/Task.ts
 models/UserDetails.ts
 models/WorkflowSettings.ts
 models/WorkflowWithNodes.ts

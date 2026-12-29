@@ -62,6 +62,11 @@ export const useNavigation = () => {
 							to: "/admin/notifications",
 							badge: getNotificationBadge(adminNotificationCount.value),
 						},
+						{
+							label: t("navigation.page.admin.tasks"),
+							icon: "i-lucide-list",
+							to: "/admin/tasks",
+						},
 					]
 				: []),
 		],
