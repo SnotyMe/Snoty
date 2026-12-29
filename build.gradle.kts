@@ -158,9 +158,9 @@ tasks.test {
     jvmArgs("-Dio.ktor.development=true")
 }
 
-// val shadowTasks = setOf(
-//     "shadowJar", "startShadowScripts", "shadowDistTar", "shadowDistZip", "installShadowDist", "runShadow", "buildFatJar", "runFatJar",
-// )
-// tasks.configureEach {
-//     if (name in shadowTasks) enabled = false
-// }
+val shadowTasks = setOf(
+    "shadowJar", "startShadowScripts", "shadowDistTar", "shadowDistZip", "installShadowDist", "runShadow", "buildFatJar", "runFatJar",
+)
+tasks.configureEach {
+    if (name in shadowTasks) enabled = false
+}
