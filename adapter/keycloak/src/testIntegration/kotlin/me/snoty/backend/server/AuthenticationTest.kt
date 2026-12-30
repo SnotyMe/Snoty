@@ -1,18 +1,23 @@
 package me.snoty.backend.server
 
 import dasniko.testcontainers.keycloak.KeycloakContainer
-import io.ktor.client.call.*
-import io.ktor.client.request.*
-import io.ktor.client.statement.*
-import io.ktor.http.*
-import io.ktor.server.application.*
-import io.ktor.server.routing.*
+import io.ktor.client.call.body
+import io.ktor.client.request.get
+import io.ktor.client.request.header
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.HttpStatusCode
+import io.ktor.server.application.Application
+import io.ktor.server.routing.routing
 import io.opentelemetry.api.OpenTelemetry
 import me.snoty.backend.authentication.UserDetails
-import me.snoty.backend.authentication.keycloak.*
+import me.snoty.backend.authentication.keycloak.KeycloakAuthenticationProvider
+import me.snoty.backend.authentication.keycloak.KeycloakConfig
+import me.snoty.backend.authentication.keycloak.provideKeycloakServerSettings
+import me.snoty.backend.authentication.keycloak.server.resources.keycloakOidcAuthenticationResource
+import me.snoty.backend.authentication.keycloak.toOidcConfig
 import me.snoty.backend.dev.authentication.KeycloakConfigurer
 import me.snoty.backend.dev.authentication.REALM_NAME
-import me.snoty.backend.server.resources.AuthResource
+import me.snoty.backend.server.resources.authResource
 import me.snoty.backend.server.routing.register
 import me.snoty.backend.test.TestConfig
 import me.snoty.backend.test.assertErrorResponse
@@ -74,7 +79,7 @@ class AuthenticationTest {
 				}))
 			keycloakOidcAuthenticationResource(koin)
 				.register(this)
-			AuthResource(keycloakAuthenticationProvider, koin)
+			authResource(keycloakAuthenticationProvider, koin)
 				.register(this)
 		}
 	}

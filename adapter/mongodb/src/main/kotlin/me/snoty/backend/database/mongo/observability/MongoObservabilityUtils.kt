@@ -9,8 +9,8 @@ val COMMANDS_WITH_COLLECTION_NAME: Set<String> = LinkedHashSet(
 	mutableListOf(
 		"aggregate", "count", "distinct", "mapReduce", "geoSearch", "delete", "find", "findAndModify",
 		"insert", "update", "collMod", "compact", "convertToCapped", "create", "createIndexes", "drop",
-		"dropIndexes", "killCursors", "listIndexes", "reIndex"
-	)
+		"dropIndexes", "killCursors", "listIndexes", "reIndex",
+	),
 )
 
 fun getCollectionName(command: BsonDocument, commandName: String): String? {

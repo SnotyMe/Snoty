@@ -15,6 +15,7 @@ interface CredentialDefinitionContributor {
 	val type: String
 	val displayName: String
 	val clazz: Class<out Credential>
+
 	/**
 	 * Serialized schema as a JSON string
 	 */

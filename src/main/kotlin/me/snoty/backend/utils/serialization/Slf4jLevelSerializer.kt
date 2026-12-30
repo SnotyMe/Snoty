@@ -1,4 +1,4 @@
-package me.snoty.backend.utils
+package me.snoty.backend.utils.serialization
 
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.descriptors.PrimitiveKind

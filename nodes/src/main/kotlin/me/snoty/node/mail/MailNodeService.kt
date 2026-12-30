@@ -1,4 +1,5 @@
 @file:UsesBackendApi
+
 package me.snoty.node.mail
 
 import me.snoty.backend.UsesBackendApi
@@ -14,7 +15,10 @@ import org.koin.dsl.module
 private const val CONFIG_GROUP = "globalMail"
 
 @Single
-fun provideMailNodeService(adapterSelector: AdapterSelector, configLoader: ConfigLoader): MailNodeService = provideOrThrow {
+fun provideMailNodeService(
+	adapterSelector: AdapterSelector,
+	configLoader: ConfigLoader,
+): MailNodeService = provideOrThrow {
 	val adapter = adapterSelector.select(MailAdapter::class, CONFIG_GROUP)
 		?: return@provideOrThrow null
 

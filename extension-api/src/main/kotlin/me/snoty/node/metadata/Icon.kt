@@ -11,7 +11,7 @@ data class Icon(
 	companion object {
 		fun of(icon: IconAnnotation) = Icon(
 			name = icon.name,
-			color = icon.color.takeIf(String::isNotEmpty)
+			color = icon.color.takeIf(String::isNotEmpty),
 		)
 	}
 }

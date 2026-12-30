@@ -4,7 +4,11 @@ import kotlinx.serialization.Serializable
 import me.snoty.extension.credential.Credential
 import me.snoty.extension.credential.CredentialRef
 import me.snoty.extension.credential.RegisterCredential
-import me.snoty.extension.schema.*
+import me.snoty.extension.schema.FieldCensored
+import me.snoty.extension.schema.FieldDefaultValue
+import me.snoty.extension.schema.FieldDescription
+import me.snoty.extension.schema.FieldHidden
+import me.snoty.extension.schema.FieldName
 import me.snoty.node.NodeSettings
 
 @RegisterCredential("Moodle")
@@ -29,6 +33,8 @@ data class MoodleSettings(
 	val emitClosedAssignments: Boolean = true,
 	@FieldDefaultValue("false")
 	@FieldHidden
-	@FieldDescription("Fixes a bug where past assignments are emitted again as if they were new. You probably don't want to enable this.")
+	@FieldDescription(
+		"Fixes a bug where past assignments are emitted again as if they were new. You probably don't want to enable this.",
+	)
 	val emitPastAssignments: Boolean = false,
 ) : NodeSettings

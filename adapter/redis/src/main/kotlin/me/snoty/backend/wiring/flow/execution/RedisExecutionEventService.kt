@@ -18,61 +18,59 @@ import org.koin.core.annotation.Single
 
 @Single
 class RedisExecutionEventService(
-    redisClient: RedisClient,
-    private val json: Json,
+	redisClient: RedisClient,
+	private val json: Json,
 ) : FlowExecutionEventService {
-    private val logger = KotlinLogging.logger {}
+	private val logger = KotlinLogging.logger {}
 
-    private val connection = redisClient.connectPubSub()
-        .reactive()
-    private val observeFlow = connection
-        .observeChannels()
-        .asFlow()
+	private val connection = redisClient.connectPubSub()
+		.reactive()
+	private val observeFlow = connection
+		.observeChannels()
+		.asFlow()
 
-    override suspend fun provideFlowBus(flow: Workflow): Flow<FlowExecutionEvent> {
-        val channelName = flowChannelName(flow.id)
-        logger.trace { "Subscribing to flow channel $channelName" }
-        connection.subscribe(channelName).awaitFirstOrNull()
+	override suspend fun provideFlowBus(flow: Workflow): Flow<FlowExecutionEvent> {
+		val channelName = flowChannelName(flow.id)
+		logger.trace { "Subscribing to flow channel $channelName" }
+		connection.subscribe(channelName).awaitFirstOrNull()
 
-        return observeFlow
-            .filter { it.channel == channelName }
-            .mapNotNull(::decodeEvent)
-            .onCompletion {
-                logger.trace { "Unsubscribing from flow channel $channelName" }
-                connection.unsubscribe(channelName).awaitFirstOrNull()
-            }
-    }
+		return observeFlow
+			.filter { it.channel == channelName }
+			.mapNotNull(::decodeEvent)
+			.onCompletion {
+				logger.trace { "Unsubscribing from flow channel $channelName" }
+				connection.unsubscribe(channelName).awaitFirstOrNull()
+			}
+	}
 
-    override suspend fun provideUserBus(userId: UserId): Flow<FlowExecutionEvent> {
-        val channelName = userChannelName(userId)
-        logger.trace { "Subscribing to user channel $channelName" }
-        connection.subscribe(channelName).awaitFirstOrNull()
+	override suspend fun provideUserBus(userId: UserId): Flow<FlowExecutionEvent> {
+		val channelName = userChannelName(userId)
+		logger.trace { "Subscribing to user channel $channelName" }
+		connection.subscribe(channelName).awaitFirstOrNull()
 
-        return observeFlow
-            .filter { it.channel == channelName }
-            .mapNotNull(::decodeEvent)
-            .onCompletion {
-                logger.trace { "Unsubscribing from user channel $channelName" }
-                connection.unsubscribe(channelName).awaitFirstOrNull()
-            }
-    }
+		return observeFlow
+			.filter { it.channel == channelName }
+			.mapNotNull(::decodeEvent)
+			.onCompletion {
+				logger.trace { "Unsubscribing from user channel $channelName" }
+				connection.unsubscribe(channelName).awaitFirstOrNull()
+			}
+	}
 
-    private fun decodeEvent(channelMessage: ChannelMessage<String, String>): FlowExecutionEvent? {
-        return try {
-            json.decodeFromString<FlowExecutionEvent>(channelMessage.message)
-        } catch (e: Exception) {
-            logger.error(e) { "Failed to decode flow execution event: ${channelMessage.message}" }
-            null
-        }
-    }
+	private fun decodeEvent(channelMessage: ChannelMessage<String, String>): FlowExecutionEvent? = try {
+		json.decodeFromString<FlowExecutionEvent>(channelMessage.message)
+	} catch (e: Exception) {
+		logger.error(e) { "Failed to decode flow execution event: ${channelMessage.message}" }
+		null
+	}
 
-    override suspend fun offer(event: FlowExecutionEvent) {
-        val eventJson = json.encodeToString(event)
+	override suspend fun offer(event: FlowExecutionEvent) {
+		val eventJson = json.encodeToString(event)
 
-        connection.publish(flowChannelName(event.flowId), eventJson).subscribe()
-        if (event !is FlowExecutionEvent.FlowLogEvent) {
-            // cross-flow logging is not supported, so we only publish user events for non-log events
-            connection.publish(userChannelName(event.userId), eventJson).subscribe()
-        }
-    }
+		connection.publish(flowChannelName(event.flowId), eventJson).subscribe()
+		if (event !is FlowExecutionEvent.FlowLogEvent) {
+			// cross-flow logging is not supported, so we only publish user events for non-log events
+			connection.publish(userChannelName(event.userId), eventJson).subscribe()
+		}
+	}
 }

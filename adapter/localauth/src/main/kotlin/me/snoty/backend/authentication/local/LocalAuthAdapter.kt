@@ -28,7 +28,7 @@ class LocalAuthAdapter : AuthenticationAdapter {
 
 	override fun autoconfigure(event: Adapter.OnAutoconfigure) {
 		event.configLoaderBuilder.addProperties(
-			"${AuthenticationAdapter.CONFIG_GROUP}.adapter" to supportedTypes.first()
+			"${AuthenticationAdapter.CONFIG_GROUP}.adapter" to supportedTypes.first(),
 		)
 	}
 
@@ -42,6 +42,7 @@ class LocalAuthAdapter : AuthenticationAdapter {
 				enabled = config.basic.enabled,
 				selfRegistration = when {
 					!config.basic.enabled || !selfRegistration.enabled -> null
+
 					else -> LocalSelfRegistrationMetadata(
 						enabled = selfRegistration.enabled,
 						emailRegex = selfRegistration.emailRegex,
@@ -63,7 +64,7 @@ class LocalAuthAdapter : AuthenticationAdapter {
 		jsonSchemaInference.jsonSchema<LocalAuthenticationMetadata>()
 
 	override fun authenticationResources(koin: Koin): List<Resource> = listOf(
-		localAuthResource(koin)
+		localAuthResource(koin),
 	)
 }
 
@@ -82,8 +83,10 @@ data class LocalAuthConfig(
 enum class LinkMode(val mayLink: (verified: Boolean) -> Boolean) {
 	/** Always link the identity to the existing account */
 	ALWAYS({ true }),
+
 	/** Link only if the provider reports the email as verified */
 	VERIFIED({ it }),
+
 	/** Never link; the login is rejected */
 	NEVER({ false }),
 }

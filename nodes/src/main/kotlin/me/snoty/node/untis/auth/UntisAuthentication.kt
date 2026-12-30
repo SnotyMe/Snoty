@@ -8,6 +8,7 @@ import java.util.*
 import javax.crypto.Mac
 import javax.crypto.spec.SecretKeySpec
 
+@Suppress("detekt:all")
 object UntisAuthentication {
 	@Throws(InvalidKeyException::class, NoSuchAlgorithmException::class)
 	private fun verifyCode(key: ByteArray, time: Long): Int {
@@ -40,17 +41,16 @@ object UntisAuthentication {
 		return UntisAuth(user, createTimeBasedCode(timestamp, key), timestamp)
 	}
 
-	private fun createTimeBasedCode(timestamp: Long, secret: String?): Long {
-		return try {
+	private fun createTimeBasedCode(timestamp: Long, secret: String?): Long =
+		try {
 			if (secret?.isNotEmpty() == true)
 				verifyCode(
 					decode(secret.uppercase(Locale.ROOT)),
-					timestamp / 30000L
+					timestamp / 30000L,
 				).toLong() // Code will change every 30000 milliseconds
 			else
 				0L
 		} catch (e: Exception) {
 			0L
 		}
-	}
 }

@@ -13,7 +13,13 @@ import me.snoty.extension.error.fail
 import me.snoty.extension.schema.FieldDefaultValue
 import me.snoty.extension.schema.FieldHidden
 import me.snoty.extension.state.DiffResult
-import me.snoty.node.*
+import me.snoty.node.Icon
+import me.snoty.node.NodeHandleContext
+import me.snoty.node.NodeHandler
+import me.snoty.node.NodeSettings
+import me.snoty.node.NodeWithSettings
+import me.snoty.node.RegisterNode
+import me.snoty.node.logger
 import me.snoty.node.metadata.NodeStereotype
 import me.snoty.node.persistence.NodePersistenceFactory
 import me.snoty.node.persistence.invoke
@@ -78,6 +84,7 @@ class VikunjaNodeHandler(
 
 			when (diff) {
 				null, is DiffResult.Created -> create()
+
 				is DiffResult.Updated ->
 					tasks.getVikunjaId(data.id)
 						?.let { taskId ->
@@ -86,6 +93,7 @@ class VikunjaNodeHandler(
 							updated
 						}
 						?: create()
+
 				is DiffResult.Deleted -> {
 					val taskId = tasks.getVikunjaId(data.id)
 						?: run {
@@ -97,6 +105,7 @@ class VikunjaNodeHandler(
 					logger.info("Closed task: {}", data.title)
 					null
 				}
+
 				is DiffResult.Unchanged -> null
 			}
 		}.map(VikunjaTask::toOutput)

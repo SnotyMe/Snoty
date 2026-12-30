@@ -6,5 +6,5 @@ import kotlinx.serialization.Serializable
 data class MoodleAction(
 	val name: String,
 	val url: String,
-	val actionable: Boolean
+	val actionable: Boolean,
 )

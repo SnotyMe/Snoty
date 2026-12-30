@@ -44,7 +44,7 @@ class SqlFlowImportService(
 				type = it.type,
 				name = it.name,
 				position = it.position,
-				settings = nodeSettingsDeserializationService.deserializeOrInvalid(it.type, it.settings)
+				settings = nodeSettingsDeserializationService.deserializeOrInvalid(it.type, it.settings),
 			)
 		}
 		val connections = flow.nodes

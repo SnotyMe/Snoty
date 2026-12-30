@@ -1,12 +1,22 @@
 package me.snoty.backend.server.resources
 
-import io.ktor.http.*
-import io.ktor.openapi.*
-import io.ktor.server.auth.*
-import io.ktor.server.plugins.swagger.*
-import io.ktor.server.response.*
-import io.ktor.server.routing.*
-import io.ktor.server.routing.openapi.*
+import io.ktor.http.ContentType
+import io.ktor.http.HttpStatusCode
+import io.ktor.openapi.Components
+import io.ktor.openapi.GenericElement
+import io.ktor.openapi.JsonSchema
+import io.ktor.openapi.OpenApiDoc
+import io.ktor.openapi.OpenApiInfo
+import io.ktor.openapi.Server
+import io.ktor.openapi.jsonSchema
+import io.ktor.server.auth.authenticate
+import io.ktor.server.plugins.swagger.swaggerUI
+import io.ktor.server.response.respondText
+import io.ktor.server.routing.Route
+import io.ktor.server.routing.get
+import io.ktor.server.routing.openapi.OpenApiDocSource
+import io.ktor.server.routing.openapi.describe
+import io.ktor.server.routing.openapi.plus
 import kotlinx.serialization.json.Json
 import me.snoty.backend.authentication.Role
 import me.snoty.backend.build.BuildInfo
@@ -51,7 +61,7 @@ private fun Route.openApiRoute(koin: Koin, apiRoot: Route) {
 
 	val info = OpenApiInfo(title = buildInfo.application, version = buildInfo.version)
 	val components = Components(
-		schemas = extraSchemas.associateBy { it.title ?: error("All extra schemas must have a title") }
+		schemas = extraSchemas.associateBy { it.title ?: error("All extra schemas must have a title") },
 	)
 
 	val openApiJson = Json {

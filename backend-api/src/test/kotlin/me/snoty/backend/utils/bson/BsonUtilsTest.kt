@@ -32,7 +32,7 @@ class BsonUtilsTest {
 			3.14,
 			"yes",
 			Document("key", listOf("hello", Document("world", true))),
-			instant.toString() // ISO-8601
+			instant.toString(), // ISO-8601
 		)
 		val json = """
 			[3.14, "yes", {"key": ["hello", {"world": true}]}, "$instant"]

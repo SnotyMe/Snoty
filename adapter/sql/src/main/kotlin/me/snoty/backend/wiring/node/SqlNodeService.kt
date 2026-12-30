@@ -11,14 +11,26 @@ import me.snoty.core.flow.Workflow
 import me.snoty.core.node.NodeId
 import me.snoty.core.node.NodeType
 import me.snoty.core.user.UserId
-import me.snoty.node.*
+import me.snoty.node.FlowNode
+import me.snoty.node.Node
+import me.snoty.node.NodePosition
+import me.snoty.node.NodeSettings
+import me.snoty.node.NodeWithSettings
+import me.snoty.node.StandaloneNode
 import me.snoty.node.registry.NodeRegistry
+import me.snoty.node.toRelational
 import org.jetbrains.exposed.v1.core.Op
 import org.jetbrains.exposed.v1.core.and
 import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.core.inList
 import org.jetbrains.exposed.v1.core.statements.UpdateStatement
-import org.jetbrains.exposed.v1.jdbc.*
+import org.jetbrains.exposed.v1.jdbc.Database
+import org.jetbrains.exposed.v1.jdbc.deleteWhere
+import org.jetbrains.exposed.v1.jdbc.insert
+import org.jetbrains.exposed.v1.jdbc.insertReturning
+import org.jetbrains.exposed.v1.jdbc.selectAll
+import org.jetbrains.exposed.v1.jdbc.update
+import org.jetbrains.exposed.v1.jdbc.updateReturning
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
 import kotlin.time.Clock
@@ -51,7 +63,7 @@ class SqlNodeService(
 
 		nodes.map { node ->
 			node.toRelational(
-				next = connections[node.id]
+				next = connections[node.id],
 			)
 		}
 	}
@@ -68,7 +80,7 @@ class SqlNodeService(
 		type: NodeType,
 		name: String,
 		position: NodePosition,
-		settings: S
+		settings: S,
 	): StandaloneNode = db.suspendTransaction {
 		nodeTable.insertReturning(nodeTable.columns) {
 			it[nodeTable.flowId] = flow.id
@@ -115,7 +127,7 @@ class SqlNodeService(
 	}
 
 	override suspend fun patch(node: Node, patchRequest: NodePatch) = updateNode(node) {
-		patchRequest.name?.let {  name ->
+		patchRequest.name?.let { name ->
 			it[nodeTable.name] = name
 		}
 

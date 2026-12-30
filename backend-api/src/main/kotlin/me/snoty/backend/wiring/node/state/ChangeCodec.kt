@@ -3,12 +3,19 @@ package me.snoty.backend.wiring.node.state
 import me.snoty.extension.state.Change
 import org.bson.BsonReader
 import org.bson.BsonWriter
-import org.bson.codecs.*
+import org.bson.codecs.BsonNullCodec
+import org.bson.codecs.BsonTypeClassMap
+import org.bson.codecs.Codec
+import org.bson.codecs.DecoderContext
+import org.bson.codecs.EncoderContext
 import org.bson.codecs.configuration.CodecRegistry
 import org.koin.core.annotation.Single
 
 @Single
-class ChangeCodec(private val codecRegistry: CodecRegistry, private val bsonTypeClassMap: BsonTypeClassMap) : Codec<Change<*, *>> {
+class ChangeCodec(
+	private val codecRegistry: CodecRegistry,
+	private val bsonTypeClassMap: BsonTypeClassMap,
+) : Codec<Change<*, *>> {
 	override fun getEncoderClass(): Class<Change<*, *>> = Change::class.java
 
 	override fun encode(writer: BsonWriter, change: Change<*, *>, encoderContext: EncoderContext) = with(writer) {

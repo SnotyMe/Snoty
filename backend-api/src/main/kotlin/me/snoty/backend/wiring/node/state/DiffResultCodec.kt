@@ -24,16 +24,19 @@ class DiffResultCodec(
 				writer.writeName("fields")
 				documentCodec.encode(writer, fields, encoderContext)
 			}
+
 			is DiffResult.Updated -> {
 				writer.writeInt64("checksum", checksum)
 				writer.writeName("change")
 				codecRegistry.get(change.javaClass).encode(writer, change, encoderContext)
 			}
+
 			is DiffResult.Deleted -> {
 				writer.writeInt64("checksum", checksum)
 				writer.writeName("previous")
 				documentCodec.encode(writer, previous, encoderContext)
 			}
+
 			is DiffResult.Unchanged -> {}
 		}
 		writer.writeEndDocument()
@@ -46,17 +49,21 @@ class DiffResultCodec(
 		return when (val type = document.getString("type")) {
 			DiffResult.Created::class.simpleName -> DiffResult.Created(
 				document.getLong("checksum"),
-				document.get("fields", Document::class.java)
+				document.get("fields", Document::class.java),
 			)
+
 			DiffResult.Updated::class.simpleName -> DiffResult.Updated(
 				document.getLong("checksum"),
-				document.get("change", Diff::class.java)
+				document.get("change", Diff::class.java),
 			)
+
 			DiffResult.Deleted::class.simpleName -> DiffResult.Deleted(
 				document.getLong("checksum"),
-				document.get("previous", Document::class.java)
+				document.get("previous", Document::class.java),
 			)
+
 			DiffResult.Unchanged::class.simpleName -> DiffResult.Unchanged
+
 			else -> throw UnsupportedOperationException("Unsupported type: $type")
 		}
 	}

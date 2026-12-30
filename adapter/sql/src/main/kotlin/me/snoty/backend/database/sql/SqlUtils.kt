@@ -14,8 +14,11 @@ const val DEFAULT_SCHEMA = "public"
 val DataSource.schema: String
 	get() = unwrapHikariDs().schema ?: DEFAULT_SCHEMA
 
-suspend inline fun <T> Database.suspendTransaction(noinline statement: suspend Transaction.() -> T)
-	= suspendTransaction(db = this, statement = statement)
+suspend inline fun <T> Database.suspendTransaction(noinline statement: suspend Transaction.() -> T) =
+	suspendTransaction(
+		db = this,
+		statement = statement,
+	)
 
 @JvmName("flowTransactionCollection")
 fun <T> Database.flowTransaction(statement: suspend Transaction.() -> Collection<T>) = flowOfEach {

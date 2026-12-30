@@ -20,8 +20,7 @@ data class UnknownObject(val jsonString: String?) {
 			encoder.encodeNull()
 		}
 
-		override fun deserialize(decoder: Decoder): UnknownObject {
-			return UnknownObject((decoder as? JsonDecoder)?.decodeJsonElement()?.toString())
-		}
+		override fun deserialize(decoder: Decoder): UnknownObject =
+			UnknownObject((decoder as? JsonDecoder)?.decodeJsonElement()?.toString())
 	}
 }

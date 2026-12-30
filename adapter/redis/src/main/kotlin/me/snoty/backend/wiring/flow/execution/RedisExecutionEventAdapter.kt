@@ -13,6 +13,6 @@ object RedisExecutionEventKoinModule
 
 @Single
 class RedisExecutionEventAdapter : ExecutionEventAdapter {
-    override val supportedTypes: List<String> = SUPPORTED_TYPES
-    override val koinModule: DiModule = RedisExecutionEventKoinModule.module()
+	override val supportedTypes: List<String> = SUPPORTED_TYPES
+	override val koinModule: DiModule = RedisExecutionEventKoinModule.module()
 }

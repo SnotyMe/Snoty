@@ -45,7 +45,7 @@ class SqlEntityStateService(
 
 	override suspend fun updateStates(
 		node: Node,
-		states: Collection<EntityStateService.EntityStateUpdate>
+		states: Collection<EntityStateService.EntityStateUpdate>,
 	) = db.suspendTransaction {
 		states.forEach { (state, diffResult) ->
 			doUpdateState(node, state.state, diffResult)

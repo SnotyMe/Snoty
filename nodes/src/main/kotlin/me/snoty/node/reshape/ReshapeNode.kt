@@ -9,7 +9,13 @@ import me.snoty.extension.schema.EmptySchema
 import me.snoty.extension.schema.FieldDefaultValue
 import me.snoty.extension.schema.FieldDescription
 import me.snoty.extension.schema.FieldHidden
-import me.snoty.node.*
+import me.snoty.node.Icon
+import me.snoty.node.NodeHandleContext
+import me.snoty.node.NodeHandler
+import me.snoty.node.NodeSettings
+import me.snoty.node.NodeWithSettings
+import me.snoty.node.RegisterNode
+import me.snoty.node.logger
 import me.snoty.node.metadata.NodeStereotype
 import me.snoty.utils.bson.encode
 import me.snoty.utils.template.liquid.LiquidTemplateParserBuilder
@@ -24,7 +30,9 @@ data class ReshapeSettings(
 
 	@FieldHidden
 	@FieldDefaultValue("true")
-	@FieldDescription("If true, every line of the output will be trimmed to remove surrounding non-visible characters. Useful for Liquid templates with indents.")
+	@FieldDescription(
+		"If true, every line of the output will be trimmed to remove surrounding non-visible characters. Useful for Liquid templates with indents.",
+	)
 	val trim: Boolean = true,
 
 	@FieldHidden
@@ -43,7 +51,7 @@ data class ReshapeSettings(
 	stereotype = NodeStereotype.MIDDLE,
 	settingsType = ReshapeSettings::class,
 	inputType = EmptySchema::class,
-	outputType = EmptySchema::class
+	outputType = EmptySchema::class,
 )
 @Single
 class ReshapeNodeHandler(
@@ -58,11 +66,13 @@ class ReshapeNodeHandler(
 		val templateParser = templateParserProvider.buildLiquidTemplateParser()
 
 		return mapInputWithSettings<Document, ReshapeSettings> { data, settings ->
-			val renderContext = Document(data.mapValues { [_, value] ->
-				val packageName = value?.javaClass?.packageName ?: return@mapValues null
-				if (packageName.startsWith("kotlin") || packageName.startsWith("java") || value::class == Document::class) value
-				else codecRegistry.encode(value)
-			})
+			val renderContext = Document(
+				data.mapValues { [_, value] ->
+					val packageName = value?.javaClass?.packageName ?: return@mapValues null
+					if (packageName.startsWith("kotlin") || packageName.startsWith("java") || value::class == Document::class) value
+					else codecRegistry.encode(value)
+				},
+			)
 
 			fun renderTemplate(template: String) =
 				templateParser.parse(template)

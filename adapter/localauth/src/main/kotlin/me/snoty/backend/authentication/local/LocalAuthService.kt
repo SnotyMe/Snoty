@@ -3,7 +3,11 @@ package me.snoty.backend.authentication.local
 import io.github.oshai.kotlinlogging.KotlinLogging
 import me.snoty.backend.authentication.local.dto.LocalAuthLoginResponse
 import me.snoty.backend.authentication.local.provider.LoginProviderRegistry
-import me.snoty.extension.error.*
+import me.snoty.extension.error.BadRequestException
+import me.snoty.extension.error.ConflictException
+import me.snoty.extension.error.NotFoundException
+import me.snoty.extension.error.NotImplementedException
+import me.snoty.extension.error.UnauthorizedException
 import org.koin.core.annotation.Single
 import org.springframework.security.crypto.argon2.Argon2PasswordEncoder
 import org.springframework.security.crypto.keygen.KeyGenerators
@@ -67,6 +71,7 @@ class LocalAuthService(
 		return createLoginResponse(lookup.first)
 	}
 
+	@Suppress("detekt:ThrowsCount")
 	suspend fun loginWithProvider(providerId: String, code: String, redirectUrl: String): LocalAuthLoginResponse {
 		val provider = providerRegistry.get(providerId)
 			?: throw NotFoundException("Unknown login provider '$providerId'")

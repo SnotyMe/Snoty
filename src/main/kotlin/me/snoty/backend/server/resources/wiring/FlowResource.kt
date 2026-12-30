@@ -1,11 +1,22 @@
 package me.snoty.backend.server.resources.wiring
 
-import io.ktor.http.*
-import io.ktor.openapi.*
-import io.ktor.server.request.*
-import io.ktor.server.response.*
-import io.ktor.server.routing.*
-import io.ktor.server.routing.openapi.*
+import io.ktor.http.ContentType
+import io.ktor.http.HttpStatusCode
+import io.ktor.openapi.JsonSchema
+import io.ktor.openapi.JsonType
+import io.ktor.openapi.MediaType
+import io.ktor.openapi.ReferenceOr
+import io.ktor.openapi.RequestBody
+import io.ktor.server.request.receive
+import io.ktor.server.request.receiveText
+import io.ktor.server.response.respond
+import io.ktor.server.routing.Route
+import io.ktor.server.routing.delete
+import io.ktor.server.routing.get
+import io.ktor.server.routing.openapi.describe
+import io.ktor.server.routing.post
+import io.ktor.server.routing.put
+import io.ktor.server.routing.route
 import kotlinx.coroutines.flow.toList
 import kotlinx.serialization.Serializable
 import me.snoty.backend.server.resources.wiring.flow.flowExportImportResource
@@ -73,8 +84,8 @@ fun Route.flowResource() = route("flow") {
 		// https://ktor.io/docs/openapi-spec-generation.html#code-inference
 		requestBody = RequestBody(
 			content = mapOf(
-				ContentType.Text.Plain to MediaType(schema = ReferenceOr.value(JsonSchema(JsonType.STRING)))
-			)
+				ContentType.Text.Plain to MediaType(schema = ReferenceOr.value(JsonSchema(JsonType.STRING))),
+			),
 		)
 	}
 

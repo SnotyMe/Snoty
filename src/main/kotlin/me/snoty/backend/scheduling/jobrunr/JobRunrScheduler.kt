@@ -70,7 +70,7 @@ class JobRunrScheduler(
 				.withAmountOfRetries(job.retries)
 				.withJobRequest(job.request)
 				.withSchedule(job.schedule)
-				.withLabels(job.labels)
+				.withLabels(job.labels),
 		)
 	}
 

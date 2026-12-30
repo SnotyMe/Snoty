@@ -3,7 +3,6 @@ package me.snoty.backend.logging
 import ch.qos.logback.core.status.OnConsoleStatusListener
 import ch.qos.logback.core.status.Status
 
-
 /**
  * [Taken from StackOverflow](https://stackoverflow.com/a/61125380/10052779)
  * Required to make the initialization logs print *before* the application logs

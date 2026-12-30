@@ -26,5 +26,5 @@ fun ResultRow.toLogEntryDto(flowExecutionLogTable: FlowExecutionLogTable) = Node
 	timestamp = this[flowExecutionLogTable.timestamp],
 	level = this[flowExecutionLogTable.level],
 	message = this[flowExecutionLogTable.message],
-	node = this[flowExecutionLogTable.node]
+	node = this[flowExecutionLogTable.node],
 )

@@ -37,6 +37,7 @@ class FlowErrorHandling(
 			}
 	}
 
+	@Suppress("detekt:LongMethod")
 	suspend fun handleFlowCompletion(exception: Throwable?, flow: WorkflowWithNodes) {
 		val nodeException = exception?.unwrapNodeException()
 		val failureException = nodeException?.unwrap() as? NodeFailureException
@@ -46,8 +47,13 @@ class FlowErrorHandling(
 		val [matchAttributes: NotificationAttributes, extraAttributes: NotificationAttributes?] = when (node) {
 			// success - clear all errors for this Flow
 			null -> mapOf(FLOW_ID.key to flow.id.value) to null
+
 			else -> {
-				val baseAttributes = NotificationAttributes(failureException?.type ?: FLOW_FAILURE, flowId = flow.id, nodeId = node.id)
+				val baseAttributes = NotificationAttributes(
+					failureException?.type ?: FLOW_FAILURE,
+					flowId = flow.id,
+					nodeId = node.id,
+				)
 				baseAttributes to failureException?.attributes
 			}
 		}
@@ -77,7 +83,13 @@ class FlowErrorHandling(
 					logger.error(exception) {
 						"Unhandled error during Flow execution"
 					}
-					sendExceptionAdminNotification(flow, node, title = "Unhandled error during Flow execution", exception = exception, type = null)
+					sendExceptionAdminNotification(
+						flow,
+						node,
+						title = "Unhandled error during Flow execution",
+						exception = exception,
+						type = null,
+					)
 					return@use
 				}
 
@@ -86,7 +98,13 @@ class FlowErrorHandling(
 				logger.error(failureException) {
 					"Something unexpected happened during Flow execution. This might be an opportunity to add explicit error handling for this scenario."
 				}
-				sendExceptionAdminNotification(flow, node, title = "Unexpected error during Flow execution", exception = exception, type = failureException.type)
+				sendExceptionAdminNotification(
+					flow,
+					node,
+					title = "Unexpected error during Flow execution",
+					exception = exception,
+					type = failureException.type,
+				)
 			}
 		}
 	}
@@ -103,6 +121,6 @@ class FlowErrorHandling(
 			extraAttributes = mapOf(
 				NotificationAttribute.DEBUG_DETAILS_LANGUAGE.key to "java",
 				NotificationAttribute.DEBUG_DETAILS_CONTENT.key to exception.stackTraceToString(),
-			)
+			),
 		)
 }

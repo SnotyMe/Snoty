@@ -16,14 +16,21 @@ interface NodeSettingsDeserializationService {
 }
 
 @Single
-class NodeSettingsDeserializationServiceImpl(private val nodeRegistry: NodeRegistry, private val codecRegistry: CodecRegistry) : NodeSettingsDeserializationService {
+class NodeSettingsDeserializationServiceImpl(
+	private val nodeRegistry: NodeRegistry,
+	private val codecRegistry: CodecRegistry,
+) : NodeSettingsDeserializationService {
 	override fun deserializeOrInvalid(nodeType: NodeType, nodeSettings: Document): NodeSettings =
 		tryDeserializeNodeSettings(nodeType, nodeRegistry) {
 			codecRegistry.decode(it, nodeSettings)
 		}
 }
 
-fun tryDeserializeNodeSettings(nodeType: NodeType, nodeRegistry: NodeRegistry, deserialize: (clazz: KClass<out NodeSettings>) -> NodeSettings): NodeSettings {
+fun tryDeserializeNodeSettings(
+	nodeType: NodeType,
+	nodeRegistry: NodeRegistry,
+	deserialize: (clazz: KClass<out NodeSettings>) -> NodeSettings,
+): NodeSettings {
 	val metadata = runCatching { nodeRegistry.getMetadata(nodeType) }.getOrNull()
 	val logger = KotlinLogging.logger {}
 

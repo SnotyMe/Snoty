@@ -4,5 +4,5 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class JobTriggerResult(
-    val jobId: String,
+	val jobId: String,
 )

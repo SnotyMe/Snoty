@@ -26,21 +26,34 @@ abstract class SubtypeAsPolymorphicSerializer<B : Any, T : B>(
 
 	override fun deserialize(decoder: Decoder): T {
 		val value = decoder.decodeSerializableValue(base())
-		if (!klass.isInstance(value)) throw SerializationException("Expected ${klass.simpleName}, got ${value::class.simpleName}")
+		if (!klass.isInstance(value)) throw SerializationException(
+			"Expected ${klass.simpleName}, got ${value::class.simpleName}",
+		)
 		@Suppress("UNCHECKED_CAST")
 		return value as T
 	}
 }
 
-object ReshapeFieldObjectSerializer : SubtypeAsPolymorphicSerializer<ReshapeField, ReshapeField.Object>({ ReshapeField.serializer() }, ReshapeField.Object::class)
-object FieldEntryArraySerializer : SubtypeAsPolymorphicSerializer<FieldEntry, FieldEntry.Array>({ FieldEntry.serializer() }, FieldEntry.Array::class)
-object FieldEntryObjectSerializer : SubtypeAsPolymorphicSerializer<FieldEntry, FieldEntry.Object>({ FieldEntry.serializer() }, FieldEntry.Object::class)
+object ReshapeFieldObjectSerializer : SubtypeAsPolymorphicSerializer<ReshapeField, ReshapeField.Object>(
+	{ ReshapeField.serializer() },
+	ReshapeField.Object::class,
+)
+object FieldEntryArraySerializer : SubtypeAsPolymorphicSerializer<FieldEntry, FieldEntry.Array>(
+	{ FieldEntry.serializer() },
+	FieldEntry.Array::class,
+)
+object FieldEntryObjectSerializer : SubtypeAsPolymorphicSerializer<FieldEntry, FieldEntry.Object>(
+	{ FieldEntry.serializer() },
+	FieldEntry.Object::class,
+)
 
 @Serializable
 sealed interface ReshapeField {
 	@Serializable
 	@SerialName("Value")
-	data class Value(val template: @Language("liquid") String) : ReshapeField
+	data class Value(
+		val template: @Language("liquid") String,
+	) : ReshapeField
 
 	@Serializable
 	@SerialName("Array")

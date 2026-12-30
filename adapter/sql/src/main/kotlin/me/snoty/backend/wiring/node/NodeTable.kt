@@ -3,7 +3,12 @@ package me.snoty.backend.wiring.node
 import kotlinx.serialization.InternalSerializationApi
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.serializer
-import me.snoty.backend.database.sql.utils.*
+import me.snoty.backend.database.sql.utils.jsonMaybeB
+import me.snoty.backend.database.sql.utils.nodeId
+import me.snoty.backend.database.sql.utils.nodeType
+import me.snoty.backend.database.sql.utils.rawJsonb
+import me.snoty.backend.database.sql.utils.userId
+import me.snoty.backend.database.sql.utils.utcTimestamp
 import me.snoty.backend.wiring.flow.FlowTable
 import me.snoty.core.node.NodeId
 import me.snoty.node.NodePosition
@@ -43,8 +48,8 @@ class NodeTable(flowTable: FlowTable, json: Json) : IdTable<NodeId>("node") {
 }
 
 @OptIn(InternalSerializationApi::class)
-fun ResultRow.toStandalone(nodeTable: NodeTable, json: Json, nodeRegistry: NodeRegistry): StandaloneNode {
-	return StandaloneNode(
+fun ResultRow.toStandalone(nodeTable: NodeTable, json: Json, nodeRegistry: NodeRegistry): StandaloneNode =
+	StandaloneNode(
 		id = this[nodeTable.id].value,
 		flowId = this[nodeTable.flowId].value,
 		userId = this[nodeTable.userId],
@@ -54,16 +59,15 @@ fun ResultRow.toStandalone(nodeTable: NodeTable, json: Json, nodeRegistry: NodeR
 			x = this[nodeTable.positionX],
 			y = this[nodeTable.positionY],
 			width = this[nodeTable.width],
-			height = this[nodeTable.height]
+			height = this[nodeTable.height],
 		),
 		properties = this[nodeTable.properties],
 		createdAt = this[nodeTable.createdAt],
 		modifiedAt = this[nodeTable.modifiedAt],
 		settings = tryDeserializeNodeSettings(this[nodeTable.type], nodeRegistry) {
 			json.decodeFromString(it.serializer(), this[nodeTable.settings])
-		}
+		},
 	)
-}
 
 @Single(binds = [Table::class])
 class NodeConnectionTable(nodeTable: NodeTable) : Table("node_connection") {

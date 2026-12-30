@@ -8,7 +8,12 @@ import me.snoty.extension.notification.NotificationAttributes
 import me.snoty.extension.schema.FieldDefaultValue
 import me.snoty.extension.schema.FieldDescription
 import me.snoty.extension.schema.FieldHidden
-import me.snoty.node.*
+import me.snoty.node.Icon
+import me.snoty.node.NodeHandleContext
+import me.snoty.node.NodeHandler
+import me.snoty.node.NodeSettings
+import me.snoty.node.NodeWithSettings
+import me.snoty.node.RegisterNode
 import me.snoty.node.metadata.NodeStereotype
 import org.koin.core.annotation.Single
 import me.snoty.extension.notification.Notification as NotificationModel
@@ -53,6 +58,6 @@ class NotificationTriggerNodeHandler : NodeHandler {
 	context(ctx: NodeHandleContext)
 	override suspend fun process(
 		node: NodeWithSettings,
-		input: NodeInput
+		input: NodeInput,
 	): NodeOutput = input
 }

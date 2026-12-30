@@ -5,7 +5,13 @@ import com.google.devtools.ksp.getDeclaredProperties
 import com.google.devtools.ksp.getJavaClassByName
 import com.google.devtools.ksp.getKotlinClassByName
 import com.google.devtools.ksp.processing.Resolver
-import com.google.devtools.ksp.symbol.*
+import com.google.devtools.ksp.symbol.KSAnnotated
+import com.google.devtools.ksp.symbol.KSClassDeclaration
+import com.google.devtools.ksp.symbol.KSPropertyDeclaration
+import com.google.devtools.ksp.symbol.KSType
+import com.google.devtools.ksp.symbol.KSTypeAlias
+import com.google.devtools.ksp.symbol.KSTypeReference
+import com.google.devtools.ksp.symbol.Modifier
 import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.asClassName
 import com.squareup.kotlinpoet.ksp.toClassName
@@ -15,18 +21,36 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Transient
 import me.snoty.extension.credential.CredentialRef
 import me.snoty.extension.credential.RegisterCredential
-import me.snoty.extension.schema.*
+import me.snoty.extension.schema.DisplayName
+import me.snoty.extension.schema.DurationLimits
+import me.snoty.extension.schema.EmptySchema
+import me.snoty.extension.schema.FieldCensored
+import me.snoty.extension.schema.FieldDefaultValue
+import me.snoty.extension.schema.FieldDescription
+import me.snoty.extension.schema.FieldHidden
+import me.snoty.extension.schema.FieldName
+import me.snoty.extension.schema.Language
+import me.snoty.extension.schema.Multiline
+import me.snoty.extension.schema.NoSchema
+import me.snoty.extension.schema.ObjectSchema
+import me.snoty.extension.schema.SchemaField
+import me.snoty.extension.schema.SchemaFieldDetails
 import me.snoty.utils.toTitleCase
 import kotlin.reflect.KClass
 import kotlin.time.Duration
 
 @OptIn(KspExperimental::class)
-fun generateObjectSchema(resolver: Resolver, clazz: KSClassDeclaration, visited: List<ClassName> = emptyList()): ObjectSchema? {
+fun generateObjectSchema(
+	resolver: Resolver,
+	clazz: KSClassDeclaration,
+	visited: List<ClassName> = emptyList(),
+): ObjectSchema? {
 	when (clazz.toClassName()) {
 		NoSchema::class.asClassName() -> return null
 		EmptySchema::class.asClassName() -> return emptyList()
 	}
 
+	@Suppress("detekt:PropertyWrapping", "detekt:Wrapping", "detekt:FunctionLiteral") // prevent indentation hell
 	val objectSchema = clazz.getDeclaredProperties().filterNot { it.hasAnnotation<Transient>() || !it.hasBackingField }.map { prop ->
 		val name = prop.simpleName
 		val hidden = prop.hasAnnotation<FieldHidden>()
@@ -47,12 +71,13 @@ fun generateObjectSchema(resolver: Resolver, clazz: KSClassDeclaration, visited:
 			description = description,
 			hidden = hidden,
 			censored = censored,
-			details = details
+			details = details,
 		)
 	}.toMutableList()
 
 	when (clazz.superTypes.count { it.resolve().declaration.modifiers.contains(Modifier.SEALED) }) {
 		0 -> {}
+
 		1 -> {
 			val constant = clazz.getAnnotation<SerialName>()?.value ?: clazz.simpleName.asString()
 			objectSchema += SchemaField(
@@ -65,9 +90,9 @@ fun generateObjectSchema(resolver: Resolver, clazz: KSClassDeclaration, visited:
 					values = listOf(
 						SchemaFieldDetails.EnumDetails.EnumConstant(
 							displayName = constant,
-							value = constant
-						)
-					)
+							value = constant,
+						),
+					),
 				),
 				hidden = true,
 				censored = false,
@@ -81,6 +106,7 @@ fun generateObjectSchema(resolver: Resolver, clazz: KSClassDeclaration, visited:
 }
 
 @OptIn(KspExperimental::class)
+@Suppress("detekt:CyclomaticComplexMethod", "detekt:LongMethod") // this method is a catastrophe - will be refactored at some point
 fun Resolver.getDetails(
 	prop: KSPropertyDeclaration,
 	visited: List<ClassName>,
@@ -111,7 +137,7 @@ fun Resolver.getDetails(
 		String::class.isAssignableFrom(type, this) ->
 			SchemaFieldDetails.PlaintextDetails(
 				lines = annotated.getAnnotation<Multiline>()?.values ?: Multiline.DEFAULT_LINES,
-				language = annotated.getAnnotation<Language>()?.value
+				language = annotated.getAnnotation<Language>()?.value,
 			)
 
 		Map::class.isAssignableFrom(type, this) -> {
@@ -125,17 +151,22 @@ fun Resolver.getDetails(
 		}
 
 		CredentialRef::class.isAssignableFrom(type, this) -> {
+			// literal crime right here, wait for the refactor
+			@Suppress("detekt:Wrapping", "detekt:BinaryExpressionWrapping", "detekt:ArgumentListWrapping")
 			val credentialType = (((prop.type
 				.element ?: error("Cannot resolve element of type ${prop.type}"))
 				.typeArguments.singleOrNull() ?: error("Expected single type parameter for CredentialRef, got ${prop.type.element?.typeArguments?.size ?: 0}"))
 				.type ?: error("Cannot resolve type parameter of CredentialRef in property $propertyFqdn"))
-			val credentialClass = getJavaClassByName(credentialType.resolve().toClassName().canonicalName) ?: error("${credentialType.toTypeName()} is not a valid class")
+			val credentialClass = getJavaClassByName(credentialType.resolve().toClassName().canonicalName)
+				?: error("${credentialType.toTypeName()} is not a valid class")
 			val registerCredential = credentialClass.getAnnotation<RegisterCredential>()
-				?: error("Missing @${RegisterCredential::class.simpleName} on credential type ${credentialType.toTypeName()} used in property $propertyFqdn")
+				?: error(
+					"Missing @${RegisterCredential::class.simpleName} on credential type ${credentialType.toTypeName()} used in property $propertyFqdn",
+				)
 
 			SchemaFieldDetails.CredentialDetails(
 				credentialType = registerCredential.type,
-				schema = generateObjectSchema(resolver = this, clazz = credentialClass, visited = visited + className)!!
+				schema = generateObjectSchema(resolver = this, clazz = credentialClass, visited = visited + className)!!,
 			)
 		}
 
@@ -152,7 +183,10 @@ fun Resolver.getDetails(
 		// so the field is described as if it had the underlying type directly
 		valueClassProperty != null -> getDetails(prop, visited, valueClassProperty.type.resolve(), annotated)
 
-		Any::class.isAssignableFrom(type, this) && !className.packageName.startsWith("java") && !className.packageName.startsWith("kotlin") -> {
+		Any::class.isAssignableFrom(type, this)
+			&& !className.packageName.startsWith("java")
+			&& !className.packageName.startsWith("kotlin")
+		-> {
 			val classDeclaration = type.declaration as KSClassDeclaration
 			val isSealed = classDeclaration.modifiers.contains(Modifier.SEALED)
 
@@ -170,10 +204,10 @@ fun Resolver.getDetails(
 							SchemaFieldDetails.SealedObjectDetails.SealedSubtypeDetails(
 								serialName = serialName,
 								displayName = it.getAnnotation<FieldName>()?.value ?: serialName,
-								schema = generateObjectSchema(resolver = this, clazz = it, visited = visited + className)!!
+								schema = generateObjectSchema(resolver = this, clazz = it, visited = visited + className)!!,
 							)
 						}
-						.toList()
+						.toList(),
 				)
 
 				else -> SchemaFieldDetails.ObjectDetails(
@@ -181,8 +215,8 @@ fun Resolver.getDetails(
 					schema = generateObjectSchema(
 						resolver = this,
 						clazz = getKotlinClassByName(className.canonicalName)!!,
-						visited = visited + className
-					)!!
+						visited = visited + className,
+					)!!,
 				)
 			}
 		}
@@ -205,6 +239,7 @@ private tailrec fun KSType.expandTypeAliases(): KSType {
  * Value classes from the standard library (e.g. [Duration], [UInt]) are excluded,
  * as they have their own (de)serialization and must not be unwrapped.
  */
+@Suppress("detekt:ReturnCount")
 private fun KSType.valueClassProperty(): KSPropertyDeclaration? {
 	val clazz = declaration as? KSClassDeclaration ?: return null
 	// compiled classes from other modules (e.g. `api`) only carry the `INLINE` modifier, not `VALUE` (for some god damn reason wtf)
@@ -220,12 +255,11 @@ private fun KSTypeReference.unwrapValueClasses(): KSTypeReference =
 	resolve().expandTypeAliases().valueClassProperty()?.type?.unwrapValueClasses() ?: this
 
 @OptIn(KspExperimental::class)
-private fun KClass<*>.isAssignableFrom(type: KSType, resolver: Resolver): Boolean {
-	return resolver
+private fun KClass<*>.isAssignableFrom(type: KSType, resolver: Resolver): Boolean =
+	resolver
 		.getKotlinClassByName(qualifiedName!!)!!
 		.asStarProjectedType()
 		.isAssignableFrom(type.makeNotNullable())
-}
 
 private fun getEnumDetails(type: KSType): SchemaFieldDetails.EnumDetails {
 	val elements = (type.declaration as KSClassDeclaration).declarations

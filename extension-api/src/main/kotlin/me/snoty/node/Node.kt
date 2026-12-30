@@ -60,7 +60,7 @@ data class FlowNode(
 	override val settings: NodeSettings,
 	override val createdAt: Instant,
 	override val modifiedAt: Instant,
-	val next: List<NodeId> = emptyList()
+	val next: List<NodeId> = emptyList(),
 ) : NodeWithSettings
 
 @Serializable
@@ -92,6 +92,5 @@ fun StandaloneNode.toRelational(next: List<NodeId>?) = FlowNode(
 	next = next ?: emptyList(),
 )
 
-inline fun <reified T : NodeSettings> NodeWithSettings.getSettings(): T {
-	return settings as T
-}
+inline fun <reified T : NodeSettings> NodeWithSettings.getSettings(): T =
+	settings as T

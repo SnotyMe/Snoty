@@ -6,18 +6,17 @@ import kotlin.reflect.KClass
 
 abstract class FeatureFlag<T>(
 	val name: String,
-	val defaultValue: T
+	val defaultValue: T,
 ) {
 	abstract val getter: Client.(T?) -> T
 
-	fun getValue(client: Client): T {
-		return getter(client, defaultValue)
-	}
+	fun getValue(client: Client): T =
+		getter(client, defaultValue)
 }
 
 class FeatureFlagBoolean(
 	name: String,
-	defaultValue: Boolean
+	defaultValue: Boolean,
 ) : FeatureFlag<Boolean>(name, defaultValue) {
 	override val getter: Client.(Boolean?) -> Boolean = { defaultValue ->
 		this.getBooleanValue(name, defaultValue)
@@ -26,7 +25,7 @@ class FeatureFlagBoolean(
 
 class FeatureFlagLong(
 	name: String,
-	defaultValue: Long
+	defaultValue: Long,
 ) : FeatureFlag<Long>(name, defaultValue) {
 	override val getter: Client.(Long?) -> Long = { defaultValue ->
 		this.getIntegerValue(name, null)?.toLong() ?: defaultValue!!
@@ -36,7 +35,7 @@ class FeatureFlagLong(
 open class EnumFeatureFlag<E : Enum<E>>(
 	name: String,
 	defaultValue: E,
-	enumClass: KClass<E>
+	enumClass: KClass<E>,
 ) : FeatureFlag<E>(name, defaultValue) {
 	override val getter: Client.(E?) -> E = { defaultValue ->
 		val value = this.getStringValue(name, defaultValue?.name)
@@ -48,5 +47,5 @@ open class EnumFeatureFlag<E : Enum<E>>(
 class LogLevelFeatureFlag(
 	name: String,
 	defaultValue: Level,
-	vararg val loggers: String
+	vararg val loggers: String,
 ) : EnumFeatureFlag<Level>(name, defaultValue, Level::class)

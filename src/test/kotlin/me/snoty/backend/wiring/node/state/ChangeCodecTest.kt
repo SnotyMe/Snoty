@@ -19,16 +19,16 @@ import kotlin.test.assertNotEquals
 
 class ChangeCodecTest {
 	private val codecs: CodecRegistry = provideCodecRegistry(
-		provideApiCodec(bsonTypeClassMap())
+		provideApiCodec(bsonTypeClassMap()),
 	)
 
-	private fun <T1 : Any, T2: Any> serializeChange(change: Change<T1, T2>): BsonDocument {
+	private fun <T1 : Any, T2 : Any> serializeChange(change: Change<T1, T2>): BsonDocument {
 		val document = BsonDocument()
 		val changeCodec = codecs.get(Change::class.java)
 		changeCodec.encode(
 			BsonDocumentWriter(document),
 			change,
-			mockk()
+			mockk(),
 		)
 		return document
 	}
@@ -37,7 +37,7 @@ class ChangeCodecTest {
 		val changeCodec = codecs.get(Change::class.java)
 		return changeCodec.decode(
 			BsonDocumentReader(document),
-			mockk()
+			mockk(),
 		)!!
 	}
 

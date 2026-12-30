@@ -3,13 +3,13 @@ package me.snoty.node.schedule
 import kotlinx.serialization.Serializable
 import me.snoty.extension.data.NodeInput
 import me.snoty.extension.data.NodeOutput
-import me.snoty.node.metadata.NodeStereotype
-import me.snoty.node.NodeWithSettings
 import me.snoty.node.Icon
 import me.snoty.node.NodeHandleContext
 import me.snoty.node.NodeHandler
 import me.snoty.node.NodeSettings
+import me.snoty.node.NodeWithSettings
 import me.snoty.node.RegisterNode
+import me.snoty.node.metadata.NodeStereotype
 import org.koin.core.annotation.Single
 
 @Serializable

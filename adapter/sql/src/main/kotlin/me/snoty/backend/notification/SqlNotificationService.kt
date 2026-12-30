@@ -6,8 +6,16 @@ import me.snoty.backend.database.sql.utils.containsAll
 import me.snoty.core.notification.NotificationId
 import me.snoty.core.user.UserId
 import me.snoty.extension.notification.NotificationAttributes
-import org.jetbrains.exposed.v1.core.*
-import org.jetbrains.exposed.v1.jdbc.*
+import org.jetbrains.exposed.v1.core.Op
+import org.jetbrains.exposed.v1.core.SortOrder
+import org.jetbrains.exposed.v1.core.and
+import org.jetbrains.exposed.v1.core.eq
+import org.jetbrains.exposed.v1.core.plus
+import org.jetbrains.exposed.v1.jdbc.Database
+import org.jetbrains.exposed.v1.jdbc.deleteWhere
+import org.jetbrains.exposed.v1.jdbc.selectAll
+import org.jetbrains.exposed.v1.jdbc.update
+import org.jetbrains.exposed.v1.jdbc.upsertReturning
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
 import kotlin.time.Clock
@@ -20,10 +28,12 @@ class SqlNotificationService(private val db: Database, private val table: Notifi
 		matchAttributes: NotificationAttributes,
 		title: String,
 		description: String?,
-		extraAttributes: NotificationAttributes
+		extraAttributes: NotificationAttributes,
 	) = db.suspendTransaction {
 		table.upsertReturning(
-			table.userId, table.attributes, table.open,
+			table.userId,
+			table.attributes,
+			table.open,
 			onUpdate = {
 				it[table.count] = table.count + 1
 				it[table.lastSeenAt] = Clock.System.now()
@@ -31,7 +41,7 @@ class SqlNotificationService(private val db: Database, private val table: Notifi
 				it[table.title] = title
 				it[table.description] = description
 				it[table.extraAttributes] = extraAttributes
-			}
+			},
 		) {
 			it[table.userId] = userId
 			it[table.open] = true

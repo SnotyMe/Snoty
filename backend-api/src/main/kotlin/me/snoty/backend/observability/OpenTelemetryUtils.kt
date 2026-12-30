@@ -11,17 +11,16 @@ import kotlin.reflect.KClass
 import kotlin.reflect.jvm.jvmName
 import kotlin.uuid.Uuid
 
-fun OpenTelemetry.getTracer(clazz: KClass<*>): Tracer
-	= getTracer(clazz.qualifiedName ?: clazz.jvmName)
+fun OpenTelemetry.getTracer(clazz: KClass<*>): Tracer =
+	getTracer(clazz.qualifiedName ?: clazz.jvmName)
 
-fun Span.subspan(tracer: Tracer, name: String, builder: SpanBuilder.() -> Unit): Span
-	= tracer.spanBuilder(name)
+fun Span.subspan(tracer: Tracer, name: String, builder: SpanBuilder.() -> Unit): Span =
+	tracer.spanBuilder(name)
 		.also(builder)
 		.apply {
 			setParent(Context.current().with(this@subspan))
 		}
 		.startSpan()
-
 
 fun SpanBuilder.setAttribute(key: AttributeKey<String>, value: Uuid) = this.setAttribute(key, value.toString())
 

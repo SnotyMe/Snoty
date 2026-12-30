@@ -11,7 +11,10 @@ import org.koin.core.annotation.Single
 import org.slf4j.event.Level
 
 @Single
-class MongoLogFeatureFlags(override val environment: Environment, override val client: Client) : LogFeatureFlagsContainer {
+class MongoLogFeatureFlags(
+	override val environment: Environment,
+	override val client: Client,
+) : LogFeatureFlagsContainer {
 	val jobRunr = logLevelFlag(
 		name = "$MONGO_COMMANDS.jobrunr",
 		// the mongo commands logger is set to DEBUG in dev, but we want to exclude excessive JobRunr queries (see #25)
@@ -22,7 +25,7 @@ class MongoLogFeatureFlags(override val environment: Environment, override val c
 		logLevelFlag(MONGO_COMMANDS, MongoCommandLogger::class.java.packageName, ifDev = Level.TRACE),
 		// excessive logging, therefore set to INFO in all environments, can be changed to DEBUG if needed
 		logLevelFlag("$MONGO.tracing", MongoTracing::class.java.packageName, ifDev = Level.INFO, default = Level.INFO),
-		jobRunr
+		jobRunr,
 	)
 
 	companion object {

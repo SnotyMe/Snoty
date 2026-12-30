@@ -1,10 +1,13 @@
 package me.snoty.backend.wiring.node
 
 import io.github.oshai.kotlinlogging.KotlinLogging
-import io.ktor.http.*
-import io.ktor.server.auth.*
-import io.ktor.server.routing.*
-import io.ktor.server.routing.openapi.*
+import io.ktor.http.HttpMethod
+import io.ktor.server.auth.authenticate
+import io.ktor.server.routing.Route
+import io.ktor.server.routing.RoutingContext
+import io.ktor.server.routing.method
+import io.ktor.server.routing.openapi.describe
+import io.ktor.server.routing.route
 import me.snoty.backend.hooks.impl.NodeapiRoutesHook
 import me.snoty.backend.utils.getUserOrNull
 import me.snoty.backend.utils.http.nodeNotFound
@@ -31,8 +34,13 @@ internal class NodeRouteFactoryImpl(
 	/**
 	 * @param verifyUser whether to verify that the user is the owner of the node
 	 */
-	override operator fun invoke(route: String, method: HttpMethod, verifyUser: Boolean, block: suspend RoutingContext.(NodeWithSettings) -> Unit) =
-		hookRegistry.register(NodeapiRoutesHook { routing ->
+	override operator fun invoke(
+		route: String,
+		method: HttpMethod,
+		verifyUser: Boolean,
+		block: suspend RoutingContext.(NodeWithSettings) -> Unit,
+	) = hookRegistry.register(
+		NodeapiRoutesHook { routing ->
 			logger.debug { "Registering route for $nodeType node: $route" }
 
 			fun Route.doRoute() = route("${nodeType.value}/{nodeId}/$route") {
@@ -64,7 +72,6 @@ internal class NodeRouteFactoryImpl(
 				}
 			}
 
-
 			if (verifyUser) {
 				routing.authenticate("jwt-auth") {
 					doRoute()
@@ -72,5 +79,6 @@ internal class NodeRouteFactoryImpl(
 			} else {
 				routing.doRoute()
 			}
-		})
+		},
+	)
 }

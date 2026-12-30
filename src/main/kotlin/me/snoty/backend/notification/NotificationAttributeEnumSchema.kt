@@ -1,6 +1,9 @@
 package me.snoty.backend.notification
 
-import io.ktor.openapi.*
+import io.ktor.openapi.GenericElement
+import io.ktor.openapi.JsonSchema
+import io.ktor.openapi.JsonSchemaInference
+import io.ktor.openapi.jsonSchema
 import me.snoty.extension.notification.NotificationAttribute
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
@@ -20,6 +23,6 @@ fun provideNotificationAttributeEnumSchema(jsonSchemaInference: JsonSchemaInfere
 		title = NotificationAttribute::class.simpleName,
 		enum = NotificationAttribute.entries.map {
 			GenericElement(it.key)
-		}
+		},
 	)
 }

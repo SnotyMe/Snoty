@@ -19,7 +19,7 @@ class MigrateNodeNameTopLevel : MongoMigration("0.8.0") {
 			Filters.empty(),
 			listOf(
 				Updates.set(MongoNode::name.name, "$${MongoNode::settings.name}.${MongoNode::name.name}"),
-			)
+			),
 		)
 	}
 

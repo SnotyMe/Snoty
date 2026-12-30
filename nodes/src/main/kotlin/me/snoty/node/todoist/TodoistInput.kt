@@ -1,9 +1,9 @@
 package me.snoty.node.todoist
 
 import kotlinx.serialization.Serializable
-import me.snoty.utils.orNull
 import me.snoty.node.todoist.model.TodoistTaskCreateDTO
 import me.snoty.node.todoist.model.TodoistTaskUpdateDTO
+import me.snoty.utils.orNull
 
 @Serializable
 data class TodoistInput(

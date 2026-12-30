@@ -14,5 +14,5 @@ import kotlinx.serialization.Serializable
 data class UntisPeriodElement(
 	val type: String,
 	val id: Int,
-	val orgId: Int = id
+	val orgId: Int = id,
 )

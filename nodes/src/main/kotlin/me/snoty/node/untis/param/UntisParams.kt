@@ -17,7 +17,7 @@ object UntisParamSerializer : JsonContentPolymorphicSerializer<UntisParam>(Untis
 data class UntisAuth(
 	val user: String,
 	val otp: Long,
-	val clientTime: Long
+	val clientTime: Long,
 )
 
 @Serializable
@@ -25,7 +25,7 @@ data class UserDataParams(
 	val elementId: Int = 0,
 	val deviceOs: String = "AND",
 	val deviceOsVersion: String = "",
-	val auth: UntisAuth
+	val auth: UntisAuth,
 ) : UntisParam()
 
 @Serializable
@@ -34,7 +34,7 @@ data class ExamParams(
 	val type: String,
 	val startDate: UntisDate,
 	val endDate: UntisDate,
-	val auth: UntisAuth
+	val auth: UntisAuth,
 ) : UntisParam()
 
 @Serializable
@@ -46,5 +46,5 @@ data class TimetableParams(
 	val masterDataTimestamp: Long = 0,
 	val timetableTimestamp: Long = 0,
 	val timetableTimestamps: List<Long> = listOf(),
-	val auth: UntisAuth
+	val auth: UntisAuth,
 ) : UntisParam()

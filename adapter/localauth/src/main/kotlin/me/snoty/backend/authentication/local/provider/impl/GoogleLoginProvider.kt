@@ -1,6 +1,6 @@
 package me.snoty.backend.authentication.local.provider.impl
 
-import io.ktor.client.*
+import io.ktor.client.HttpClient
 import me.snoty.backend.authentication.local.provider.LoginProviderType
 import me.snoty.backend.authentication.local.provider.ProviderClaimMappings
 import me.snoty.backend.authentication.local.provider.loginProviderConfig
@@ -38,10 +38,12 @@ class GoogleLoginProvider(
 		email = "email",
 		emailVerified = "email_verified",
 		name = listOf("name", "email"),
-	)
+	),
 ) {
 	@Single
-	class Type(@Named(INTERNAL_HTTP_CLIENT) private val httpClient: HttpClient) : LoginProviderType<GoogleLoginProviderConfig>("google", loginProviderConfig()) {
+	class Type(
+		@Named(INTERNAL_HTTP_CLIENT) private val httpClient: HttpClient,
+	) : LoginProviderType<GoogleLoginProviderConfig>("google", loginProviderConfig()) {
 		override fun create(instanceId: String, config: GoogleLoginProviderConfig) =
 			GoogleLoginProvider(instanceId, config, httpClient)
 	}

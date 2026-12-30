@@ -10,7 +10,7 @@ object DiscordWebhook {
 		val content: String?,
 		val username: String? = null,
 		val avatarUrl: String? = null,
-		val embeds: List<Embed> = emptyList()
+		val embeds: List<Embed> = emptyList(),
 	)
 
 	@Serializable
@@ -19,13 +19,13 @@ object DiscordWebhook {
 		val description: String? = null,
 		val url: String? = null,
 		val color: Int? = null,
-		val fields: List<Field> = emptyList()
+		val fields: List<Field> = emptyList(),
 	)
 
 	@Serializable
 	data class Field(
 		val name: String,
 		val value: String,
-		val inline: Boolean = false
+		val inline: Boolean = false,
 	)
 }

@@ -50,6 +50,7 @@ data class ImportNodeDescriptor(
 )
 
 @Serializable
+@Suppress("detekt:MagicNumber")
 data class ImportNode(
 	val id: String,
 	val descriptor: ImportNodeDescriptor? = null,

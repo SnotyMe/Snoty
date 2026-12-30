@@ -40,27 +40,27 @@ fun ObjectId.toNotificationId() = NotificationId(this.toHexString())
 fun ObjectId.toFlowId() = FlowId(this.toHexString())
 fun ObjectId.toNodeId() = NodeId(this.toHexString())
 
-inline fun <reified T : Any> MongoCollection<*>.aggregate(vararg stages: Bson): AggregateFlow<T>
-	= aggregate<T>(stages.toList())
+inline fun <reified T : Any> MongoCollection<*>.aggregate(vararg stages: Bson): AggregateFlow<T> =
+	aggregate<T>(stages.toList())
 
-suspend fun <R : Any> MongoCollection<R>.upsertOne(filter: Bson, update: Bson)
-	= updateOne(filter, update, UpdateOptions().upsert(true))
+suspend fun <R : Any> MongoCollection<R>.upsertOne(filter: Bson, update: Bson) = updateOne(
+	filter,
+	update,
+	UpdateOptions().upsert(true),
+)
 
 object Aggregations {
-	fun project(vararg projections: Bson): Bson
-		= Aggregates.project(
-			Projections.fields(
-				*projections
-			)
-		)
+	fun project(vararg projections: Bson): Bson = Aggregates.project(
+		Projections.fields(
+			*projections,
+		),
+	)
 
-	fun size(field: KProperty<*>): Bson
-		= Document($$"$size", field.projection)
+	fun size(field: KProperty<*>): Bson = Document($$"$size", field.projection)
 }
 
 object Stages {
-	fun objectToArray(name: String): Bson
-		= Document($$"$objectToArray", name.projection)
+	fun objectToArray(name: String): Bson = Document($$"$objectToArray", name.projection)
 }
 
 fun NodeSettingsDeserializationService.deserializeOrInvalid(node: MongoNode) =

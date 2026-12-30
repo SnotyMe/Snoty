@@ -17,7 +17,11 @@ import me.snoty.backend.observability.subspan
 import org.koin.core.annotation.Single
 
 @Single
-class MongoTracing(openTelemetry: OpenTelemetry, private val featureFlags: MongoTracingFeatureFlags, private val filters: List<MongoObservabilityFilter>) : CommandListener {
+class MongoTracing(
+	openTelemetry: OpenTelemetry,
+	private val featureFlags: MongoTracingFeatureFlags,
+	private val filters: List<MongoObservabilityFilter>,
+) : CommandListener {
 	private val tracer = openTelemetry.getTracer("mongo")
 
 	override fun commandStarted(event: CommandStartedEvent) {
@@ -84,9 +88,7 @@ class MongoTracing(openTelemetry: OpenTelemetry, private val featureFlags: Mongo
 	companion object {
 		private val logger = KotlinLogging.logger {}
 
-		private fun spanFromContext(
-			context: RequestContext
-		): Span? {
+		private fun spanFromContext(context: RequestContext): Span? {
 			val span = context.get<Span>()
 			if (span != null) {
 				logger.trace { "Found a span in mongo context [$span]" }

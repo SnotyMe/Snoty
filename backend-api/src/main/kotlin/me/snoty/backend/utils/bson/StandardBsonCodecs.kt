@@ -16,8 +16,8 @@ fun provideCodecRegistry(codecRegistryProvider: List<CodecRegistryProvider>): Co
 	CodecRegistries.fromRegistries(
 		codecRegistryProvider.sortedBy(CodecRegistryProvider::priority)
 			.reversed()
-			.map(CodecRegistryProvider::registry)
-		+ standardCodecRegistry()
+			.map(CodecRegistryProvider::registry) +
+			standardCodecRegistry(),
 	)
 
 fun provideCodecRegistry(vararg codecRegistryProvider: CodecRegistryProvider) =
@@ -28,6 +28,8 @@ fun provideDocumentCodec(codecRegistry: CodecRegistry, bsonTypeClassMap: BsonTyp
 	DocumentCodec(codecRegistry, bsonTypeClassMap)
 
 @Single
-fun bsonTypeClassMap() = BsonTypeClassMap(mapOf(
-	BsonType.DATE_TIME to Instant::class.java,
-))
+fun bsonTypeClassMap() = BsonTypeClassMap(
+	mapOf(
+		BsonType.DATE_TIME to Instant::class.java,
+	),
+)

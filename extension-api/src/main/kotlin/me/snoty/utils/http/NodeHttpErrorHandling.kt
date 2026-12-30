@@ -1,12 +1,18 @@
 package me.snoty.utils.http
 
-import io.ktor.client.network.sockets.*
-import io.ktor.client.plugins.*
-import io.ktor.client.plugins.api.*
-import io.ktor.client.request.*
-import io.ktor.client.statement.*
-import io.ktor.http.*
-import io.ktor.util.*
+import io.ktor.client.network.sockets.ConnectTimeoutException
+import io.ktor.client.network.sockets.SocketTimeoutException
+import io.ktor.client.plugins.HttpRequestTimeoutException
+import io.ktor.client.plugins.api.Send
+import io.ktor.client.plugins.api.createClientPlugin
+import io.ktor.client.plugins.expectSuccess
+import io.ktor.client.request.HttpRequestBuilder
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.ContentType
+import io.ktor.http.HttpStatusCode
+import io.ktor.http.contentType
+import io.ktor.http.isSuccess
+import io.ktor.util.AttributeKey
 import me.snoty.extension.error.NodeFailureException
 import me.snoty.extension.notification.NotificationAttribute
 import me.snoty.extension.notification.NotificationAttributes
@@ -55,7 +61,7 @@ val NodeHttpErrorHandling = createClientPlugin("NodeHttpErrorHandling", ::NodeHt
 			val bodyText = response.bodyAsText()
 			val status = response.status.copy(
 				// if the remote server does not send the status description explicitly, fall back to the default description
-				description = response.status.description.orNull() ?: HttpStatusCode.fromValue(response.status.value).description
+				description = response.status.description.orNull() ?: HttpStatusCode.fromValue(response.status.value).description,
 			)
 			throw NodeFailureException(
 				type = "$failureDomain.status",
@@ -68,7 +74,7 @@ val NodeHttpErrorHandling = createClientPlugin("NodeHttpErrorHandling", ::NodeHt
 					)
 
 					else -> null
-				}
+				},
 			)
 		} catch (e: NodeFailureException) {
 			throw e

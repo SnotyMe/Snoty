@@ -29,5 +29,5 @@ fun MongoNotification.toNotification() = Notification(
 	lastSeenAt = lastSeenAt,
 	count = count,
 	title = title,
-	description = description
+	description = description,
 )

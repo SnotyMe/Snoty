@@ -5,9 +5,9 @@ import io.ktor.openapi.*
 import io.ktor.server.auth.*
 import me.snoty.backend.authentication.AuthenticationAdapter
 import me.snoty.backend.authentication.Role
+import me.snoty.backend.server.routing.Resource
 import me.snoty.extension.config.ConfigLoader
 import me.snoty.extension.config.load
-import me.snoty.backend.server.routing.Resource
 import me.snoty.extension.injection.DiModule
 import org.koin.core.Koin
 import org.koin.core.annotation.ComponentScan
@@ -23,7 +23,7 @@ private const val CONFIG_KEY = "${AuthenticationAdapter.CONFIG_GROUP}.${OIDC_ADA
 
 @Single
 class OidcAdapter : AuthenticationAdapter {
-    override val supportedTypes: List<String> = listOf(OIDC_ADAPTER_TYPE)
+	override val supportedTypes: List<String> = listOf(OIDC_ADAPTER_TYPE)
 	override val koinModule: DiModule = OidcKoinModule.module()
 
 	override suspend fun buildAuthenticationMetadata(event: AuthenticationAdapter.OnBuildAuthenticationMetadata): OidcAuthenticationMetadata {
@@ -87,5 +87,5 @@ fun provideOidcServerSettings(oidcConfig: OidcConfig) = OAuthServerSettings.OAut
 	clientSecret = oidcConfig.clientSecret,
 	accessTokenRequiresBasicAuth = false,
 	requestMethod = HttpMethod.Post,
-	defaultScopes = listOf("openid")
+	defaultScopes = listOf("openid"),
 )

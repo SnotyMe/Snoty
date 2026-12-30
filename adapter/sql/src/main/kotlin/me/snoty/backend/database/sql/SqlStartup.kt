@@ -16,6 +16,7 @@ import org.jetbrains.exposed.v1.jdbc.Database
 import org.koin.core.annotation.Single
 import org.sqlite.SQLiteConfig
 import javax.sql.DataSource
+import kotlin.time.Duration.Companion.seconds
 
 @Single
 fun provideDatabase(dataSource: DataSource) = Database.connect(dataSource)
@@ -39,10 +40,12 @@ fun provideDataSource(environment: Environment, configLoader: ConfigLoader, open
 			}
 		}
 
-fun ConfigLoaderBuilder.defaultConfig() = addProperties(mapOf(
-	"${CONFIG_KEY}.leakDetectionThreshold" to 10000,
-	"${CONFIG_KEY}.schema" to DEFAULT_SCHEMA,
-))
+fun ConfigLoaderBuilder.defaultConfig() = addProperties(
+	mapOf(
+		"${CONFIG_KEY}.leakDetectionThreshold" to 10.seconds.inWholeMilliseconds,
+		"${CONFIG_KEY}.schema" to DEFAULT_SCHEMA,
+	),
+)
 
 /**
  * Configuration that resembles the environment variables for the PostgreSQL container.
@@ -57,7 +60,7 @@ data class PostgresContainerConfig(
 	@ConfigAlias("POSTGRES_DB")
 	val db: String,
 	@ConfigAlias("POSTGRES_PORT")
-	val port: Int = 5432
+	val port: Int = 5432,
 )
 
 data class SqlPresetConfigWrapper(
@@ -81,9 +84,11 @@ sealed class SqlPresetConfig {
 fun ConfigLoaderBuilder.autoconfigForSql(configLoader: ConfigLoader) {
 	val presetConfig: SqlPresetConfig = configLoader
 		.load<SqlPresetConfigWrapper>(null) {
-			addProperties(mapOf(
-				"${DatabaseAdapter.CONFIG_GROUP}.type" to SqlPresetConfig.SQLite::class.simpleName,
-			))
+			addProperties(
+				mapOf(
+					"${DatabaseAdapter.CONFIG_GROUP}.type" to SqlPresetConfig.SQLite::class.simpleName,
+				),
+			)
 		}
 		.database
 
@@ -96,21 +101,26 @@ fun ConfigLoaderBuilder.autoconfigForSql(configLoader: ConfigLoader) {
 
 				putAll(presetConfig.settings)
 			}
-			addProperties(mapOf(
-				"${CONFIG_KEY}.jdbcUrl" to "jdbc:sqlite:${presetConfig.location.jdbcValue}",
-				"${CONFIG_KEY}.schema" to "", // SQLite doesn't support schemas
-				*settings.entries.map {
-					"${CONFIG_KEY}.dataSource.${it.key}" to it.value
-				}.toTypedArray()
-			))
+			addProperties(
+				mapOf(
+					"${CONFIG_KEY}.jdbcUrl" to "jdbc:sqlite:${presetConfig.location.jdbcValue}",
+					"${CONFIG_KEY}.schema" to "", // SQLite doesn't support schemas
+					*settings.entries.map {
+						"${CONFIG_KEY}.dataSource.${it.key}" to it.value
+					}.toTypedArray(),
+				),
+			)
 		}
+
 		is SqlPresetConfig.Postgres -> {
 			loadContainerConfig<PostgresContainerConfig>("database").map {
-				addProperties(mapOf(
-					"${CONFIG_KEY}.username" to it.user,
-					"${CONFIG_KEY}.password" to it.password.value,
-					"${CONFIG_KEY}.jdbcUrl" to "jdbc:postgresql://localhost:${it.port}/${it.db}",
-				))
+				addProperties(
+					mapOf(
+						"${CONFIG_KEY}.username" to it.user,
+						"${CONFIG_KEY}.password" to it.password.value,
+						"${CONFIG_KEY}.jdbcUrl" to "jdbc:postgresql://localhost:${it.port}/${it.db}",
+					),
+				)
 			}
 		}
 	}

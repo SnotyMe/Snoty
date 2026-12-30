@@ -3,7 +3,8 @@ package me.snoty.extension.config
 enum class Environment {
 	TEST,
 	DEVELOPMENT,
-	PRODUCTION;
+	PRODUCTION,
+	;
 
 	fun isDev() = this == DEVELOPMENT || this == TEST
 	fun isProd() = !isDev()

@@ -7,5 +7,5 @@ import kotlinx.serialization.Serializable
 data class UntisUserData(
 	val displayName: String,
 	@SerialName("elemId") val id: Int,
-	@SerialName("elemType") val type: String
+	@SerialName("elemType") val type: String,
 )

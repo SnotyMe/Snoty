@@ -7,15 +7,15 @@ import org.koin.core.annotation.Single
 
 @Single
 class FlowManagementServiceImpl(
-    private val flowExecutionService: FlowExecutionService,
-    private val nodeService: NodeServiceInternal,
-    private val flowService: FlowService,
+	private val flowExecutionService: FlowExecutionService,
+	private val nodeService: NodeServiceInternal,
+	private val flowService: FlowService,
 ) : FlowManagementService {
-    override suspend fun deleteFlowCascading(workflow: Workflow) {
-        flowExecutionService.deleteAll(workflow)
-        flowService.getWithNodes(workflow.userId, workflow.id)?.nodes?.forEach {
-            nodeService.delete(it)
-        }
-        flowService.delete(workflow)
-    }
+	override suspend fun deleteFlowCascading(workflow: Workflow) {
+		flowExecutionService.deleteAll(workflow)
+		flowService.getWithNodes(workflow.userId, workflow.id)?.nodes?.forEach {
+			nodeService.delete(it)
+		}
+		flowService.delete(workflow)
+	}
 }

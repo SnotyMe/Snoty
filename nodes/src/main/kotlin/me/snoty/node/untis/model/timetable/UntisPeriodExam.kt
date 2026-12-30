@@ -9,5 +9,5 @@ data class UntisPeriodExam(
 	@SerialName("examtype")
 	val examType: String?,
 	val name: String?,
-	val text: String?
+	val text: String?,
 )

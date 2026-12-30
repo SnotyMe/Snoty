@@ -14,15 +14,24 @@ abstract class MapperEngineTest(val engine: MapperEngine) {
 	val logger = LoggerFactory.getLogger(MapperEngineTest::class.java)!!
 
 	val koin = Koin().also { koin ->
-		koin.loadModules(listOf(module {
-			single { LiquidTemplateParserBuilder(koin) }
-		}))
+		koin.loadModules(
+			listOf(
+				module {
+					single { LiquidTemplateParserBuilder(koin) }
+				},
+			),
+		)
 	}
 	protected fun settings(vararg keys: Pair<String, String>) = MapperSettings(engine = engine, fields = keys.toMap())
 	protected fun MapperEngine.template(settings: MapperSettings, data: Document) =
-		this.template(logger, object : KoinComponent {
-			override fun getKoin() = koin
-		}, settings, data)
+		this.template(
+			logger,
+			object : KoinComponent {
+				override fun getKoin() = koin
+			},
+			settings,
+			data,
+		)
 
 	abstract fun simple()
 	abstract fun dotToMap()
@@ -32,19 +41,19 @@ abstract class MapperEngineTest(val engine: MapperEngine) {
 		val output = engine.template(settings("my.key\\.value" to "value"), Document())
 		assertEquals(
 			Document("my", Document("key.value", "value")),
-			output
+			output,
 		)
 
 		val output2 = engine.template(settings("my.key\\[0]" to "value"), Document())
 		assertEquals(
 			Document("my", Document("key[0]", "value")),
-			output2
+			output2,
 		)
 
 		val output3 = engine.template(settings("my.key\\\\[0]" to "value"), Document())
 		assertEquals(
 			Document("my", Document("key\\", listOf("value"))),
-			output3
+			output3,
 		)
 	}
 
@@ -59,7 +68,7 @@ abstract class MapperEngineTest(val engine: MapperEngine) {
 
 	@Test
 	fun shouldHandleListIndexes() {
-		val output = engine.template( settings("my.key[0]" to "value", "my.key[1]" to "value2"), Document())
+		val output = engine.template(settings("my.key[0]" to "value", "my.key[1]" to "value2"), Document())
 
 		assertTrue(output.containsKey("my"))
 		val subdoc = output.get("my", Document::class.java)
@@ -72,13 +81,13 @@ abstract class MapperEngineTest(val engine: MapperEngine) {
 		val output2 = engine.template(settings("my_-key[0]" to "value", "my_-key[1]" to "value2"), Document())
 		assertEquals(
 			Document("my_-key", listOf("value", "value2")),
-			output2
+			output2,
 		)
 
 		val output3 = engine.template(settings("key[3]" to "value3", "key[1]" to "value1"), Document())
 		assertEquals(
 			Document("key", listOf(null, "value1", null, "value3")),
-			output3
+			output3,
 		)
 	}
 
@@ -88,9 +97,9 @@ abstract class MapperEngineTest(val engine: MapperEngine) {
 		assertEquals(
 			Document("my", Document("key", listOf(Document(mapOf(
 				"first" to "value",
-				"second" to "value2"
+				"second" to "value2",
 			))))),
-			output
+			output,
 		)
 	}
 
@@ -100,7 +109,7 @@ abstract class MapperEngineTest(val engine: MapperEngine) {
 
 		assertEquals(
 			Document("my", Document("key", listOf(Document("key2", listOf("value")), Document("key2", listOf(null, "value2"))))),
-			output2
+			output2,
 		)
 	}
 
@@ -109,13 +118,13 @@ abstract class MapperEngineTest(val engine: MapperEngine) {
 		val output = engine.template(settings("my.key\\[0]" to "value", "my.key\\[1]" to "value2"), Document())
 		assertEquals(
 			Document("my", Document("key[0]", "value").append("key[1]", "value2")),
-			output
+			output,
 		)
 
 		val output2 = engine.template(settings("my-key\\[0]" to "value", "my-key\\[1]" to "value2"), Document())
 		assertEquals(
 			Document("my-key[0]", "value").append("my-key[1]", "value2"),
-			output2
+			output2,
 		)
 	}
 
@@ -135,9 +144,9 @@ abstract class MapperEngineTest(val engine: MapperEngine) {
 					it.substringBeforeLast("[")
 						// escaped characters obviously do not contain the `\` any longer
 						.replace("\\", ""),
-					listOf(null, null, null, "value")
+					listOf(null, null, null, "value"),
 				),
-				output
+				output,
 			)
 		}
 	}

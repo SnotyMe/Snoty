@@ -28,8 +28,8 @@ fun LogFeatureFlagsContainer.logLevelFlag(
 		if (name.isNotEmpty()) ".$name"
 		else ""
 	return LogLevelFeatureFlag(
-        name = fullFlagName,
-        defaultValue = if (environment.isDev()) ifDev else default,
-        loggers = loggers,
-    )
+		name = fullFlagName,
+		defaultValue = if (environment.isDev()) ifDev else default,
+		loggers = loggers,
+	)
 }

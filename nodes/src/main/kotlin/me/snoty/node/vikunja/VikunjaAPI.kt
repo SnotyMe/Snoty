@@ -2,11 +2,12 @@
 
 package me.snoty.node.vikunja
 
-import io.ktor.client.*
-import io.ktor.client.engine.*
-import io.ktor.client.plugins.contentnegotiation.*
-import io.ktor.client.statement.*
-import io.ktor.serialization.kotlinx.json.*
+import io.ktor.client.HttpClient
+import io.ktor.client.HttpClientConfig
+import io.ktor.client.engine.HttpClientEngine
+import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.statement.HttpResponse
+import io.ktor.serialization.kotlinx.json.json
 import io.vikunja.client.apis.LabelsApi
 import io.vikunja.client.apis.TasksApi
 import io.vikunja.client.infrastructure.ApiClient
@@ -35,13 +36,16 @@ interface VikunjaAPI {
 }
 
 @Factory
-class VikunjaAPIFactory(private val client: HttpClient, private val nodeHttpClientConfigurer: NodeHttpClientConfigurer) {
+class VikunjaAPIFactory(
+	private val client: HttpClient,
+	private val nodeHttpClientConfigurer: NodeHttpClientConfigurer,
+) {
 	operator fun invoke(settings: VikunjaSettings, credential: VikunjaCredential): VikunjaAPI =
 		VikunjaAPIImpl(
 			client = client,
 			nodeHttpClientConfigurer = nodeHttpClientConfigurer,
 			settings = settings,
-			credential = credential
+			credential = credential,
 		)
 }
 
@@ -56,9 +60,11 @@ class VikunjaAPIImpl(
 			nodeHttpClientConfigurer.configure(it)
 
 			it.installOrReplace(ContentNegotiation) {
-				json(Json {
-					serializersModule = serializersModuleOf(URI::class, UriSerializer)
-				})
+				json(
+					Json {
+						serializersModule = serializersModuleOf(URI::class, UriSerializer)
+					},
+				)
 			}
 			it.install(JsonPatchContentType)
 		}.apply {
@@ -93,15 +99,24 @@ class VikunjaAPIImpl(
 	}
 
 	override suspend fun closeTask(id: Long): HttpResponse =
-		taskApi.patchTasksRead(id, listOf(
-			VikunjaJsonPatchOp(op = VikunjaJsonPatchOp.Op.replace, path = "/${VikunjaTask::done.name}", value = JsonPrimitive(true))
-		)).response
+		taskApi.patchTasksRead(
+			id,
+			listOf(
+				VikunjaJsonPatchOp(
+					op = VikunjaJsonPatchOp.Op.replace,
+					path = "/${VikunjaTask::done.name}",
+					value = JsonPrimitive(true),
+				),
+			),
+		).response
 
 	private suspend fun replaceLabels(task: VikunjaTask, labels: List<VikunjaLabelInput>): List<VikunjaLabel> {
 		labelApi.taskLabelsBulkReplace(
-			task.id!!, VikunjaLabelTaskBulk(
-			labels = labels.map { VikunjaLabel(id = it.id) }
-		))
+			task.id!!,
+			VikunjaLabelTaskBulk(
+				labels = labels.map { VikunjaLabel(id = it.id) },
+			),
+		)
 
 		return labelApi.taskLabelsList(task = task.id)
 			.body()

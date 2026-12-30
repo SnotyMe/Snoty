@@ -3,14 +3,23 @@ package me.snoty.backend.database.sql.utils
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.serializer
-import org.jetbrains.exposed.v1.core.*
+import org.jetbrains.exposed.v1.core.Column
+import org.jetbrains.exposed.v1.core.ColumnType
+import org.jetbrains.exposed.v1.core.CustomLongFunction
+import org.jetbrains.exposed.v1.core.Expression
+import org.jetbrains.exposed.v1.core.ExpressionWithColumnType
+import org.jetbrains.exposed.v1.core.Op
+import org.jetbrains.exposed.v1.core.QueryBuilder
+import org.jetbrains.exposed.v1.core.Table
+import org.jetbrains.exposed.v1.core.TextColumnType
+import org.jetbrains.exposed.v1.core.compoundAnd
+import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.core.vendors.H2Dialect
 import org.jetbrains.exposed.v1.core.vendors.PostgreSQLDialect
 import org.jetbrains.exposed.v1.core.vendors.SQLiteDialect
 import org.jetbrains.exposed.v1.core.vendors.currentDialect
 import org.jetbrains.exposed.v1.json.JsonColumnType
 import org.postgresql.util.PGobject
-
 
 class RawJsonBColumnType<@Suppress("unused") T : Any> : ColumnType<String>() {
 	override fun sqlType(): String = when (currentDialect) {
@@ -32,6 +41,7 @@ class RawJsonBColumnType<@Suppress("unused") T : Any> : ColumnType<String>() {
 				type = "jsonb"
 				this.value = value
 			}
+
 			else -> value
 		}
 	}

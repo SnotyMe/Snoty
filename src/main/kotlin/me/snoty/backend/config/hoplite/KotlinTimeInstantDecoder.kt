@@ -1,6 +1,11 @@
 package me.snoty.backend.config.hoplite
 
-import com.sksamuel.hoplite.*
+import com.sksamuel.hoplite.ConfigFailure
+import com.sksamuel.hoplite.ConfigResult
+import com.sksamuel.hoplite.DecoderContext
+import com.sksamuel.hoplite.LongNode
+import com.sksamuel.hoplite.Node
+import com.sksamuel.hoplite.StringNode
 import com.sksamuel.hoplite.decoder.NonNullableLeafDecoder
 import com.sksamuel.hoplite.decoder.toValidated
 import com.sksamuel.hoplite.fp.invalid
@@ -17,13 +22,18 @@ class KotlinTimeInstantDecoder : NonNullableLeafDecoder<Instant> {
 	override fun safeLeafDecode(
 		node: Node,
 		type: KType,
-		context: DecoderContext
+		context: DecoderContext,
 	): ConfigResult<Instant> = when (node) {
-		is StringNode -> runCatching { Instant.fromEpochMilliseconds(node.value.toLong()) }.recoverCatching { Instant.parse(node.value) }.toValidated {
+		is StringNode -> runCatching { Instant.fromEpochMilliseconds(node.value.toLong()) }.recoverCatching {
+			Instant.parse(
+				node.value,
+			)
+		}.toValidated {
 			ConfigFailure.DecodeError(node, type)
 		}
 
 		is LongNode -> Instant.fromEpochMilliseconds(node.value).valid()
+
 		else -> ConfigFailure.DecodeError(node, type).invalid()
 	}
 }

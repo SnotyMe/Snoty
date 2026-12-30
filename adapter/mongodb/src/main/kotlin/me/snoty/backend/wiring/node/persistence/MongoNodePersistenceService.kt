@@ -24,7 +24,7 @@ import kotlin.reflect.KClass
 private data class NodeEntities<T>(
 	@BsonId
 	val _id: String,
-	val entities: Map<String, T>
+	val entities: Map<String, T>,
 )
 
 class MongoNodePersistenceService<T : Any>(
@@ -38,37 +38,37 @@ class MongoNodePersistenceService<T : Any>(
 	override suspend fun persistEntity(node: Node, entityId: String, entity: T) {
 		collection.upsertOne(
 			Filters.eq(node.id),
-			Updates.set("${NodeEntities<T>::entities.name}.$entityId", entity)
+			Updates.set("${NodeEntities<T>::entities.name}.$entityId", entity),
 		)
 	}
 
 	override suspend fun setEntities(node: Node, entities: List<T>, idGetter: (T) -> String) {
 		collection.upsertOne(
 			Filters.eq(node.id),
-			Updates.set(NodeEntities<T>::entities.name, entities.associateBy(idGetter))
+			Updates.set(NodeEntities<T>::entities.name, entities.associateBy(idGetter)),
 		)
 	}
 
-	override fun getEntities(node: Node): Flow<T> {
-		return collection.aggregate(
+	override fun getEntities(node: Node): Flow<T> =
+		collection.aggregate(
 			listOf(
 				Aggregates.match(Filters.eq(node.id)),
 				Aggregates.project(
-					Projections.computed(NodeEntities<T>::entities.name,
-						Stages.objectToArray(NodeEntities<T>::entities.name)
-					)
+					Projections.computed(
+						NodeEntities<T>::entities.name,
+						Stages.objectToArray(NodeEntities<T>::entities.name),
+					),
 				),
 				Aggregates.unwind(NodeEntities<T>::entities.projection),
-				Aggregates.replaceRoot("$${NodeEntities<T>::entities.name}.v")
+				Aggregates.replaceRoot("$${NodeEntities<T>::entities.name}.v"),
 			),
-			entityClass.java
+			entityClass.java,
 		)
-	}
 
 	override suspend fun deleteEntity(node: Node, entityId: String) {
 		collection.updateOne(
 			Filters.eq(node.id),
-			Updates.unset("${NodeEntities<T>::entities.name}.$entityId")
+			Updates.unset("${NodeEntities<T>::entities.name}.$entityId"),
 		)
 	}
 
@@ -78,13 +78,18 @@ class MongoNodePersistenceService<T : Any>(
 }
 
 @Factory
-class MongoNodePersistenceFactory(private val mongoDB: MongoDatabase, private val nodeType: NodeType, private val hookRegistry: HookRegistry) :
-	NodePersistenceFactory {
+class MongoNodePersistenceFactory(
+	private val mongoDB: MongoDatabase,
+	private val nodeType: NodeType,
+	private val hookRegistry: HookRegistry,
+) : NodePersistenceFactory {
 	override fun <T : Any> create(name: String, entityClass: KClass<T>): NodePersistenceService<T> {
 		val service = MongoNodePersistenceService(mongoDB, nodeType, name, entityClass)
-		hookRegistry.register(NodeDeletedHook {
-			service.delete(it)
-		})
+		hookRegistry.register(
+			NodeDeletedHook {
+				service.delete(it)
+			},
+		)
 		return service
 	}
 }

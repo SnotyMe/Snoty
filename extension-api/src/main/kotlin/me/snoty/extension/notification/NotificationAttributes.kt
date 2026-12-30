@@ -1,3 +1,5 @@
+@file:Suppress("FunctionName") // uppercase function names should convey the constructor-like function
+
 package me.snoty.extension.notification
 
 import kotlinx.serialization.Serializable
@@ -13,6 +15,7 @@ enum class NotificationAttribute(val key: String) {
 	TYPE("notificationType"),
 
 	DEBUG_DETAILS_CONTENT("debugDetails.content"),
+
 	/**
 	 * E.g. json, xml
 	 */
@@ -38,7 +41,7 @@ fun NotificationAttributes(
 ): NotificationAttributes = NotificationAttributes(
 	type,
 	FLOW_ID.key to flowId.value,
-	*extra
+	*extra,
 )
 
 fun NotificationAttributes(
@@ -50,7 +53,7 @@ fun NotificationAttributes(
 )
 
 fun NotificationAttributes(
-	vararg keys: Pair<NotificationAttribute, String?>
+	vararg keys: Pair<NotificationAttribute, String?>,
 ): NotificationAttributes =
 	keys
 		.mapNotNull { [attribute, value] ->

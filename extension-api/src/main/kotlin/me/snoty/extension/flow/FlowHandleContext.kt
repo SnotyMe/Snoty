@@ -6,8 +6,8 @@ import org.koin.core.Koin
 import org.slf4j.Logger
 
 interface FlowHandleContext {
-    val koin: Koin
-    val intermediateDataMapperRegistry: IntermediateDataMapperRegistry
-    val credentialService: CredentialService
-    val logger: Logger
+	val koin: Koin
+	val intermediateDataMapperRegistry: IntermediateDataMapperRegistry
+	val credentialService: CredentialService
+	val logger: Logger
 }

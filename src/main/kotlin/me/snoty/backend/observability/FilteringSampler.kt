@@ -20,7 +20,7 @@ class FilteringSampler(
 		name: String,
 		spanKind: SpanKind,
 		attributes: Attributes,
-		parentLinks: List<LinkData?>
+		parentLinks: List<LinkData?>,
 	): SamplingResult? {
 		val decisions = filters.map {
 			it.decide(parentContext, traceId, name, spanKind, attributes, parentLinks)
@@ -29,6 +29,7 @@ class FilteringSampler(
 		return when {
 			decisions.contains(OtelFilterReply.ACCEPT) || !decisions.contains(OtelFilterReply.DENY) ->
 				delegate.shouldSample(parentContext, traceId, name, spanKind, attributes, parentLinks)
+
 			else -> SamplingResult.drop()
 		}
 	}

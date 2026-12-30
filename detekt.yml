@@ -1,0 +1,87 @@
+style:
+  ForbiddenComment:
+    comments:
+      - reason: 'REVIEW markers are not allowed in production code, only use before PR is merged.'
+        value: '^\s*(?i)REVIEW\b'
+
+  MaxLineLength:
+    maxLineLength: 150
+
+  WildcardImport:
+    active: false
+
+  ReturnCount:
+    max: 3
+
+  ThrowsCount:
+    max: 3
+
+naming:
+  MatchingDeclarationName:
+    # many files have a generic name due to package sibling conventions or future extension readiness
+    active: false
+
+complexity:
+  ComplexCondition:
+    allowedConditions: 5 # there's plenty of cases with multiple extremely primitive conditions
+  CyclomaticComplexMethod:
+    allowedComplexity: 20
+
+exceptions:
+  TooGenericExceptionCaught:
+    active: false
+
+ktlint:
+  indentStyle: tab
+
+  Indentation:
+    autoCorrect: true
+
+  TrailingCommaOnDeclarationSite:
+    autoCorrect: true
+
+  NoWildcardImports:
+    active: false
+
+  CommentWrapping:
+    active: false
+
+  ChainWrapping:
+    # fucks up `&&` in the relevant line
+    active: false
+
+  ValueParameterComment:
+    active: false
+
+  AnnotationOnSeparateLine:
+    # breaks annotations within generics
+    active: false
+
+  MaximumLineLength:
+    # handled by detekt's MaxLineLength
+    active: false
+
+  ClassSignature:
+    # enabling it enforces strict single-line or multi-line data class constructors
+    # whereas I want to decide it myself
+    active: false
+
+  FunctionSignature:
+    # enabling it enforces either single-line or multi-line function signatures
+    # whereas I want to decide on a case-by-case basis
+    active: false
+
+  MultiLineIfElse:
+    active: false
+
+  BinaryExpressionWrapping:
+    maxLineLength: 150
+
+  ParameterWrapping:
+    maxLineLength: 150
+
+  ParameterListWrapping:
+    maxLineLength: 150
+
+  ArgumentListWrapping:
+    maxLineLength: 150

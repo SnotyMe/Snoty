@@ -18,7 +18,7 @@ class NotificationServiceInterceptor(
 		matchAttributes: NotificationAttributes,
 		title: String,
 		description: String?,
-		extraAttributes: NotificationAttributes
+		extraAttributes: NotificationAttributes,
 	): Notification = delegate.send(
 		userId = userId,
 		matchAttributes = matchAttributes,

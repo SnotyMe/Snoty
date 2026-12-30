@@ -1,9 +1,12 @@
 package me.snoty.node.notion.oauth
 
-import io.ktor.client.*
-import io.ktor.client.call.*
-import io.ktor.client.request.*
-import io.ktor.http.*
+import io.ktor.client.HttpClient
+import io.ktor.client.call.body
+import io.ktor.client.request.basicAuth
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
+import io.ktor.http.ContentType
+import io.ktor.http.contentType
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import me.snoty.core.node.NodeType
@@ -41,9 +44,11 @@ class NotionOAuthImpl(
 	override suspend fun exchangeToken(code: String) = httpClient.post("$NOTION_BASE_URL/oauth/token") {
 		basicAuth(username = notionConfig.clientId, password = notionConfig.clientSecret)
 		contentType(ContentType.Application.Json)
-		setBody(TokenRequest(
-			code = code,
-			redirectUri = redirectUri,
-		))
+		setBody(
+			TokenRequest(
+				code = code,
+				redirectUri = redirectUri,
+			),
+		)
 	}.body<NotionTokenResponse>().accessToken
 }

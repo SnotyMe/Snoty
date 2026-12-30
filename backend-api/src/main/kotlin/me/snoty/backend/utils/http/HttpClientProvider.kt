@@ -1,13 +1,16 @@
 package me.snoty.backend.utils.http
 
-import io.ktor.client.*
-import io.ktor.client.engine.okhttp.*
-import io.ktor.client.plugins.*
-import io.ktor.client.plugins.contentnegotiation.*
-import io.ktor.client.request.*
-import io.ktor.client.utils.*
-import io.ktor.http.*
-import io.ktor.serialization.kotlinx.json.*
+import io.ktor.client.HttpClient
+import io.ktor.client.HttpClientConfig
+import io.ktor.client.engine.okhttp.OkHttp
+import io.ktor.client.plugins.DefaultRequest
+import io.ktor.client.plugins.UserAgent
+import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.request.header
+import io.ktor.client.utils.unwrapCancellationException
+import io.ktor.http.HttpHeaders
+import io.ktor.http.hostWithPort
+import io.ktor.serialization.kotlinx.json.json
 import io.opentelemetry.api.OpenTelemetry
 import io.opentelemetry.instrumentation.api.instrumenter.ErrorCauseExtractor
 import io.opentelemetry.instrumentation.api.instrumenter.SpanNameExtractor
@@ -30,7 +33,7 @@ class NodeHttpClientConfigurer(
 	private val defaultProxyWrapper: DefaultProxyWrapper,
 	private val buildInfo: BuildInfo,
 	private val config: AntiAbuseConfigWrapper,
-	private val metadata: NodeMetadata
+	private val metadata: NodeMetadata,
 ) {
 	fun configure(client: HttpClientConfig<*>) = client.apply {
 		configureBase(openTelemetry)
@@ -55,7 +58,7 @@ class NodeHttpClientConfigurer(
 			val contactEmail = config.antiAbuse?.contactEmail
 			contactEmail?.let {
 				val mail = when {
-					nodeId != null -> it.replace("@", "+${nodeId}@")
+					nodeId != null -> it.replace("@", "+$nodeId@")
 					else -> it
 				}
 				header(HttpHeaders.From, mail)

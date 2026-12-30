@@ -8,13 +8,14 @@ import kotlin.reflect.KClass
 typealias NodeOutput = Collection<IntermediateData>
 
 // region BSON
+
 /**
  * Serialize arbitrary object into BsonIntermediateData.
  * Documents will be passed as-is without serialization.
  */
 context(ctx: NodeHandleContext)
 fun <T : Any> iterableStructOutput(
-	items: Iterable<T>
+	items: Iterable<T>,
 ): NodeOutput = items
 	// serialize arbitrary object into BsonIntermediateData
 	.map { serializeBson(it) }
@@ -26,13 +27,11 @@ context(ctx: NodeHandleContext)
 fun serializeBson(data: Any) = serialize(BsonIntermediateData::class, data)
 //endregion
 
-
 // region Simple
 context(ctx: NodeHandleContext)
 fun <T : Any> simpleOutput(vararg items: T): NodeOutput = items
 	.map { serialize(SimpleIntermediateData::class, it) }
 // endregion
-
 
 // region Generic
 context(ctx: NodeHandleContext)

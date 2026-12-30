@@ -2,7 +2,12 @@ package me.snoty.plugin.processor
 
 import com.google.devtools.ksp.closestClassDeclaration
 import com.google.devtools.ksp.getAllSuperTypes
-import com.google.devtools.ksp.processing.*
+import com.google.devtools.ksp.processing.CodeGenerator
+import com.google.devtools.ksp.processing.KSPLogger
+import com.google.devtools.ksp.processing.Resolver
+import com.google.devtools.ksp.processing.SymbolProcessor
+import com.google.devtools.ksp.processing.SymbolProcessorEnvironment
+import com.google.devtools.ksp.processing.SymbolProcessorProvider
 import com.google.devtools.ksp.symbol.KSAnnotated
 import com.google.devtools.ksp.symbol.KSClassDeclaration
 import com.google.devtools.ksp.symbol.KSFile
@@ -30,22 +35,26 @@ class AdapterProcessor(
 				it.declaration
 					.closestClassDeclaration()
 					?.superTypes
-					?.any { superType -> superType.resolve().declaration.qualifiedName?.asString() == "me.snoty.backend.adapter.Adapter" } == true
+					?.any { superType ->
+						superType.resolve().declaration.qualifiedName?.asString() == "me.snoty.backend.adapter.Adapter"
+					} == true
 			} ?: return
 
-		logger.info("Found adapter: ${classDeclaration.simpleName.asString()} is impl for ${adapter.toClassName().simpleName}", data)
+		logger.info(
+			"Found adapter: ${classDeclaration.simpleName.asString()} is impl for ${adapter.toClassName().simpleName}",
+			data,
+		)
 
 		codeGenerator.writeSpiFile(
 			adapter.toClassName().canonicalName,
-			listOf(SpiContributor(classDeclaration.toClassName(), data))
+			listOf(SpiContributor(classDeclaration.toClassName(), data)),
 		)
 	}
 
 	override fun defaultHandler(node: KSNode, data: KSFile) = Unit
 
 	class Provider : SymbolProcessorProvider {
-		override fun create(environment: SymbolProcessorEnvironment): SymbolProcessor {
-			return AdapterProcessor(environment.logger, environment.codeGenerator)
-		}
+		override fun create(environment: SymbolProcessorEnvironment): SymbolProcessor =
+			AdapterProcessor(environment.logger, environment.codeGenerator)
 	}
 }

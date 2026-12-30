@@ -13,7 +13,7 @@ enum class MapperEngine(private val templater: Templater) {
 		settings.fields.forEach { [key, ogValue] ->
 			var result = ogValue
 			for ((key, value) in data) {
-				result = result.replace("%${key}%", value.toString())
+				result = result.replace("%$key%", value.toString())
 			}
 
 			mappedData.setByPath(key, result.trim())
@@ -34,7 +34,8 @@ enum class MapperEngine(private val templater: Templater) {
 		}
 
 		mappedData
-	});
+	}),
+	;
 
 	fun template(logger: Logger, koinComponent: KoinComponent, settings: MapperSettings, data: Document): Document {
 		val mappedData = koinComponent.templater(logger, settings, data)

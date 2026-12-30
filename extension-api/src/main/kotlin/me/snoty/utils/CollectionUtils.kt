@@ -9,6 +9,7 @@ fun <T> Collection<T>.filterIfNot(condition: Boolean, predicate: (T) -> Boolean)
 fun <T> Collection<T>.filterNot(predicate: (T) -> Boolean, ifTrue: (T) -> Unit): List<T> = filter {
 	when {
 		!predicate(it) -> true
+
 		else -> {
 			ifTrue(it)
 			false

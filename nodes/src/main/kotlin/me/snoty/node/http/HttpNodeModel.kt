@@ -24,7 +24,9 @@ data class HttpNodeInput(
 	val method: HttpMethod,
 	val headers: Map<@FieldDefaultValue("My-Header") String, @FieldDefaultValue("Header Value") String> = emptyMap(),
 	val body: String? = null,
-	@FieldDescription("Whether to expect the request to succeed. When set to false, non-200 status codes will cause the Flow to fail.")
+	@FieldDescription(
+		"Whether to expect the request to succeed. When set to false, non-200 status codes will cause the Flow to fail.",
+	)
 	@FieldDefaultValue("false")
 	val expectSuccess: Boolean = true, // set to true for backwards compatibility
 )
@@ -33,7 +35,8 @@ enum class HttpMethod {
 	GET,
 	POST,
 	PUT,
-	DELETE;
+	DELETE,
+	;
 
 	val ktor
 		get() = when (this) {

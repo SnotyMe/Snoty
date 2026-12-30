@@ -1,11 +1,18 @@
 package me.snoty.backend.authentication.local.provider.impl
 
-import io.ktor.client.*
-import io.ktor.client.call.*
-import io.ktor.client.request.*
-import io.ktor.http.*
+import io.ktor.client.HttpClient
+import io.ktor.client.call.body
+import io.ktor.client.request.accept
+import io.ktor.client.request.bearerAuth
+import io.ktor.client.request.get
+import io.ktor.http.ContentType
+import io.ktor.http.isSuccess
 import kotlinx.serialization.Serializable
-import me.snoty.backend.authentication.local.provider.*
+import me.snoty.backend.authentication.local.provider.ExternalIdentity
+import me.snoty.backend.authentication.local.provider.LoginProviderException
+import me.snoty.backend.authentication.local.provider.LoginProviderType
+import me.snoty.backend.authentication.local.provider.ProviderClaimMappings
+import me.snoty.backend.authentication.local.provider.loginProviderConfig
 import me.snoty.backend.authentication.local.provider.stereotype.GenericOAuth2LoginProvider
 import me.snoty.backend.authentication.local.provider.stereotype.OAuthClientConfig
 import me.snoty.backend.utils.http.INTERNAL_HTTP_CLIENT
@@ -36,19 +43,22 @@ class GitHubLoginProvider(
 		email = "email",
 		emailVerified = null,
 		name = listOf("name", "login"),
-	)
+	),
 ) {
 	override suspend fun enrichIdentity(identity: ExternalIdentity, accessToken: String): ExternalIdentity =
 		resolveGitHubEmail(httpClient, identity, accessToken)
 
 	@Single
-	class Type(@Named(INTERNAL_HTTP_CLIENT) private val httpClient: HttpClient) : LoginProviderType<GitHubLoginProviderConfig>("github", loginProviderConfig()) {
+	class Type(
+		@Named(INTERNAL_HTTP_CLIENT) private val httpClient: HttpClient,
+	) : LoginProviderType<GitHubLoginProviderConfig>("github", loginProviderConfig()) {
 		override fun create(instanceId: String, config: GitHubLoginProviderConfig) =
 			GitHubLoginProvider(instanceId, config, httpClient)
 	}
 }
 
 typealias GitHubEmailsResponse = List<GitHubEmail>
+
 @Serializable
 data class GitHubEmail(
 	val email: String,

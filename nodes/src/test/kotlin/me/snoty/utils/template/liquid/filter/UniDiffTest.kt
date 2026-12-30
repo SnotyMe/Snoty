@@ -7,16 +7,19 @@ class UniDiffTest {
 	@Test
 	fun `basic one liner`() {
 		val diff = computeDiff("Hello World", "Hallo Welt")
-		assertEquals("""
+		assertEquals(
+			"""
 			@@ -1,1 +1,1 @@
 			-Hello World
 			+Hallo Welt
-		""".trimIndent(), diff)
+			""".trimIndent(),
+			diff,
+		)
 	}
 
 	@Test
 	fun `basic one liner with context`() {
-		val old ="""
+		val old = """
 			First
 			Second
 			Third
@@ -33,7 +36,8 @@ class UniDiffTest {
 
 		val diff = computeDiff(old, new)
 
-		assertEquals("""
+		assertEquals(
+			"""
 			@@ -1,5 +1,5 @@
 			 First
 			 Second
@@ -41,7 +45,9 @@ class UniDiffTest {
 			+CHANGED
 			 Fourth
 			 Fifth
-		""".trimIndent(), diff)
+			""".trimIndent(),
+			diff,
+		)
 	}
 
 	@Test
@@ -65,7 +71,8 @@ class UniDiffTest {
 
 		val diff = computeDiff(old, new)
 
-		assertEquals("""
+		assertEquals(
+			"""
 			@@ -1,5 +1,5 @@
 			 First
 			-Second
@@ -74,7 +81,9 @@ class UniDiffTest {
 			+CHANGED
 			 Fourth
 			 Fifth
-		""".trimIndent(), diff)
+			""".trimIndent(),
+			diff,
+		)
 	}
 
 	@Test
@@ -98,7 +107,8 @@ class UniDiffTest {
 
 		val diff = computeDiff(old, new)
 
-		assertEquals("""
+		assertEquals(
+			"""
 			@@ -1,6 +1,6 @@
 			 First
 			-Second
@@ -108,6 +118,8 @@ class UniDiffTest {
 			+CHANGED
 			 Fifth
 			 Sixth
-		""".trimIndent(), diff)
+			""".trimIndent(),
+			diff,
+		)
 	}
 }

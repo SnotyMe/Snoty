@@ -8,5 +8,4 @@ interface HookRegistry {
 	suspend fun <D : Any, H : LifecycleHook<D>> executeHooks(clazz: KClass<H>, data: D)
 }
 
-inline fun <reified H : LifecycleHook<*>> HookRegistry.register(hook: H)
-	= registerHook(H::class, hook)
+inline fun <reified H : LifecycleHook<*>> HookRegistry.register(hook: H) = registerHook(H::class, hook)

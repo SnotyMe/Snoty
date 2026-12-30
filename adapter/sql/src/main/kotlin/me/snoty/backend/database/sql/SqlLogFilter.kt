@@ -15,7 +15,7 @@ class SqlLogFilter : TurboFilter() {
 		level: Level?,
 		format: String?,
 		params: Array<out Any?>?,
-		t: Throwable?
+		t: Throwable?,
 	): FilterReply = when {
 		format?.contains("ALTER TABLE is not supported in SQLite") == true -> FilterReply.DENY
 		else -> FilterReply.NEUTRAL

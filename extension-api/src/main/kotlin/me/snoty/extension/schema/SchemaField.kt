@@ -11,5 +11,5 @@ data class SchemaField(
 	val description: String?,
 	val hidden: Boolean,
 	val censored: Boolean,
-	val details: SchemaFieldDetails?
+	val details: SchemaFieldDetails?,
 )

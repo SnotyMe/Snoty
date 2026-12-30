@@ -11,17 +11,18 @@ val DevBuildInfo = BuildInfo(
 	gitCommitDate = Clock.System.now(),
 	buildDate = Clock.System.now(),
 	version = "dev",
-	application = "snoty-backend"
+	application = "snoty-backend",
 )
 
 @Single
 fun provideBuildInfo(environment: Environment, configLoader: ApplicationConfigLoader): BuildInfo = try {
-		configLoader.loadBuildInfo()
-	} catch (e: Exception) {
-		when {
-			// when ran without gradle, the build info is not available
-			// it'll just default to dev build info in this case
-			environment.isDev() -> DevBuildInfo
-			else -> throw e
-		}
+	configLoader.loadBuildInfo()
+} catch (e: Exception) {
+	when {
+		// when ran without gradle, the build info is not available
+		// it'll just default to dev build info in this case
+		environment.isDev() -> DevBuildInfo
+
+		else -> throw e
 	}
+}

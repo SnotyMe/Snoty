@@ -13,12 +13,16 @@ class DiffNodeHandlerTest {
 	private val id = randomString()
 	private val excluded = "raw"
 
-	private fun getDocs() = Document(mapOf(
-		"first" to 1,
-		excluded to "exists",
-	)) to Document(mapOf(
-		"first" to 1,
-	))
+	private fun getDocs() = Document(
+		mapOf(
+			"first" to 1,
+			excluded to "exists",
+		),
+	) to Document(
+		mapOf(
+			"first" to 1,
+		),
+	)
 
 	@Test
 	fun `test processStates exclusion no change`() {
@@ -51,8 +55,10 @@ class DiffNodeHandlerTest {
 		val change = newStates.values.single()
 		assertEquals(
 			DiffResult.Updated(
-				checksum = new.checksum(), change = mapOf(key to Change<String, String>(null, value))
-			), change.diffResult
+				checksum = new.checksum(),
+				change = mapOf(key to Change<String, String>(null, value)),
+			),
+			change.diffResult,
 		)
 	}
 }

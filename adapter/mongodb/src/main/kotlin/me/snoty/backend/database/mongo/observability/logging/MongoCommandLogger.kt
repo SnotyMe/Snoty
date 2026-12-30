@@ -1,12 +1,16 @@
 package me.snoty.backend.database.mongo.observability.logging
 
-import com.mongodb.event.*
+import com.mongodb.event.CommandEvent
+import com.mongodb.event.CommandFailedEvent
+import com.mongodb.event.CommandListener
+import com.mongodb.event.CommandStartedEvent
+import com.mongodb.event.CommandSucceededEvent
 import io.github.oshai.kotlinlogging.KotlinLogging
-import me.snoty.extension.config.Environment
 import me.snoty.backend.database.mongo.observability.filter.MongoObservabilityFilter
 import me.snoty.backend.database.mongo.observability.getCollectionName
 import me.snoty.backend.utils.ifDev
 import me.snoty.backend.utils.otherwise
+import me.snoty.extension.config.Environment
 import org.koin.core.annotation.Single
 import java.util.concurrent.TimeUnit
 import kotlin.time.Duration.Companion.milliseconds

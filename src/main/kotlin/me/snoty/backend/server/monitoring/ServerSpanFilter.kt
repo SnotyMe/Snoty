@@ -1,6 +1,6 @@
 package me.snoty.backend.server.monitoring
 
-import io.ktor.http.*
+import io.ktor.http.HttpMethod
 import io.opentelemetry.api.common.AttributeKey
 import io.opentelemetry.api.common.Attributes
 import io.opentelemetry.api.trace.SpanKind
@@ -20,11 +20,13 @@ class ServerSpanFilter : OtelSpanFilter {
 		name: String,
 		spanKind: SpanKind,
 		attributes: Attributes,
-		parentLinks: List<LinkData?>
+		parentLinks: List<LinkData?>,
 	): OtelFilterReply = when {
 		attributes.get(EVENT_STREAM) == true -> OtelFilterReply.DENY
+
 		attributes.get(HttpAttributes.HTTP_REQUEST_METHOD)
 			.contentEquals(HttpMethod.Options.value, true) -> OtelFilterReply.DENY
+
 		else -> OtelFilterReply.NEUTRAL
 	}
 

@@ -23,49 +23,52 @@ import org.koin.core.annotation.Single
 import kotlin.reflect.KClass
 
 @Single
-class BsonIntermediateDataMapper(private val codecRegistry: CodecRegistry, private val documentCodec: DocumentCodec) : IntermediateDataMapper<BsonIntermediateData>, KSerializer<BsonIntermediateData> {
-    override val priority = 1000
-    override fun supports(clazz: KClass<*>) = clazz == Document::class
-    override val intermediateDataClass = BsonIntermediateData::class
+class BsonIntermediateDataMapper(
+	private val codecRegistry: CodecRegistry,
+	private val documentCodec: DocumentCodec,
+) : IntermediateDataMapper<BsonIntermediateData>, KSerializer<BsonIntermediateData> {
+	override val priority = 1000
+	override fun supports(clazz: KClass<*>) = clazz == Document::class
+	override val intermediateDataClass = BsonIntermediateData::class
 
-    override fun <R : Any> deserialize(intermediateData: BsonIntermediateData, clazz: KClass<R>): R {
-        if (clazz == Document::class) {
-            // we've verified that `R` is `Document` thanks to the class parameter
-            @Suppress("UNCHECKED_CAST")
-            return intermediateData.value as R
-        }
+	override fun <R : Any> deserialize(intermediateData: BsonIntermediateData, clazz: KClass<R>): R {
+		if (clazz == Document::class) {
+			// we've verified that `R` is `Document` thanks to the class parameter
+			@Suppress("UNCHECKED_CAST")
+			return intermediateData.value as R
+		}
 
-        // templated data (e.g. from the Mapper Node) is always a string - coerce to the target's schema where possible
-        val document = serializerFor(clazz)
-            ?.let { intermediateData.value.coerceTo(it.descriptor) }
-            ?: intermediateData.value
+		// templated data (e.g. from the Mapper Node) is always a string - coerce to the target's schema where possible
+		val document = serializerFor(clazz)
+			?.let { intermediateData.value.coerceTo(it.descriptor) }
+			?: intermediateData.value
 
-        return codecRegistry.decode(clazz, document)
-    }
+		return codecRegistry.decode(clazz, document)
+	}
 
-    @OptIn(InternalSerializationApi::class, ExperimentalSerializationApi::class)
-    private fun serializerFor(clazz: KClass<*>): KSerializer<*>? =
-        kotlinxSerializersModule.getContextual(clazz) ?: clazz.serializerOrNull()
+	@OptIn(InternalSerializationApi::class, ExperimentalSerializationApi::class)
+	private fun serializerFor(clazz: KClass<*>): KSerializer<*>? =
+		kotlinxSerializersModule.getContextual(clazz) ?: clazz.serializerOrNull()
 
-    override fun <R : Any> serialize(data: R) = BsonIntermediateData(
-        when (data) {
-            is Document -> data
-            else -> codecRegistry.encode(data)
-        },
-        documentCodec
-    )
+	override fun <R : Any> serialize(data: R) = BsonIntermediateData(
+		when (data) {
+			is Document -> data
+			else -> codecRegistry.encode(data)
+		},
+		documentCodec,
+	)
 
-    override val descriptor = buildClassSerialDescriptor("BsonIntermediateData") {
-        element("value", serialDescriptor<String>())
-    }
+	override val descriptor = buildClassSerialDescriptor("BsonIntermediateData") {
+		element("value", serialDescriptor<String>())
+	}
 
-    override fun serialize(encoder: Encoder, value: BsonIntermediateData) = encoder.encodeStructure(descriptor) {
-        encodeStringElement(descriptor, 0, value.value.toJson(value.documentCodec))
-    }
+	override fun serialize(encoder: Encoder, value: BsonIntermediateData) = encoder.encodeStructure(descriptor) {
+		encodeStringElement(descriptor, 0, value.value.toJson(value.documentCodec))
+	}
 
-    override fun deserialize(decoder: Decoder): BsonIntermediateData = decoder.decodeStructure(descriptor) {
-        val json = decodeStringElement(descriptor, 0)
-        val document = Document.parse(json, documentCodec)
-        BsonIntermediateData(document, documentCodec)
-    }
+	override fun deserialize(decoder: Decoder): BsonIntermediateData = decoder.decodeStructure(descriptor) {
+		val json = decodeStringElement(descriptor, 0)
+		val document = Document.parse(json, documentCodec)
+		BsonIntermediateData(document, documentCodec)
+	}
 }

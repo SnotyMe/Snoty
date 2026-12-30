@@ -14,25 +14,26 @@ data class NodeMetadata(
 	val type: NodeType,
 	val stereotype: NodeStereotype,
 	val settings: ObjectSchema,
+	// previously threw an error, but since we deserialize this AND remain compatible, we need to keep this
 	@Transient
-	val settingsClass: KClass<out NodeSettings> = NodeSettings::class, // previously threw an error, but since we deserialize this AND remain compatible, we need to keep this
+	val settingsClass: KClass<out NodeSettings> = NodeSettings::class,
 	val input: ObjectSchema?,
-	val output: ObjectSchema?
+	val output: ObjectSchema?,
 )
 
 enum class NodeStereotype(
 	val logOutput: Boolean,
 ) {
 	TRIGGER(
-		logOutput = true
+		logOutput = true,
 	),
 	START(
-		logOutput = true
+		logOutput = true,
 	),
 	MIDDLE(
-		logOutput = true
+		logOutput = true,
 	),
 	END(
-		logOutput = false
-	)
+		logOutput = false,
+	),
 }

@@ -8,6 +8,6 @@ fun WebUntisSettings.toUserParams() =
 	UserDataParams(
 		auth = UntisAuthentication.createAuthObject(
 			username,
-			appSecret
-		)
+			appSecret,
+		),
 	)

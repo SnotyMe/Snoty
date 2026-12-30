@@ -19,7 +19,7 @@ data class UntisPeriod(
 	// contains the codes from the companion object
 	val `is`: List<String>,
 	val exam: UntisPeriodExam? = null,
-	val blockHash: Int? = null
+	val blockHash: Int? = null,
 ) {
 	companion object {
 		const val CODE_REGULAR = "REGULAR"

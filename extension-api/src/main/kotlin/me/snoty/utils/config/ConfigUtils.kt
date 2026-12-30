@@ -31,15 +31,18 @@ inline fun <reified T : Any> loadContainerConfig(folder: String): Validated<Conf
 		.build()
 		.loadConfig<T>()
 		.onFailure { logger.debug { "Failed to load $configName: ${it.description()}" } }
-		.map { logger.debug { "Loaded $configName: $it" }; return@map it }
+		.map {
+			logger.debug { "Loaded $configName: $it" }
+			return@map it
+		}
 }
 
 fun ConfigLoaderBuilder.addProperties(vararg pairs: Pair<String, Any?>) = addProperties(mapOf(*pairs))
 
 fun ConfigLoaderBuilder.addProperties(properties: Map<String, Any?>) = addPropertySource(
 	PropsPropertySource(
-		properties.toProperties()
-	)
+		properties.toProperties(),
+	),
 )
 
 @Suppress("NOTHING_TO_INLINE")

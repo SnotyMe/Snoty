@@ -15,12 +15,13 @@ interface Adapter {
 	@Deprecated(
 		"Use forwards-compatible variant using OnAutoconfigure instead",
 		replaceWith = ReplaceWith(expression = "autoconfigure(OnAutoconfigure)"),
-		level = DeprecationLevel.ERROR
+		level = DeprecationLevel.ERROR,
 	)
 	@ApiStatus.ScheduledForRemoval(inVersion = "1.0")
 	fun autoconfigure(configLoader: ConfigLoaderBuilder) {}
 
 	data class OnAutoconfigure(val configLoaderBuilder: ConfigLoaderBuilder, val koin: Koin)
+
 	/**
 	 * Preload function executed prior to selecting a database provider.
 	 * Useful to autoconfigure from the environment.

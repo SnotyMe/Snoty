@@ -3,7 +3,12 @@ package me.snoty.node.notion.page
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import me.snoty.node.notion.model.NotionParent
-import me.snoty.node.notion.page.MappedNotionPageProperties.*
+import me.snoty.node.notion.page.MappedNotionPageProperties.Content
+import me.snoty.node.notion.page.MappedNotionPageProperties.Date
+import me.snoty.node.notion.page.MappedNotionPageProperties.DateObj
+import me.snoty.node.notion.page.MappedNotionPageProperties.RichText
+import me.snoty.node.notion.page.MappedNotionPageProperties.Text
+import me.snoty.node.notion.page.MappedNotionPageProperties.Title
 import kotlin.time.Instant
 
 @Serializable
@@ -53,19 +58,19 @@ sealed class NotionPageProperties {
 
 	@Serializable
 	@SerialName("RichText")
-	data class RichText(private val text: String): NotionPageProperties() {
+	data class RichText(private val text: String) : NotionPageProperties() {
 		override fun map() = RichText(richText = listOf(Text(text = Content(content = text))))
 	}
 
 	@Serializable
 	@SerialName("Number")
-	data class Number(val number: Double): NotionPageProperties() {
+	data class Number(val number: Double) : NotionPageProperties() {
 		override fun map() = MappedNotionPageProperties.Number(number = number)
 	}
 
 	@Serializable
 	@SerialName("Date")
-	data class Date(val date: Instant): NotionPageProperties() {
+	data class Date(val date: Instant) : NotionPageProperties() {
 		override fun map() = Date(date = DateObj(start = date))
 	}
 }
@@ -75,12 +80,14 @@ sealed class MappedNotionPageProperties {
 	@Serializable
 	@SerialName("title")
 	data class Title(val title: List<Text>) : MappedNotionPageProperties()
+
 	@Serializable
 	@SerialName("rich_text")
 	data class RichText(@SerialName("rich_text") val richText: List<Text>) : MappedNotionPageProperties()
 
 	@Serializable
 	data class Text(val text: Content)
+
 	@Serializable
 	data class Content(val content: String)
 

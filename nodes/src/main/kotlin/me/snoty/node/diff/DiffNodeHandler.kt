@@ -2,8 +2,11 @@ package me.snoty.node.diff
 
 import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.oshai.kotlinlogging.slf4j.logger
-import io.ktor.http.*
-import io.ktor.server.response.*
+import io.ktor.http.ContentType
+import io.ktor.http.HttpMethod
+import io.ktor.http.HttpStatusCode
+import io.ktor.server.response.respond
+import io.ktor.server.response.respondText
 import kotlinx.coroutines.flow.fold
 import kotlinx.coroutines.flow.toList
 import me.snoty.extension.data.NodeInput
@@ -50,7 +53,12 @@ abstract class DiffNodeHandler(
 	}
 
 	context(ctx: NodeHandleContext)
-	suspend fun handleStatesAndDiff(slf4jLogger: Logger, node: Node, input: NodeInput, excludedFields: Collection<String>): Pair<Data, Changes> {
+	suspend fun handleStatesAndDiff(
+		slf4jLogger: Logger,
+		node: Node,
+		input: NodeInput,
+		excludedFields: Collection<String>,
+	): Pair<Data, Changes> {
 		val logger = KotlinLogging.logger(slf4jLogger)
 
 		val newData = input
@@ -78,7 +86,7 @@ abstract class DiffNodeHandler(
 				acc[state.id] = state
 				acc
 			}
-		
+
 		val [oldStates, changes] = processStates(rawOldStates, Data(newData), excludedFields)
 
 		entityStateService.updateStates(node, changes.values)
@@ -90,16 +98,16 @@ abstract class DiffNodeHandler(
 	}
 
 	@JvmInline
-	value class States(private val states: Map<String, EntityState>)
-		: Map<String, EntityState> by states
+	value class States(private val states: Map<String, EntityState>) :
+		Map<String, EntityState> by states
 
 	@JvmInline
-	value class Data(private val data: Map<String, Document>)
-		: Map<String, Document> by data
+	value class Data(private val data: Map<String, Document>) :
+		Map<String, Document> by data
 
 	@JvmInline
-	value class Changes(private val changes: Map<String, EntityStateService.EntityStateUpdate>)
-		: Map<String, EntityStateService.EntityStateUpdate> by changes
+	value class Changes(private val changes: Map<String, EntityStateService.EntityStateUpdate>) :
+		Map<String, EntityStateService.EntityStateUpdate> by changes
 }
 
 private fun Document.removeAll(fields: Collection<String>) {
@@ -111,7 +119,7 @@ private fun Document.removeAll(fields: Collection<String>) {
 internal fun processStates(
 	oldStates: Map<String, EntityState>,
 	newData: DiffNodeHandler.Data,
-	excludedFields: Collection<String>
+	excludedFields: Collection<String>,
 ): Pair<DiffNodeHandler.States, DiffNodeHandler.Changes> {
 	val fullOldStates = oldStates
 	val oldStates = oldStates
@@ -121,7 +129,7 @@ internal fun processStates(
 			newState.removeAll(excludedFields)
 			it.copy(
 				state = newState,
-				checksum = newState.checksum()
+				checksum = newState.checksum(),
 			)
 		}
 

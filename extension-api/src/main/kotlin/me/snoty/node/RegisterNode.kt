@@ -26,5 +26,5 @@ annotation class Icon(
 @Target(AnnotationTarget.CLASS)
 @Retention(AnnotationRetention.RUNTIME)
 annotation class SkipRegisterIfMissing(
-	val value: Array<KClass<*>>
+	val value: Array<KClass<*>>,
 )

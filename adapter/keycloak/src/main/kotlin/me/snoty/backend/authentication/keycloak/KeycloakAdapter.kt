@@ -3,13 +3,15 @@ package me.snoty.backend.authentication.keycloak
 import io.ktor.openapi.*
 import me.snoty.backend.authentication.AuthenticationAdapter
 import me.snoty.backend.authentication.Role
+import me.snoty.backend.authentication.keycloak.server.resources.keycloakAuthenticationResource
+import me.snoty.backend.authentication.keycloak.server.resources.keycloakOidcAuthenticationResource
 import me.snoty.backend.authentication.oidc.ClaimMapping
 import me.snoty.backend.authentication.oidc.OidcConfig
 import me.snoty.backend.authentication.oidc.RoleMapping
 import me.snoty.backend.authentication.oidc.provideOidcServerSettings
+import me.snoty.backend.server.routing.Resource
 import me.snoty.extension.config.ConfigLoader
 import me.snoty.extension.config.load
-import me.snoty.backend.server.routing.Resource
 import org.keycloak.admin.client.resource.RealmResource
 import org.koin.core.Koin
 import org.koin.core.annotation.ComponentScan
@@ -25,90 +27,90 @@ object KeycloakKoinModule
 
 @Single
 class KeycloakAdapter : AuthenticationAdapter {
-    override val supportedTypes: List<String> = listOf(KEYCLOAK_ADAPTER_TYPE)
-    override val koinModule = KeycloakKoinModule.module()
+	override val supportedTypes: List<String> = listOf(KEYCLOAK_ADAPTER_TYPE)
+	override val koinModule = KeycloakKoinModule.module()
 
-    override suspend fun buildAuthenticationMetadata(event: AuthenticationAdapter.OnBuildAuthenticationMetadata): KeycloakAuthenticationMetadata {
-        val keycloakConfig = event.koin.get<KeycloakConfig>()
-        val oidcConfig = keycloakConfig.toOidcConfig(keycloakConfig.baseUrl)
-        val realm: RealmResource = event.koin.get()
+	override suspend fun buildAuthenticationMetadata(event: AuthenticationAdapter.OnBuildAuthenticationMetadata): KeycloakAuthenticationMetadata {
+		val keycloakConfig = event.koin.get<KeycloakConfig>()
+		val oidcConfig = keycloakConfig.toOidcConfig(keycloakConfig.baseUrl)
+		val realm: RealmResource = event.koin.get()
 
-        val providers = realm.identityProviders().findAll()
-            .map {
-                KeycloakIdentityProvider(
-                    id = it.internalId,
-                    alias = it.alias,
-                    displayName = it.displayName,
-                    providerId = it.providerId,
-                )
-            }
+		val providers = realm.identityProviders().findAll()
+			.map {
+				KeycloakIdentityProvider(
+					id = it.internalId,
+					alias = it.alias,
+					displayName = it.displayName,
+					providerId = it.providerId,
+				)
+			}
 
-        return KeycloakAuthenticationMetadata(
-            authUrl = oidcConfig.authUrl,
-            tokenUrl = oidcConfig.tokenUrl,
-            logoutUrl = oidcConfig.logoutUrl,
-            onboardingUrl = if (keycloakConfig.selfRegistration?.enabled == true) {
+		return KeycloakAuthenticationMetadata(
+			authUrl = oidcConfig.authUrl,
+			tokenUrl = oidcConfig.tokenUrl,
+			logoutUrl = oidcConfig.logoutUrl,
+			onboardingUrl = if (keycloakConfig.selfRegistration?.enabled == true) {
 				"${keycloakConfig.baseUrl}/realms/${keycloakConfig.realm}/onboarding/onboard"
 			} else null,
-            clientId = oidcConfig.clientId,
-            publicClientId = oidcConfig.publicClientId,
-            providers = providers,
-        )
-    }
+			clientId = oidcConfig.clientId,
+			publicClientId = oidcConfig.publicClientId,
+			providers = providers,
+		)
+	}
 
-    override fun getMetadataJsonSchema(jsonSchemaInference: JsonSchemaInference): JsonSchema =
-        jsonSchemaInference.jsonSchema<KeycloakAuthenticationMetadata>()
+	override fun getMetadataJsonSchema(jsonSchemaInference: JsonSchemaInference): JsonSchema =
+		jsonSchemaInference.jsonSchema<KeycloakAuthenticationMetadata>()
 
-    override fun authenticationResources(koin: Koin): List<Resource> = listOf(
-        keycloakOidcAuthenticationResource(koin, forOpenapi = true),
-        keycloakAuthenticationResource(koin, forOpenApi = true),
-    )
+	override fun authenticationResources(koin: Koin): List<Resource> = listOf(
+		keycloakOidcAuthenticationResource(koin, forOpenapi = true),
+		keycloakAuthenticationResource(koin, forOpenApi = true),
+	)
 }
 
 data class KeycloakConfig(
-    val baseUrl: String,
-    /**
-     * Internal Base URL used for communication between the backend and Keycloak.
-     * This reduces the amount of networking overhead whilst preserving the public base URL
-     * that is referenced in the public-facing authentication metadata.
-     */
-    val internalBaseUrl: String = baseUrl,
-    val realm: String,
-    val issuerUrl: String = "$baseUrl/realms/$realm",
-    val clientId: String,
-    val publicClientId: String? = null,
-    val selfRegistration: KeycloakSelfRegistrationConfig? = null,
-    val clientSecret: String,
-    val claimMappings: ClaimMapping = ClaimMapping(
-        displayName = "preferred_username",
-    ),
-    val roleMappings: RoleMapping = mapOf(
-        "snoty-admin" to Role.ADMIN.name,
-    ),
+	val baseUrl: String,
+	/**
+	 * Internal Base URL used for communication between the backend and Keycloak.
+	 * This reduces the amount of networking overhead whilst preserving the public base URL
+	 * that is referenced in the public-facing authentication metadata.
+	 */
+	val internalBaseUrl: String = baseUrl,
+	val realm: String,
+	val issuerUrl: String = "$baseUrl/realms/$realm",
+	val clientId: String,
+	val publicClientId: String? = null,
+	val selfRegistration: KeycloakSelfRegistrationConfig? = null,
+	val clientSecret: String,
+	val claimMappings: ClaimMapping = ClaimMapping(
+		displayName = "preferred_username",
+	),
+	val roleMappings: RoleMapping = mapOf(
+		"snoty-admin" to Role.ADMIN.name,
+	),
 )
 
 data class KeycloakSelfRegistrationConfig(
-    val enabled: Boolean = false,
+	val enabled: Boolean = false,
 )
 
 fun KeycloakConfig.toOidcConfig(keycloakBaseUrl: String) = OidcConfig(
-    issuerUrl = issuerUrl,
-    oidcUrl = "$keycloakBaseUrl/realms/$realm/protocol/openid-connect",
-    clientId = clientId,
-    publicClientId = publicClientId,
-    clientSecret = clientSecret,
-    claimMappings = claimMappings,
-    roleMappings = roleMappings,
+	issuerUrl = issuerUrl,
+	oidcUrl = "$keycloakBaseUrl/realms/$realm/protocol/openid-connect",
+	clientId = clientId,
+	publicClientId = publicClientId,
+	clientSecret = clientSecret,
+	claimMappings = claimMappings,
+	roleMappings = roleMappings,
 )
 
 @Single
 fun provideKeycloakConfig(configLoader: ConfigLoader): KeycloakConfig =
-    configLoader.load(CONFIG_KEY)
+	configLoader.load(CONFIG_KEY)
 
 @Single
 fun provideOidcConfig(keycloakConfig: KeycloakConfig): OidcConfig =
-    keycloakConfig.toOidcConfig(keycloakConfig.internalBaseUrl)
+	keycloakConfig.toOidcConfig(keycloakConfig.internalBaseUrl)
 
 @Single
 fun provideKeycloakServerSettings(oidcConfig: OidcConfig) =
-    provideOidcServerSettings(oidcConfig)
+	provideOidcServerSettings(oidcConfig)

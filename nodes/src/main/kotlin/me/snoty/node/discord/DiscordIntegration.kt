@@ -1,8 +1,10 @@
 package me.snoty.node.discord
 
-import io.ktor.client.*
-import io.ktor.client.request.*
-import io.ktor.http.*
+import io.ktor.client.HttpClient
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
+import io.ktor.http.ContentType
+import io.ktor.http.contentType
 import kotlinx.serialization.Serializable
 import me.snoty.extension.credential.Credential
 import me.snoty.extension.credential.CredentialRef
@@ -13,7 +15,13 @@ import me.snoty.extension.data.eachInputWithSettings
 import me.snoty.extension.schema.FieldCensored
 import me.snoty.extension.schema.FieldDescription
 import me.snoty.extension.schema.FieldName
-import me.snoty.node.*
+import me.snoty.node.Icon
+import me.snoty.node.NodeHandleContext
+import me.snoty.node.NodeHandler
+import me.snoty.node.NodeSettings
+import me.snoty.node.NodeWithSettings
+import me.snoty.node.RegisterNode
+import me.snoty.node.logger
 import me.snoty.node.metadata.NodeStereotype
 import org.koin.core.annotation.Single
 
@@ -30,7 +38,7 @@ data class DiscordSettings(
 	val credentials: CredentialRef<DiscordWebhookCredential>? = null,
 	@FieldName("Empty is Error")
 	@FieldDescription("If enabled, no message content will result in an error")
-	val emptyIsError: Boolean = true
+	val emptyIsError: Boolean = true,
 ) : NodeSettings
 
 @RegisterNode(
@@ -39,7 +47,7 @@ data class DiscordSettings(
 	icon = Icon(name = "logos-discord-icon"),
 	stereotype = NodeStereotype.END,
 	settingsType = DiscordSettings::class,
-	inputType = DiscordWebhook.Message::class
+	inputType = DiscordWebhook.Message::class,
 )
 @Single
 class DiscordNodeHandler(

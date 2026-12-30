@@ -29,7 +29,7 @@ class AdminTaskBuilder(
 }
 
 fun AdminTasksBuilder.adminTask(name: String, displayName: String, block: AdminTaskBuilder.() -> Unit): AdminTask {
-	val task =  AdminTaskBuilder(name, displayName)
+	val task = AdminTaskBuilder(name, displayName)
 		.apply(block)
 		.build()
 

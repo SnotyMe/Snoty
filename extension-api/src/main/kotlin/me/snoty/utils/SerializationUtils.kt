@@ -1,3 +1,5 @@
+@file:Suppress("detekt:Filename")
+
 package me.snoty.utils
 
 import kotlinx.serialization.KSerializer
@@ -9,11 +11,11 @@ import kotlinx.serialization.encoding.Encoder
 import kotlin.time.Duration
 
 object DurationSerializer : KSerializer<Duration> {
-    override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("snoty.time.Duration", PrimitiveKind.STRING)
+	override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("snoty.time.Duration", PrimitiveKind.STRING)
 
-    override fun serialize(encoder: Encoder, value: Duration) =
-        encoder.encodeString(value.toProperIsoString())
+	override fun serialize(encoder: Encoder, value: Duration) =
+		encoder.encodeString(value.toProperIsoString())
 
-    override fun deserialize(decoder: Decoder): Duration =
-        Duration.parse(decoder.decodeString())
+	override fun deserialize(decoder: Decoder): Duration =
+		Duration.parse(decoder.decodeString())
 }

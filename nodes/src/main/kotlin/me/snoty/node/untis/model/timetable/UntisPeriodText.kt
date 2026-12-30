@@ -8,5 +8,5 @@ data class UntisPeriodText(
 	val lesson: String,
 	val substitution: String,
 	val info: String,
-	val staffInfo: UnknownObject? = null
+	val staffInfo: UnknownObject? = null,
 )

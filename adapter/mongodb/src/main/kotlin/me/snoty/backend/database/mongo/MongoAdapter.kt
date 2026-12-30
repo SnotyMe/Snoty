@@ -71,7 +71,7 @@ data class MongoContainerConfig(
 	@ConfigAlias("MONGO_INITDB_ROOT_PASSWORD")
 	val password: Masked?,
 	@ConfigAlias("MONGO_PORT")
-	val port: Int = 27017
+	val port: Int = 27017,
 )
 
 fun ConfigLoaderBuilder.autoconfigForMongo() {

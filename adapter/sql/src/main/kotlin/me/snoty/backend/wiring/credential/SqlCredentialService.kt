@@ -11,7 +11,11 @@ import me.snoty.backend.authentication.canManageCredentials
 import me.snoty.backend.database.sql.flowTransaction
 import me.snoty.backend.database.sql.suspendTransaction
 import me.snoty.backend.utils.hasAnyRole
-import me.snoty.backend.wiring.credential.dto.*
+import me.snoty.backend.wiring.credential.dto.CredentialDefinitionWithStatisticsDto
+import me.snoty.backend.wiring.credential.dto.CredentialDto
+import me.snoty.backend.wiring.credential.dto.CredentialScope
+import me.snoty.backend.wiring.credential.dto.EnumeratedCredentialDto
+import me.snoty.backend.wiring.credential.dto.PotentiallyAccessibleCredentialDto
 import me.snoty.core.user.UserId
 import me.snoty.extension.credential.Credential
 import me.snoty.extension.credential.CredentialDefinition
@@ -19,13 +23,26 @@ import me.snoty.extension.credential.CredentialService
 import me.snoty.extension.credential.ResolvedCredential
 import me.snoty.extension.error.NotFoundException
 import me.snoty.utils.toUuid
-import org.jetbrains.exposed.v1.core.*
-import org.jetbrains.exposed.v1.jdbc.*
+import org.jetbrains.exposed.v1.core.Op
+import org.jetbrains.exposed.v1.core.ResultRow
+import org.jetbrains.exposed.v1.core.Transaction
+import org.jetbrains.exposed.v1.core.and
+import org.jetbrains.exposed.v1.core.count
+import org.jetbrains.exposed.v1.core.eq
+import org.jetbrains.exposed.v1.core.inList
+import org.jetbrains.exposed.v1.core.or
+import org.jetbrains.exposed.v1.jdbc.Database
+import org.jetbrains.exposed.v1.jdbc.deleteWhere
+import org.jetbrains.exposed.v1.jdbc.insertReturning
+import org.jetbrains.exposed.v1.jdbc.select
+import org.jetbrains.exposed.v1.jdbc.selectAll
+import org.jetbrains.exposed.v1.jdbc.updateReturning
 import org.koin.core.annotation.Single
 import kotlin.reflect.KClass
 
 @OptIn(InternalSerializationApi::class)
 @Single(binds = [CredentialService::class, CredentialServiceInternal::class])
+@Suppress("detekt:TooManyFunctions") // what's a codebase without that one massive service lol
 class SqlCredentialService(
 	private val db: Database,
 	private val json: Json,
@@ -131,29 +148,33 @@ class SqlCredentialService(
 	}
 
 	override suspend fun enumerateCredentials(userId: UserId, credentialType: String) =
-		listCredentialsRaw(userId = userId, credentialType = credentialType) { it, _, _ ->
+		listCredentialsRaw(userId = userId, credentialType = credentialType) { result, _, _ ->
 			EnumeratedCredentialDto(
-				scope = it[credentialTable.scope],
-				id = it[credentialTable.id].value.toString(),
-				name = it[credentialTable.name],
+				scope = result[credentialTable.scope],
+				id = result[credentialTable.id].value.toString(),
+				name = result[credentialTable.name],
 			)
 		}
 
 	override suspend fun listCredentials(userId: UserId, credentialType: String?) =
-		listCredentialsRaw(userId = userId, credentialType = credentialType) { it, definition, userRoles ->
-			val role = it[credentialTable.roleRequired]
+		listCredentialsRaw(userId = userId, credentialType = credentialType) { result, definition, userRoles ->
+			val role = result[credentialTable.roleRequired]
 				?.let { Role(it) }
 			PotentiallyAccessibleCredentialDto(
-				id = it[credentialTable.id].value.toString(),
+				id = result[credentialTable.id].value.toString(),
 				type = definition.type,
-				scope = it[credentialTable.scope],
-				name = it[credentialTable.name],
+				scope = result[credentialTable.scope],
+				name = result[credentialTable.name],
 				requiredRole = role,
-				data = it.dataJsonIfAccessible(definition, userId, userRoles)
+				data = result.dataJsonIfAccessible(definition, userId, userRoles),
 			)
 		}
 
-	private suspend fun <DTO> listCredentialsRaw(userId: UserId, credentialType: String?, mapResultRow: (ResultRow, CredentialDefinition, List<Role>) -> DTO): Flow<DTO> {
+	private suspend fun <DTO> listCredentialsRaw(
+		userId: UserId,
+		credentialType: String?,
+		mapResultRow: (ResultRow, CredentialDefinition, List<Role>) -> DTO,
+	): Flow<DTO> {
 		val credentialTypeDefinition = credentialType?.let(registry::lookupByType)
 		val userRoles = authenticationProvider.getRolesById(userId)
 
@@ -170,7 +191,10 @@ class SqlCredentialService(
 		}
 	}
 
-	override suspend fun get(userId: UserId, credentialId: String): PotentiallyAccessibleCredentialDto? = db.newSuspendedTransactionWithRoles(userId) { userRoles ->
+	override suspend fun get(
+		userId: UserId,
+		credentialId: String,
+	): PotentiallyAccessibleCredentialDto? = db.newSuspendedTransactionWithRoles(userId) { userRoles ->
 		val row = credentialTable.selectAll()
 			.where {
 				credentialTable.id eq credentialId.toUuid() and useVisibleFilter(userId = userId, userRoles = userRoles)
@@ -185,23 +209,27 @@ class SqlCredentialService(
 			scope = row[credentialTable.scope],
 			requiredRole = row[credentialTable.roleRequired]?.let { Role(it) },
 			name = row[credentialTable.name],
-			data = row.dataJsonIfAccessible(definition, userId, userRoles)
+			data = row.dataJsonIfAccessible(definition, userId, userRoles),
 		)
 	}
 
-	override suspend fun resolve(userId: UserId, credentialId: String): ResolvedCredential<out Credential>? = resolveImpl(userId = userId, credentialId = credentialId) {
-		registry.lookupByType(this[credentialTable.type]).clazz.kotlin
-	}
-
-	override suspend fun <T : Credential> resolve(userId: UserId, credentialId: String, type: KClass<T>): ResolvedCredential<T>? = resolveImpl(userId = userId, credentialId = credentialId) {
-		val definition = registry.lookupByType(this[credentialTable.type])
-
-		if (definition.clazz != type.java) {
-			throw IllegalArgumentException("Credential type mismatch: expected ${type.qualifiedName}, got ${definition.clazz.name}")
+	override suspend fun resolve(userId: UserId, credentialId: String): ResolvedCredential<out Credential>? =
+		resolveImpl(userId = userId, credentialId = credentialId) {
+			registry.lookupByType(this[credentialTable.type]).clazz.kotlin
 		}
 
-		type
-	}
+	override suspend fun <T : Credential> resolve(userId: UserId, credentialId: String, type: KClass<T>): ResolvedCredential<T>? =
+		resolveImpl(userId = userId, credentialId = credentialId) {
+			val definition = registry.lookupByType(this[credentialTable.type])
+
+			if (definition.clazz != type.java) {
+				throw IllegalArgumentException(
+					"Credential type mismatch: expected ${type.qualifiedName}, got ${definition.clazz.name}",
+				)
+			}
+
+			type
+		}
 
 	private suspend fun <T : Credential> resolveImpl(
 		userId: UserId,
@@ -220,7 +248,7 @@ class SqlCredentialService(
 		ResolvedCredential(
 			id = row[credentialTable.id].value.toString(),
 			type = row[credentialTable.type],
-			data = json.decodeFromString(type.serializer(), row[credentialTable.data])
+			data = json.decodeFromString(type.serializer(), row[credentialTable.data]),
 		)
 	}
 
@@ -228,7 +256,7 @@ class SqlCredentialService(
 		userId: UserId,
 		credential: ResolvedCredential<T>, // access was already validated when resolving the credential
 		name: String,
-		data: Credential
+		data: Credential,
 	): CredentialDto = db.newSuspendedTransactionWithRoles(userId) { userRoles ->
 		val returning = credentialTable.updateReturning(credentialTable.columns, where = {
 			(credentialTable.id eq credential.id.toUuid()) and (credentialTable.type eq credential.type)
@@ -255,7 +283,7 @@ class SqlCredentialService(
 			type = definition.type,
 			scope = row[credentialTable.scope],
 			name = row[credentialTable.name],
-			data = row.dataJson(definition)
+			data = row.dataJson(definition),
 		)
 	}
 

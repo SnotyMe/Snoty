@@ -18,25 +18,30 @@ const val JOBRUNR_COLLECTION_PREFIX = "jobrunr:"
 @Single(binds = [SnotyJobRunrStorageProvider::class, StorageProvider::class])
 fun provideStorageProvider(mongoClient: MongoClient) = MongoJobRunrStorageProvider(mongoClient)
 
-class MongoJobRunrStorageProvider(mongoClient: MongoClient) : MongoDBStorageProvider(
-	/* mongoClient = */ mongoClient,
-	/* dbName = */ MONGO_DB_NAME,
-	/* collectionPrefix = */ JOBRUNR_COLLECTION_PREFIX,
-	// explicit creation & validation after Flyway initialization
-	/* databaseOptions = */ StorageProviderUtils.DatabaseOptions.NO_VALIDATE,
-), SnotyJobRunrStorageProvider {
+class MongoJobRunrStorageProvider(mongoClient: MongoClient) :
+	MongoDBStorageProvider(
+		/* mongoClient = */ mongoClient,
+		/* dbName = */ MONGO_DB_NAME,
+		/* collectionPrefix = */ JOBRUNR_COLLECTION_PREFIX,
+		// explicit creation & validation after Flyway initialization
+		/* databaseOptions = */ StorageProviderUtils.DatabaseOptions.NO_VALIDATE,
+	),
+	SnotyJobRunrStorageProvider {
 	@Suppress("UNCHECKED_CAST")
 	private val jobCollection = ReflectionUtils.getValueFromField(
-		ReflectionUtils.findField(this.javaClass.superclass, "jobCollection").get(), this
+		ReflectionUtils.findField(this.javaClass.superclass, "jobCollection").get(),
+		this,
 	) as MongoCollection<Document>
 
 	override fun recurringJobExists(recurringJobId: String, vararg states: StateName): Boolean {
 		if (states.isEmpty()) {
 			return jobCollection.countDocuments(Filters.eq(Jobs.FIELD_RECURRING_JOB_ID, recurringJobId)) > 0
 		}
-		return jobCollection.countDocuments(Filters.and(
-			Filters.`in`(Jobs.FIELD_STATE, states.map { it.name }),
-			Filters.eq(Jobs.FIELD_RECURRING_JOB_ID, recurringJobId)
-		)) > 0
+		return jobCollection.countDocuments(
+			Filters.and(
+				Filters.`in`(Jobs.FIELD_STATE, states.map { it.name }),
+				Filters.eq(Jobs.FIELD_RECURRING_JOB_ID, recurringJobId),
+			),
+		) > 0
 	}
 }

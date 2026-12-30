@@ -1,10 +1,11 @@
 package me.snoty.backend.server.plugins
 
 import io.github.oshai.kotlinlogging.KotlinLogging
-import io.ktor.http.*
-import io.ktor.server.application.*
-import io.ktor.server.plugins.doublereceive.*
-import io.ktor.server.plugins.statuspages.*
+import io.ktor.http.HttpStatusCode
+import io.ktor.server.application.Application
+import io.ktor.server.application.install
+import io.ktor.server.plugins.doublereceive.DoubleReceive
+import io.ktor.server.plugins.statuspages.StatusPages
 import me.snoty.backend.utils.ifDev
 import me.snoty.backend.utils.otherwise
 import me.snoty.extension.config.Config
@@ -31,10 +32,11 @@ fun Application.configureRouting(config: Config) {
 		}
 		// catch-all for exceptions
 		exception<Throwable> { call, cause ->
-			val message = (config
-				ifDev { cause.message ?: cause.javaClass.simpleName }
-				otherwise { HttpStatusCode.InternalServerError.description }
-			)
+			val message = (
+				config
+					ifDev { cause.message ?: cause.javaClass.simpleName }
+					otherwise { HttpStatusCode.InternalServerError.description }
+				)
 			logger.warn(cause) { "Encountered uncaught exception" }
 			call.respondStatus(InternalServerErrorException(message))
 		}

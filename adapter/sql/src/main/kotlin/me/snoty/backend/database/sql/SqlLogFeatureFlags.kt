@@ -8,7 +8,10 @@ import me.snoty.extension.featureflag.logLevelFlag
 import org.koin.core.annotation.Single
 
 @Single
-class SqlLogFeatureFlags(override val environment: Environment, override val client: Client) : LogFeatureFlagsContainer {
+class SqlLogFeatureFlags(
+	override val environment: Environment,
+	override val client: Client,
+) : LogFeatureFlagsContainer {
 	override val logLevelFeatureFlags: List<LogLevelFeatureFlag> = listOf(
 		logLevelFlag("exposed", "Exposed"),
 		logLevelFlag("hikaricp", "com.zaxxer.hikari"),

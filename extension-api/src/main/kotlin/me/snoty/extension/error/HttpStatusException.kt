@@ -1,6 +1,6 @@
 package me.snoty.extension.error
 
-import io.ktor.http.*
+import io.ktor.http.HttpStatusCode
 import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
@@ -13,7 +13,7 @@ import kotlinx.serialization.encoding.Encoder
 open class HttpStatusException(
 	val code: @Serializable(with = HttpStatusCodeSerializer::class) HttpStatusCode,
 	@EncodeDefault(EncodeDefault.Mode.ALWAYS)
-	override val message: String = code.description
+	override val message: String = code.description,
 ) : Exception("$code: $message")
 
 object HttpStatusCodeSerializer : KSerializer<HttpStatusCode> {

@@ -5,5 +5,5 @@ import org.koin.core.annotation.Single
 
 @Single
 class SchedulerInterceptor(
-    @Named("adapter") private val delegate: Scheduler,
+	@Named("adapter") private val delegate: Scheduler,
 ) : Scheduler by delegate

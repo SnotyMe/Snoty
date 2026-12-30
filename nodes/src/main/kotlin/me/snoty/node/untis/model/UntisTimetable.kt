@@ -7,5 +7,5 @@ import me.snoty.node.untis.model.timetable.UntisPeriod
 data class UntisTimetable(
 	val displayableStartDate: String,
 	val displayableEndDate: String,
-	val periods: List<UntisPeriod>
+	val periods: List<UntisPeriod>,
 )

@@ -3,10 +3,10 @@ package me.snoty.backend.scheduling.jobrunr.node
 import kotlinx.serialization.Serializable
 import me.snoty.backend.scheduling.FlowTriggerReason
 import me.snoty.backend.scheduling.JobRequest
-import me.snoty.backend.utils.Slf4jLevelSerializer
-import me.snoty.extension.data.NodeInput
+import me.snoty.backend.utils.serialization.Slf4jLevelSerializer
 import me.snoty.core.flow.FlowId
 import me.snoty.core.node.NodeId
+import me.snoty.extension.data.NodeInput
 import org.slf4j.event.Level
 
 @Serializable

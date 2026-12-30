@@ -38,5 +38,5 @@ class EntityStateTable(type: NodeType, nodeTable: NodeTable) : Table(type.sqlTab
 fun ResultRow.toEntityState(entityStateTable: EntityStateTable, codecRegistry: CodecRegistry): EntityState = EntityState(
 	id = this[entityStateTable.entityId],
 	state = Document.parse(this[entityStateTable.state], codecRegistry[Document::class.java]),
-	checksum = this[entityStateTable.checksum]
+	checksum = this[entityStateTable.checksum],
 )

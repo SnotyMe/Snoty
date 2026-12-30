@@ -1,3 +1,5 @@
+@file:Suppress("detekt:Filename")
+
 package me.snoty.backend.authentication.local.dto
 
 import kotlinx.serialization.Serializable

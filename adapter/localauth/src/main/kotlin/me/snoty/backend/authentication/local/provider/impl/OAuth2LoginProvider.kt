@@ -1,6 +1,6 @@
 package me.snoty.backend.authentication.local.provider.impl
 
-import io.ktor.client.*
+import io.ktor.client.HttpClient
 import me.snoty.backend.authentication.local.provider.LoginProviderType
 import me.snoty.backend.authentication.local.provider.ProviderClaimMappings
 import me.snoty.backend.authentication.local.provider.loginProviderConfig
@@ -23,7 +23,9 @@ data class OAuth2LoginProviderConfig(
 
 class OAuth2LoginProvider {
 	@Single
-	class Type(@Named(INTERNAL_HTTP_CLIENT) private val httpClient: HttpClient) : LoginProviderType<OAuth2LoginProviderConfig>("oauth2", loginProviderConfig()) {
+	class Type(
+		@Named(INTERNAL_HTTP_CLIENT) private val httpClient: HttpClient,
+	) : LoginProviderType<OAuth2LoginProviderConfig>("oauth2", loginProviderConfig()) {
 		override fun create(instanceId: String, config: OAuth2LoginProviderConfig) =
 			GenericOAuth2LoginProvider(
 				instanceId,

@@ -13,7 +13,7 @@ data class CredentialCreateDto(
 
 	/**
 	 * only available when scope is [CredentialScope.ROLE]
- 	 */
+	 */
 	val role: Role? = null,
 
 	val data: JsonElement,

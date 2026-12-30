@@ -11,10 +11,10 @@ fun CodeGenerator.writeSpiFile(serviceQualifiedName: String, services: List<SpiC
 	createNewFileByPath(
 		dependencies = Dependencies(
 			aggregating = aggregating,
-			*(services.mapNotNull { it.containingFile }.toTypedArray())
+			*(services.mapNotNull { it.containingFile }.toTypedArray()),
 		),
-		path = "META-INF/services/${serviceQualifiedName}",
-		extensionName = ""
+		path = "META-INF/services/$serviceQualifiedName",
+		extensionName = "",
 	).writer().use {
 		services.forEach { contributor ->
 			it.appendLine(contributor.contributorClassName.canonicalName)

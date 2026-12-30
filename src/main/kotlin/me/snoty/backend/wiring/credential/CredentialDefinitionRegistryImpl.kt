@@ -17,11 +17,11 @@ class CredentialDefinitionRegistryImpl : CredentialDefinitionRegistryInternal {
 
 		contributors.forEach {
 			val definition = CredentialDefinition(
-                type = it.type,
-                displayName = it.displayName,
-                clazz = it.clazz,
-                schema = metadataJson.decodeFromString(it.schema),
-            )
+				type = it.type,
+				displayName = it.displayName,
+				clazz = it.clazz,
+				schema = metadataJson.decodeFromString(it.schema),
+			)
 
 			if (registry.containsKey(definition.type) && registry[definition.type] != definition) {
 				throw IllegalArgumentException("Credential type ${definition.type} is already registered")
@@ -34,8 +34,9 @@ class CredentialDefinitionRegistryImpl : CredentialDefinitionRegistryInternal {
 	override fun lookupByType(credentialType: String) = registry[credentialType]
 		?: throw IllegalArgumentException("Credential type $credentialType is not registered")
 
-	override fun lookupByClass(credentialClass: Class<out Credential>) = registry.values.find { it.clazz == credentialClass }
-		?: throw IllegalArgumentException("Credential class ${credentialClass.canonicalName} is not registered")
+	override fun lookupByClass(credentialClass: Class<out Credential>) =
+		registry.values.find { it.clazz == credentialClass }
+			?: throw IllegalArgumentException("Credential class ${credentialClass.canonicalName} is not registered")
 
 	override fun getAll() = registry.values.toList()
 }

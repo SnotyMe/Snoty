@@ -16,7 +16,7 @@ val nodePersistenceTables: List<NodePersistenceTable<*>>
 class NodePersistenceTable<T : Any>(
 	nodeType: NodeType,
 	name: String,
-	nodeTable: NodeTable
+	nodeTable: NodeTable,
 ) : Table(nodeType.sqlTableName(name)) {
 	init {
 		nodePersistenceTables += this

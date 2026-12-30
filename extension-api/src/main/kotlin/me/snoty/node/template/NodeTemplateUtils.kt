@@ -7,7 +7,12 @@ import org.koin.core.qualifier.named
 import org.koin.dsl.module
 import java.nio.file.FileSystems
 import java.nio.file.Path
-import kotlin.io.path.*
+import kotlin.io.path.extension
+import kotlin.io.path.isRegularFile
+import kotlin.io.path.name
+import kotlin.io.path.nameWithoutExtension
+import kotlin.io.path.readText
+import kotlin.io.path.walk
 
 object NodeTemplateUtils {
 	private val logger = KotlinLogging.logger {}
@@ -25,6 +30,7 @@ object NodeTemplateUtils {
 				val path = Path.of(resource.path.substringBefore("!").substringAfter("file:"))
 				FileSystems.newFileSystem(path).getPath(nodeDirectory)
 			}
+
 			else -> {
 				logger.trace { "Resource is on the classpath, resolving using a regular walk" }
 				Path.of(resource.path)

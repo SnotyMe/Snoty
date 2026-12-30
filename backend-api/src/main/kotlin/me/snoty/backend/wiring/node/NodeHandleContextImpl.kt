@@ -9,5 +9,5 @@ data class NodeHandleContextImpl(
 	private val flowContext: FlowHandleContext,
 
 	override val node: NodeWithSettings,
-	override val input: NodeInput
+	override val input: NodeInput,
 ) : NodeHandleContext, FlowHandleContext by flowContext

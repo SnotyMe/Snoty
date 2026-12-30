@@ -16,6 +16,7 @@ fun Document.setByPath(key: String, value: Any?) {
 			// use parts[i] to avoid double escape (`\[` in the part would be replaced by just `[`, resulting in a false positive)
 			// however, `\\[` should match too, therefore, `\\` is an alternative to the `[^\\]`
 			parts[i].matches(ARRAY_INDEX_REGEX) -> current.handleList(part, isLast, value)
+
 			else -> current.handleRegularKey(part, isLast, value)
 		}
 	}
@@ -55,8 +56,11 @@ private fun Any.handleList(part: String, isLast: Boolean, value: Any?): Any {
 	} else {
 		when {
 			list[index] == null -> list[index] = Document()
+
 			list[index] != null && list[index] !is Document ->
-				throw IllegalArgumentException("Expected a Document at '$part[$index]', but found: ${list[index]!!::class.simpleName}")
+				throw IllegalArgumentException(
+					"Expected a Document at '$part[$index]', but found: ${list[index]!!::class.simpleName}",
+				)
 		}
 
 		list[index]!!

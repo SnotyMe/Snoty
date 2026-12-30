@@ -10,16 +10,13 @@ import me.snoty.backend.wiring.flow.FlowService
 import me.snoty.backend.wiring.flow.ImportFlow
 import me.snoty.backend.wiring.node.MongoNode
 import me.snoty.core.flow.FlowId
-import me.snoty.node.NodeProperties
 import me.snoty.core.user.UserId
+import me.snoty.node.NodeProperties
 import org.koin.core.annotation.Single
 import kotlin.time.Clock
 
 @Single
-class MongoFlowImportService(
-	private val flowService: FlowService,
-	db: MongoDatabase,
-) : FlowImportService {
+class MongoFlowImportService(private val flowService: FlowService, db: MongoDatabase) : FlowImportService {
 	private val nodeCollection = db.getCollection<MongoNode>(NODE_COLLECTION_NAME)
 
 	override suspend fun import(userId: UserId, flow: ImportFlow): FlowId {
@@ -55,10 +52,10 @@ class MongoFlowImportService(
 							createdNodes.filterKeys { key -> key.id == it }
 								.values
 								.first()
-						}
-					)
+						},
+					),
 				)
-			}
+			},
 		)
 
 		return createdFlow.id

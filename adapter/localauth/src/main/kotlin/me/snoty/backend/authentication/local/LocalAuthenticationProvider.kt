@@ -1,8 +1,10 @@
 package me.snoty.backend.authentication.local
 
-import io.ktor.server.application.*
-import io.ktor.server.auth.*
-import io.ktor.server.auth.jwt.*
+import io.ktor.server.application.Application
+import io.ktor.server.application.install
+import io.ktor.server.auth.Authentication
+import io.ktor.server.auth.jwt.JWTPrincipal
+import io.ktor.server.auth.jwt.jwt
 import me.snoty.backend.authentication.AuthenticationProvider
 import me.snoty.backend.authentication.Role
 import me.snoty.backend.authentication.User
@@ -43,7 +45,7 @@ class LocalAuthenticationProvider(
 	override fun configureKtor(application: Application): Unit = with(application) {
 		install(Authentication) {
 			jwt("jwt-auth") {
-				authHeader {  call ->
+				authHeader { call ->
 					call.request.parseAuthHeader()
 				}
 

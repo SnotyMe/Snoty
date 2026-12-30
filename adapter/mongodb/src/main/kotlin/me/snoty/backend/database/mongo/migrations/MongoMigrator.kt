@@ -46,14 +46,14 @@ class MongoMigrator(
 			compareBy(
 				{ Version.parse(it.appVersion) },
 				{ it.name.startsWith(this@MongoMigrator.javaClass.packageName) },
-			)
+			),
 		)
 		logger.debug { "Migrations to run: $toRun" }
 
 		val executed: LinkedHashMap<ObjectId, MongoMigration> = LinkedHashMap()
 		try {
 			toRun.runMigrationSteps(executed)
-		} catch (e: Exception) {
+		} catch (@Suppress("SwallowedException") e: Exception) {
 			logger.error(e.nullIfCaught()) { "Migrating MongoDB failed. Consult the debug and trace logs for more information." }
 
 			// Rollback the executed migrations
@@ -62,30 +62,39 @@ class MongoMigrator(
 					.reversed()
 					.rollback()
 			} catch (rollbackException: Exception) {
-				logger.error(rollbackException.nullIfCaught()) { "Rollback of executed migrations failed. Well, you're probably screwed. I sure hope you have a backup :^)" }
+				logger.error(rollbackException.nullIfCaught()) {
+					"Rollback of executed migrations failed. Well, you're probably screwed. I sure hope you have a backup :^)"
+				}
 				val finalException = runCatching { rollbackException.initCause(e) }.getOrElse { e }
 				throw MigrationFailedException("Rollback failed", finalException.causeIfCaught())
 			}
 
-			logger.info { "Rollback succeeded. There's a fair chance fixing the initial issues will result in a working migration." }
+			logger.info {
+				"Rollback succeeded. There's a fair chance fixing the initial issues will result in a working migration."
+			}
 
 			// Rollback was successful, rethrow the original exception
 			throw MigrationFailedException("Migration failed", e.causeIfCaught())
 		}
 	}
 
-	private suspend fun List<MongoMigration>.runMigrationSteps(executed: MutableMap<ObjectId, MongoMigration>) = forEach { migration ->
+	@Suppress("detekt:FunctionLiteral") // wtf bro
+	private suspend fun List<MongoMigration>.runMigrationSteps(
+		executed: MutableMap<ObjectId, MongoMigration>,
+	) = forEach { migration ->
 		logger.info {
 			"Running Migration ${migration.name}" + if (migration.description != null) ": ${migration.description}" else ""
 		}
 		val migrationId = ObjectId()
-		collection.insertOne(MongoMigrationData(
-			_id = migrationId,
-			namespace = migration.namespace,
-			name = migration.name,
-			createdAt = Clock.System.now(),
-			events = listOf(MongoMigrationEvent.Running()),
-		))
+		collection.insertOne(
+			MongoMigrationData(
+				_id = migrationId,
+				namespace = migration.namespace,
+				name = migration.name,
+				createdAt = Clock.System.now(),
+				events = listOf(MongoMigrationEvent.Running()),
+			),
+		)
 		// we'll add it so it can rollback even if it fails
 		executed += migrationId to migration
 
@@ -117,6 +126,9 @@ class MongoMigrator(
 	}
 
 	private suspend fun addEvent(migrationId: ObjectId, event: MongoMigrationEvent) {
-		collection.updateOne(Filters.eq(MongoMigrationData::_id.name, migrationId), Updates.push(MongoMigrationData::events.name, event))
+		collection.updateOne(
+			Filters.eq(MongoMigrationData::_id.name, migrationId),
+			Updates.push(MongoMigrationData::events.name, event),
+		)
 	}
 }

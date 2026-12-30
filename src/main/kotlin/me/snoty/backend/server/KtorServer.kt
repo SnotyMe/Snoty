@@ -1,14 +1,20 @@
 package me.snoty.backend.server
 
-import io.ktor.server.application.*
-import io.ktor.server.engine.*
-import io.ktor.server.netty.*
+import io.ktor.server.application.Application
+import io.ktor.server.application.serverConfig
+import io.ktor.server.engine.EngineConnectorBuilder
+import io.ktor.server.engine.embeddedServer
+import io.ktor.server.netty.Netty
 import io.micrometer.core.instrument.MeterRegistry
 import io.netty.handler.codec.http.HttpServerCodec
 import io.opentelemetry.api.OpenTelemetry
 import kotlinx.serialization.json.Json
 import me.snoty.backend.authentication.AuthenticationProvider
-import me.snoty.backend.server.plugins.*
+import me.snoty.backend.server.plugins.configureFrontend
+import me.snoty.backend.server.plugins.configureHTTP
+import me.snoty.backend.server.plugins.configureMonitoring
+import me.snoty.backend.server.plugins.configureRouting
+import me.snoty.backend.server.plugins.configureSerialization
 import me.snoty.backend.server.routing.addResources
 import me.snoty.extension.config.Config
 import org.koin.core.Koin
@@ -31,7 +37,7 @@ class KtorServer(
 			serverConfig {
 				watchPaths = listOf("classes", "resources")
 				module { installModules() }
-			}
+			},
 		) {
 			connectors += EngineConnectorBuilder().apply {
 				port = serverConfig.port.toInt()
@@ -41,7 +47,7 @@ class KtorServer(
 				HttpServerCodec(
 					/* maxInitialLineLength = */ maxInitialLineLength,
 					/* maxHeaderSize = */ serverConfig.maxHeaderSize,
-					/* maxChunkSize = */ maxChunkSize
+					/* maxChunkSize = */ maxChunkSize,
 				)
 			}
 		}.start(wait = wait)

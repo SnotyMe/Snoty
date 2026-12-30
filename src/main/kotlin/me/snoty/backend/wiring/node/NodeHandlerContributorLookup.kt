@@ -34,7 +34,7 @@ class NodeHandlerContributorLookup(private val koin: Koin) {
 	data class NodeHandlerContributorData(
 		val contributor: NodeHandlerContributor,
 		val metadata: NodeMetadata,
-		val scope: Scope
+		val scope: Scope,
 	)
 
 	fun loadAndRegisterNodeHandlers() {
@@ -67,8 +67,7 @@ class NodeHandlerContributorLookup(private val koin: Koin) {
 			val nodeHandlerContributors: List<NodeHandlerContributor> = temporaryKoin.getAll<NodeHandlerContributor>()
 			temporaryKoin.close()
 			return@let nodeHandlerContributors
-		}
-		.map { contributor ->
+		}.map { contributor ->
 			val metadata = metadataJson.decodeFromString<NodeMetadata>(contributor.metadata)
 				.copy(settingsClass = contributor.settingsClass!!)
 
@@ -76,12 +75,14 @@ class NodeHandlerContributorLookup(private val koin: Koin) {
 			val scope = koin.getOrCreateScope(koinScope.value, koinScope)
 
 			logger.trace { "Loading modules for ${scope.scopeQualifier.value}..." }
-			koin.loadModules(contributor.koinModules + module {
-				scope(scope.scopeQualifier) {
-					scoped { metadata }
-					scoped { metadata.type }
-				}
-			})
+			koin.loadModules(
+				contributor.koinModules + module {
+					scope(scope.scopeQualifier) {
+						scoped { metadata }
+						scoped { metadata.type }
+					}
+				},
+			)
 
 			NodeHandlerContributorData(contributor, metadata, scope)
 		}
@@ -90,12 +91,16 @@ class NodeHandlerContributorLookup(private val koin: Koin) {
 	 * Stage 2: creating the NodeHandler instances and registering them
 	 * This will initialize non-eager services needed. Since all modules are registered, all Koin declarations should be available.
 	 */
-	private fun registerNodeHandler(contributor: NodeHandlerContributor, metadata: NodeMetadata, scope: Scope) = runCatching {
+	private fun registerNodeHandler(
+		contributor: NodeHandlerContributor,
+		metadata: NodeMetadata,
+		scope: Scope,
+	) = runCatching {
 		logger.trace { "Registering ${contributor.javaClass.simpleName}..." }
 
 		val handler: NodeHandler = scope.get(
 			clazz = contributor.nodeHandlerClass,
-			parameters = { parametersOf(metadata, metadata.type) }
+			parameters = { parametersOf(metadata, metadata.type) },
 		)
 
 		nodeRegistry.registerHandler(metadata, handler)
@@ -105,8 +110,10 @@ class NodeHandlerContributorLookup(private val koin: Koin) {
 
 	private fun prettify(e: Throwable): Throwable = when (val cause = e.cause) {
 		null -> e
+
 		// unwrap recursively to the root cause
 		else if e is InstanceCreationException -> prettify(cause)
+
 		else -> e
 	}
 
@@ -131,6 +138,7 @@ class NodeHandlerContributorLookup(private val koin: Koin) {
 				fail.type.simpleClassName == AdapterConfig::class.simpleName -> logger.info {
 					"Didn't enable $nodeName because a required adapter is not configured $exception"
 				}
+
 				else -> logger.info {
 					"Didn't enable $nodeName because the required config of type ${fail.type.simpleClassName} is missing"
 				}
@@ -155,7 +163,11 @@ class NodeHandlerContributorLookup(private val koin: Koin) {
 		else -> null
 	}
 
-	private fun reportNoDefinitionFoundStartupFailure(nodeName: String, contributor: NodeHandlerContributor, exception: NoDefinitionFoundException): Boolean {
+	private fun reportNoDefinitionFoundStartupFailure(
+		nodeName: String,
+		contributor: NodeHandlerContributor,
+		exception: NoDefinitionFoundException,
+	): Boolean {
 		val skipAnnotation = contributor.nodeHandlerClass.findAnnotation<SkipRegisterIfMissing>()
 
 		val missing = exception.message?.substringAfter("'")?.substringBefore("'")

@@ -6,8 +6,9 @@ import me.snoty.extension.injection.getFromAllScopes
 import org.koin.core.Koin
 import org.koin.core.annotation.Single
 
-fun List<SerializersModule>.merge(): SerializersModule
-	= this.reduce { acc, serializersModule -> acc + serializersModule }
+fun List<SerializersModule>.merge(): SerializersModule = this.reduce { acc, serializersModule ->
+	acc + serializersModule
+}
 
 @Single
 fun snotyJson(koin: Koin, serializersModules: List<SerializersModule>) = snotyJson {

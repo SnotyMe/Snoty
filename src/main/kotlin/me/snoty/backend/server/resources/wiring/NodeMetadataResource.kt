@@ -1,10 +1,12 @@
 package me.snoty.backend.server.resources.wiring
 
 import io.github.oshai.kotlinlogging.KotlinLogging
-import io.ktor.http.*
-import io.ktor.openapi.*
-import io.ktor.server.routing.*
-import io.ktor.server.routing.openapi.*
+import io.ktor.http.HttpStatusCode
+import io.ktor.openapi.jsonSchema
+import io.ktor.server.routing.Route
+import io.ktor.server.routing.get
+import io.ktor.server.routing.openapi.describe
+import io.ktor.server.routing.route
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
@@ -68,9 +70,12 @@ private fun Route.templateEndpoint(featureFlags: NodeMetadataFeatureFlags, json:
 	fun computeTemplates(): JsonElement {
 		logger.debug { "Computing node templates" }
 		val nodeTemplates = nodeTemplateRegistry.getAllTemplates().map { [nodeType, templates] ->
-			NodeTemplates(nodeType, templates.associate {
-				it.name to it.template
-			})
+			NodeTemplates(
+				nodeType,
+				templates.associate {
+					it.name to it.template
+				},
+			)
 		}
 		return json.encodeToJsonElement(nodeTemplates)
 	}

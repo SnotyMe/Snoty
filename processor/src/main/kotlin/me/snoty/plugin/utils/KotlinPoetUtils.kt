@@ -13,8 +13,8 @@ fun PropertySpec.override() = toBuilder()
 
 fun TypeSpec.overrideProperty(property: KProperty<*>) =
 	propertySpecs
-	.single { it.name == property.name }
-	.override()
+		.single { it.name == property.name }
+		.override()
 
 fun PropertySpec.Builder.removeModifiers(vararg modifiers: KModifier) = apply {
 	this.modifiers -= modifiers

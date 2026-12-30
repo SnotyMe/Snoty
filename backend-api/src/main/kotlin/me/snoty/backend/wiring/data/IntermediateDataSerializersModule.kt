@@ -13,19 +13,19 @@ const val INTERMEDIATE_DATA_SERIALIZERS_MODULE = "IntermediateDataSerializerModu
 @Single
 @Named(INTERMEDIATE_DATA_SERIALIZERS_MODULE)
 fun provideIntermediateDataSerializersModule(intermediateDataMapperRegistry: IntermediateDataMapperRegistry) =
-    SerializersModule {
-        intermediateDataMapperRegistry.getAll()
-            .forEach {
-                if (it !is KSerializer<*>) return@forEach
+	SerializersModule {
+		intermediateDataMapperRegistry.getAll()
+			.forEach {
+				if (it !is KSerializer<*>) return@forEach
 
-                @Suppress("UNCHECKED_CAST")
-                fun <T : IntermediateData> polymorphic() =
-                    polymorphic(
-                        baseClass = IntermediateData::class,
-                        actualClass = it.intermediateDataClass as KClass<T>,
-                        it as KSerializer<T>,
-                    )
+				@Suppress("UNCHECKED_CAST")
+				fun <T : IntermediateData> polymorphic() =
+					polymorphic(
+						baseClass = IntermediateData::class,
+						actualClass = it.intermediateDataClass as KClass<T>,
+						it as KSerializer<T>,
+					)
 
-                polymorphic<IntermediateData>()
-            }
-    }
+				polymorphic<IntermediateData>()
+			}
+	}

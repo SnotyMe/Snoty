@@ -1,13 +1,17 @@
 package me.snoty.backend.server.resources.wiring.flow
 
-import io.ktor.http.*
-import io.ktor.openapi.*
-import io.ktor.server.request.*
-import io.ktor.server.response.*
-import io.ktor.server.routing.*
-import io.ktor.server.routing.openapi.*
-import io.ktor.server.sse.*
-import io.ktor.sse.*
+import io.ktor.http.HttpStatusCode
+import io.ktor.openapi.jsonSchema
+import io.ktor.server.request.receive
+import io.ktor.server.response.respond
+import io.ktor.server.routing.Route
+import io.ktor.server.routing.get
+import io.ktor.server.routing.openapi.describe
+import io.ktor.server.routing.post
+import io.ktor.server.routing.route
+import io.ktor.server.sse.heartbeat
+import io.ktor.server.sse.sse
+import io.ktor.sse.ServerSentEvent
 import kotlinx.coroutines.flow.filter
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -27,6 +31,7 @@ import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
 import org.koin.ktor.ext.get as getDependency
 
+@Suppress("detekt:LongMethod") // it's fine, actually
 fun Route.flowExecutionResource() = route("flow") {
 	val flowExecutionService: FlowExecutionService = getDependency()
 	val flowExecutionEventService: FlowExecutionEventService = getDependency()

@@ -7,7 +7,9 @@ import org.koin.core.annotation.Single
 import kotlin.reflect.KClass
 
 @Single
-class IntermediateDataMapperRegistryImpl(dataMappers: List<IntermediateDataMapper<*>>) : IntermediateDataMapperRegistry {
+class IntermediateDataMapperRegistryImpl(
+	dataMappers: List<IntermediateDataMapper<*>>,
+) : IntermediateDataMapperRegistry {
 	private val allMappers = dataMappers.sortedByDescending { it.priority }
 
 	private val mappers = allMappers
@@ -20,10 +22,11 @@ class IntermediateDataMapperRegistryImpl(dataMappers: List<IntermediateDataMappe
 	override operator fun <T : IntermediateData> get(clazz: KClass<out T>): IntermediateDataMapper<T> =
 		mappers[clazz] as? IntermediateDataMapper<T> ?: throw noMapper(clazz)
 
-	override fun getFirstCompatibleMapper(clazz: KClass<*>): IntermediateDataMapper<out IntermediateData> = dataMapperCache.getOrPut(clazz) {
-		allMappers.firstOrNull { it.supports(clazz) }
-			?: throw noMapper(clazz)
-	}
+	override fun getFirstCompatibleMapper(clazz: KClass<*>): IntermediateDataMapper<out IntermediateData> =
+		dataMapperCache.getOrPut(clazz) {
+			allMappers.firstOrNull { it.supports(clazz) }
+				?: throw noMapper(clazz)
+		}
 
 	private fun noMapper(clazz: KClass<out Any>) = IllegalStateException("No mapper found for $clazz")
 

@@ -17,7 +17,7 @@ import org.koin.core.annotation.Single
 object MemoryKoinModule
 
 @Single
-class MemoryOpenFeatureAdapter: FeatureFlagsAdapter {
+class MemoryOpenFeatureAdapter : FeatureFlagsAdapter {
 	override val supportedTypes: List<String> = listOf(MEMORY_ADAPTER_TYPE)
 	override val koinModule: DiModule = MemoryKoinModule.module()
 
@@ -34,7 +34,7 @@ data class MemoryFeatureFlagsConfig(val flags: Map<String, String> = emptyMap())
 
 private fun autoconfigForMemory(configLoader: ConfigLoaderBuilder) {
 	configLoader.addProperties(
-		"${FeatureFlagsAdapter.CONFIG_GROUP}.adapter" to MEMORY_ADAPTER_TYPE
+		"${FeatureFlagsAdapter.CONFIG_GROUP}.adapter" to MEMORY_ADAPTER_TYPE,
 	)
 }
 

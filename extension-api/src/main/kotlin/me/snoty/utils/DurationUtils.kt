@@ -14,6 +14,7 @@ fun Duration.toProperIsoString(): String = buildString {
 		var days = days
 		if (isInfinite()) {
 			// use large enough value instead of Long.MAX_VALUE
+			@Suppress("MagicNumber")
 			days = 9_999_999_999_999
 		}
 		val hasDays = days != 0L

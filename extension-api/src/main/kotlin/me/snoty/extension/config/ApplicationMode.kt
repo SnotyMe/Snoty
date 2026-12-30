@@ -1,12 +1,12 @@
 package me.snoty.extension.config
 
 enum class ApplicationMode(
-    val withFrontend: Boolean,
+	val withFrontend: Boolean,
 ) {
-    FULLSTACK(
-        withFrontend = true,
-    ),
-    BACKEND(
-        withFrontend = false,
-    ),
+	FULLSTACK(
+		withFrontend = true,
+	),
+	BACKEND(
+		withFrontend = false,
+	),
 }

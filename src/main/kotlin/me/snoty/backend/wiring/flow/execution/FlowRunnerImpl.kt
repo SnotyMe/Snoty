@@ -5,7 +5,16 @@ import io.github.oshai.kotlinlogging.slf4j.internal.Slf4jLogger
 import io.github.oshai.kotlinlogging.slf4j.logger
 import io.opentelemetry.api.trace.Span
 import io.opentelemetry.extension.kotlin.asContextElement
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.asFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.flatMapConcat
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.mapNotNull
+import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.slf4j.MDCContext
 import me.snoty.backend.logging.KMDC
 import me.snoty.backend.observability.setException
@@ -58,12 +67,14 @@ class FlowRunnerImpl(
 		val kLogger = KotlinLogging.logger(logger)
 		flowExecutionService.create(jobId, flow, triggeredBy)
 
-		flowExecutionEventService.offer(FlowExecutionEvent.FlowStartedEvent(
-			userId = flow.userId,
-			flowId = flow.id,
-			jobId = jobId,
-			triggeredBy = triggeredBy,
-		))
+		flowExecutionEventService.offer(
+			FlowExecutionEvent.FlowStartedEvent(
+				userId = flow.userId,
+				flowId = flow.id,
+				jobId = jobId,
+				triggeredBy = triggeredBy,
+			),
+		)
 		kLogger.info { "Running ${flow.name} (${flow.id.value})" }
 
 		@Suppress("UNCHECKED_CAST")
@@ -89,7 +100,7 @@ class FlowRunnerImpl(
 						flowId = flow.id,
 						jobId = jobId,
 						status = status,
-					)
+					),
 				)
 				flowExecutionService.setExecutionStatus(
 					jobId,
@@ -104,7 +115,7 @@ class FlowRunnerImpl(
 	private fun FlowExecutionContext.executeStartNode(
 		rootSpan: Span,
 		node: FlowNode,
-		input: NodeInput
+		input: NodeInput,
 	) = with(flowTracing) {
 		val subspan = rootSpan.subspan(flowTracing, traceName(node)) {
 			setNodeAttributes(node, input)
@@ -147,7 +158,7 @@ class FlowRunnerImpl(
 				logger.error { "No handler found for $nodeLogName" }
 				return emptyFlow()
 			}
-		
+
 		val metadata = nodeRegistry.getMetadata(node.type)
 
 		fun Node.executeNextNodes(input: NodeOutput) = node.next
@@ -177,7 +188,7 @@ class FlowRunnerImpl(
 		return flow {
 			logger.debug { "Processing $nodeLogName with $input" }
 			val nodeContext = NodeHandleContextImpl(
-                flowContext = flowContext,
+				flowContext = flowContext,
 				node = node,
 				input = input,
 			)

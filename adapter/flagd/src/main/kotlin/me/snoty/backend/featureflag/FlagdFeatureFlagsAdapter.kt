@@ -32,7 +32,7 @@ class FlagdFeatureFlagsAdapter : FeatureFlagsAdapter {
 data class FlagdFeatureFlagsConfig(val host: String, val port: Short)
 data class FlagdContainerConfig(
 	@ConfigAlias("FLAGD_PORT")
-	val port: Short
+	val port: Short,
 )
 
 private fun autoconfigForFlagd(configLoader: ConfigLoaderBuilder) =

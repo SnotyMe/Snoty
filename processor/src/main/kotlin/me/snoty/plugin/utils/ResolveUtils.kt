@@ -16,15 +16,20 @@ import me.snoty.node.RegisterNode
 import kotlin.reflect.KClass
 import kotlin.reflect.KProperty1
 
-inline fun <reified T : Any> Resolver.resolveClassFromAnnotation(declaringClass: KSClassDeclaration, argument: KProperty1<T, KClass<out Any>>): KSClassDeclaration {
+inline fun <reified T : Any> Resolver.resolveClassFromAnnotation(
+	declaringClass: KSClassDeclaration,
+	argument: KProperty1<T, KClass<out Any>>,
+): KSClassDeclaration {
 	val annotation = T::class
-	val type = ((
-		declaringClass.annotations.toList()
-			.single { it.annotationType.resolve().toClassName().canonicalName == annotation.qualifiedName }
-			.arguments
-			.firstOrNull { it.name!!.asString() == argument.name }
-				?: throw IllegalArgumentException("Annotation ${annotation.simpleName} declared on ${declaringClass.qualifiedName!!.asString()} does not have argument $argument")
-		).value as KSType).toClassName()
+	val valueArgument = declaringClass.annotations.toList()
+		.single { it.annotationType.resolve().toClassName().canonicalName == annotation.qualifiedName }
+		.arguments
+		.firstOrNull { it.name!!.asString() == argument.name }
+		?: throw IllegalArgumentException(
+			"Annotation ${annotation.simpleName} declared on ${declaringClass.qualifiedName!!.asString()} does not have argument $argument",
+		)
+	val ksType = valueArgument.value as KSType
+	val type = ksType.toClassName()
 
 	return getKotlinClassByName(type.canonicalName) ?: throw IllegalStateException("Could not resolve class for $type")
 }

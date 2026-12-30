@@ -8,8 +8,18 @@ import me.snoty.extension.data.NodeOutput
 import me.snoty.extension.data.get
 import me.snoty.extension.error.fail
 import me.snoty.extension.notification.NotificationAttribute
-import me.snoty.extension.schema.*
-import me.snoty.node.*
+import me.snoty.extension.schema.DisplayName
+import me.snoty.extension.schema.EmptySchema
+import me.snoty.extension.schema.FieldDefaultValue
+import me.snoty.extension.schema.FieldDescription
+import me.snoty.extension.schema.Language
+import me.snoty.node.Icon
+import me.snoty.node.NodeHandleContext
+import me.snoty.node.NodeHandler
+import me.snoty.node.NodeSettings
+import me.snoty.node.NodeWithSettings
+import me.snoty.node.RegisterNode
+import me.snoty.node.getSettings
 import me.snoty.node.metadata.NodeStereotype
 import me.snoty.utils.bson.getByPath
 import me.snoty.utils.template.liquid.LiquidTemplateParserBuilder
@@ -24,7 +34,11 @@ data class SortSettings(
 @Serializable
 sealed interface Sort {
 	enum class Order {
-		@DisplayName("Ascending") ASC, @DisplayName("Descending") DESC
+		@DisplayName("Ascending")
+		ASC,
+
+		@DisplayName("Descending")
+		DESC,
 	}
 
 	@Serializable
@@ -37,7 +51,9 @@ sealed interface Sort {
 
 	@Serializable
 	@SerialName("Comparator")
-	data class Comparator(@Language("liquid") @FieldDescription("A numeric value returning the distance between a and b") val expression: String) : Sort
+	data class Comparator(
+		@Language("liquid") @FieldDescription("A numeric value returning the distance between a and b") val expression: String,
+	) : Sort
 }
 
 @RegisterNode(
@@ -73,12 +89,14 @@ class SortNodeHandler(
 						is Number -> comparable.toDouble() // normalize to prevent different number types clashing
 						else -> comparable
 					}
- 				}
+				}
 
-				documents.sortedWith(when (sort.order) {
-					Sort.Order.ASC -> compareBy(selector)
-					Sort.Order.DESC -> compareByDescending(selector)
-				})
+				documents.sortedWith(
+					when (sort.order) {
+						Sort.Order.ASC -> compareBy(selector)
+						Sort.Order.DESC -> compareByDescending(selector)
+					},
+				)
 			}
 
 			is Sort.By -> {
@@ -109,7 +127,7 @@ class SortNodeHandler(
 						"Expected integer value",
 						attributes = mapOf(
 							NotificationAttribute.DEBUG_DETAILS_CONTENT.key to output,
-						)
+						),
 					)
 				}
 			}

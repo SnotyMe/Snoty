@@ -28,16 +28,18 @@ class DocumentCoercionTest {
 
 	@Test
 	fun `coerces string inputs to target types`() {
-		val allPrimitives = Document(mapOf(
-			"boolean" to "true",
-			"byte" to "0",
-			"short" to "1",
-			"int" to "2",
-			"long" to "3",
-			"float" to "4.4",
-			"double" to "5.5",
-			"string" to "6",
-		))
+		val allPrimitives = Document(
+			mapOf(
+				"boolean" to "true",
+				"byte" to "0",
+				"short" to "1",
+				"int" to "2",
+				"long" to "3",
+				"float" to "4.4",
+				"double" to "5.5",
+				"string" to "6",
+			),
+		)
 		val input = Document(allPrimitives)
 		input["nested"] = allPrimitives
 		input["list"] = listOf(allPrimitives)
@@ -67,7 +69,7 @@ class DocumentCoercionTest {
 
 		assertEquals(
 			output,
-			decoded
+			decoded,
 		)
 	}
 
@@ -80,15 +82,15 @@ class DocumentCoercionTest {
 			),
 			"short" to listOf(
 				"1.5" to "1.5",
-				Int.MAX_VALUE.toString() to Int.MAX_VALUE
+				Int.MAX_VALUE.toString() to Int.MAX_VALUE,
 			),
 			"int" to listOf(
 				"1.5" to "1.5",
-				Long.MAX_VALUE.toString() to Long.MAX_VALUE.toString()
+				Long.MAX_VALUE.toString() to Long.MAX_VALUE.toString(),
 			),
 			"long" to listOf(
 				"1.5" to "1.5",
-				Long.MAX_VALUE.toString() + "0" to Long.MAX_VALUE.toString() + "0"
+				Long.MAX_VALUE.toString() + "0" to Long.MAX_VALUE.toString() + "0",
 			),
 		)
 

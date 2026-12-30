@@ -7,8 +7,14 @@ import me.snoty.extension.data.iterableStructOutput
 import me.snoty.extension.schema.EmptySchema
 import me.snoty.extension.schema.FieldDefaultValue
 import me.snoty.extension.state.DiffResult
-import me.snoty.node.*
+import me.snoty.node.Icon
+import me.snoty.node.NodeHandleContext
+import me.snoty.node.NodeSettings
+import me.snoty.node.NodeWithSettings
+import me.snoty.node.RegisterNode
 import me.snoty.node.diff.DiffNodeHandler
+import me.snoty.node.getSettings
+import me.snoty.node.logger
 import me.snoty.node.metadata.NodeStereotype
 import me.snoty.node.persistence.EntityStateService
 import me.snoty.node.routing.NodeRouteFactory
@@ -58,9 +64,13 @@ class DiffInjectorNodeHandler(
 			.filter { [id, _] ->
 				when (allStates[id]?.diffResult) {
 					is DiffResult.Created -> settings.emitCreated
+
 					is DiffResult.Updated -> settings.emitUpdated
+
 					is DiffResult.Deleted -> settings.emitDeleted
+
 					is DiffResult.Unchanged -> settings.emitUnchanged
+
 					else -> {
 						logger.error("DiffResult is null for entity $id")
 						false

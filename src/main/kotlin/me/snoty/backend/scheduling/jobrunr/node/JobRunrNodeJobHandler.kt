@@ -25,7 +25,8 @@ class JobRunrNodeJobHandler(
 		val nodeLogAppender = NodeLogAppender(flowExecutionService, flowExecutionEventService)
 		nodeLogAppender.start()
 		rootLogger.addAppender(nodeLogAppender)
-		// set to debug to allow filtering in the appender. Otherwise, the application log level would be inherited and block debug logs during node execution
+		// Set to debug to allow filtering in the appender.
+		// Otherwise, the application log level would be inherited and block debug logs during node execution
 		rootLogger.level = Level.DEBUG
 	}
 

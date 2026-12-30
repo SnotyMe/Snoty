@@ -15,10 +15,9 @@ class TextParser(
 	private val codecRegistry: CodecRegistry,
 	private val bsonTypeClassMap: BsonTypeClassMap,
 ) {
-	fun parse(parseFormat: ParseFormat, serialized: String): Any {
-		return when (parseFormat) {
+	fun parse(parseFormat: ParseFormat, serialized: String): Any =
+		when (parseFormat) {
 			ParseFormat.TEXT -> serialized
 			ParseFormat.JSON -> parseJson(serialized, codecRegistry, bsonTypeClassMap)
 		}
-	}
 }

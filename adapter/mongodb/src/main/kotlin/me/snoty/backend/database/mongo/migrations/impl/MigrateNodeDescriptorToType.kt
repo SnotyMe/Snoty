@@ -24,8 +24,8 @@ class MigrateNodeDescriptorToType : MongoMigration("0.8.0") {
 		collection.updateMany(
 			Filters.EMPTY,
 			listOf(
-				Updates.set(MongoNode::type.name, $$"$descriptor.name")
-			)
+				Updates.set(MongoNode::type.name, $$"$descriptor.name"),
+			),
 		)
 
 		val collectionNameRegex = Regex("^nodes:[^:]+:([^:]+):([^:]+)$")
@@ -40,8 +40,8 @@ class MigrateNodeDescriptorToType : MongoMigration("0.8.0") {
 				collection.renameCollection(
 					MongoNamespace(
 						database.name,
-						type.mongoCollectionPrefix + ":" + subname
-					)
+						type.mongoCollectionPrefix + ":" + subname,
+					),
 				)
 			}
 	}

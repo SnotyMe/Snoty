@@ -17,9 +17,7 @@ import org.koin.core.annotation.Single
 import kotlin.uuid.Uuid
 
 @Single
-class MongoLocalAuthPersistenceService(
-	db: MongoDatabase,
-) : LocalAuthPersistenceService {
+class MongoLocalAuthPersistenceService(db: MongoDatabase) : LocalAuthPersistenceService {
 	private val collection = db.getCollection<MongoLocalUser>("localauth.accounts")
 	private val identities = db.getCollection<MongoLocalIdentity>("localauth.identities")
 
@@ -28,20 +26,16 @@ class MongoLocalAuthPersistenceService(
 		GlobalScope.launch(Dispatchers.IO) {
 			collection.createIndex(
 				Indexes.ascending(MongoLocalUser::email),
-				IndexOptions().unique(true)
+				IndexOptions().unique(true),
 			)
 			identities.createIndex(
 				Indexes.ascending(MongoLocalIdentity::provider, MongoLocalIdentity::subject),
-				IndexOptions().unique(true)
+				IndexOptions().unique(true),
 			)
 		}
 	}
 
-	override suspend fun createUser(
-		email: String,
-		passwordHash: String?,
-		displayName: String
-	): LocalUser {
+	override suspend fun createUser(email: String, passwordHash: String?, displayName: String): LocalUser {
 		val user = MongoLocalUser(
 			_id = UserId(Uuid.generateV4().toString()),
 			email = email,
@@ -82,7 +76,7 @@ class MongoLocalAuthPersistenceService(
 			and(
 				MongoLocalIdentity::provider eq provider,
 				MongoLocalIdentity::subject eq subject,
-			)
+			),
 		).firstOrNull() ?: return null
 
 		return getUserById(identity.userId)
@@ -95,7 +89,7 @@ class MongoLocalAuthPersistenceService(
 				subject = identity.subject,
 				userId = userId,
 				email = identity.email,
-			)
+			),
 		)
 	}
 }

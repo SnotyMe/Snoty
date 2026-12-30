@@ -48,7 +48,7 @@ class UtcTimestampColumnType : ColumnType<Instant>() {
 
 fun Table.utcTimestamp(
 	name: String,
-	defaultNow: Boolean = false
+	defaultNow: Boolean = false,
 ): Column<Instant> = registerColumn(name, UtcTimestampColumnType())
 	.let {
 		if (defaultNow) it.clientDefault { Clock.System.now() }

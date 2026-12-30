@@ -14,12 +14,12 @@ object MemoryKoinModule
 
 @Single
 class MemoryExecutionEventAdapter : ExecutionEventAdapter {
-    override val supportedTypes: List<String> = listOf(MEMORY_ADAPTER_TYPE)
-    override val koinModule: DiModule = MemoryKoinModule.module()
+	override val supportedTypes: List<String> = listOf(MEMORY_ADAPTER_TYPE)
+	override val koinModule: DiModule = MemoryKoinModule.module()
 
-    override fun autoconfigure(event: Adapter.OnAutoconfigure) {
-        event.configLoaderBuilder.addProperties(
-            "${ExecutionEventAdapter.CONFIG_GROUP}.adapter" to supportedTypes.first()
-        )
-    }
+	override fun autoconfigure(event: Adapter.OnAutoconfigure) {
+		event.configLoaderBuilder.addProperties(
+			"${ExecutionEventAdapter.CONFIG_GROUP}.adapter" to supportedTypes.first(),
+		)
+	}
 }

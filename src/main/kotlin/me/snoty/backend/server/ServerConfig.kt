@@ -5,6 +5,7 @@ import me.snoty.extension.config.ConfigWrapper
 import me.snoty.extension.config.load
 import org.koin.core.annotation.Single
 
+@Suppress("detekt:MagicNumber")
 data class ServerConfig(
 	val port: Short = 8080,
 	val corsHosts: List<String> = emptyList(),

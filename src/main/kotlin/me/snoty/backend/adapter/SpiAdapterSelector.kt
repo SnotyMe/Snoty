@@ -33,9 +33,10 @@ class SpiAdapterSelector(
 				val event = Adapter.OnAutoconfigure(this, koin)
 				it.autoconfigure(event)
 				it.registerAlwaysOn(
-                    Adapter.OnRegisterAlwaysOn(
-					koin = koin,
-				))
+					Adapter.OnRegisterAlwaysOn(
+						koin = koin,
+					),
+				)
 			}
 		}.getOrElse {
 			when (it) {
@@ -52,7 +53,11 @@ class SpiAdapterSelector(
 		val potential = providers.filter {
 			adapterConfig.adapter in it.supportedTypes
 		}
-		logger.info { "Adapter selection for $configKey: requested=${adapterConfig.adapter} potential=${potential.map { it::class.simpleName }}" }
+		logger.info {
+			"Adapter selection for $configKey: requested=${adapterConfig.adapter} potential=${potential.map {
+				it::class.simpleName
+			}}"
+		}
 
 		return potential
 	}
@@ -76,12 +81,15 @@ class SpiAdapterSelector(
 				}
 				koin.loadModules(listOf(selected.koinModule, adapterModule))
 				selected.onLoad(
-                    Adapter.OnLoad(
-					koin = koin,
-				))
+					Adapter.OnLoad(
+						koin = koin,
+					),
+				)
 				return selected
 			}
+
 			potential.isEmpty() -> throw NoAdapterSelectedException(configKey)
+
 			else -> throw MultipleAdaptersSelectedException(configKey, potential)
 		}
 	}
@@ -89,6 +97,7 @@ class SpiAdapterSelector(
 	/**
 	 * @return true if the exception was caused by the adapter config being unconfigured (i.e. missing the "adapter" field)
 	 */
+	@Suppress("detekt:ReturnCount")
 	private fun isAdapterUnconfigured(fail: ConfigFailure): Boolean {
 		val fail = fail as? ConfigFailure.DataClassFieldErrors ?: return false
 		if (fail.type.jvmErasure != AdapterConfig::class) return false

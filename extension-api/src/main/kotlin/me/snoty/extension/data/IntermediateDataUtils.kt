@@ -13,7 +13,7 @@ inline fun <reified T : Any> eachInput(block: (T) -> Unit): NodeOutput = ctx.inp
 
 context(ctx: NodeHandleContext)
 inline fun <reified T : Any, reified Settings : NodeSettings> eachInputWithSettings(
-	block: (T, Settings) -> Unit
+	block: (T, Settings) -> Unit,
 ): NodeOutput {
 	if (ctx.input.isEmpty()) return emptyList()
 
@@ -35,7 +35,7 @@ inline fun <reified T : Any> mapInput(block: (T) -> NodeOutput): NodeOutput =
 
 context(ctx: NodeHandleContext)
 inline fun <reified T : Any, reified Settings : NodeSettings> mapInputWithSettings(
-	block: (T, Settings) -> NodeOutput
+	block: (T, Settings) -> NodeOutput,
 ): NodeOutput {
 	if (ctx.input.isEmpty()) return emptyList()
 

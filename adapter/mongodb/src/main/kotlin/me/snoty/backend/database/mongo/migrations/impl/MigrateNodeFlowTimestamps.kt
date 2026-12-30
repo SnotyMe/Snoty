@@ -20,13 +20,13 @@ class MigrateNodeFlowTimestamps : MongoMigration("0.8.0") {
 		val flowCollection = database.getCollection<MongoWorkflow>(FLOW_COLLECTION_NAME)
 		flowCollection.updateMany(
 			filter = Filters.empty(),
-			update = listOf(MongoWorkflow::createdAt, MongoWorkflow::modifiedAt).mapFromId()
+			update = listOf(MongoWorkflow::createdAt, MongoWorkflow::modifiedAt).mapFromId(),
 		)
 
 		val nodeCollection = database.getCollection<MongoNode>(NODE_COLLECTION_NAME)
 		nodeCollection.updateMany(
 			filter = Filters.empty(),
-			update = listOf(MongoNode::createdAt, MongoNode::modifiedAt).mapFromId()
+			update = listOf(MongoNode::createdAt, MongoNode::modifiedAt).mapFromId(),
 		)
 	}
 

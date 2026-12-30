@@ -1,12 +1,17 @@
 package me.snoty.node.untis.request
 
 import kotlinx.serialization.Serializable
-import me.snoty.node.untis.*
+import me.snoty.node.untis.UntisApiConstants
+import me.snoty.node.untis.UntisPayload
+import me.snoty.node.untis.UntisRequest
+import me.snoty.node.untis.WebUntisAPI
+import me.snoty.node.untis.WebUntisSettings
 import me.snoty.node.untis.helpers.toUserParams
 import me.snoty.node.untis.model.UntisDate
 import me.snoty.node.untis.model.UntisMasterData
 import me.snoty.node.untis.model.UntisTimetable
 import me.snoty.node.untis.param.TimetableParams
+import me.snoty.node.untis.request
 import java.time.LocalDate
 
 suspend fun WebUntisAPI.getTimetable(userSettings: WebUntisSettings): TimetableResponse {
@@ -25,8 +30,8 @@ suspend fun WebUntisAPI.getTimetable(userSettings: WebUntisSettings): TimetableR
 					// otherwise, the current week would be excluded
 					startDate = UntisDate(LocalDate.now().minusWeeks(1)),
 					endDate = UntisDate(LocalDate.now().plusWeeks(2)),
-					auth = userParams.auth
-				)
+					auth = userParams.auth,
+				),
 			)
 		},
 	)

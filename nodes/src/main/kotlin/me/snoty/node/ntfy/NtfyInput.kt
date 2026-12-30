@@ -14,6 +14,6 @@ data class NtfyInput(
 	val attach: /* URL */ String? = null,
 	val icon: String? = null,
 	val filename: String? = null,
-	@Suppress("PropertyName") // will be fixed by adding a second model or something at some point
+	@Suppress("PropertyName", "ConstructorParameterNaming") // will be fixed by adding a second model or something at some point
 	val sequence_id: String? = null,
 )

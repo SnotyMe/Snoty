@@ -9,5 +9,5 @@ data class MoodleUser(
 	val username: String,
 	@SerialName("fullname")
 	val fullName: String,
-	val email: String
+	val email: String,
 )

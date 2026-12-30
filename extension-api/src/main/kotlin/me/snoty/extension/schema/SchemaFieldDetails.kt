@@ -1,6 +1,7 @@
 package me.snoty.extension.schema
 
-import io.ktor.openapi.*
+import io.ktor.openapi.JsonSchema
+import io.ktor.openapi.JsonType
 import kotlinx.serialization.Contextual
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -13,12 +14,12 @@ sealed class SchemaFieldDetails {
 	@Serializable
 	@SerialName("Enum")
 	data class EnumDetails(
-		val values: List<EnumConstant>
+		val values: List<EnumConstant>,
 	) : SchemaFieldDetails() {
 		@Serializable
 		data class EnumConstant(
 			val value: String,
-			val displayName: String
+			val displayName: String,
 		)
 	}
 
@@ -34,7 +35,7 @@ sealed class SchemaFieldDetails {
 	@Serializable
 	@SerialName("Generic")
 	data class GenericDetails(
-		val genericType: String
+		val genericType: String,
 	) : SchemaFieldDetails()
 
 	@Serializable
@@ -48,7 +49,7 @@ sealed class SchemaFieldDetails {
 	@SerialName("SealedObject")
 	data class SealedObjectDetails(
 		val className: String,
-		val schemas: List<SealedSubtypeDetails>
+		val schemas: List<SealedSubtypeDetails>,
 	) : SchemaFieldDetails() {
 		@Serializable
 		data class SealedSubtypeDetails(

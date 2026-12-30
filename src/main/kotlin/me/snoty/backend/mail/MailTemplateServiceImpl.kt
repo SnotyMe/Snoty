@@ -13,7 +13,7 @@ class MailTemplateServiceImpl(
 		to: String,
 		subject: String,
 		bodyTemplate: String,
-		variables: Map<String, Any>
+		variables: Map<String, Any>,
 	) {
 		val body = templateParser.parse(bodyTemplate)
 			.render(variables)
@@ -23,7 +23,7 @@ class MailTemplateServiceImpl(
 				MailSendRequest(
 					subject = subject,
 					body = body,
-				)
+				),
 			),
 			to = to,
 			mimeType = TEXT_HTML_UTF8,

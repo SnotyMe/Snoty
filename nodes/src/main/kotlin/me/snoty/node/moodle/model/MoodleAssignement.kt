@@ -25,6 +25,7 @@ enum class MoodleAssignmentState {
 	DUE,
 	DONE,
 	OVERDUE,
+
 	/**
 	 * the assignment is in the past and you can no longer submit anything
 	 * used to fix the Moodle API returning assignments in the past in the "upcoming events" endpoint
@@ -41,10 +42,14 @@ fun MoodleEvent.toMoodleAssignment() = MoodleAssignment(
 	state = when {
 		// overdue but the user can still submit something
 		overdue && action != null -> MoodleAssignmentState.OVERDUE
+
 		// overdue but the user cannot submit - fixes #46
 		overdue -> MoodleAssignmentState.PAST
+
 		action?.actionable == true -> MoodleAssignmentState.DUE
+
 		action?.actionable == false -> MoodleAssignmentState.CLOSED
+
 		else -> MoodleAssignmentState.DONE
 	},
 	course = course,

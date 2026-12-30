@@ -18,7 +18,13 @@ import me.snoty.core.flow.Workflow
 import me.snoty.core.node.NodeId
 import me.snoty.core.node.NodeType
 import me.snoty.core.user.UserId
-import me.snoty.node.*
+import me.snoty.node.FlowNode
+import me.snoty.node.Node
+import me.snoty.node.NodePosition
+import me.snoty.node.NodeProperties
+import me.snoty.node.NodeSettings
+import me.snoty.node.NodeWithSettings
+import me.snoty.node.StandaloneNode
 import me.snoty.utils.bson.encode
 import org.bson.conversions.Bson
 import org.koin.core.annotation.Named
@@ -38,7 +44,7 @@ class MongoNodeService(
 			Filters.and(
 				if (userId != null) Filters.eq(MongoNode::userId, userId) else Filters.EMPTY,
 				Filters.eq(MongoNode::_id, id.objectId),
-			)
+			),
 		).firstOrNull() ?: return null
 
 		val settings = settingsDeserializationService.deserializeOrInvalid(mongoNode)
@@ -46,7 +52,7 @@ class MongoNodeService(
 	}
 
 	override fun getByFlow(flowId: FlowId): Flow<FlowNode> = collection.find(
-		Filters.eq(MongoNode::flowId, flowId.objectId)
+		Filters.eq(MongoNode::flowId, flowId.objectId),
 	).map { node ->
 		val settings = settingsDeserializationService.deserializeOrInvalid(node)
 		node.toRelational(settings)
@@ -56,7 +62,7 @@ class MongoNodeService(
 		Filters.and(
 			Filters.eq(MongoNode::userId, userId),
 			Filters.eq(MongoNode::type, type),
-		)
+		),
 	).map {
 		val settings = settingsDeserializationService.deserializeOrInvalid(it)
 		it.toStandalone(settings)
@@ -94,8 +100,8 @@ class MongoNodeService(
 			Filters.eq(MongoNode::_id, from.objectId),
 			Updates.combine(
 				Updates.addToSet(MongoNode::next, to.objectId),
-				Updates.set(MongoNode::modifiedAt, Clock.System.now())
-			)
+				Updates.set(MongoNode::modifiedAt, Clock.System.now()),
+			),
 		)
 
 		return NodeServiceResults.NodeConnected(from, to)
@@ -106,8 +112,8 @@ class MongoNodeService(
 			Filters.eq(MongoNode::_id, from.objectId),
 			Updates.combine(
 				Updates.pull(MongoNode::next, to.objectId),
-				Updates.set(MongoNode::modifiedAt, Clock.System.now())
-			)
+				Updates.set(MongoNode::modifiedAt, Clock.System.now()),
+			),
 		)
 
 		return NodeServiceResults.NodeDisconnected(from, to)
@@ -115,7 +121,7 @@ class MongoNodeService(
 
 	override suspend fun updateSettings(node: Node, settings: NodeSettings) = updateNode(
 		node,
-		listOf(Updates.set(MongoNode::settings, collection.codecRegistry.encode(settings)))
+		listOf(Updates.set(MongoNode::settings, collection.codecRegistry.encode(settings))),
 	)
 
 	override suspend fun patch(node: Node, patchRequest: NodePatch): ServiceResult = updateNode(
@@ -126,18 +132,19 @@ class MongoNodeService(
 			patchRequest.properties?.let { Updates.set(MongoNode::properties, it) },
 			patchRequest.settings?.let {
 				Updates.set(MongoNode::settings, collection.codecRegistry.encode(it))
-			}
-		)
+			},
+		),
 	)
 
 	private suspend fun updateNode(node: Node, updates: Collection<Bson>): ServiceResult {
 		val result = collection.findOneAndUpdate(
 			Filters.eq(MongoNode::_id, node.objectId),
 			Updates.combine(*updates.toTypedArray(), Updates.set(MongoNode::modifiedAt, Clock.System.now())),
-			FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER)
+			FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER),
 		)
 		return when (result) {
 			null -> NodeServiceResults.NodeNotFoundError(node.id)
+
 			else -> {
 				val settings = settingsDeserializationService.deserializeOrInvalid(result)
 				NodeServiceResults.NodeUpdated(result.toStandalone(settings))
@@ -149,7 +156,7 @@ class MongoNodeService(
 		val result = collection.deleteOne(Filters.eq(MongoNode::_id, node.objectId))
 		collection.updateMany(
 			Filters.eq(MongoNode::flowId, node.flowId.objectId),
-			Updates.pull(MongoNode::next, node.objectId)
+			Updates.pull(MongoNode::next, node.objectId),
 		)
 		return when {
 			result.deletedCount == 0L -> NodeServiceResults.NodeNotFoundError(node.id)

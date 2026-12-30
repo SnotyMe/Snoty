@@ -1,6 +1,8 @@
 package me.snoty.backend.authentication
 
-import io.ktor.openapi.*
+import io.ktor.openapi.JsonSchema
+import io.ktor.openapi.JsonSchemaDiscriminator
+import io.ktor.openapi.JsonSchemaInference
 import kotlinx.coroutines.runBlocking
 import me.snoty.backend.adapter.Adapter
 import me.snoty.backend.adapter.primaryType
@@ -46,14 +48,16 @@ interface AuthenticationAdapter : Adapter {
 			buildAuthenticationMetadata(OnBuildAuthenticationMetadata(event.koin))
 		}
 
-		event.koin.loadModules(listOf(
-			module {
-				single { metadata }
-			}
-		))
+		event.koin.loadModules(
+			listOf(
+				module {
+					single { metadata }
+				},
+			),
+		)
 	}
 
-    companion object {
+	companion object {
 		const val CONFIG_GROUP = "authentication"
 	}
 }

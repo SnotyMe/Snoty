@@ -16,28 +16,34 @@ import com.mongodb.kotlin.client.coroutine.MongoClient as CoroutineMongoClient
 data class MongoClients(
 	val coroutinesDatabase: MongoDatabase,
 	val coroutinesClient: CoroutineMongoClient,
-	val syncClient: SyncMongoClient
+	val syncClient: SyncMongoClient,
 )
 
 @Single
 class MongoStartup(private val commandListeners: List<CommandListener>) {
-	fun createMongoClients(config: MongoConfig, codecRegistry: CodecRegistry, dbName: String = MONGO_DB_NAME): MongoClients {
+	fun createMongoClients(
+		config: MongoConfig,
+		codecRegistry: CodecRegistry,
+		dbName: String = MONGO_DB_NAME,
+	): MongoClients {
 		val logger = KotlinLogging.logger {}
 
 		val connectionString = config.connection.buildConnectionString()
 
-		logger.info { "Connecting to MongoDB at $connectionString"}
+		logger.info { "Connecting to MongoDB at $connectionString" }
 
 		fun createClientSettings(configure: MongoClientSettings.Builder.() -> Unit = {}) = MongoClientSettings.builder()
 			.codecRegistry(codecRegistry)
 			.applyConnectionString(ConnectionString(connectionString))
 			.apply {
 				config.authentication?.let {
-					credential(MongoCredential.createCredential(
-						it.username.value,
-						it.authDatabase.value,
-						it.password.value.toCharArray(),
-					))
+					credential(
+						MongoCredential.createCredential(
+							it.username.value,
+							it.authDatabase.value,
+							it.password.value.toCharArray(),
+						),
+					)
 				}
 			}
 			.apply(configure)
@@ -53,24 +59,24 @@ class MongoStartup(private val commandListeners: List<CommandListener>) {
 
 		val syncMongoClient = SyncMongoClients.create(createClientSettings())
 
-		logger.info { "Successfully established MongoDB connection"}
+		logger.info { "Successfully established MongoDB connection" }
 
 		return MongoClients(mongoDB, mongoClient, syncMongoClient)
 	}
 }
 
 @Single
-fun provideMongoClients(mongoStartup: MongoStartup, config: MongoConfig, codecRegistry: CodecRegistry): MongoClients
-	= mongoStartup.createMongoClients(config, codecRegistry)
+fun provideMongoClients(mongoStartup: MongoStartup, config: MongoConfig, codecRegistry: CodecRegistry): MongoClients =
+	mongoStartup.createMongoClients(config, codecRegistry)
 
 @Single
-fun provideMongoDatabase(mongoClients: MongoClients): MongoDatabase
-	= mongoClients.coroutinesDatabase
+fun provideMongoDatabase(mongoClients: MongoClients): MongoDatabase =
+	mongoClients.coroutinesDatabase
 
 @Single
-fun provideSyncMongoClient(mongoClients: MongoClients): SyncMongoClient
-	= mongoClients.syncClient
+fun provideSyncMongoClient(mongoClients: MongoClients): SyncMongoClient =
+	mongoClients.syncClient
 
 @Single
-fun provideCoroutinesMongoClient(mongoClients: MongoClients): CoroutineMongoClient
-	= mongoClients.coroutinesClient
+fun provideCoroutinesMongoClient(mongoClients: MongoClients): CoroutineMongoClient =
+	mongoClients.coroutinesClient

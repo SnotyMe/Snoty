@@ -8,11 +8,20 @@ import com.mongodb.kotlin.client.coroutine.MongoDatabase
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
-import me.snoty.backend.database.mongo.*
+import me.snoty.backend.database.mongo.FLOW_COLLECTION_NAME
+import me.snoty.backend.database.mongo.NODE_COLLECTION_NAME
+import me.snoty.backend.database.mongo.aggregate
+import me.snoty.backend.database.mongo.deserializeOrInvalid
+import me.snoty.backend.database.mongo.objectId
+import me.snoty.backend.database.mongo.toFlowId
 import me.snoty.backend.wiring.node.MongoNode
 import me.snoty.backend.wiring.node.NodeSettingsDeserializationService
 import me.snoty.backend.wiring.node.toRelational
-import me.snoty.core.flow.*
+import me.snoty.core.flow.FlowId
+import me.snoty.core.flow.StandaloneWorkflow
+import me.snoty.core.flow.Workflow
+import me.snoty.core.flow.WorkflowSettings
+import me.snoty.core.flow.WorkflowWithNodes
 import me.snoty.core.user.UserId
 import org.bson.codecs.pojo.annotations.BsonId
 import org.bson.types.ObjectId
@@ -43,7 +52,7 @@ class MongoFlowService(
 	}
 
 	override fun query(userId: UserId): Flow<StandaloneWorkflow> = collection.find(
-		Filters.eq(MongoWorkflow::userId.name, userId)
+		Filters.eq(MongoWorkflow::userId.name, userId),
 	).map {
 		it.toStandalone()
 	}
@@ -57,7 +66,7 @@ class MongoFlowService(
 			Filters.and(
 				Filters.eq(MongoWorkflow::userId.name, userId),
 				Filters.eq(MongoWorkflow::_id.name, flowId.objectId),
-			)
+			),
 		)
 		.firstOrNull()
 		?.toStandalone()
@@ -67,8 +76,8 @@ class MongoFlowService(
 			match(
 				Filters.and(
 					if (userId != null) Filters.eq(MongoWorkflow::userId.name, userId) else Filters.empty(),
-					Filters.eq(MongoWorkflow::_id.name, flowId.objectId)
-				)
+					Filters.eq(MongoWorkflow::_id.name, flowId.objectId),
+				),
 			),
 			lookup(
 				/* from = */ NODE_COLLECTION_NAME,
@@ -85,8 +94,8 @@ class MongoFlowService(
 			Filters.eq(MongoWorkflow::_id.name, flow.objectId),
 			Updates.combine(
 				Updates.set(MongoWorkflow::name.name, name),
-				Updates.set(MongoWorkflow::modifiedAt.name, Clock.System.now())
-			)
+				Updates.set(MongoWorkflow::modifiedAt.name, Clock.System.now()),
+			),
 		)
 	}
 
@@ -95,7 +104,7 @@ class MongoFlowService(
 			Filters.eq(MongoWorkflow::_id.name, flow.objectId),
 			Updates.combine(
 				Updates.set(MongoWorkflow::settings.name, settings),
-				Updates.set(MongoWorkflow::modifiedAt.name, Clock.System.now())
+				Updates.set(MongoWorkflow::modifiedAt.name, Clock.System.now()),
 			),
 		)
 	}

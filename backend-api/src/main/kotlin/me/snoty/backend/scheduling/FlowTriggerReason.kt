@@ -6,5 +6,5 @@ import kotlinx.serialization.Serializable
 enum class FlowTriggerReason {
 	Unknown,
 	Scheduled,
-	Manual
+	Manual,
 }

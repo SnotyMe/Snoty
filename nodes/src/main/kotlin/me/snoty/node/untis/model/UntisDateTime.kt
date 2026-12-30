@@ -1,6 +1,10 @@
 package me.snoty.node.untis.model
 
-import kotlinx.datetime.*
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toInstant
+import kotlinx.datetime.toJavaLocalDateTime
+import kotlinx.datetime.toKotlinLocalDateTime
+import kotlinx.datetime.toLocalDateTime
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.descriptors.PrimitiveKind
@@ -19,10 +23,12 @@ import kotlin.time.Instant
 
 @Serializable(with = UntisDateTime.Companion::class)
 data class UntisDateTime(
-	val dateTime: Instant
+	val dateTime: Instant,
 ) {
 	companion object : Serializer()
-	open class Serializer internal constructor(private val timeZone: TimeZone = TimeZone.currentSystemDefault()) : KSerializer<UntisDateTime>, Codec<UntisDateTime> {
+	open class Serializer internal constructor(
+		private val timeZone: TimeZone = TimeZone.currentSystemDefault(),
+	) : KSerializer<UntisDateTime>, Codec<UntisDateTime> {
 		// kotlinx.serialization
 		override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("UntisDateTime", PrimitiveKind.STRING)
 
@@ -43,20 +49,20 @@ data class UntisDateTime(
 		// BSON
 		override fun getEncoderClass(): Class<UntisDateTime> = UntisDateTime::class.java
 
-		override fun encode(writer: BsonWriter, value: UntisDateTime, encoderContext: EncoderContext)
-			= writer.writeDateTime(value.dateTime.toEpochMilliseconds())
+		override fun encode(writer: BsonWriter, value: UntisDateTime, encoderContext: EncoderContext) = writer.writeDateTime(
+			value.dateTime.toEpochMilliseconds(),
+		)
 
-		override fun decode(reader: BsonReader, decoderContext: DecoderContext): UntisDateTime
-			= UntisDateTime(Instant.fromEpochMilliseconds(reader.readDateTime()))
+		override fun decode(reader: BsonReader, decoderContext: DecoderContext): UntisDateTime = UntisDateTime(
+			Instant.fromEpochMilliseconds(reader.readDateTime()),
+		)
 	}
 
-	override fun toString(): String {
-		return dateTime.toString()
-	}
+	override fun toString(): String =
+		dateTime.toString()
 
-	fun toLocalDateTime(): LocalDateTime {
-		return dateTime.toLocalDateTime(TimeZone.UTC).toJavaLocalDateTime()
-	}
+	fun toLocalDateTime(): LocalDateTime =
+		dateTime.toLocalDateTime(TimeZone.UTC).toJavaLocalDateTime()
 
 	override fun equals(other: Any?): Boolean {
 		if (super.equals(other)) return true

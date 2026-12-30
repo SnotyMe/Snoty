@@ -15,19 +15,20 @@ import kotlin.concurrent.withLock
 class JobRunrReconnecter(
 	@Named(MANAGEMENT_EXECUTOR)
 	private val managementPool: ScheduledExecutorService,
-	private val backgroundJobServer: BackgroundJobServer
+	private val backgroundJobServer: BackgroundJobServer,
 ) {
 	private val logger = KotlinLogging.logger {}
 
 	private val lock = ReentrantLock()
 	private var reconnectThread: Thread? = null
 
+	@Suppress("detekt:MagicNumber")
 	fun startReconnectLoop() {
 		managementPool.scheduleAtFixedRate(
 			::checkAndReconnect,
 			0,
 			30,
-			TimeUnit.SECONDS
+			TimeUnit.SECONDS,
 		)
 	}
 

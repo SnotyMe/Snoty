@@ -41,7 +41,7 @@ fun provideJobRunr(
 		.useBackgroundJobServer(backgroundJobServerConfiguration, false)
 		.useDashboard(
 			JobRunrDashboardWebServerConfiguration.usingStandardDashboardConfiguration()
-				.andPort(8082)
+				.andPort(8082),
 		)
 		.initialize()
 
@@ -51,9 +51,13 @@ fun provideJobRunr(
 }
 
 @Single
-fun provideJobRunrJobRequestScheduler(configurationResult: JobRunrConfiguration.JobRunrConfigurationResult): JobRequestScheduler =
+fun provideJobRunrJobRequestScheduler(
+	configurationResult: JobRunrConfiguration.JobRunrConfigurationResult,
+): JobRequestScheduler =
 	configurationResult.jobRequestScheduler
 
 @Single
-fun provideJobRunrBackgroundJobServer(configurationResult: JobRunrConfiguration.JobRunrConfigurationResult): BackgroundJobServer =
+fun provideJobRunrBackgroundJobServer(
+	configurationResult: JobRunrConfiguration.JobRunrConfigurationResult,
+): BackgroundJobServer =
 	configurationResult.backgroundJobServer

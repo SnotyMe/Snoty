@@ -25,7 +25,7 @@ class SqlAdapter : DatabaseAdapter {
 	override fun autoconfigure(event: Adapter.OnAutoconfigure) {
 		event.configLoaderBuilder.addProperties(
 			// default to SQL w/ SQLite
-			"${DatabaseAdapter.CONFIG_GROUP}.adapter" to supportedTypes.first()
+			"${DatabaseAdapter.CONFIG_GROUP}.adapter" to supportedTypes.first(),
 		)
 	}
 }
@@ -34,5 +34,5 @@ class SqlAdapter : DatabaseAdapter {
  * Workaround because hoplite "can only decode into data classes"
  */
 data class SqlConfigWrapper(
-	val sql: HikariDataSource
+	val sql: HikariDataSource,
 )

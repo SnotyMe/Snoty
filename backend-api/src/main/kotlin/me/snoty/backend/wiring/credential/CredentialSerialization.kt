@@ -15,13 +15,13 @@ import kotlin.reflect.KClass
 @Single
 @Named("credentials")
 fun provideCredentialSerializersModule() = SerializersModule {
-    val contributors = ServiceLoader.load(CredentialDefinitionContributor::class.java)
+	val contributors = ServiceLoader.load(CredentialDefinitionContributor::class.java)
 
-    polymorphic(Credential::class) {
-        for (contributor in contributors) {
-            @Suppress("UNCHECKED_CAST")
-            val subclass = contributor.clazz.kotlin as KClass<Credential>
-            subclass(subclass, subclass.serializer())
-        }
-    }
+	polymorphic(Credential::class) {
+		for (contributor in contributors) {
+			@Suppress("UNCHECKED_CAST")
+			val subclass = contributor.clazz.kotlin as KClass<Credential>
+			subclass(subclass, subclass.serializer())
+		}
+	}
 }

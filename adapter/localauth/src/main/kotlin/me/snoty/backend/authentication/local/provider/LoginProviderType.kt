@@ -15,10 +15,13 @@ abstract class LoginProviderType<C : Any>(
 	protected abstract fun create(instanceId: String, config: C): LoginProvider
 
 	fun create(instanceId: String, configLoader: ConfigLoader): LoginProvider =
-		create(instanceId, loadConfig(
-			configLoader,
-			"${AuthenticationAdapter.CONFIG_GROUP}.${LocalAuthConfig::providers.name}.$instanceId"
-		))
+		create(
+			instanceId,
+			loadConfig(
+				configLoader,
+				"${AuthenticationAdapter.CONFIG_GROUP}.${LocalAuthConfig::providers.name}.$instanceId",
+			),
+		)
 }
 
 inline fun <reified C : Any> loginProviderConfig(): (ConfigLoader, String) -> C =

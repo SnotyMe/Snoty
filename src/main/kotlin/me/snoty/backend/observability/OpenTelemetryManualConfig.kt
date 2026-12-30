@@ -41,8 +41,8 @@ internal fun getManualOpenTelemetry(koin: Koin, config: OtelConfig, metadata: Re
 	return OpenTelemetrySdk.builder()
 		.setPropagators(
 			ContextPropagators.create(
-				TextMapPropagator.composite(propagators)
-			)
+				TextMapPropagator.composite(propagators),
+			),
 		)
 		.also {
 			config.traces?.build(koin, metadata)
@@ -62,6 +62,7 @@ private fun OtelTracingConfig.build(koin: Koin, metadata: Resource): SdkTracerPr
 			.setEndpoint(endpoint)
 			.setHeaders { headers }
 			.build()
+
 		OtelTransport.HTTP -> OtlpHttpSpanExporter.builder()
 			.setEndpoint(endpoint)
 			.setHeaders { headers }
@@ -88,6 +89,7 @@ private fun OtelLoggingConfig.build(metadata: Resource): SdkLoggerProvider {
 			.setEndpoint(endpoint)
 			.setHeaders { headers }
 			.build()
+
 		OtelTransport.HTTP -> OtlpHttpLogRecordExporter.builder()
 			.setEndpoint(endpoint)
 			.setHeaders { headers }

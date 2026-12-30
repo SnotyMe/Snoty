@@ -14,7 +14,11 @@ import me.snoty.backend.authentication.AuthenticationProvider
 import me.snoty.backend.authentication.Role
 import me.snoty.backend.database.mongo.EMPTY
 import me.snoty.backend.database.mongo.objectId
-import me.snoty.backend.wiring.credential.dto.*
+import me.snoty.backend.wiring.credential.dto.CredentialDefinitionWithStatisticsDto
+import me.snoty.backend.wiring.credential.dto.CredentialDto
+import me.snoty.backend.wiring.credential.dto.CredentialScope
+import me.snoty.backend.wiring.credential.dto.EnumeratedCredentialDto
+import me.snoty.backend.wiring.credential.dto.PotentiallyAccessibleCredentialDto
 import me.snoty.core.user.UserId
 import me.snoty.extension.credential.Credential
 import me.snoty.extension.credential.CredentialService
@@ -32,7 +36,7 @@ class MongoCredentialService(
 	db: MongoDatabase,
 	private val registry: CredentialDefinitionRegistryInternal,
 	private val authenticationProvider: AuthenticationProvider,
-	private val codecRegistry: CodecRegistry
+	private val codecRegistry: CodecRegistry,
 ) : CredentialServiceInternal {
 	private val collection = db.getCollection<MongoCredential>("credentials")
 
@@ -42,7 +46,7 @@ class MongoCredentialService(
 		role: Role?,
 		name: String,
 		credentialType: String,
-		data: Credential
+		data: Credential,
 	): CredentialDto {
 		val definition = registry.lookupByType(credentialType)
 
@@ -53,7 +57,7 @@ class MongoCredentialService(
 			roleRequired = role?.name,
 			type = definition.type,
 			name = name,
-			data = data
+			data = data,
 		)
 
 		collection.insertOne(credential)
@@ -68,18 +72,18 @@ class MongoCredentialService(
 
 		val matchFilter = Filters.and(
 			Filters.`in`(MongoCredential::type, types),
-			CredentialFilters.credentialVisible(userId, userRoles)
+			CredentialFilters.credentialVisible(userId, userRoles),
 		)
 		val count = "count"
 		val pipeline = listOf(
 			Aggregates.match(matchFilter),
 			Aggregates.group(
 				MongoCredential::type.projection,
-			Accumulators.sum(count, 1L)
-			)
+				Accumulators.sum(count, 1L),
+			),
 		)
 
-		val byType= collection.aggregate<Document>(pipeline)
+		val byType = collection.aggregate<Document>(pipeline)
 			.toList()
 			.associate { doc ->
 				val id = doc.getString(MongoCredential::_id.name)
@@ -92,22 +96,19 @@ class MongoCredentialService(
 				type = definition.type,
 				displayName = definition.displayName,
 				schema = definition.schema,
-				count = byType[definition.type] ?: 0
+				count = byType[definition.type] ?: 0,
 			)
 		}.sortedByDescending { it.count }
 	}
 
-	override suspend fun enumerateCredentials(
-		userId: UserId,
-		credentialType: String
-	): Flow<EnumeratedCredentialDto> {
+	override suspend fun enumerateCredentials(userId: UserId, credentialType: String): Flow<EnumeratedCredentialDto> {
 		val roles = authenticationProvider.getRolesById(userId)
 
 		return collection.find(
 			Filters.and(
 				Filters.eq(MongoCredential::type, credentialType),
-				CredentialFilters.credentialVisible(userId, roles)
-			)
+				CredentialFilters.credentialVisible(userId, roles),
+			),
 		).map {
 			EnumeratedCredentialDto(
 				id = it._id.toHexString(),
@@ -119,7 +120,7 @@ class MongoCredentialService(
 
 	override suspend fun listCredentials(
 		userId: UserId,
-		credentialType: String?
+		credentialType: String?,
 	): Flow<PotentiallyAccessibleCredentialDto> {
 		val userRoles = authenticationProvider.getRolesById(userId)
 		val credentialTypeDefinition = credentialType?.let(registry::lookupByType)
@@ -127,8 +128,8 @@ class MongoCredentialService(
 		return collection.find(
 			Filters.and(
 				if (credentialType != null) Filters.eq(MongoCredential::type, credentialType) else Filters.EMPTY,
-				CredentialFilters.credentialVisible(userId, userRoles)
-			)
+				CredentialFilters.credentialVisible(userId, userRoles),
+			),
 		).map { credential ->
 			val accessible = credential.canReadAndWrite(userId, userRoles)
 			credential.toPotentiallyAccessibleDto(
@@ -142,10 +143,12 @@ class MongoCredentialService(
 	override suspend fun get(userId: UserId, credentialId: String): PotentiallyAccessibleCredentialDto? {
 		val userRoles = authenticationProvider.getRolesById(userId)
 		val credential = collection
-			.find(Filters.and(
-				Filters.eq(MongoCredential::_id, credentialId.objectId),
-				CredentialFilters.credentialVisible(userId, userRoles)
-			))
+			.find(
+				Filters.and(
+					Filters.eq(MongoCredential::_id, credentialId.objectId),
+					CredentialFilters.credentialVisible(userId, userRoles),
+				),
+			)
 			.firstOrNull()
 			?: return null
 
@@ -158,22 +161,22 @@ class MongoCredentialService(
 		)
 	}
 
-	override suspend fun resolve(
-		userId: UserId,
-		credentialId: String
-	): ResolvedCredential<out Credential>? = resolveImpl(userId = userId, credentialId = credentialId) {
-		registry.lookupByType(it.type).clazz.kotlin
-	}
+	override suspend fun resolve(userId: UserId, credentialId: String): ResolvedCredential<out Credential>? =
+		resolveImpl(userId = userId, credentialId = credentialId) {
+			registry.lookupByType(it.type).clazz.kotlin
+		}
 
 	override suspend fun <T : Credential> resolve(
 		userId: UserId,
 		credentialId: String,
-		type: KClass<T>
+		type: KClass<T>,
 	): ResolvedCredential<T>? = resolveImpl(userId, credentialId) {
 		val definition = registry.lookupByType(it.type)
 
 		if (definition.clazz != type.java) {
-			throw IllegalArgumentException("Credential type mismatch: expected ${type.qualifiedName}, got ${definition.clazz.name}")
+			throw IllegalArgumentException(
+				"Credential type mismatch: expected ${type.qualifiedName}, got ${definition.clazz.name}",
+			)
 		}
 
 		type
@@ -188,30 +191,30 @@ class MongoCredentialService(
 		val credential = collection.find(
 			Filters.and(
 				Filters.eq(MongoCredential::_id, credentialId.objectId),
-				CredentialFilters.credentialVisible(userId, userRoles)
-			)
+				CredentialFilters.credentialVisible(userId, userRoles),
+			),
 		).firstOrNull() ?: return null
 
 		val type = typeResolver(credential)
 		return ResolvedCredential(
-            id = credential._id.toHexString(),
-            type = credential.type,
-            data = codecRegistry.decode(type, credential.data)
-        )
+			id = credential._id.toHexString(),
+			type = credential.type,
+			data = codecRegistry.decode(type, credential.data),
+		)
 	}
 
 	override suspend fun <T : Credential> update(
-        userId: UserId,
-        credential: ResolvedCredential<T>,
-        name: String,
-        data: Credential
+		userId: UserId,
+		credential: ResolvedCredential<T>,
+		name: String,
+		data: Credential,
 	): CredentialDto {
 		val userRoles = authenticationProvider.getRolesById(userId)
 
 		val notFoundException = NotFoundException("Credential ${credential.id} not found or access denied")
 
 		val old = collection.find(
-			Filters.eq(MongoCredential::_id, credential.id.objectId)
+			Filters.eq(MongoCredential::_id, credential.id.objectId),
 		).firstOrNull() ?: throw notFoundException
 
 		if (!old.canReadAndWrite(userId, userRoles)) throw notFoundException
@@ -222,21 +225,20 @@ class MongoCredentialService(
 			Filters.eq(MongoCredential::_id, credential.id.objectId),
 			Updates.combine(
 				Updates.set(MongoCredential::name, name),
-				Updates.set(MongoCredential::data, dataDocument)
+				Updates.set(MongoCredential::data, dataDocument),
 			),
 		)
 
 		val new = collection.find(
-			Filters.eq(MongoCredential::_id, credential.id.objectId)
+			Filters.eq(MongoCredential::_id, credential.id.objectId),
 		).firstOrNull() ?: throw notFoundException
 
 		val definition = registry.lookupByType(old.type)
 		return new.toDto(codecRegistry, definition)
 	}
 
-	override suspend fun delete(credential: ResolvedCredential<*>): Boolean {
-		return collection.deleteOne(
-			Filters.eq(MongoCredential::_id, credential.id.objectId)
+	override suspend fun delete(credential: ResolvedCredential<*>): Boolean =
+		collection.deleteOne(
+			Filters.eq(MongoCredential::_id, credential.id.objectId),
 		).deletedCount == 1L
-	}
 }

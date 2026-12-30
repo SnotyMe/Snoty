@@ -30,20 +30,22 @@ class SqlMigrator(
 	suspend fun migrate() {
 		logger.info { "Migrating database using Flyway..." }
 
-		val sanitizedVersion = buildInfo.version.replace("(\\d+\\.\\d+.\\d+).*".toRegex()) { it.groupValues[1] }
+		val sanitizedVersion = buildInfo.version.replace("""(\d+\.\d+.\d+).*""".toRegex()) { it.groupValues[1] }
 		val flyway = Flyway.configure()
 			.loggers("slf4j")
 			.dataSource(dataSource)
 			.defaultSchema(dataSource.schema.orNull())
 			.locations("classpath:db/migration", "classpath:db/vendor/${database.vendor}")
-			.target("${sanitizedVersion}.${"9".repeat(10)}?")
+			.target("$sanitizedVersion.${"9".repeat(10)}?")
 			.javaMigrations(*koin.getFromAllScopes<BaseJavaMigration>().toTypedArray())
 			.validateMigrationNaming(true)
 			.ignoreMigrationPatterns("*:missing")
 			.load()
 
 		val migrationResult = flyway.migrate()
-		logger.debug { "Database migration complete. ${migrationResult.migrationsExecuted} Migrations applied. Managing dynamic tables..." }
+		logger.debug {
+			"Database migration complete. ${migrationResult.migrationsExecuted} Migrations applied. Managing dynamic tables..."
+		}
 		dynamicTableManager.manageTables()
 
 		logger.debug { "Dynamic tables managed. Verifying schema..." }

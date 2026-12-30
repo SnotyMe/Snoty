@@ -15,14 +15,14 @@ import kotlin.time.Instant
 
 class UntisDateTimeTest {
 	@Serializable
-	data class DateWrapper(val dateTime: @Serializable(with = ViennaSerializer::class) UntisDateTime) {
+	data class DateWrapper(
+		val dateTime: @Serializable(with = ViennaSerializer::class) UntisDateTime,
+	) {
 		object ViennaSerializer : UntisDateTime.Serializer(timeZone = TimeZone.of("Europe/Vienna"))
 		companion object {
 			fun makeJson(date: String) = """{"dateTime":"$date"}"""
-			fun decode(date: String): UntisDateTime {
-				return Json
-					.decodeFromString<DateWrapper>(makeJson(date)).dateTime
-			}
+			fun decode(date: String): UntisDateTime =
+				Json.decodeFromString<DateWrapper>(makeJson(date)).dateTime
 		}
 	}
 
@@ -52,12 +52,12 @@ class UntisDateTimeTest {
 			// CEST = UTC + 2 => UTC (snoty) = CEST (untis) - 2
 			test(
 				"2024-07-27T07:45:00Z",
-				"2024-07-27T09:45"
+				"2024-07-27T09:45",
 			)
 			// CET = UTC + 1 => UTC (snoty) = CEST (untis) - 1
 			test(
 				"2024-11-06T08:45:00Z",
-				"2024-11-06T09:45"
+				"2024-11-06T09:45",
 			)
 		}
 	}

@@ -1,9 +1,15 @@
 package me.snoty.backend.server.resources.wiring.flow
 
-import io.ktor.http.*
-import io.ktor.server.request.*
-import io.ktor.server.response.*
-import io.ktor.server.routing.*
+import io.ktor.http.ContentDisposition
+import io.ktor.http.HttpHeaders
+import io.ktor.server.request.receive
+import io.ktor.server.request.receiveNullable
+import io.ktor.server.response.header
+import io.ktor.server.response.respond
+import io.ktor.server.routing.Route
+import io.ktor.server.routing.get
+import io.ktor.server.routing.post
+import io.ktor.server.routing.route
 import kotlinx.serialization.Serializable
 import me.snoty.backend.utils.getUser
 import me.snoty.backend.wiring.flow.ImportFlow
@@ -33,18 +39,18 @@ fun Route.flowExportImportResource() {
 			call.response.header(
 				HttpHeaders.ContentDisposition,
 				ContentDisposition.Attachment.withParameter(ContentDisposition.Parameters.FileName, "${flow.name}.json")
-					.toString()
+					.toString(),
 			)
 			call.respond(exported)
 		}
-		
+
 		post("export") {
 			val options: ExportOptions? = call.receiveNullable()
 			val flow = getPersonalFlowOrNull() ?: return@post
 
 			val censor = options?.withSensitiveData?.let { !it } ?: true
 			val exported = exportService.export(flow, censor = censor)
-			
+
 			call.respond(exported)
 		}
 	}

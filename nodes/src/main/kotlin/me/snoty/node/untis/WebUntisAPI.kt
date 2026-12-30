@@ -1,19 +1,27 @@
 package me.snoty.node.untis
 
 import io.github.oshai.kotlinlogging.KotlinLogging
-import io.ktor.client.*
-import io.ktor.client.call.*
-import io.ktor.client.plugins.contentnegotiation.*
-import io.ktor.client.request.*
-import io.ktor.client.statement.*
-import io.ktor.http.*
-import io.ktor.serialization.kotlinx.*
-import io.ktor.serialization.kotlinx.json.*
-import io.ktor.util.reflect.*
+import io.ktor.client.HttpClient
+import io.ktor.client.call.body
+import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.request.header
+import io.ktor.client.request.post
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.ContentType
+import io.ktor.http.URLBuilder
+import io.ktor.http.path
+import io.ktor.serialization.kotlinx.json.json
+import io.ktor.serialization.kotlinx.serialization
+import io.ktor.util.reflect.TypeInfo
+import io.ktor.util.reflect.typeInfo
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import me.snoty.node.untis.param.UntisParam
-import me.snoty.utils.http.jsonrpc.*
+import me.snoty.utils.http.jsonrpc.JsonRpc
+import me.snoty.utils.http.jsonrpc.JsonRpcRequest
+import me.snoty.utils.http.jsonrpc.JsonRpcResponse
+import me.snoty.utils.http.jsonrpc.rpcConfig
+import me.snoty.utils.http.jsonrpc.setRpcBody
 import org.koin.core.annotation.Factory
 
 interface WebUntisAPI {
@@ -26,7 +34,8 @@ interface WebUntisAPI {
  * Interfaces cannot have reified type parameters, so this extension function
  * is a workaround to bridge this gap
  */
-suspend inline fun <reified T> WebUntisAPI.request(request: UntisRequest): T = request<T>(typeInfo<JsonRpcResponse<T>>(), request).result
+suspend inline fun <reified T> WebUntisAPI.request(request: UntisRequest): T =
+	request<T>(typeInfo<JsonRpcResponse<T>>(), request).result
 
 @Factory
 class WebUntisAPIImpl(client: HttpClient) : WebUntisAPI {
@@ -34,15 +43,18 @@ class WebUntisAPIImpl(client: HttpClient) : WebUntisAPI {
 	private val httpClient = client.rpcConfig {
 		install(ContentNegotiation) {
 			json()
-			serialization(ContentType.Application.JsonRpc, Json {
-				encodeDefaults = true
-				isLenient = true
-				allowSpecialFloatingPointValues = true
-				allowStructuredMapKeys = true
-				prettyPrint = false
-				useArrayPolymorphism = false
-				ignoreUnknownKeys = true
-			})
+			serialization(
+				ContentType.Application.JsonRpc,
+				Json {
+					encodeDefaults = true
+					isLenient = true
+					allowSpecialFloatingPointValues = true
+					allowStructuredMapKeys = true
+					prettyPrint = false
+					useArrayPolymorphism = false
+					ignoreUnknownKeys = true
+				},
+			)
 		}
 	}
 

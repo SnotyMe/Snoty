@@ -19,10 +19,10 @@ class MigrateFlowTriggerReason : MongoMigration("0.3.1") {
 	
 	override suspend fun execute(database: MongoDatabase) {
 		val collection = getCollection(database)
-		reasons.forEach { 
+		reasons.forEach {
 			collection.updateMany(
 				Filters.eq("triggeredBy._t", it),
-				Updates.set("triggeredBy", it)
+				Updates.set("triggeredBy", it),
 			)
 		}
 	}
@@ -32,15 +32,15 @@ class MigrateFlowTriggerReason : MongoMigration("0.3.1") {
 		reasons.forEach {
 			collection.updateMany(
 				Filters.eq("triggeredBy", it),
-				Updates.rename("triggeredBy", "ogTriggeredBy")
+				Updates.rename("triggeredBy", "ogTriggeredBy"),
 			)
 			collection.updateMany(
 				Filters.eq("ogTriggeredBy", it),
-				Updates.set("triggeredBy", it)
+				Updates.set("triggeredBy", it),
 			)
 			collection.updateMany(
 				Filters.eq("ogTriggeredBy", it),
-				Updates.unset("ogTriggeredBy")
+				Updates.unset("ogTriggeredBy"),
 			)
 		}
 	}

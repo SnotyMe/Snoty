@@ -1,7 +1,7 @@
 package me.snoty.backend.server.resources
 
-import io.ktor.server.response.*
-import io.ktor.server.routing.*
+import io.ktor.server.response.respond
+import io.ktor.server.routing.get
 import kotlinx.serialization.Serializable
 import me.snoty.backend.build.BuildInfo
 import me.snoty.backend.server.routing.Resource
@@ -15,18 +15,20 @@ import kotlin.time.Instant
 data class AboutResponse(
 	val serverTime: Instant,
 	val hostname: String,
-	val buildInfo: BuildInfo
+	val buildInfo: BuildInfo,
 )
 
 @Single
 @Named("about")
-fun AboutResource(buildInfo: BuildInfo) = Resource {
+fun aboutResource(buildInfo: BuildInfo) = Resource {
 	val hostname = InetAddress.getLocalHost().hostName
 	get("/info") {
-		call.respond(AboutResponse(
-			serverTime = Clock.System.now(),
-			hostname = hostname,
-			buildInfo = buildInfo
-		))
+		call.respond(
+			AboutResponse(
+				serverTime = Clock.System.now(),
+				hostname = hostname,
+				buildInfo = buildInfo,
+			),
+		)
 	}
 }

@@ -18,6 +18,7 @@ class UniDiffFilterFactory : FilterFactory {
 }
 
 class UniDiffFilter : Filter("unidiff") {
+	@Suppress("detekt:ThrowsCount")
 	override fun apply(value: Any?, context: TemplateContext, vararg params: Any): String {
 		val [old, new] = when (value) {
 			is Document -> {
@@ -37,7 +38,9 @@ class UniDiffFilter : Filter("unidiff") {
 				old to new
 			}
 
-			else -> throw IllegalArgumentException("UniDiff filter requires a Document or String as input, got ${value?.javaClass?.name ?: "null"}")
+			else -> throw IllegalArgumentException(
+				"UniDiff filter requires a Document or String as input, got ${value?.javaClass?.name ?: "null"}",
+			)
 		}
 
 		return computeDiff(old, new)
@@ -53,11 +56,16 @@ fun computeDiff(old: String?, new: String?): String {
 	val diff = DiffUtils.diff(old, new.toList())
 
 	val unifiedDiff = UnifiedDiffUtils.generateUnifiedDiff(
-		/* originalFileName = */ "old",
-		/* revisedFileName = */ "new",
-		/* originalLines = */ old,
-		/* patch = */ diff,
-		/* contextSize = */ 2
+		/* originalFileName = */
+		"old",
+		/* revisedFileName = */
+		"new",
+		/* originalLines = */
+		old,
+		/* patch = */
+		diff,
+		/* contextSize = */
+		2,
 	)
 
 	// skip the `--- old` and `+++ new` lines

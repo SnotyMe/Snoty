@@ -37,8 +37,8 @@ class MoodleAssignmentsNodeHandlerTest {
 
 	fun randomString() = Uuid.random().toString()
 
-	fun assignment(id: Long, due: Instant, overdue: Boolean, action: MoodleAction? = null): MoodleEvent {
-		return MoodleEvent(
+	fun assignment(id: Long, due: Instant, overdue: Boolean, action: MoodleAction? = null): MoodleEvent =
+		MoodleEvent(
 			id = id,
 			instance = id,
 			name = "Assignment $id",
@@ -52,12 +52,11 @@ class MoodleAssignmentsNodeHandlerTest {
 				shortname = "C$id",
 			),
 		)
-	}
 
 	val credential = MoodleCredential(
 		baseUrl = randomString(),
 		username = randomString(),
-		appSecret = randomString()
+		appSecret = randomString(),
 	)
 	val credentialRef = CredentialRef<MoodleCredential>(randomString())
 	val credentialService = mockk<CredentialService>().also {
@@ -89,7 +88,12 @@ class MoodleAssignmentsNodeHandlerTest {
 		val overdueEvent = assignment(2, Clock.System.now().minus(5.minutes), overdue = true, action = submitAction)
 
 		val doneEvent = assignment(10, Clock.System.now().minus(5.minutes), overdue = false, action = null)
-		val closedEvent = assignment(11, Clock.System.now().minus(1.hours), overdue = false, action = MoodleAction(name = "close", url = "", actionable = false))
+		val closedEvent = assignment(
+			11,
+			Clock.System.now().minus(1.hours),
+			overdue = false,
+			action = MoodleAction(name = "close", url = "", actionable = false),
+		)
 		val pastEvent = assignment(12, Clock.System.now().minus(1.hours), overdue = true, action = null)
 
 		DynamicTest.dynamicTest("$shouldPass should pass with $settings") {
@@ -103,7 +107,7 @@ class MoodleAssignmentsNodeHandlerTest {
 						dueEvent,
 						closedEvent,
 						pastEvent,
-					)
+					),
 				)
 
 				val nodeHandler = createNodeHandler(moodleAPI)
@@ -115,14 +119,17 @@ class MoodleAssignmentsNodeHandlerTest {
 						koin = Koin(),
 					),
 					node = mockk<NodeWithSettings>(relaxed = true),
-					input = listOf(mockk())
+					input = listOf(mockk()),
 				)
 				val output = context(ctx) {
 					every { ctx.node.settings } returns settings
 
 					nodeHandler.process(ctx.node, ctx.input)
 				}
-				assertEquals(shouldPass.sorted(), output.map { (it as BsonIntermediateData).value.getIdAsString()!!.toInt() }.sorted())
+				assertEquals(
+					shouldPass.sorted(),
+					output.map { (it as BsonIntermediateData).value.getIdAsString()!!.toInt() }.sorted(),
+				)
 			}
 		}
 	}

@@ -2,12 +2,17 @@ package me.snoty.backend.authentication.oidc
 
 import com.auth0.jwk.UrlJwkProvider
 import io.github.oshai.kotlinlogging.KotlinLogging
-import io.ktor.client.*
-import io.ktor.client.call.*
-import io.ktor.client.request.*
-import io.ktor.server.application.*
-import io.ktor.server.auth.*
-import io.ktor.server.auth.jwt.*
+import io.ktor.client.HttpClient
+import io.ktor.client.call.body
+import io.ktor.client.request.bearerAuth
+import io.ktor.client.request.get
+import io.ktor.server.application.Application
+import io.ktor.server.application.install
+import io.ktor.server.auth.Authentication
+import io.ktor.server.auth.OAuthServerSettings
+import io.ktor.server.auth.jwt.JWTPrincipal
+import io.ktor.server.auth.jwt.jwt
+import io.ktor.server.auth.oauth
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonPrimitive
@@ -40,6 +45,7 @@ open class OidcAuthenticationProvider(
 		logger.warn { "OIDC provider does not support getting User by ID" }
 		return null
 	}
+
 	override suspend fun getRolesById(userId: UserId): List<Role> {
 		logger.warn { "OIDC provider does not support getting Roles by ID" }
 		return emptyList()
@@ -92,7 +98,7 @@ open class OidcAuthenticationProvider(
 				}
 				verifier(
 					UrlJwkProvider(URI(oidcConfig.certUrl).toURL()),
-					oidcConfig.issuerUrl
+					oidcConfig.issuerUrl,
 				)
 				challenge { _, _ ->
 					call.respondStatus(UnauthorizedException("JWT is invalid"))

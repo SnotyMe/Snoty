@@ -9,9 +9,11 @@ sealed interface JobSchedule {
 	@Serializable
 	@SerialName("recurring")
 	data class Recurring(val interval: Duration) : JobSchedule
+
 	@Serializable
 	@SerialName("cron")
 	data class Cron(val expression: String) : JobSchedule
+
 	@Serializable
 	@SerialName("never")
 	object Never : JobSchedule

@@ -1,7 +1,12 @@
 package me.snoty.plugin.processor
 
 import com.google.devtools.ksp.getClassDeclarationByName
-import com.google.devtools.ksp.processing.*
+import com.google.devtools.ksp.processing.CodeGenerator
+import com.google.devtools.ksp.processing.KSPLogger
+import com.google.devtools.ksp.processing.Resolver
+import com.google.devtools.ksp.processing.SymbolProcessor
+import com.google.devtools.ksp.processing.SymbolProcessorEnvironment
+import com.google.devtools.ksp.processing.SymbolProcessorProvider
 import com.google.devtools.ksp.symbol.KSAnnotated
 import com.google.devtools.ksp.symbol.KSClassDeclaration
 import com.squareup.kotlinpoet.ClassName
@@ -13,7 +18,11 @@ import com.squareup.kotlinpoet.metadata.specs.toTypeSpec
 import me.snoty.extension.credential.CredentialDefinitionContributor
 import me.snoty.extension.credential.RegisterCredential
 import me.snoty.node.metadata.metadataJson
-import me.snoty.plugin.utils.*
+import me.snoty.plugin.utils.SpiContributor
+import me.snoty.plugin.utils.generateObjectSchema
+import me.snoty.plugin.utils.getAnnotation
+import me.snoty.plugin.utils.override
+import me.snoty.plugin.utils.writeSpiFile
 import me.snoty.utils.toTitleCase
 
 class CredentialDefinitionContributorProcessor(private val logger: KSPLogger, private val codeGenerator: CodeGenerator) : SymbolProcessor {
@@ -21,8 +30,10 @@ class CredentialDefinitionContributorProcessor(private val logger: KSPLogger, pr
 
 	private val allProcessingResults = mutableListOf<SpiContributor>()
 
-	private fun contributorName(clazz: KSClassDeclaration)
-		= ClassName(clazz.packageName.asString(), "${clazz.simpleName.asString()}Contributor")
+	private fun contributorName(clazz: KSClassDeclaration) = ClassName(
+		clazz.packageName.asString(),
+		"${clazz.simpleName.asString()}Contributor",
+	)
 
 	override fun process(resolver: Resolver): List<KSAnnotated> {
 		val newlyProcessed = resolver.getSymbolsWithAnnotation(RegisterCredential::class.qualifiedName!!)
@@ -41,7 +52,10 @@ class CredentialDefinitionContributorProcessor(private val logger: KSPLogger, pr
 		logger.info("${this::class.simpleName}: newly processed: $newlyProcessed")
 		if (newlyProcessed.isEmpty()) return emptyList()
 
-		codeGenerator.writeSpiFile(serviceQualifiedName = CredentialDefinitionContributor::class.qualifiedName!!, services = allProcessingResults)
+		codeGenerator.writeSpiFile(
+			serviceQualifiedName = CredentialDefinitionContributor::class.qualifiedName!!,
+			services = allProcessingResults,
+		)
 
 		return emptyList()
 	}
@@ -65,7 +79,7 @@ class CredentialDefinitionContributorProcessor(private val logger: KSPLogger, pr
 					.single { it.name == CredentialDefinitionContributor::type.name }
 					.override()
 					.initializer("%S", registerCredential.type)
-					.build()
+					.build(),
 			)
 			.addProperty(
 				contributorSpec
@@ -73,7 +87,7 @@ class CredentialDefinitionContributorProcessor(private val logger: KSPLogger, pr
 					.single { it.name == CredentialDefinitionContributor::displayName.name }
 					.override()
 					.initializer("%S", registerCredential.displayName.ifEmpty { registerCredential.type.toTitleCase() })
-					.build()
+					.build(),
 			)
 			.addProperty(
 				contributorSpec
@@ -81,7 +95,7 @@ class CredentialDefinitionContributorProcessor(private val logger: KSPLogger, pr
 					.single { it.name == CredentialDefinitionContributor::clazz.name }
 					.override()
 					.initializer("%T::class.java", clazz.toClassName())
-					.build()
+					.build(),
 			)
 			.addProperty(
 				contributorSpec
@@ -89,7 +103,7 @@ class CredentialDefinitionContributorProcessor(private val logger: KSPLogger, pr
 					.single { it.name == CredentialDefinitionContributor::schema.name }
 					.override()
 					.initializer("%S", metadataJson.encodeToString(objectSchema))
-					.build()
+					.build(),
 			)
 
 		fileSpec
@@ -98,7 +112,7 @@ class CredentialDefinitionContributorProcessor(private val logger: KSPLogger, pr
 			.writeTo(
 				codeGenerator = codeGenerator,
 				aggregating = false,
-				originatingKSFiles = listOf(clazz.containingFile!!)
+				originatingKSFiles = listOf(clazz.containingFile!!),
 			)
 
 		return SpiContributor(contributorClassName = contributorClassName, containingFile = clazz.containingFile!!)

@@ -9,21 +9,21 @@ import org.koin.core.annotation.Single
 annotation class InternalSqlApi
 
 interface SqlTableRegistry {
-    fun getTables(): List<Table>
-    fun getEntityStateTables(): List<EntityStateTable>
-    fun getNodePersistenceTables(): List<NodePersistenceTable<*>>
+	fun getTables(): List<Table>
+	fun getEntityStateTables(): List<EntityStateTable>
+	fun getNodePersistenceTables(): List<NodePersistenceTable<*>>
 }
 
 @Single
 @OptIn(InternalSqlApi::class)
 class SqlTableRegistryImpl(private val koin: Koin) : SqlTableRegistry {
-    override fun getTables(): List<Table> = buildList {
-        addAll(koin.getFromAllScopes<Table>())
-        addAll(getEntityStateTables())
-        addAll(getNodePersistenceTables())
-    }
+	override fun getTables(): List<Table> = buildList {
+		addAll(koin.getFromAllScopes<Table>())
+		addAll(getEntityStateTables())
+		addAll(getNodePersistenceTables())
+	}
 
-    override fun getEntityStateTables(): List<EntityStateTable> = entityStateTables
+	override fun getEntityStateTables(): List<EntityStateTable> = entityStateTables
 
-    override fun getNodePersistenceTables(): List<NodePersistenceTable<*>> = nodePersistenceTables
+	override fun getNodePersistenceTables(): List<NodePersistenceTable<*>> = nodePersistenceTables
 }

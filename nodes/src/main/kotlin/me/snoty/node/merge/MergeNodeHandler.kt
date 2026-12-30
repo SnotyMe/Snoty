@@ -8,7 +8,13 @@ import me.snoty.extension.data.iterableStructOutput
 import me.snoty.extension.schema.EmptySchema
 import me.snoty.extension.schema.FieldDefaultValue
 import me.snoty.extension.schema.FieldDescription
-import me.snoty.node.*
+import me.snoty.node.Icon
+import me.snoty.node.NodeHandleContext
+import me.snoty.node.NodeHandler
+import me.snoty.node.NodeSettings
+import me.snoty.node.NodeWithSettings
+import me.snoty.node.RegisterNode
+import me.snoty.node.getSettings
 import me.snoty.node.metadata.NodeStereotype
 import org.bson.Document
 import org.koin.core.annotation.Single
@@ -36,7 +42,7 @@ class MergeNodeHandler : NodeHandler {
 	context(ctx: NodeHandleContext)
 	override suspend fun process(
 		node: NodeWithSettings,
-		input: NodeInput
+		input: NodeInput,
 	): NodeOutput {
 		val settings = node.getSettings<MergeSettings>()
 

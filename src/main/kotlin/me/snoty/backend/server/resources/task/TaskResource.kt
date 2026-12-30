@@ -1,10 +1,12 @@
 package me.snoty.backend.server.resources.task
 
-import io.ktor.http.*
-import io.ktor.server.auth.*
-import io.ktor.server.response.*
-import io.ktor.server.routing.*
-import io.ktor.server.routing.openapi.*
+import io.ktor.http.HttpStatusCode
+import io.ktor.server.auth.authenticate
+import io.ktor.server.response.respond
+import io.ktor.server.routing.get
+import io.ktor.server.routing.openapi.describe
+import io.ktor.server.routing.post
+import io.ktor.server.routing.route
 import kotlinx.serialization.Serializable
 import me.snoty.backend.authentication.Role
 import me.snoty.backend.server.routing.Resource
@@ -26,7 +28,6 @@ fun AdminTask.toDto() = AdminTaskDto(name, displayName, schedule)
 @Single
 @Named("task")
 fun taskResources(taskManager: AdminTaskManager) = Resource {
-
 	authenticate("jwt-auth") {
 		route("/admin/tasks") {
 			get("list") {
@@ -40,7 +41,9 @@ fun taskResources(taskManager: AdminTaskManager) = Resource {
 			}
 
 			post("trigger") {
-				val action = call.queryParameters["action"] ?: return@post call.respondStatus(BadRequestException("Action is missing"))
+				val action = call.queryParameters["action"] ?: return@post call.respondStatus(
+					BadRequestException("Action is missing"),
+				)
 				call.requireAnyRole(Role.ADMIN, Role(action))
 
 				taskManager.execute(action)

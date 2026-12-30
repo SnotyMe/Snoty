@@ -1,9 +1,10 @@
 package me.snoty.backend
 
-import io.ktor.client.request.*
-import io.ktor.client.statement.*
-import io.ktor.http.*
-import io.ktor.server.routing.*
+import io.ktor.client.request.get
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.HttpStatusCode
+import io.ktor.server.routing.get
+import io.ktor.server.routing.routing
 import me.snoty.backend.test.TestConfig
 import me.snoty.backend.test.assertErrorResponse
 import me.snoty.backend.test.ktorApplicationTest
@@ -52,5 +53,4 @@ class ErrorHandlingTest {
 				assertEquals(expected, body["message"])
 			}
 		}
-
 }

@@ -35,15 +35,16 @@ class MongoEntityStateService(
 	hookRegistry: HookRegistry,
 	@Named(STATE_CODEC_REGISTRY) codecRegistry: CodecRegistry,
 ) : EntityStateService {
-	private val nodeEntityStates = mongoDB.getCollection<MongoNodeEntityStates>("${nodeType.mongoCollectionPrefix}:entityStates")
-		.withCodecRegistry(codecRegistry)
+	private val nodeEntityStates = mongoDB.getCollection<MongoNodeEntityStates>(
+		"${nodeType.mongoCollectionPrefix}:entityStates",
+	).withCodecRegistry(codecRegistry)
 
 	override suspend fun getLastState(node: Node, entityId: String): EntityState? =
 		nodeEntityStates.aggregate<EntityState>(
 			Aggregates.match(Filters.eq(MongoNodeEntityStates::_id.name, node.id)),
 			Aggregates.unwind(MongoNodeEntityStates::entities.projection),
 			Aggregates.match(Filters.eq("${MongoNodeEntityStates::entities.name}.${EntityState::id.name}", entityId)),
-			Aggregates.replaceRoot(MongoNodeEntityStates::entities.projection)
+			Aggregates.replaceRoot(MongoNodeEntityStates::entities.projection),
 		).firstOrNull()
 
 	override fun getLastStates(node: Node): Flow<EntityState> =
@@ -57,21 +58,24 @@ class MongoEntityStateService(
 
 			nodeEntityStates.upsertOne(
 				Filters.eq(MongoNodeEntityStates::_id.name, node.id),
-				Updates.addToSet(MongoNodeEntityStates::entities.name, entityState)
+				Updates.addToSet(MongoNodeEntityStates::entities.name, entityState),
 			)
 		}
 
 		suspend fun pull() {
 			nodeEntityStates.updateOne(
 				Filters.eq(MongoNodeEntityStates::_id.name, node.id),
-				Updates.pull(MongoNodeEntityStates::entities.name, Filters.eq(EntityState::id.name, id))
+				Updates.pull(MongoNodeEntityStates::entities.name, Filters.eq(EntityState::id.name, id)),
 			)
 		}
 
 		when (diff) {
 			DiffResult.Unchanged -> return
+
 			is DiffResult.Deleted -> pull()
+
 			is DiffResult.Created -> upsert()
+
 			is DiffResult.Updated -> {
 				pull()
 				upsert()
@@ -86,15 +90,17 @@ class MongoEntityStateService(
 				MongoNodeEntityStates::entities.name,
 				states
 					.filter { it.diffResult !is DiffResult.Deleted }
-					.map { it.state }
-			)
+					.map { it.state },
+			),
 		)
 	}
 
 	init {
-		hookRegistry.register(NodeDeletedHook {
-			delete(it)
-		})
+		hookRegistry.register(
+			NodeDeletedHook {
+				delete(it)
+			},
+		)
 	}
 
 	override suspend fun delete(node: Node) {
@@ -105,5 +111,5 @@ class MongoEntityStateService(
 data class MongoNodeEntityStates(
 	@BsonId
 	val _id: String,
-	val entities: Set<EntityState>
+	val entities: Set<EntityState>,
 )

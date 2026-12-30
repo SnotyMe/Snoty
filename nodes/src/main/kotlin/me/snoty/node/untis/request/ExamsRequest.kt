@@ -1,12 +1,17 @@
 package me.snoty.node.untis.request
 
 import kotlinx.serialization.Serializable
-import me.snoty.node.untis.*
+import me.snoty.node.untis.UntisApiConstants
+import me.snoty.node.untis.UntisPayload
+import me.snoty.node.untis.UntisRequest
+import me.snoty.node.untis.WebUntisAPI
+import me.snoty.node.untis.WebUntisSettings
 import me.snoty.node.untis.helpers.toUserParams
 import me.snoty.node.untis.model.UntisDate
 import me.snoty.node.untis.model.UntisExam
 import me.snoty.node.untis.model.UntisUserData
 import me.snoty.node.untis.param.ExamParams
+import me.snoty.node.untis.request
 import java.time.LocalDate
 
 suspend fun WebUntisAPI.getExams(userSettings: WebUntisSettings, userData: UntisUserData): List<UntisExam> {
@@ -22,8 +27,8 @@ suspend fun WebUntisAPI.getExams(userSettings: WebUntisSettings, userData: Untis
 					type = userData.type,
 					startDate = UntisDate(LocalDate.now()),
 					endDate = UntisDate(LocalDate.now().plusMonths(6)),
-					auth = userParams.auth
-				)
+					auth = userParams.auth,
+				),
 			)
 		},
 	)

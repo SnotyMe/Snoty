@@ -12,7 +12,7 @@ import java.time.LocalDate
 
 @Serializable(with = UntisDate.Companion::class)
 data class UntisDate(
-	val date: LocalDate
+	val date: LocalDate,
 ) {
 	companion object : KSerializer<UntisDate> {
 		override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("UntisDate", PrimitiveKind.STRING)
@@ -27,11 +27,9 @@ data class UntisDate(
 		}
 	}
 
-	override fun toString(): String {
-		return date.toString()
-	}
+	override fun toString(): String =
+		date.toString()
 
-	fun toLocalDate(): LocalDate {
-		return date
-	}
+	fun toLocalDate(): LocalDate =
+		date
 }

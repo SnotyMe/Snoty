@@ -30,6 +30,9 @@ dependencies {
 	libs.plugins.node.get().apply {
 		implementation("com.github.node-gradle.node:com.github.node-gradle.node.gradle.plugin:$version")
 	}
+	libs.plugins.detekt.get().apply {
+		implementation("dev.detekt:dev.detekt.gradle.plugin:$version")
+	}
 }
 
 publishing {

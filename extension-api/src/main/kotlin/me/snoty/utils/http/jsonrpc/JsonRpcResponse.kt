@@ -8,5 +8,5 @@ data class JsonRpcResponse<T>(
 	@SerialName("jsonrpc")
 	val jsonRpc: String,
 	val id: String,
-	val result: T
+	val result: T,
 )

@@ -1,7 +1,9 @@
 package me.snoty.node.todoist
 
-import io.ktor.http.*
-import io.ktor.server.response.*
+import io.ktor.http.HttpMethod
+import io.ktor.http.URLBuilder
+import io.ktor.server.response.respondRedirect
+import io.ktor.server.response.respondText
 import kotlinx.coroutines.flow.toList
 import kotlinx.serialization.Serializable
 import me.snoty.extension.data.NodeInput
@@ -10,7 +12,13 @@ import me.snoty.extension.data.get
 import me.snoty.extension.error.BadRequestException
 import me.snoty.extension.schema.FieldCensored
 import me.snoty.extension.state.DiffResult
-import me.snoty.node.*
+import me.snoty.node.Icon
+import me.snoty.node.NodeHandleContext
+import me.snoty.node.NodeHandler
+import me.snoty.node.NodeSettings
+import me.snoty.node.NodeWithSettings
+import me.snoty.node.RegisterNode
+import me.snoty.node.logger
 import me.snoty.node.metadata.NodeStereotype
 import me.snoty.node.persistence.NodePersistenceFactory
 import me.snoty.node.persistence.invoke
@@ -81,10 +89,12 @@ class TodoistNodeHandler(
 				?: error("No diff included in the input for ${data.id} - did you forget to add a DiffInjector node?")
 
 			suspend fun create() {
-				api.createTask(data.toTaskCreateDTO(
-					projectId = settings.projectId,
-					sectionId = settings.sectionId,
-				))
+				api.createTask(
+					data.toTaskCreateDTO(
+						projectId = settings.projectId,
+						sectionId = settings.sectionId,
+					),
+				)
 					.also { response ->
 						taskService.persistEntity(
 							node = node,
@@ -97,6 +107,7 @@ class TodoistNodeHandler(
 
 			when (diff) {
 				is DiffResult.Created -> create()
+
 				is DiffResult.Updated -> {
 					tasks.getTodoistId(data.id)
 						?.let { taskId ->
@@ -105,6 +116,7 @@ class TodoistNodeHandler(
 						}
 						?: create()
 				}
+
 				is DiffResult.Deleted -> {
 					val taskId = tasks.getTodoistId(data.id)
 						?: run {
@@ -115,6 +127,7 @@ class TodoistNodeHandler(
 					taskService.deleteEntity(node, data.id)
 					logger.info("Closed task: {}", data.content)
 				}
+
 				is DiffResult.Unchanged -> {}
 			}
 		}

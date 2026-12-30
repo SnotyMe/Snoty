@@ -7,6 +7,7 @@ interface WebUntisSettings : NodeSettings {
 	val baseUrl: String
 	val school: String
 	val username: String
+
 	@FieldCensored
 	val appSecret: String
 }

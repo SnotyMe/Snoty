@@ -18,18 +18,23 @@ import java.sql.SQLException
 import javax.sql.DataSource
 
 @Single(binds = [SnotyJobRunrStorageProvider::class, StorageProvider::class])
-fun provideStorageProvider(database: Database, dataSource: DataSource): SnotyJobRunrStorageProvider = when (database.dialect) {
+fun provideStorageProvider(
+	database: Database,
+	dataSource: DataSource,
+): SnotyJobRunrStorageProvider = when (database.dialect) {
 	is PostgreSQLDialect -> PostgresSqlJobRunrStorageProvider(dataSource)
 	is SQLiteDialect -> SqLiteSqlJobRunrStorageProvider(dataSource)
 	else -> throw UnsupportedOperationException("Unsupported database dialect ${database.dialect}")
 }
 
-class PostgresSqlJobRunrStorageProvider(dataSource: DataSource) : PostgresStorageProvider(
-	/* dataSource = */ dataSource,
-	/* tablePrefix = */ "${dataSource.schema}.",
-	// explicit creation & validation after Flyway initialization
-	/* databaseOptions = */ StorageProviderUtils.DatabaseOptions.NO_VALIDATE,
-), SnotyJobRunrStorageProvider {
+class PostgresSqlJobRunrStorageProvider(dataSource: DataSource) :
+	PostgresStorageProvider(
+		/* dataSource = */ dataSource,
+		/* tablePrefix = */ "${dataSource.schema}.",
+		// explicit creation & validation after Flyway initialization
+		/* databaseOptions = */ StorageProviderUtils.DatabaseOptions.NO_VALIDATE,
+	),
+	SnotyJobRunrStorageProvider {
 	/**
 	 * Has to be overridden as `getClass` erroneously returns [PostgresSqlJobRunrStorageProvider]
 	 */
@@ -47,11 +52,13 @@ class PostgresSqlJobRunrStorageProvider(dataSource: DataSource) : PostgresStorag
 	}
 }
 
-class SqLiteSqlJobRunrStorageProvider(dataSource: DataSource) : SqLiteStorageProvider(
-	/* dataSource = */ dataSource,
-	// explicit creation & validation after Flyway initialization
-	/* databaseOptions = */ StorageProviderUtils.DatabaseOptions.NO_VALIDATE,
-), SnotyJobRunrStorageProvider {
+class SqLiteSqlJobRunrStorageProvider(dataSource: DataSource) :
+	SqLiteStorageProvider(
+		/* dataSource = */ dataSource,
+		// explicit creation & validation after Flyway initialization
+		/* databaseOptions = */ StorageProviderUtils.DatabaseOptions.NO_VALIDATE,
+	),
+	SnotyJobRunrStorageProvider {
 	/**
 	 * Has to be overridden as `getClass` erroneously returns [SqLiteSqlJobRunrStorageProvider]
 	 */
@@ -77,6 +84,8 @@ private fun JobTable.recurringJobExists(recurringJobId: String, vararg states: S
 
 	return with(FIELD_RECURRING_JOB_ID, recurringJobId)
 		.selectExists(
-			"from jobrunr_jobs where state in (" + states.joinToString(separator = ",") { "'${it.name}'" } + ") AND recurringJobId = :recurringJobId"
+			"from jobrunr_jobs where state in ("
+				+ states.joinToString(separator = ",") { "'${it.name}'" }
+				+ ") AND recurringJobId = :recurringJobId",
 		)
 }

@@ -7,7 +7,7 @@ import kotlin.reflect.KClass
 
 data class SimpleIntermediateData(
 	override val value: Any,
-	val valueType: KClass<*> = value::class
+	val valueType: KClass<*> = value::class,
 ) : IntermediateData {
 	override fun toString() = value.toString()
 }
@@ -26,7 +26,6 @@ class SimpleIntermediateDataMapper : IntermediateDataMapper<SimpleIntermediateDa
 		return value as R
 	}
 
-	override fun <R : Any> serialize(data: R): SimpleIntermediateData {
-		return SimpleIntermediateData(data, data::class)
-	}
+	override fun <R : Any> serialize(data: R): SimpleIntermediateData =
+		SimpleIntermediateData(data, data::class)
 }

@@ -1,10 +1,12 @@
 package me.snoty.utils.http
 
-import io.ktor.client.*
-import io.ktor.client.engine.okhttp.*
-import io.ktor.http.*
-import io.ktor.server.application.*
-import io.ktor.server.response.*
+import io.ktor.client.HttpClient
+import io.ktor.client.HttpClientConfig
+import io.ktor.client.engine.okhttp.OkHttp
+import io.ktor.client.engine.okhttp.OkHttpConfig
+import io.ktor.http.HttpStatusCode
+import io.ktor.server.application.ApplicationCall
+import io.ktor.server.response.respond
 import me.snoty.extension.error.HttpStatusException
 import kotlin.reflect.KProperty1
 import kotlin.reflect.full.declaredMemberProperties
@@ -45,7 +47,8 @@ fun HttpStatusCode.isRedirect(): Boolean = when (value) {
 	HttpStatusCode.Found.value,
 	HttpStatusCode.TemporaryRedirect.value,
 	HttpStatusCode.PermanentRedirect.value,
-	HttpStatusCode.SeeOther.value -> true
+	HttpStatusCode.SeeOther.value,
+	-> true
 
 	else -> false
 }

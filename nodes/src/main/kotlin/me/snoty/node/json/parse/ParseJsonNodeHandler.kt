@@ -6,7 +6,12 @@ import me.snoty.extension.data.NodeOutput
 import me.snoty.extension.data.mapInputWithSettings
 import me.snoty.extension.data.structOutput
 import me.snoty.extension.schema.EmptySchema
-import me.snoty.node.*
+import me.snoty.node.Icon
+import me.snoty.node.NodeHandleContext
+import me.snoty.node.NodeHandler
+import me.snoty.node.NodeSettings
+import me.snoty.node.NodeWithSettings
+import me.snoty.node.RegisterNode
 import me.snoty.node.metadata.NodeStereotype
 import me.snoty.utils.bson.getByPath
 import me.snoty.utils.bson.parseJson
@@ -44,10 +49,12 @@ class ParseJsonNodeHandler(
 			when (val fieldData = document.getByPath(key)) {
 				// already parsed
 				is Document -> return@forEach
+
 				is String -> {
 					val parsed = parseJson(fieldData, codecRegistry, bsonTypeClassMap)
 					document.setByPath(key, parsed)
 				}
+
 				else -> error("Field '$key' is not a string or document, cannot parse as JSON")
 			}
 		}

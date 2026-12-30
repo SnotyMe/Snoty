@@ -14,7 +14,11 @@ import me.snoty.backend.wiring.flow.execution.FlowExecutionService
 import me.snoty.core.flow.FlowId
 import me.snoty.core.node.NodeId
 import me.snoty.core.user.UserId
-import me.snoty.extension.observability.*
+import me.snoty.extension.observability.APPENDER_LOG_LEVEL
+import me.snoty.extension.observability.FLOW_ID
+import me.snoty.extension.observability.JOB_ID
+import me.snoty.extension.observability.NODE_ID
+import me.snoty.extension.observability.USER_ID
 import org.slf4j.event.Level
 import kotlin.time.Instant
 
@@ -42,15 +46,18 @@ class NodeLogAppender(
 		val appenderLevel = eventObject.mdcPropertyMap[APPENDER_LOG_LEVEL.key]?.let { Level.valueOf(it) } ?: Level.INFO
 		if (eventLevel.toInt() < appenderLevel.toInt()) return
 
-		val message = eventObject.formattedMessage + (eventObject.throwableProxy?.message?.let {
-			"\n$it"
-		} ?: "")
+		val message = eventObject.formattedMessage +
+			(
+				eventObject.throwableProxy?.message?.let {
+					"\n$it"
+				} ?: ""
+				)
 
 		val entry = NodeLogEntry(
 			timestamp = Instant.fromEpochMilliseconds(eventObject.timeStamp),
 			level = eventLevel,
 			message = message,
-			node = eventObject.mdcPropertyMap[NODE_ID.key]?.let(::NodeId)
+			node = eventObject.mdcPropertyMap[NODE_ID.key]?.let(::NodeId),
 		)
 
 		val jobId = eventObject.mdcPropertyMap[JOB_ID.key]
@@ -59,14 +66,16 @@ class NodeLogAppender(
 		scope.launch {
 			val entryDto = flowExecutionService.record(jobId, entry)
 
-			flowExecutionEventService.offer(FlowExecutionEvent.FlowLogEvent(
-				jobId = jobId,
-				userId = eventObject.mdcPropertyMap[USER_ID.key]?.let(::UserId)
-					?: return@launch logger.error { "No User ID found in log entry with msg='$message'" },
-				flowId = eventObject.mdcPropertyMap[FLOW_ID.key]?.let(::FlowId)
-					?: return@launch logger.error { "No Flow ID found in log entry with msg='$message'" },
-				entry = entryDto,
-			))
+			flowExecutionEventService.offer(
+				FlowExecutionEvent.FlowLogEvent(
+					jobId = jobId,
+					userId = eventObject.mdcPropertyMap[USER_ID.key]?.let(::UserId)
+						?: return@launch logger.error { "No User ID found in log entry with msg='$message'" },
+					flowId = eventObject.mdcPropertyMap[FLOW_ID.key]?.let(::FlowId)
+						?: return@launch logger.error { "No Flow ID found in log entry with msg='$message'" },
+					entry = entryDto,
+				),
+			)
 		}
 	}
 }

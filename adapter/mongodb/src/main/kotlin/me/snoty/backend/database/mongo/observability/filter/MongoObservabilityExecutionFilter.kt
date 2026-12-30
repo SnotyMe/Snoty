@@ -34,6 +34,6 @@ class MongoObservabilityExecutionFilter : MongoObservabilityFilter {
 
 	private fun shouldFilter(event: CommandEvent) =
 		event.commandName == "update"
-				&& event is CommandStartedEvent
-				&& getCollectionName(event.command, event.commandName) == FLOW_EXECUTION_COLLECTION_NAME
+			&& event is CommandStartedEvent
+			&& getCollectionName(event.command, event.commandName) == FLOW_EXECUTION_COLLECTION_NAME
 }

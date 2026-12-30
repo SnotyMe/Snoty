@@ -1,8 +1,10 @@
+@file:Suppress("detekt:Filename")
+
 package me.snoty.backend.server.resources.wiring.flow
 
-import io.ktor.server.application.*
-import io.ktor.server.routing.*
-import io.ktor.server.sse.*
+import io.ktor.server.application.ApplicationCall
+import io.ktor.server.routing.RoutingContext
+import io.ktor.server.sse.ServerSSESession
 import me.snoty.backend.server.plugins.void
 import me.snoty.backend.utils.getUser
 import me.snoty.backend.utils.http.flowNotFound

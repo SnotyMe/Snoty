@@ -24,26 +24,31 @@ data class MongoMigrationData(
 	val namespace: String,
 	val name: String,
 	val createdAt: Instant,
-	val events: List<MongoMigrationEvent>
+	val events: List<MongoMigrationEvent>,
 )
 
 @Serializable
 sealed class MongoMigrationEvent(val timestamp: Instant = Clock.System.now()) {
-	@Serializable @SerialName("Running")
+	@Serializable
+	@SerialName("Running")
 	class Running : MongoMigrationEvent()
 
-	@Serializable @SerialName("Completed")
+	@Serializable
+	@SerialName("Completed")
 	class Completed : MongoMigrationEvent()
 
-	@Serializable @SerialName("Failed")
+	@Serializable
+	@SerialName("Failed")
 	data class Failed(val exceptionMessage: String) : MongoMigrationEvent()
 
-	@Serializable @SerialName("RolledBack")
+	@Serializable
+	@SerialName("RolledBack")
 	class RolledBack : MongoMigrationEvent()
-	@Serializable @SerialName("RollbackFailed")
+
+	@Serializable
+	@SerialName("RollbackFailed")
 	data class RollbackFailed(val exceptionMessage: String) : MongoMigrationEvent()
 }
-
 
 private val migrationEventCodec = KotlinSerializerCodec.create<MongoMigrationEvent>(
 	bsonConfiguration = BsonConfiguration(
@@ -62,7 +67,7 @@ fun provideMigrationsCodec() = CodecRegistryProvider(
 				clazz.kotlin.isSubclassOf(MongoMigrationEvent::class) -> migrationEventCodec
 				else -> null
 			} as? Codec<T>
-		}
+		},
 	),
-	priority = 1000
+	priority = 1000,
 )

@@ -5,15 +5,29 @@ import me.snoty.backend.database.sql.suspendTransaction
 import me.snoty.core.notification.NotificationId
 import me.snoty.extension.notification.AdminNotification
 import me.snoty.extension.notification.NotificationAttributes
-import org.jetbrains.exposed.v1.core.*
-import org.jetbrains.exposed.v1.jdbc.*
+import org.jetbrains.exposed.v1.core.Count
+import org.jetbrains.exposed.v1.core.Op
+import org.jetbrains.exposed.v1.core.SortOrder
+import org.jetbrains.exposed.v1.core.and
+import org.jetbrains.exposed.v1.core.eq
+import org.jetbrains.exposed.v1.core.literal
+import org.jetbrains.exposed.v1.core.plus
+import org.jetbrains.exposed.v1.jdbc.Database
+import org.jetbrains.exposed.v1.jdbc.deleteWhere
+import org.jetbrains.exposed.v1.jdbc.select
+import org.jetbrains.exposed.v1.jdbc.selectAll
+import org.jetbrains.exposed.v1.jdbc.update
+import org.jetbrains.exposed.v1.jdbc.upsertReturning
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
 import kotlin.time.Clock
 
 @Single
 @Named("adapter")
-class SqlAdminNotificationService(private val db: Database, private val table: AdminNotificationTable) : AdminNotificationServiceInternal {
+class SqlAdminNotificationService(
+	private val db: Database,
+	private val table: AdminNotificationTable,
+) : AdminNotificationServiceInternal {
 	override suspend fun send(
 		matchAttributes: NotificationAttributes,
 		title: String,
@@ -22,7 +36,8 @@ class SqlAdminNotificationService(private val db: Database, private val table: A
 	): AdminNotification = db.suspendTransaction {
 		table.upsertReturning(
 			// conflict target: only the attributes identify a Notification, the extras may differ every time
-			table.attributes, table.open,
+			table.attributes,
+			table.open,
 			onUpdate = {
 				it[table.count] = table.count + 1
 				it[table.lastSeenAt] = Clock.System.now()
@@ -30,7 +45,7 @@ class SqlAdminNotificationService(private val db: Database, private val table: A
 				it[table.title] = title
 				it[table.description] = description
 				it[table.extraAttributes] = extraAttributes
-			}
+			},
 		) {
 			it[table.open] = true
 

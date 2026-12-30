@@ -1,8 +1,10 @@
+@file:Suppress("detekt:Filename")
+
 package me.snoty.backend.server.resources.wiring.node
 
-import io.ktor.http.*
-import io.ktor.server.response.*
-import io.ktor.server.routing.*
+import io.ktor.http.HttpStatusCode
+import io.ktor.server.response.respond
+import io.ktor.server.routing.RoutingContext
 import kotlinx.serialization.InternalSerializationApi
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
@@ -42,5 +44,7 @@ suspend fun RoutingContext.deserializeSettings(nodeType: NodeType, settingsJson:
 	return json.decodeFromJsonElement(serializer, settingsJson)
 }
 
-suspend fun RoutingContext.noSerializerFound(metadata: NodeMetadata)
-	= call.respond(HttpStatusCode.BadRequest, "No serializer found for ${metadata.settingsClass}")
+suspend fun RoutingContext.noSerializerFound(metadata: NodeMetadata) = call.respond(
+	HttpStatusCode.BadRequest,
+	"No serializer found for ${metadata.settingsClass}",
+)

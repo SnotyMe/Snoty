@@ -5,7 +5,13 @@ import me.snoty.extension.data.NodeInput
 import me.snoty.extension.data.NodeOutput
 import me.snoty.extension.data.iterableStructOutput
 import me.snoty.extension.schema.FieldCensored
-import me.snoty.node.*
+import me.snoty.node.Icon
+import me.snoty.node.NodeHandleContext
+import me.snoty.node.NodeHandler
+import me.snoty.node.NodeWithSettings
+import me.snoty.node.RegisterNode
+import me.snoty.node.getSettings
+import me.snoty.node.logger
 import me.snoty.node.metadata.NodeStereotype
 import me.snoty.node.untis.WebUntisAPI
 import me.snoty.node.untis.WebUntisSettings
@@ -23,7 +29,7 @@ import org.koin.core.annotation.Single
 )
 @Single
 class WebUntisTimetableNodeHandler(
-	private val untisAPI: WebUntisAPI
+	private val untisAPI: WebUntisAPI,
 ) : NodeHandler {
 	context(ctx: NodeHandleContext)
 	override suspend fun process(node: NodeWithSettings, input: NodeInput): NodeOutput {

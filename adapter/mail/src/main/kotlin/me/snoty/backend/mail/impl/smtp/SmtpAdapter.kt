@@ -1,9 +1,9 @@
 package me.snoty.backend.mail.impl.smtp
 
-import me.snoty.extension.config.ConfigLoader
-import me.snoty.extension.config.load
 import me.snoty.backend.mail.MailAdapter
 import me.snoty.backend.mail.MailService
+import me.snoty.extension.config.ConfigLoader
+import me.snoty.extension.config.load
 import org.koin.core.annotation.Single
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.bind

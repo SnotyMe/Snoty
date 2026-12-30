@@ -2,7 +2,12 @@ package me.snoty.plugin.utils
 
 import com.google.devtools.ksp.KSTypeNotPresentException
 import com.google.devtools.ksp.KspExperimental
-import com.squareup.kotlinpoet.*
+import com.squareup.kotlinpoet.AnnotationSpec
+import com.squareup.kotlinpoet.FunSpec
+import com.squareup.kotlinpoet.MemberName
+import com.squareup.kotlinpoet.TypeSpec
+import com.squareup.kotlinpoet.asClassName
+import com.squareup.kotlinpoet.asTypeName
 import com.squareup.kotlinpoet.ksp.toClassName
 import kotlinx.serialization.InternalSerializationApi
 import kotlinx.serialization.modules.SerializersModule
@@ -50,7 +55,7 @@ fun providerBuilder(name: String, koinScope: KoinScopeReferences) = FunSpec
 	.addAnnotation(
 		AnnotationSpec.builder(Scope::class)
 			.addMember("name = %L", koinScope.scopeValueProperty.name)
-			.build()
+			.build(),
 	)
 
 @OptIn(KspExperimental::class)

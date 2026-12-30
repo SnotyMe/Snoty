@@ -1,18 +1,44 @@
 package me.snoty.backend.wiring.flow.execution
 
-import com.mongodb.client.model.*
+import com.mongodb.client.model.Accumulators
+import com.mongodb.client.model.Aggregates
+import com.mongodb.client.model.Filters
+import com.mongodb.client.model.IndexModel
+import com.mongodb.client.model.IndexOptions
+import com.mongodb.client.model.Indexes
+import com.mongodb.client.model.Projections
+import com.mongodb.client.model.Sorts
+import com.mongodb.client.model.Updates
 import com.mongodb.kotlin.client.coroutine.MongoDatabase
 import com.mongodb.kotlin.client.model.Projections.projection
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.asFlow
+import kotlinx.coroutines.flow.firstOrNull
+import kotlinx.coroutines.flow.flatMapConcat
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import me.snoty.backend.data.MongoIntermediateDataMapper
-import me.snoty.backend.database.mongo.*
+import me.snoty.backend.database.mongo.Aggregations
+import me.snoty.backend.database.mongo.FLOW_COLLECTION_NAME
+import me.snoty.backend.database.mongo.FLOW_EXECUTION_COLLECTION_NAME
+import me.snoty.backend.database.mongo.FLOW_EXECUTION_DATA_COLLECTION_NAME
+import me.snoty.backend.database.mongo.aggregate
+import me.snoty.backend.database.mongo.createIndexes
+import me.snoty.backend.database.mongo.objectId
+import me.snoty.backend.database.mongo.toFlowId
+import me.snoty.backend.database.mongo.upsertOne
 import me.snoty.backend.scheduling.FlowTriggerReason
 import me.snoty.backend.scheduling.SchedulingSettings
-import me.snoty.backend.wiring.execution.*
+import me.snoty.backend.wiring.execution.EnumeratedFlowExecution
+import me.snoty.backend.wiring.execution.FlowExecution
+import me.snoty.backend.wiring.execution.FlowExecutionStatus
+import me.snoty.backend.wiring.execution.NodeDataEntry
+import me.snoty.backend.wiring.execution.NodeDataEntryDto
+import me.snoty.backend.wiring.execution.NodeLogEntry
+import me.snoty.backend.wiring.execution.NodeLogEntryDto
 import me.snoty.backend.wiring.flow.MongoWorkflow
 import me.snoty.core.flow.Workflow
 import me.snoty.core.node.NodeId
@@ -43,7 +69,7 @@ class MongoFlowExecutionService(
 					Indexes.descending(MongoExecutionLogs::creationDate.name),
 					IndexOptions()
 						.name(MongoExecutionLogs::creationDate.name)
-						.expireAfter(schedulingSettings.executionTtl.inWholeMinutes, TimeUnit.MINUTES)
+						.expireAfter(schedulingSettings.executionTtl.inWholeMinutes, TimeUnit.MINUTES),
 				),
 				IndexModel(Indexes.descending(MongoExecutionLogs::flowId.name, MongoExecutionLogs::creationDate.name)),
 			)
@@ -52,14 +78,17 @@ class MongoFlowExecutionService(
 				dataCollection,
 				IndexModel(
 					// used by the queryData aggregation - it filters by Flow and Node
-					Indexes.descending(MongoExecutionData::flowId.name, "${MongoExecutionData::entries.name}.${MongoNodeDataEntry::node.name}"),
+					Indexes.descending(
+						MongoExecutionData::flowId.name,
+						"${MongoExecutionData::entries.name}.${MongoNodeDataEntry::node.name}",
+					),
 				),
 				IndexModel(
 					Indexes.descending(MongoExecutionData::creationDate.name),
 					IndexOptions()
 						.name(MongoExecutionData::creationDate.name)
-						.expireAfter(schedulingSettings.executionTtl.inWholeMinutes, TimeUnit.MINUTES)
-				)
+						.expireAfter(schedulingSettings.executionTtl.inWholeMinutes, TimeUnit.MINUTES),
+				),
 			)
 		}
 	}
@@ -73,7 +102,7 @@ class MongoFlowExecutionService(
 				creationDate = Clock.System.now(),
 				status = FlowExecutionStatus.RUNNING,
 				logs = emptyList(),
-			)
+			),
 		)
 		dataCollection.insertOne(
 			MongoExecutionData(
@@ -81,7 +110,7 @@ class MongoFlowExecutionService(
 				flowId = flow.objectId,
 				creationDate = Clock.System.now(),
 				entries = emptyList(),
-			)
+			),
 		)
 	}
 
@@ -152,7 +181,7 @@ class MongoFlowExecutionService(
 				/* from = */ FLOW_COLLECTION_NAME,
 				// _id as the group makes the flowId be the _id
 				/* localField = */ MongoExecutionLogs::_id.name,
-				/* foreignField = */ MongoWorkflow ::_id.name,
+				/* foreignField = */ MongoWorkflow::_id.name,
 				/* as = */ flow,
 			),
 			Aggregates.match(Filters.elemMatch(flow, Filters.eq(MongoWorkflow::userId.name, userId))),
@@ -167,7 +196,7 @@ class MongoFlowExecutionService(
 			Filters.and(
 				Filters.eq(MongoExecutionLogs::flowId.name, flow.objectId),
 				if (startFrom != null) Filters.lt(MongoExecutionLogs::_id.name, startFrom) else Filters.empty(),
-			)
+			),
 		)
 			.sort(Sorts.descending(MongoExecutionLogs::creationDate.name))
 			.limit(limit)
@@ -189,7 +218,7 @@ class MongoFlowExecutionService(
 			Filters.and(
 				Filters.eq(MongoExecutionData::flowId.name, flow.id.objectId),
 				Filters.eq(MongoExecutionData::_id.name, jobId),
-			)
+			),
 		)
 			.flatMapConcat { execution ->
 				execution.entries.asFlow().map(MongoNodeDataEntry::toDto)
@@ -206,15 +235,15 @@ class MongoFlowExecutionService(
 				Filters.and(
 					Filters.eq(MongoExecutionData::flowId.name, flow.id.objectId),
 					Filters.`in`(entryNode, nodeIdValues),
-				)
+				),
 			),
 			Aggregates.unwind(MongoExecutionData::entries.projection),
 			Aggregates.match(
 				Filters.and(
 					Filters.`in`(entryNode, nodeIdValues),
 					if (before != null) Filters.lt(entryTimestamp, before) else Filters.empty(),
-					Filters.exists("$entries.${MongoNodeDataEntry::data.name}.0")
-				)
+					Filters.exists("$entries.${MongoNodeDataEntry::data.name}.0"),
+				),
 			),
 			Aggregates.sort(Sorts.descending(entryTimestamp)),
 			Aggregates.limit(1),

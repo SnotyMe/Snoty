@@ -1,9 +1,9 @@
 package me.snoty.backend
 
-import io.ktor.client.request.*
-import io.ktor.client.statement.*
-import io.ktor.http.*
-import me.snoty.backend.server.resources.AboutResource
+import io.ktor.client.request.get
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.HttpStatusCode
+import me.snoty.backend.server.resources.aboutResource
 import me.snoty.backend.server.routing.register
 import me.snoty.backend.test.TestBuildInfo
 import me.snoty.backend.test.ktorApplicationTest
@@ -18,7 +18,7 @@ import kotlin.time.Instant
 
 class BuildInfoTest {
 	@Test
-	fun testBuildInfoEndpoint() = ktorApplicationTest(routes = { AboutResource(TestBuildInfo).register(this) }) {
+	fun testBuildInfoEndpoint() = ktorApplicationTest(routes = { aboutResource(TestBuildInfo).register(this) }) {
 		client.get("/info").apply {
 			assertEquals(HttpStatusCode.OK, status)
 			val body = JSONObject(bodyAsText())

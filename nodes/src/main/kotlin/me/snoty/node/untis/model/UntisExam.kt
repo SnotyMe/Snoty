@@ -14,5 +14,5 @@ data class UntisExam(
 	val roomIds: List<Int>,
 	val teacherIds: List<Int>,
 	val name: String,
-	val text: String
+	val text: String,
 )

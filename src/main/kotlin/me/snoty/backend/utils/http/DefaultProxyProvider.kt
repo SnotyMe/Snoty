@@ -10,9 +10,12 @@ import org.koin.core.annotation.Provided
 import org.koin.core.annotation.Single
 
 @Single
-fun provideProxyConfig(@Provided configLoader: ConfigLoader): DefaultProxyWrapper = configLoader.loadConfig<ProxyConfig>("defaultProxy")
-	.getOrElse { failure ->
-		if (failure is ConfigFailure.MissingConfigValue) return@getOrElse null
-		throw ConfigException(failure)
-	}
-	.let(::DefaultProxyWrapper)
+fun provideProxyConfig(
+	@Provided configLoader: ConfigLoader,
+): DefaultProxyWrapper =
+	configLoader.loadConfig<ProxyConfig>("defaultProxy")
+		.getOrElse { failure ->
+			if (failure is ConfigFailure.MissingConfigValue) return@getOrElse null
+			throw ConfigException(failure)
+		}
+		.let(::DefaultProxyWrapper)

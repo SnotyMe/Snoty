@@ -1,0 +1,3 @@
+naming:
+  ConstructorParameterNaming:
+    parameterPattern: '_?[a-z][A-Za-z0-9]*'

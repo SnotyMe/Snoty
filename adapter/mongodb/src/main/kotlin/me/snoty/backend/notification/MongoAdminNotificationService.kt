@@ -29,9 +29,7 @@ import kotlin.time.Clock
 
 @Single
 @Named("adapter")
-class MongoAdminNotificationService(
-	db: MongoDatabase,
-) : AdminNotificationServiceInternal {
+class MongoAdminNotificationService(db: MongoDatabase) : AdminNotificationServiceInternal {
 	private val collection = db.getCollection<MongoAdminNotification>("admin_notifications")
 
 	init {
@@ -41,9 +39,9 @@ class MongoAdminNotificationService(
 				listOf(
 					IndexModel(
 						Indexes.descending(MongoAdminNotification::attributes, MongoAdminNotification::resolvedAt),
-						IndexOptions().unique(true)
+						IndexOptions().unique(true),
 					),
-				)
+				),
 			).collect()
 		}
 	}
@@ -67,11 +65,15 @@ class MongoAdminNotificationService(
 			Updates.set(MongoAdminNotification::lastSeenAt, Clock.System.now()),
 			Updates.set(MongoAdminNotification::title, title),
 			Updates.set(MongoAdminNotification::description, description),
-			Updates.inc(MongoAdminNotification::count, 1)
+			Updates.inc(MongoAdminNotification::count, 1),
 		)
-		return collection.findOneAndUpdate(filter, update, FindOneAndUpdateOptions().upsert(true).returnDocument(ReturnDocument.AFTER))
+		return collection.findOneAndUpdate(
+			filter,
+			update,
+			FindOneAndUpdateOptions().upsert(true).returnDocument(ReturnDocument.AFTER),
+		)
 			?.toAdminNotification()
-		// shouldn't happen because of upsert
+			// shouldn't happen because of upsert
 			?: error("No notification inserted")
 	}
 
@@ -97,7 +99,7 @@ class MongoAdminNotificationService(
 
 	override suspend fun delete(id: NotificationId): Boolean {
 		val result = collection.deleteOne(
-			Filters.eq(MongoAdminNotification::_id, id.value.objectId)
+			Filters.eq(MongoAdminNotification::_id, id.value.objectId),
 		)
 		return result.deletedCount > 0
 	}

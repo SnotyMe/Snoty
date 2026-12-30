@@ -1,10 +1,11 @@
 package me.snoty.backend.test
 
-import io.ktor.client.plugins.contentnegotiation.*
-import io.ktor.serialization.kotlinx.json.*
-import io.ktor.server.application.*
-import io.ktor.server.routing.*
-import io.ktor.server.testing.*
+import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.serialization.kotlinx.json.json
+import io.ktor.server.application.Application
+import io.ktor.server.routing.Route
+import io.ktor.server.testing.ApplicationTestBuilder
+import io.ktor.server.testing.testApplication
 import me.snoty.backend.server.plugins.configureRouting
 import me.snoty.backend.server.plugins.configureSerialization
 import me.snoty.backend.utils.BaseSnotyJson
@@ -14,7 +15,7 @@ fun ktorApplicationTest(
 	config: Config = TestConfig,
 	configure: Application.() -> Unit = {},
 	routes: Route.() -> Unit = {},
-	block: suspend ApplicationTestBuilder.() -> Unit
+	block: suspend ApplicationTestBuilder.() -> Unit,
 ) {
 	testApplication {
 		application {

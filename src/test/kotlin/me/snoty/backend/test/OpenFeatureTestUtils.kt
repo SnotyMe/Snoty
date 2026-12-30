@@ -1,6 +1,12 @@
 package me.snoty.backend.test
 
-import dev.openfeature.sdk.*
+import dev.openfeature.sdk.Client
+import dev.openfeature.sdk.EvaluationContext
+import dev.openfeature.sdk.FeatureProvider
+import dev.openfeature.sdk.Metadata
+import dev.openfeature.sdk.OpenFeatureAPI
+import dev.openfeature.sdk.ProviderEvaluation
+import dev.openfeature.sdk.Value
 import io.github.oshai.kotlinlogging.KotlinLogging
 import me.snoty.extension.featureflag.FeatureFlag
 import java.util.concurrent.atomic.AtomicInteger
@@ -23,20 +29,20 @@ class OpenFeatureTestProvider : FeatureProvider {
 		flagValues[flag.name] = value
 	}
 
-	override fun getBooleanEvaluation(key: String, defaultValue: Boolean, ctx: EvaluationContext): ProviderEvaluation<Boolean>
-		= evaluate(key, defaultValue)
+	override fun getBooleanEvaluation(key: String, defaultValue: Boolean, ctx: EvaluationContext): ProviderEvaluation<Boolean> =
+		evaluate(key, defaultValue)
 
-	override fun getStringEvaluation(key: String, defaultValue: String?, ctx: EvaluationContext): ProviderEvaluation<String>
-		= evaluate(key, defaultValue)
+	override fun getStringEvaluation(key: String, defaultValue: String?, ctx: EvaluationContext): ProviderEvaluation<String> =
+		evaluate(key, defaultValue)
 
-	override fun getIntegerEvaluation(key: String, defaultValue: Int?, ctx: EvaluationContext): ProviderEvaluation<Int>
-		= evaluate(key, defaultValue)
+	override fun getIntegerEvaluation(key: String, defaultValue: Int?, ctx: EvaluationContext): ProviderEvaluation<Int> =
+		evaluate(key, defaultValue)
 
-	override fun getDoubleEvaluation(key: String, defaultValue: Double?, ctx: EvaluationContext): ProviderEvaluation<Double>
-		= evaluate(key, defaultValue)
+	override fun getDoubleEvaluation(key: String, defaultValue: Double?, ctx: EvaluationContext): ProviderEvaluation<Double> =
+		evaluate(key, defaultValue)
 
-	override fun getObjectEvaluation(key: String, defaultValue: Value?, ctx: EvaluationContext): ProviderEvaluation<Value>
-		= evaluate(key, defaultValue)
+	override fun getObjectEvaluation(key: String, defaultValue: Value?, ctx: EvaluationContext): ProviderEvaluation<Value> =
+		evaluate(key, defaultValue)
 
 	private fun <T> evaluate(key: String, defaultValue: T?): ProviderEvaluation<T> {
 		@Suppress("UNCHECKED_CAST")
@@ -64,5 +70,5 @@ fun testFeatureFlags(): ClientAndProvider {
 
 data class ClientAndProvider(
 	val client: Client,
-	val provider: OpenFeatureTestProvider
+	val provider: OpenFeatureTestProvider,
 )

@@ -49,7 +49,7 @@ class FeatureFlagChangeListener<T>(
 	private val client: Client,
 	private val flag: FeatureFlag<T>,
 	initialFire: Boolean = false,
-	private val onChange: (T) -> Unit
+	private val onChange: (T) -> Unit,
 ) {
 	private var previous = flag.getValue(client)
 

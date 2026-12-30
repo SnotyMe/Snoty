@@ -28,5 +28,5 @@ data class TodoistTaskCreateDTO(
 
 @Serializable
 data class TodoistTaskCreateResponse(
-	val id: String
+	val id: String,
 )

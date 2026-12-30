@@ -2,12 +2,11 @@ package me.snoty.node.moodle.param
 
 data class UserByFieldMoodleParam(
 	val field: String,
-	val value: String
+	val value: String,
 ) : MoodleParam {
-	override fun toMap(): Map<String, String> {
-		return mapOf(
+	override fun toMap(): Map<String, String> =
+		mapOf(
 			"field" to field,
-			"values[0]" to value
+			"values[0]" to value,
 		)
-	}
 }

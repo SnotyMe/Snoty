@@ -1,8 +1,9 @@
 package me.snoty.node.webhook
 
-import io.ktor.http.*
-import io.ktor.server.request.*
-import io.ktor.server.response.*
+import io.ktor.http.HttpMethod
+import io.ktor.http.HttpStatusCode
+import io.ktor.server.request.receiveText
+import io.ktor.server.response.respond
 import kotlinx.serialization.Serializable
 import me.snoty.extension.data.IntermediateDataMapperRegistry
 import me.snoty.extension.data.NodeInput
@@ -11,7 +12,13 @@ import me.snoty.extension.scheduling.NodeScheduler
 import me.snoty.extension.schema.EmptySchema
 import me.snoty.extension.schema.FieldCensored
 import me.snoty.extension.schema.FieldDescription
-import me.snoty.node.*
+import me.snoty.node.Icon
+import me.snoty.node.NodeHandleContext
+import me.snoty.node.NodeHandler
+import me.snoty.node.NodeSettings
+import me.snoty.node.NodeWithSettings
+import me.snoty.node.RegisterNode
+import me.snoty.node.getSettings
 import me.snoty.node.metadata.NodeStereotype
 import me.snoty.node.routing.NodeRouteFactory
 import me.snoty.utils.ParseFormat
@@ -27,7 +34,7 @@ data class WebhookTriggerNodeSettings(
 	@FieldCensored
 	val secret: String? = null,
 	val serializeAs: ParseFormat,
-): NodeSettings
+) : NodeSettings
 
 data class WebhookTriggerNodeOutput(
 	val payload: EmptySchema,
@@ -39,7 +46,7 @@ data class WebhookTriggerNodeOutput(
 	icon = Icon(name = "lucide-webhook"),
 	stereotype = NodeStereotype.TRIGGER,
 	settingsType = WebhookTriggerNodeSettings::class,
-	outputType = WebhookTriggerNodeOutput::class
+	outputType = WebhookTriggerNodeOutput::class,
 )
 @Single
 class WebhookTriggerNodeHandler(
@@ -47,7 +54,7 @@ class WebhookTriggerNodeHandler(
 	textParser: TextParser,
 	intermediateDataMapperRegistry: IntermediateDataMapperRegistry,
 	nodeScheduler: NodeScheduler,
-): NodeHandler {
+) : NodeHandler {
 	init {
 		nodeRouteFactory("webhook", HttpMethod.Post, verifyUser = false) { node ->
 			val settings = node.getSettings<WebhookTriggerNodeSettings>()
@@ -73,6 +80,6 @@ class WebhookTriggerNodeHandler(
 	context(ctx: NodeHandleContext)
 	override suspend fun process(
 		node: NodeWithSettings,
-		input: NodeInput
+		input: NodeInput,
 	) = input
 }

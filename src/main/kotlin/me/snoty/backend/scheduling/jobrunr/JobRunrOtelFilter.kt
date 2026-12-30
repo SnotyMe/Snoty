@@ -33,10 +33,11 @@ class JobRunrOtelFilter(
 		name: String,
 		spanKind: SpanKind,
 		attributes: Attributes,
-		parentLinks: List<LinkData?>
+		parentLinks: List<LinkData?>,
 	): OtelFilterReply = when {
 		attributes[DB_SQL_TABLE]?.contains("jobrunr") == true ->
 			if (shouldTrace) OtelFilterReply.ACCEPT else OtelFilterReply.DENY
+
 		else -> OtelFilterReply.NEUTRAL
 	}
 }

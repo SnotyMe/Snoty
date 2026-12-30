@@ -33,7 +33,7 @@ data class MappedUntisPeriod(
 	 */
 	val `is`: List<String>,
 	val exam: UntisPeriodExam? = null,
-	val blockHash: Int? = null
+	val blockHash: Int? = null,
 )
 
 fun UntisPeriod.toUntisPeriod(mappedMasterData: MappedMasterData) = MappedUntisPeriod(

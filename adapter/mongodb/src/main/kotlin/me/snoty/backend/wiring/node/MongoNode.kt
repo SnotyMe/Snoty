@@ -4,7 +4,11 @@ import me.snoty.backend.database.mongo.toFlowId
 import me.snoty.backend.database.mongo.toNodeId
 import me.snoty.core.node.NodeType
 import me.snoty.core.user.UserId
-import me.snoty.node.*
+import me.snoty.node.FlowNode
+import me.snoty.node.NodePosition
+import me.snoty.node.NodeProperties
+import me.snoty.node.NodeSettings
+import me.snoty.node.StandaloneNode
 import org.bson.Document
 import org.bson.codecs.pojo.annotations.BsonId
 import org.bson.types.ObjectId
@@ -29,9 +33,7 @@ data class MongoNode(
 	val modifiedAt: Instant,
 )
 
-fun MongoNode.toStandalone(
-	settings: NodeSettings,
-) = StandaloneNode(
+fun MongoNode.toStandalone(settings: NodeSettings) = StandaloneNode(
 	id = _id.toNodeId(),
 	flowId = flowId.toFlowId(),
 	userId = userId,
@@ -44,9 +46,7 @@ fun MongoNode.toStandalone(
 	settings = settings,
 )
 
-fun MongoNode.toRelational(
-	settings: NodeSettings,
-): FlowNode = FlowNode(
+fun MongoNode.toRelational(settings: NodeSettings): FlowNode = FlowNode(
 	id = _id.toNodeId(),
 	flowId = flowId.toFlowId(),
 	userId = userId,

@@ -1,12 +1,14 @@
 package me.snoty.backend.server.resources
 
-import io.ktor.http.*
-import io.ktor.http.auth.*
-import io.ktor.openapi.*
-import io.ktor.server.auth.*
-import io.ktor.server.response.*
-import io.ktor.server.routing.*
-import io.ktor.server.routing.openapi.*
+import io.ktor.http.HttpStatusCode
+import io.ktor.http.auth.HttpAuthHeader
+import io.ktor.openapi.JsonSchema
+import io.ktor.openapi.ReferenceOr
+import io.ktor.server.auth.authenticate
+import io.ktor.server.response.respond
+import io.ktor.server.routing.get
+import io.ktor.server.routing.openapi.describe
+import io.ktor.server.routing.route
 import me.snoty.backend.authentication.AuthenticationMetadata
 import me.snoty.backend.authentication.AuthenticationProvider
 import me.snoty.backend.server.routing.Resource
@@ -21,45 +23,45 @@ import org.koin.core.annotation.Single
 
 @Single
 @Named("auth")
-fun AuthResource(provider: AuthenticationProvider, koin: Koin) = Resource {
-    route("auth") {
-        get("metadata") {
-            val metadata: AuthenticationMetadata = koin.get()
-            call.respond(metadata)
-        }.describe {
-            responses {
-                HttpStatusCode.OK {
-                    schema = JsonSchema(
-                        title = AuthenticationMetadata::class.simpleName!!,
-                        oneOf = koin.getFromAllScopes<JsonSchema>()
-                            .filter {
-                                it.discriminator?.propertyName == AuthenticationMetadata::class.simpleName
-                            }
-                            .map { ReferenceOr.Value(it) }
-                    )
-                }
-            }
-        }
+fun authResource(provider: AuthenticationProvider, koin: Koin) = Resource {
+	route("auth") {
+		get("metadata") {
+			val metadata: AuthenticationMetadata = koin.get()
+			call.respond(metadata)
+		}.describe {
+			responses {
+				HttpStatusCode.OK {
+					schema = JsonSchema(
+						title = AuthenticationMetadata::class.simpleName!!,
+						oneOf = koin.getFromAllScopes<JsonSchema>()
+							.filter {
+								it.discriminator?.propertyName == AuthenticationMetadata::class.simpleName
+							}
+							.map { ReferenceOr.Value(it) },
+					)
+				}
+			}
+		}
 
-        authenticate("jwt-auth") {
-            get("/user") {
-                val user = call.getUser()
+		authenticate("jwt-auth") {
+			get("/user") {
+				val user = call.getUser()
 
-                val token = call.request.parseAuthHeader()
-                    as? HttpAuthHeader.Single
-                    ?: throw UnauthorizedException("Invalid token")
-                val userDetails = provider.getUserDetails(user.id, token.blob)
+				val token = call.request.parseAuthHeader()
+					as? HttpAuthHeader.Single
+					?: throw UnauthorizedException("Invalid token")
+				val userDetails = provider.getUserDetails(user.id, token.blob)
 
-                call.respond(userDetails)
-            }
+				call.respond(userDetails)
+			}
 
-            get("/roles") {
-                val roles = call.getUserRoles()
+			get("/roles") {
+				val roles = call.getUserRoles()
 
-                call.respond(roles)
-            }
-        }
-    }.describe {
-        tag("auth")
-    }
+				call.respond(roles)
+			}
+		}
+	}.describe {
+		tag("auth")
+	}
 }

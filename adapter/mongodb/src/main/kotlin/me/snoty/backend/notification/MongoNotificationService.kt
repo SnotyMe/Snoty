@@ -30,9 +30,7 @@ import kotlin.time.Clock
 
 @Single
 @Named("adapter")
-class MongoNotificationService(
-	db: MongoDatabase,
-) : NotificationService {
+class MongoNotificationService(db: MongoDatabase) : NotificationService {
 	private val collection = db.getCollection<MongoNotification>("notifications")
 
 	init {
@@ -42,9 +40,9 @@ class MongoNotificationService(
 				listOf(
 					IndexModel(
 						Indexes.descending(MongoNotification::userId, MongoNotification::attributes, MongoNotification::resolvedAt),
-						IndexOptions().unique(true)
+						IndexOptions().unique(true),
 					),
-				)
+				),
 			).collect()
 		}
 	}
@@ -71,9 +69,13 @@ class MongoNotificationService(
 			Updates.set(MongoNotification::lastSeenAt, Clock.System.now()),
 			Updates.set(MongoNotification::title, title),
 			Updates.set(MongoNotification::description, description),
-			Updates.inc(MongoNotification::count, 1)
+			Updates.inc(MongoNotification::count, 1),
 		)
-		return collection.findOneAndUpdate(filter, update, FindOneAndUpdateOptions().upsert(true).returnDocument(ReturnDocument.AFTER))
+		return collection.findOneAndUpdate(
+			filter,
+			update,
+			FindOneAndUpdateOptions().upsert(true).returnDocument(ReturnDocument.AFTER),
+		)
 			?.toNotification()
 			// shouldn't happen because of upsert
 			?: error("No notification inserted")
@@ -101,16 +103,16 @@ class MongoNotificationService(
 		collection.countDocuments(
 			Filters.and(
 				Filters.eq(MongoNotification::userId, userId),
-				Filters.eq(MongoNotification::resolvedAt, null)
-			)
+				Filters.eq(MongoNotification::resolvedAt, null),
+			),
 		)
 
 	override suspend fun delete(userId: UserId, id: NotificationId): Boolean {
 		val result = collection.deleteOne(
 			Filters.and(
 				Filters.eq(MongoNotification::userId, userId),
-				Filters.eq(MongoNotification::_id, id.value.objectId)
-			)
+				Filters.eq(MongoNotification::_id, id.value.objectId),
+			),
 		)
 		return result.deletedCount > 0
 	}

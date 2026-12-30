@@ -22,7 +22,7 @@ class SqlLocalAuthPersistenceService(
 	override suspend fun createUser(
 		email: String,
 		passwordHash: String?,
-		displayName: String
+		displayName: String,
 	): LocalUser = db.suspendTransaction {
 		accountTable.insertReturning {
 			it[accountTable.email] = email

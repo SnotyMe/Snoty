@@ -11,7 +11,10 @@ const val STATE_CODEC_REGISTRY = "stateCodecRegistry"
 
 @Single
 @Named(STATE_CODEC_REGISTRY)
-fun provideStateCodecRegistry(bsonTypeClassMap: BsonTypeClassMap, codecRegistry: CodecRegistry): CodecRegistry = CodecRegistries.fromRegistries(
+fun provideStateCodecRegistry(
+	bsonTypeClassMap: BsonTypeClassMap,
+	codecRegistry: CodecRegistry,
+): CodecRegistry = CodecRegistries.fromRegistries(
 	CodecRegistries.fromProviders(DocumentCodecProvider(bsonTypeClassMap)),
 	codecRegistry,
 )

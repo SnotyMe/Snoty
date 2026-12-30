@@ -26,5 +26,5 @@ fun MongoAdminNotification.toAdminNotification() = AdminNotification(
 	lastSeenAt = lastSeenAt,
 	count = count,
 	title = title,
-	description = description
+	description = description,
 )

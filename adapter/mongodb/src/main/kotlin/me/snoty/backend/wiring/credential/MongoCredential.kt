@@ -27,13 +27,13 @@ data class MongoCredential(
 		type = definition.type,
 		scope = scope,
 		name = name,
-		data = codecRegistry.decode(definition.clazz.kotlin, data)
+		data = codecRegistry.decode(definition.clazz.kotlin, data),
 	)
 
 	fun toPotentiallyAccessibleDto(
-        codecRegistry: CodecRegistry,
-        definition: CredentialDefinition,
-        accessible: Boolean
+		codecRegistry: CodecRegistry,
+		definition: CredentialDefinition,
+		accessible: Boolean,
 	) = PotentiallyAccessibleCredentialDto(
 		id = _id.toHexString(),
 		type = definition.type,
@@ -44,6 +44,6 @@ data class MongoCredential(
 			codecRegistry.decode(definition.clazz.kotlin, data)
 		} else {
 			null
-		}
+		},
 	)
 }

@@ -12,16 +12,16 @@ import me.snoty.extension.injection.getFromAllScopes
 import org.koin.core.Koin
 import org.koin.core.annotation.Single
 
-
 @Single(binds = [OpenTelemetry::class])
 fun provideOpenTelemetry(koin: Koin, config: OtelConfig, buildInfo: BuildInfo): OpenTelemetry {
 	val logger = KotlinLogging.logger {}
 
 	val metadata = Resource.create(
+		@Suppress("ArgumentListWrapping") // pair-wise
 		Attributes.of(
 			ServiceAttributes.SERVICE_NAME, buildInfo.application,
 			ServiceAttributes.SERVICE_VERSION, buildInfo.version,
-		)
+		),
 	)
 
 	val openTelemetry = getManualOpenTelemetry(koin, config, metadata)

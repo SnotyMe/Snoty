@@ -6,13 +6,37 @@ import me.snoty.backend.database.sql.flowTransaction
 import me.snoty.backend.database.sql.suspendTransaction
 import me.snoty.backend.database.sql.utils.jsonArrayLength
 import me.snoty.backend.scheduling.FlowTriggerReason
-import me.snoty.backend.wiring.execution.*
+import me.snoty.backend.wiring.execution.EnumeratedFlowExecution
+import me.snoty.backend.wiring.execution.FlowExecution
+import me.snoty.backend.wiring.execution.FlowExecutionStatus
+import me.snoty.backend.wiring.execution.NodeDataEntry
+import me.snoty.backend.wiring.execution.NodeDataEntryDto
+import me.snoty.backend.wiring.execution.NodeLogEntry
+import me.snoty.backend.wiring.execution.NodeLogEntryDto
 import me.snoty.backend.wiring.flow.FlowTable
 import me.snoty.core.flow.Workflow
 import me.snoty.core.node.NodeId
 import me.snoty.core.user.UserId
-import org.jetbrains.exposed.v1.core.*
-import org.jetbrains.exposed.v1.jdbc.*
+import org.jetbrains.exposed.v1.core.JoinType
+import org.jetbrains.exposed.v1.core.SortOrder
+import org.jetbrains.exposed.v1.core.alias
+import org.jetbrains.exposed.v1.core.and
+import org.jetbrains.exposed.v1.core.andIfNotNull
+import org.jetbrains.exposed.v1.core.eq
+import org.jetbrains.exposed.v1.core.greater
+import org.jetbrains.exposed.v1.core.inList
+import org.jetbrains.exposed.v1.core.inSubQuery
+import org.jetbrains.exposed.v1.core.joinQuery
+import org.jetbrains.exposed.v1.core.less
+import org.jetbrains.exposed.v1.core.max
+import org.jetbrains.exposed.v1.jdbc.Database
+import org.jetbrains.exposed.v1.jdbc.deleteWhere
+import org.jetbrains.exposed.v1.jdbc.insert
+import org.jetbrains.exposed.v1.jdbc.insertReturning
+import org.jetbrains.exposed.v1.jdbc.select
+import org.jetbrains.exposed.v1.jdbc.selectAll
+import org.jetbrains.exposed.v1.jdbc.update
+import org.jetbrains.exposed.v1.jdbc.upsert
 import org.koin.core.annotation.Single
 import kotlin.time.Clock
 import kotlin.time.Instant
@@ -26,7 +50,11 @@ class SqlFlowExecutionService(
 	private val flowExecutionLogTable: FlowExecutionLogTable,
 	private val flowExecutionDataTable: FlowExecutionDataTable,
 ) : FlowExecutionService {
-	override suspend fun create(jobId: String, flow: Workflow, triggeredBy: FlowTriggerReason) = db.suspendTransaction<Unit> {
+	override suspend fun create(
+		jobId: String,
+		flow: Workflow,
+		triggeredBy: FlowTriggerReason,
+	) = db.suspendTransaction<Unit> {
 		flowExecutionTable.upsert {
 			it[id] = jobId
 			it[this.flowId] = flow.id
@@ -67,7 +95,8 @@ class SqlFlowExecutionService(
 		val lastTriggeredAt = flowExecutionTable.triggeredAt.max().alias("last_triggered_at")
 		flowExecutionTable
 			.joinQuery(on = {
-				flowExecutionTable.flowId eq lastFlowId.aliasOnlyExpression() and (flowExecutionTable.triggeredAt eq lastTriggeredAt.aliasOnlyExpression())
+				flowExecutionTable.flowId eq lastFlowId.aliasOnlyExpression() and
+					(flowExecutionTable.triggeredAt eq lastTriggeredAt.aliasOnlyExpression())
 			}) {
 				flowExecutionTable.select(lastFlowId, lastTriggeredAt)
 					.where { flowExecutionTable.flowId inSubQuery flowTable.select(flowTable.id).where { flowTable.userId eq userId } }
@@ -80,7 +109,7 @@ class SqlFlowExecutionService(
 					flowId = it[flowExecutionTable.flowId].value,
 					triggeredBy = it[flowExecutionTable.triggeredBy],
 					timestamp = it[flowExecutionTable.triggeredAt],
-					status = it[flowExecutionTable.status]
+					status = it[flowExecutionTable.status],
 				)
 			}
 	}
@@ -88,7 +117,7 @@ class SqlFlowExecutionService(
 	override fun query(
 		flow: Workflow,
 		startFrom: String?,
-		limit: Int
+		limit: Int,
 	): Flow<FlowExecution> = db.flowTransaction {
 		val executions = flowExecutionTable.selectAll()
 			.where {
@@ -113,7 +142,7 @@ class SqlFlowExecutionService(
 				status = execution[flowExecutionTable.status],
 				logs = logs[execution[flowExecutionTable.id].value]?.map {
 					it.toLogEntryDto(flowExecutionLogTable)
-				} ?: emptyList()
+				} ?: emptyList(),
 			)
 		}
 	}

@@ -17,7 +17,11 @@ import me.snoty.node.persistence.NodePersistenceFactory
 import me.snoty.node.persistence.NodePersistenceService
 import org.jetbrains.exposed.v1.core.and
 import org.jetbrains.exposed.v1.core.eq
-import org.jetbrains.exposed.v1.jdbc.*
+import org.jetbrains.exposed.v1.jdbc.Database
+import org.jetbrains.exposed.v1.jdbc.batchInsert
+import org.jetbrains.exposed.v1.jdbc.deleteWhere
+import org.jetbrains.exposed.v1.jdbc.select
+import org.jetbrains.exposed.v1.jdbc.upsert
 import org.koin.core.annotation.Factory
 import org.koin.core.component.KoinComponent
 import kotlin.reflect.KClass
@@ -77,9 +81,11 @@ class SqlNodePersistenceFactory(
 ) : NodePersistenceFactory, KoinComponent {
 	override fun <T : Any> create(name: String, entityClass: KClass<T>): NodePersistenceService<T> {
 		val service = SqlNodePersistenceService(database, entityClass, json, nodeType, name, nodeTable)
-		hookRegistry.register(NodeDeletedHook {
-			service.delete(it)
-		})
+		hookRegistry.register(
+			NodeDeletedHook {
+				service.delete(it)
+			},
+		)
 		return service
 	}
 }

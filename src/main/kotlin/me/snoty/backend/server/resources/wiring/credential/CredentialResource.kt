@@ -1,11 +1,17 @@
 package me.snoty.backend.server.resources.wiring.credential
 
-import io.ktor.http.*
-import io.ktor.openapi.*
-import io.ktor.server.request.*
-import io.ktor.server.response.*
-import io.ktor.server.routing.*
-import io.ktor.server.routing.openapi.*
+import io.ktor.http.HttpStatusCode
+import io.ktor.openapi.jsonSchema
+import io.ktor.server.request.receive
+import io.ktor.server.response.respond
+import io.ktor.server.routing.Route
+import io.ktor.server.routing.RoutingContext
+import io.ktor.server.routing.delete
+import io.ktor.server.routing.get
+import io.ktor.server.routing.openapi.describe
+import io.ktor.server.routing.post
+import io.ktor.server.routing.put
+import io.ktor.server.routing.route
 import kotlinx.serialization.json.Json
 import me.snoty.backend.authentication.Role
 import me.snoty.backend.utils.getUser
@@ -20,6 +26,7 @@ import me.snoty.extension.error.NotFoundException
 import me.snoty.utils.http.respondStatus
 import org.koin.ktor.ext.get as getDependency
 
+@Suppress("detekt:LongMethod") // may be fixed at some point
 fun Route.credentialResource() = route("credential") {
 	val credentialDefinitionRegistry: CredentialDefinitionRegistryInternal = getDependency()
 	val credentialService: CredentialServiceInternal = getDependency()
@@ -120,7 +127,8 @@ fun Route.credentialResource() = route("credential") {
 	route("{credentialType}") {
 		get("enumerate") {
 			val user = call.getUser()
-			val credentialType = call.parameters["credentialType"] ?: return@get call.respondStatus(BadRequestException("Missing credential type"))
+			val credentialType = call.parameters["credentialType"]
+				?: return@get call.respondStatus(BadRequestException("Missing credential type"))
 
 			val credentials = credentialService.enumerateCredentials(userId = user.id, credentialType = credentialType)
 
@@ -135,7 +143,8 @@ fun Route.credentialResource() = route("credential") {
 
 		get("list") {
 			val user = call.getUser()
-			val credentialType = call.parameters["credentialType"] ?: return@get call.respondStatus(BadRequestException("Missing credential type"))
+			val credentialType = call.parameters["credentialType"]
+				?: return@get call.respondStatus(BadRequestException("Missing credential type"))
 
 			val credentials = credentialService.listCredentials(userId = user.id, credentialType = credentialType)
 

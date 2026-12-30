@@ -16,9 +16,9 @@ class MapperNodeUtilsTest {
 					"subDocument" to Document(mapOf("deepKey" to " deepValue ")),
 					"subEmpty" to "",
 					"subNull" to null,
-					"subNumber" to 1337
+					"subNumber" to 1337,
 				)),
-				"key4" to 1337
+				"key4" to 1337,
 			)
 		)
 
