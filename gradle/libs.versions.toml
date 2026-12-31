@@ -14,7 +14,7 @@ exposed = "1.6.2"
 flyway = "13.13.0"
 
 # keep in sync with the SDK version targeted by opentelemetry-instrumentation (see its release notes)
-opentelemetry = "1.68.0"
+opentelemetry = "1.69.1"
 # ahead of the SDK on purpose: 1.64.0 - 1.68.x are affected by GHSA-rhhp-9w3f-775x
 opentelemetry-api = "1.69.1"
 opentelemetry-semconv = "1.45.0"
