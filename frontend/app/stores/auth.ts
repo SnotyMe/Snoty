@@ -62,6 +62,8 @@ export const useAuth = defineStore("auth", () => {
 	)
 
 	const hasRole = async (role: string) => {
+		if (!accessTokenCookie.value) return false
+
 		const roles = await authApi.authRolesGet() as never as Role[]
 
 		return roles.some(r => r.name === role)
