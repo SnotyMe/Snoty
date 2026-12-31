@@ -34,8 +34,8 @@ interface AuthenticationAdapter : Adapter {
 				scoped { jsonSchema }
 			}
 			if (event.koin.get<Environment>().isOpenApi()) {
-				authenticationResources(event.koin).forEach { resource ->
-					single(resource.getScopeName()) { resource }
+				authenticationResources(event.koin).forEachIndexed { index, resource ->
+					single(StringQualifier("authentication-resource-$primaryType-$index")) { resource }
 				}
 			}
 		}
