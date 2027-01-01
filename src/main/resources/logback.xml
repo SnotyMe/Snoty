@@ -3,7 +3,7 @@
     <conversionRule conversionWord="highlight" converterClass="me.snoty.backend.logging.ColorConversion"/>
     <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
         <encoder>
-            <pattern>%cyan(%d{YYYY-MM-dd HH:mm:ss.SSS}) %green({%thread}) [%highlight(%level)] %X{call-id} %blue(%logger{36}:%L) - %msg%n</pattern>
+            <pattern>%cyan(%d{yyyy-MM-dd HH:mm:ss.SSS}) %green({%thread}) [%highlight(%level)] %X{call-id} %blue(%logger{36}:%L) - %msg%n</pattern>
         </encoder>
     </appender>
     <appender name="OpenTelemetry"
