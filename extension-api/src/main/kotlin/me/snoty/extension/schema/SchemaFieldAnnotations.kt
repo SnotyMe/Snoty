@@ -29,4 +29,5 @@ annotation class Language(val value: String)
 
 annotation class DurationLimits(val min: String, val max: String)
 
+@Target(AnnotationTarget.FIELD)
 annotation class DisplayName(val value: String)
