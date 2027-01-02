@@ -197,6 +197,30 @@
                 ]
             }
         },
+        "/auth/callback": {
+            "get": {
+                "tags": [
+                    "auth"
+                ],
+                "summary": "",
+                "responses": {
+                    "302": {
+                        "description": ""
+                    },
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "text/plain": {}
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "oidc": []
+                    }
+                ]
+            }
+        },
         "/auth/keycloak/register": {
             "post": {
                 "tags": [
@@ -350,6 +374,19 @@
                         }
                     }
                 }
+            }
+        },
+        "/auth/login": {
+            "get": {
+                "tags": [
+                    "auth"
+                ],
+                "summary": "",
+                "security": [
+                    {
+                        "oidc": []
+                    }
+                ]
             }
         },
         "/auth/logout": {
@@ -2272,86 +2309,6 @@
                     }
                 }
             },
-            "LocalAuthRegisterRequest": {
-                "type": "object",
-                "title": "LocalAuthRegisterRequest",
-                "required": [
-                    "displayName",
-                    "email",
-                    "password"
-                ],
-                "properties": {
-                    "displayName": {
-                        "type": "string"
-                    },
-                    "email": {
-                        "type": "string"
-                    },
-                    "password": {
-                        "type": "string"
-                    }
-                }
-            },
-            "LocalAuthLoginResponse": {
-                "type": "object",
-                "title": "LocalAuthLoginResponse",
-                "required": [
-                    "accessToken",
-                    "refreshToken"
-                ],
-                "properties": {
-                    "accessToken": {
-                        "type": "string"
-                    },
-                    "refreshToken": {
-                        "type": "string"
-                    }
-                }
-            },
-            "LocalAuthLoginRequest": {
-                "type": "object",
-                "title": "LocalAuthLoginRequest",
-                "required": [
-                    "email",
-                    "password"
-                ],
-                "properties": {
-                    "email": {
-                        "type": "string"
-                    },
-                    "password": {
-                        "type": "string"
-                    }
-                }
-            },
-            "LocalAuthRefreshRequest": {
-                "type": "object",
-                "title": "LocalAuthRefreshRequest",
-                "required": [
-                    "refreshToken"
-                ],
-                "properties": {
-                    "refreshToken": {
-                        "type": "string"
-                    }
-                }
-            },
-            "LocalAuthProviderCallbackRequest": {
-                "type": "object",
-                "title": "LocalAuthProviderCallbackRequest",
-                "required": [
-                    "code",
-                    "redirectUrl"
-                ],
-                "properties": {
-                    "code": {
-                        "type": "string"
-                    },
-                    "redirectUrl": {
-                        "type": "string"
-                    }
-                }
-            },
             "KeycloakIdentityProvider": {
                 "type": "object",
                 "title": "KeycloakIdentityProvider",
@@ -2485,6 +2442,86 @@
                 ],
                 "properties": {
                     "name": {
+                        "type": "string"
+                    }
+                }
+            },
+            "LocalAuthRegisterRequest": {
+                "type": "object",
+                "title": "LocalAuthRegisterRequest",
+                "required": [
+                    "displayName",
+                    "email",
+                    "password"
+                ],
+                "properties": {
+                    "displayName": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "password": {
+                        "type": "string"
+                    }
+                }
+            },
+            "LocalAuthLoginResponse": {
+                "type": "object",
+                "title": "LocalAuthLoginResponse",
+                "required": [
+                    "accessToken",
+                    "refreshToken"
+                ],
+                "properties": {
+                    "accessToken": {
+                        "type": "string"
+                    },
+                    "refreshToken": {
+                        "type": "string"
+                    }
+                }
+            },
+            "LocalAuthLoginRequest": {
+                "type": "object",
+                "title": "LocalAuthLoginRequest",
+                "required": [
+                    "email",
+                    "password"
+                ],
+                "properties": {
+                    "email": {
+                        "type": "string"
+                    },
+                    "password": {
+                        "type": "string"
+                    }
+                }
+            },
+            "LocalAuthRefreshRequest": {
+                "type": "object",
+                "title": "LocalAuthRefreshRequest",
+                "required": [
+                    "refreshToken"
+                ],
+                "properties": {
+                    "refreshToken": {
+                        "type": "string"
+                    }
+                }
+            },
+            "LocalAuthProviderCallbackRequest": {
+                "type": "object",
+                "title": "LocalAuthProviderCallbackRequest",
+                "required": [
+                    "code",
+                    "redirectUrl"
+                ],
+                "properties": {
+                    "code": {
+                        "type": "string"
+                    },
+                    "redirectUrl": {
                         "type": "string"
                     }
                 }
@@ -2828,6 +2865,33 @@
                     }
                 }
             },
+            "SchemaFieldDetails.NumberDetails": {
+                "type": "object",
+                "title": "SchemaFieldDetails.NumberDetails",
+                "required": [
+                    "type",
+                    "floating",
+                    "min",
+                    "max"
+                ],
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "Number"
+                        ]
+                    },
+                    "floating": {
+                        "type": "boolean"
+                    },
+                    "min": {
+                        "type": "number"
+                    },
+                    "max": {
+                        "type": "number"
+                    }
+                }
+            },
             "SchemaFieldDetails.ObjectDetails": {
                 "type": "object",
                 "title": "SchemaFieldDetails.ObjectDetails",
@@ -2957,6 +3021,9 @@
                         "$ref": "#/components/schemas/SchemaFieldDetails.MapDetails"
                     },
                     {
+                        "$ref": "#/components/schemas/SchemaFieldDetails.NumberDetails"
+                    },
+                    {
                         "$ref": "#/components/schemas/SchemaFieldDetails.ObjectDetails"
                     },
                     {
@@ -2975,6 +3042,7 @@
                         "Enum": "#/components/schemas/SchemaFieldDetails.EnumDetails",
                         "Generic": "#/components/schemas/SchemaFieldDetails.GenericDetails",
                         "Map": "#/components/schemas/SchemaFieldDetails.MapDetails",
+                        "Number": "#/components/schemas/SchemaFieldDetails.NumberDetails",
                         "Object": "#/components/schemas/SchemaFieldDetails.ObjectDetails",
                         "Plaintext": "#/components/schemas/SchemaFieldDetails.PlaintextDetails",
                         "SealedObject": "#/components/schemas/SchemaFieldDetails.SealedObjectDetails"

@@ -1,11 +1,12 @@
 package me.snoty.extension.credential.impl
 
-import io.ktor.client.*
+import io.ktor.client.HttpClient
 import kotlinx.serialization.Serializable
 import me.snoty.extension.credential.Credential
 import me.snoty.extension.credential.RegisterCredential
 import me.snoty.extension.schema.DisplayName
 import me.snoty.extension.schema.FieldDefaultValue
+import me.snoty.extension.schema.NumberRange
 import me.snoty.utils.http.clone
 import me.snoty.utils.http.configureProxy
 import me.snoty.utils.http.ProxyConfig as ApiProxyConfig
@@ -25,6 +26,7 @@ data class ProxyCredential(
 	val type: ProxyType,
 	val host: String,
 	@FieldDefaultValue("8080")
+	@NumberRange(min = 1.0, max = 65535.0) // can't use `UShort.MAX_VALUE.toDouble` because KSP doesn't evaluate it :(
 	val port: Int,
 ) : Credential() {
 	fun toProxyConfig() = ApiProxyConfig(

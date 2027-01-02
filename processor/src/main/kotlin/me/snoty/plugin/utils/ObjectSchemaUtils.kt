@@ -32,6 +32,7 @@ import me.snoty.extension.schema.FieldName
 import me.snoty.extension.schema.Language
 import me.snoty.extension.schema.Multiline
 import me.snoty.extension.schema.NoSchema
+import me.snoty.extension.schema.NumberRange
 import me.snoty.extension.schema.ObjectSchema
 import me.snoty.extension.schema.SchemaField
 import me.snoty.extension.schema.SchemaFieldDetails
@@ -183,6 +184,8 @@ fun Resolver.getDetails(
 		// so the field is described as if it had the underlying type directly
 		valueClassProperty != null -> getDetails(prop, visited, valueClassProperty.type.resolve(), annotated)
 
+		Number::class.isAssignableFrom(type, this) -> getNumberDetails(type, annotated)
+
 		Any::class.isAssignableFrom(type, this)
 			&& !className.packageName.startsWith("java")
 			&& !className.packageName.startsWith("kotlin")
@@ -272,4 +275,21 @@ private fun getEnumDetails(type: KSType): SchemaFieldDetails.EnumDetails {
 		}
 		.toList()
 	return SchemaFieldDetails.EnumDetails(elements)
+}
+
+private fun getNumberDetails(type: KSType, annotated: KSAnnotated): SchemaFieldDetails.NumberDetails {
+	val defaultAnnotation = NumberRange()
+	val limits = annotated.getAnnotation<NumberRange>()
+
+	val floating = when (type.toClassName().canonicalName) {
+		Byte::class.qualifiedName, Short::class.qualifiedName, Int::class.qualifiedName, Long::class.qualifiedName -> false
+		Float::class.qualifiedName, Double::class.qualifiedName -> true
+		else -> error("Unsupported number type: ${type.toClassName().canonicalName}")
+	}
+
+	return SchemaFieldDetails.NumberDetails(
+		floating = floating,
+		min = limits?.min.takeIf { it != defaultAnnotation.min },
+		max = limits?.max.takeIf { it != defaultAnnotation.max },
+	)
 }

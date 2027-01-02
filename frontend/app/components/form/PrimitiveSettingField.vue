@@ -4,6 +4,7 @@ import type {
 	SchemaFieldDetailsCredentialDetails,
 	SchemaFieldDetailsDurationDetails,
 	SchemaFieldDetailsEnumDetails,
+	SchemaFieldDetailsNumberDetails,
 	SchemaFieldDetailsPlaintextDetails,
 } from "~/api/backend/generated"
 import PlaintextSettingField from "~/components/form/PlaintextSettingField.vue"
@@ -11,6 +12,7 @@ import CredentialSettingField from "~/components/form/CredentialSettingField.vue
 import type { CredentialRef } from "~/types/credential"
 import CodeSettingField from "~/components/form/CodeSettingField.vue"
 import DurationSettingField from "~/components/form/DurationSettingField.vue"
+import NumberSettingField from "~/components/form/NumberSettingField.vue"
 
 defineProps<{
 	field: SchemaField
@@ -42,13 +44,10 @@ const modelValue = defineModel({ required: true })
 			v-model="modelValue as string"
 			:field="field"
 		/>
-		<UInputNumber
-			v-else-if="field.type.match(/^Int\??$/)"
-			v-model="modelValue as never"
-			:format-options="{ useGrouping: false }"
-			variant="outline"
-			:ui="{ base: 'bg-transparent' }"
-			class="w-full"
+		<NumberSettingField
+			v-else-if="field.type === 'Number' || field.type.match(/^Int\??$/)"
+			v-model="modelValue as number"
+			:details="field.details as (SchemaFieldDetailsNumberDetails | undefined)"
 		/>
 		<CredentialSettingField
 			v-else-if="field.type === 'Credential'"

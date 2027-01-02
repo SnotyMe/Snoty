@@ -33,6 +33,14 @@ sealed class SchemaFieldDetails {
 	) : SchemaFieldDetails()
 
 	@Serializable
+	@SerialName("Number")
+	data class NumberDetails(
+		val floating: Boolean,
+		val min: Double?,
+		val max: Double?,
+	) : SchemaFieldDetails()
+
+	@Serializable
 	@SerialName("Generic")
 	data class GenericDetails(
 		val genericType: String,

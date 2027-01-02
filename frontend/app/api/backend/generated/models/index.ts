@@ -70,6 +70,7 @@ export * from './SchemaFieldDetailsEnumDetails';
 export * from './SchemaFieldDetailsEnumDetailsEnumConstant';
 export * from './SchemaFieldDetailsGenericDetails';
 export * from './SchemaFieldDetailsMapDetails';
+export * from './SchemaFieldDetailsNumberDetails';
 export * from './SchemaFieldDetailsObjectDetails';
 export * from './SchemaFieldDetailsPlaintextDetails';
 export * from './SchemaFieldDetailsSealedObjectDetails';

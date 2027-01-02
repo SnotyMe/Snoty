@@ -83,6 +83,7 @@ models/SchemaFieldDetailsEnumDetails.ts
 models/SchemaFieldDetailsEnumDetailsEnumConstant.ts
 models/SchemaFieldDetailsGenericDetails.ts
 models/SchemaFieldDetailsMapDetails.ts
+models/SchemaFieldDetailsNumberDetails.ts
 models/SchemaFieldDetailsObjectDetails.ts
 models/SchemaFieldDetailsPlaintextDetails.ts
 models/SchemaFieldDetailsSealedObjectDetails.ts

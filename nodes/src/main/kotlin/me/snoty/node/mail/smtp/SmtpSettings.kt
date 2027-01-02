@@ -10,12 +10,14 @@ import me.snoty.extension.schema.FieldCensored
 import me.snoty.extension.schema.FieldDefaultValue
 import me.snoty.extension.schema.FieldHidden
 import me.snoty.extension.schema.FieldName
+import me.snoty.extension.schema.NumberRange
 import me.snoty.node.NodeSettings
 
 @Serializable
 data class SmtpSettings(
 	val host: String,
 	@FieldDefaultValue("587")
+	@NumberRange(min = 1.0, max = 65535.0) // can't use `UShort.MAX_VALUE.toDouble` because KSP doesn't evaluate it :(
 	val port: Int,
 	@FieldName("STARTTLS")
 	val startTls: Boolean = false,

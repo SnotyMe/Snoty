@@ -54,6 +54,13 @@ import {
     SchemaFieldDetailsMapDetailsFromJSONTyped,
     SchemaFieldDetailsMapDetailsToJSON,
 } from './SchemaFieldDetailsMapDetails';
+import type { SchemaFieldDetailsNumberDetails } from './SchemaFieldDetailsNumberDetails';
+import {
+    instanceOfSchemaFieldDetailsNumberDetails,
+    SchemaFieldDetailsNumberDetailsFromJSON,
+    SchemaFieldDetailsNumberDetailsFromJSONTyped,
+    SchemaFieldDetailsNumberDetailsToJSON,
+} from './SchemaFieldDetailsNumberDetails';
 import type { SchemaFieldDetailsObjectDetails } from './SchemaFieldDetailsObjectDetails';
 import {
     instanceOfSchemaFieldDetailsObjectDetails,
@@ -81,7 +88,7 @@ import {
  * 
  * @export
  */
-export type SchemaFieldDetails = { type: 'Collection' } & SchemaFieldDetailsCollectionDetails | { type: 'Credential' } & SchemaFieldDetailsCredentialDetails | { type: 'Duration' } & SchemaFieldDetailsDurationDetails | { type: 'Enum' } & SchemaFieldDetailsEnumDetails | { type: 'Generic' } & SchemaFieldDetailsGenericDetails | { type: 'Map' } & SchemaFieldDetailsMapDetails | { type: 'Object' } & SchemaFieldDetailsObjectDetails | { type: 'Plaintext' } & SchemaFieldDetailsPlaintextDetails | { type: 'SealedObject' } & SchemaFieldDetailsSealedObjectDetails;
+export type SchemaFieldDetails = { type: 'Collection' } & SchemaFieldDetailsCollectionDetails | { type: 'Credential' } & SchemaFieldDetailsCredentialDetails | { type: 'Duration' } & SchemaFieldDetailsDurationDetails | { type: 'Enum' } & SchemaFieldDetailsEnumDetails | { type: 'Generic' } & SchemaFieldDetailsGenericDetails | { type: 'Map' } & SchemaFieldDetailsMapDetails | { type: 'Number' } & SchemaFieldDetailsNumberDetails | { type: 'Object' } & SchemaFieldDetailsObjectDetails | { type: 'Plaintext' } & SchemaFieldDetailsPlaintextDetails | { type: 'SealedObject' } & SchemaFieldDetailsSealedObjectDetails;
 
 export function SchemaFieldDetailsFromJSON(json: any): SchemaFieldDetails {
     return SchemaFieldDetailsFromJSONTyped(json, false);
@@ -104,6 +111,8 @@ export function SchemaFieldDetailsFromJSONTyped(json: any, ignoreDiscriminator: 
             return Object.assign({}, SchemaFieldDetailsGenericDetailsFromJSONTyped(json, true), { type: 'Generic' } as const);
         case 'Map':
             return Object.assign({}, SchemaFieldDetailsMapDetailsFromJSONTyped(json, true), { type: 'Map' } as const);
+        case 'Number':
+            return Object.assign({}, SchemaFieldDetailsNumberDetailsFromJSONTyped(json, true), { type: 'Number' } as const);
         case 'Object':
             return Object.assign({}, SchemaFieldDetailsObjectDetailsFromJSONTyped(json, true), { type: 'Object' } as const);
         case 'Plaintext':
@@ -136,6 +145,8 @@ export function SchemaFieldDetailsToJSONTyped(value?: SchemaFieldDetails | null,
             return Object.assign({}, SchemaFieldDetailsGenericDetailsToJSON(value), { type: 'Generic' } as const);
         case 'Map':
             return Object.assign({}, SchemaFieldDetailsMapDetailsToJSON(value), { type: 'Map' } as const);
+        case 'Number':
+            return Object.assign({}, SchemaFieldDetailsNumberDetailsToJSON(value), { type: 'Number' } as const);
         case 'Object':
             return Object.assign({}, SchemaFieldDetailsObjectDetailsToJSON(value), { type: 'Object' } as const);
         case 'Plaintext':

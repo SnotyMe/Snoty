@@ -29,5 +29,8 @@ annotation class Language(val value: String)
 
 annotation class DurationLimits(val min: String, val max: String)
 
+@Target(AnnotationTarget.PROPERTY, AnnotationTarget.CLASS, AnnotationTarget.TYPE)
+annotation class NumberRange(val min: Double = -Double.MAX_VALUE, val max: Double = Double.MAX_VALUE)
+
 @Target(AnnotationTarget.FIELD)
 annotation class DisplayName(val value: String)

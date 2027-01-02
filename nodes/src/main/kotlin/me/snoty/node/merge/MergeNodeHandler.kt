@@ -8,6 +8,7 @@ import me.snoty.extension.data.iterableStructOutput
 import me.snoty.extension.schema.EmptySchema
 import me.snoty.extension.schema.FieldDefaultValue
 import me.snoty.extension.schema.FieldDescription
+import me.snoty.extension.schema.NumberRange
 import me.snoty.node.Icon
 import me.snoty.node.NodeHandleContext
 import me.snoty.node.NodeHandler
@@ -25,6 +26,7 @@ data class MergeSettings(
 	@FieldDefaultValue("elements")
 	val key: String = "elements",
 	@FieldDescription("Number of entries per output")
+	@NumberRange(min = 1.0)
 	val batchSize: Int? = null,
 ) : NodeSettings
 

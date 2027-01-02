@@ -783,6 +783,11 @@ public final class me/snoty/extension/schema/NoSchema {
 	public static final field INSTANCE Lme/snoty/extension/schema/NoSchema;
 }
 
+public abstract interface annotation class me/snoty/extension/schema/NumberRange : java/lang/annotation/Annotation {
+	public abstract fun max ()D
+	public abstract fun min ()D
+}
+
 public final class me/snoty/extension/schema/SchemaField {
 	public static final field Companion Lme/snoty/extension/schema/SchemaField$Companion;
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLme/snoty/extension/schema/SchemaFieldDetails;)V
@@ -940,6 +945,26 @@ public final class me/snoty/extension/schema/SchemaFieldDetails$MapDetails : me/
 }
 
 public final class me/snoty/extension/schema/SchemaFieldDetails$MapDetails$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class me/snoty/extension/schema/SchemaFieldDetails$NumberDetails : me/snoty/extension/schema/SchemaFieldDetails {
+	public static final field Companion Lme/snoty/extension/schema/SchemaFieldDetails$NumberDetails$Companion;
+	public fun <init> (ZLjava/lang/Double;Ljava/lang/Double;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/lang/Double;
+	public final fun component3 ()Ljava/lang/Double;
+	public final fun copy (ZLjava/lang/Double;Ljava/lang/Double;)Lme/snoty/extension/schema/SchemaFieldDetails$NumberDetails;
+	public static synthetic fun copy$default (Lme/snoty/extension/schema/SchemaFieldDetails$NumberDetails;ZLjava/lang/Double;Ljava/lang/Double;ILjava/lang/Object;)Lme/snoty/extension/schema/SchemaFieldDetails$NumberDetails;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFloating ()Z
+	public final fun getMax ()Ljava/lang/Double;
+	public final fun getMin ()Ljava/lang/Double;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/snoty/extension/schema/SchemaFieldDetails$NumberDetails$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
